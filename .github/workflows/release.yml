@@ -20,6 +20,11 @@ on:
         required: false
         type: boolean
         default: true
+      ios_only:
+        description: "Only build and attach iOS unsigned IPA to existing Release"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -58,6 +63,7 @@ jobs:
 
   windows:
     needs: check
+    if: ${{ inputs.ios_only != true }}
     name: windows ${{ matrix.arch }}
     runs-on: ubuntu-latest
     env:
@@ -115,6 +121,7 @@ jobs:
 
   android:
     needs: check
+    if: ${{ inputs.ios_only != true }}
     name: android apk
     runs-on: ubuntu-latest
     env:
@@ -203,7 +210,6 @@ jobs:
   ios:
     needs: check
     name: ios unsigned ipa
-    continue-on-error: true
     runs-on: macos-26
     env:
       VERSION: ${{ needs.check.outputs.version }}
@@ -336,13 +342,14 @@ jobs:
 
   publish-ios:
     needs: [check, publish, ios]
-    if: ${{ !cancelled() && needs.check.outputs.publish == 'true' && needs.publish.result == 'success' && needs.ios.result == 'success' }}
+    if: ${{ !cancelled() && needs.check.outputs.publish == 'true' && needs.ios.result == 'success' && (needs.publish.result == 'success' || needs.publish.result == 'skipped') }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
     env:
       GH_TOKEN: ${{ github.token }}
       TAG: ${{ needs.check.outputs.tag }}
+      REPO: ${{ github.repository }}
     steps:
       - uses: actions/download-artifact@v8
         with:
@@ -352,4 +359,10 @@ jobs:
       - name: Attach iOS unsigned IPA to GitHub Release
         run: |
           ls -lh dist
-          gh release upload "$TAG" dist/*.ipa --clobber
+          gh release upload "$TAG" dist/*.ipa --repo "$REPO" --clobber
+          if gh release download "$TAG" --repo "$REPO" -p SHA256SUMS -O SHA256SUMS; then
+            grep -v '\.ipa$' SHA256SUMS > SHA256SUMS.new || true
+            (cd dist && sha256sum -- *.ipa) >> SHA256SUMS.new
+            sort -k2 SHA256SUMS.new > SHA256SUMS
+            gh release upload "$TAG" SHA256SUMS --repo "$REPO" --clobber
+          fi
