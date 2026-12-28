@@ -871,7 +871,10 @@ func (u *UI) provGroupRow(p *pal, group, key string, members []provNode) {
 		ui.Row().Style(s.Width(18), s.NoShrink(true)).Children(func() {
 			u.provManyCheck(p, "g:"+key, func() []provNode { return members })
 		})
-		b := ui.ButtonBase().Key("fold").Group().Style(s.Direction(s.Horizontal), s.Gap(8), s.Align(s.Center), s.Justify(s.Start), s.Grow(1), s.Basis(0), s.MinWidth(0)).Label(provGroupWord(group, key))
+		b := ui.ButtonBase().Key("fold").Group().Style(
+			s.Direction(s.Horizontal), s.Gap(8), s.Align(s.Center), s.Justify(s.Start), s.Grow(1), s.Basis(0), s.MinWidth(0),
+			s.Padding(2, 6), s.Radius(p.r(radiusInner)), s.Hover(s.Background(p.hover)), colorsFade(),
+		).Label(provGroupWord(group, key))
 		b.OnClick(func() {
 			next := maps.Clone(pr.shut.Peek())
 			if next == nil {

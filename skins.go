@@ -150,6 +150,7 @@ func themeOf(p *pal, large bool) *ui.Theme {
 	t.Dark = p.dark
 	t.Background, t.Text, t.TextMuted, t.Border = p.paper, p.ink, p.mute, p.hair
 	t.Surface, t.SurfaceHover = p.card, p.paper2
+	t.Danger, t.Warning, t.Success = p.signal, p.warn, p.good
 	accentTheme(t, p)
 	t.Inverse, t.InverseText = p.ink, p.paper
 	if remoteUI() {

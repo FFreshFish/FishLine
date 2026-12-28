@@ -523,7 +523,8 @@ func (a *App) snapshot() Snapshot {
 	}
 
 	// Takeover, as it really is.
-	tk := Takeover{On: on, Port: s.MixedPort, Lan: s.AllowLan, Bypass: s.Bypass}
+	livePort := a.effectiveMixedPort(s)
+	tk := Takeover{On: on, Port: livePort, Lan: s.AllowLan, Bypass: s.Bypass}
 	written := osProxy.written()
 	if !written.Empty() {
 		tk.Written = &written
@@ -569,7 +570,7 @@ func (a *App) snapshot() Snapshot {
 	held := a.proxyWanted(s) && sys.Ours || on && s.Tun && !a.tunLost(s, cs) || portsHold(s)
 	tk.Lock = containerLock(lockEntry(locks(s), guard, a.lockFallback(s, cs), held, proxyErr))
 	if s.AllowLan {
-		tk.LanAddr = lanAddr(s.MixedPort)
+		tk.LanAddr = lanAddr(livePort)
 	}
 	tk.Gateway = gatewayView(s, on, tk.Tun.Status, a.gw.System().Ready(), a.gw.Awake(), gwp, gwErr)
 	tk.Gateway.Auto = a.autoView(s, tk.Gateway.Status == "on")

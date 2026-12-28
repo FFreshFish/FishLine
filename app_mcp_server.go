@@ -385,14 +385,15 @@ func (a *App) mcpServer() *mcp.Server {
 					if !a.takeoverOn(st) || !st.SystemProxy {
 						return nil, errors.New("FishLine is not set to use the system proxy: turn it on with set_takeover")
 					}
-					cur, err := osProxy.check(st.MixedPort)
+					port := a.effectiveMixedPort(st)
+					cur, err := osProxy.check(port)
 					if err != nil {
 						return nil, err
 					}
 					if cur.Ours {
 						return "Nothing to change: the system proxy points at FishLine.", nil
 					}
-					detail := fmt.Sprintf("system proxy → 127.0.0.1:%d", st.MixedPort)
+					detail := fmt.Sprintf("system proxy → 127.0.0.1:%d", port)
 					if err := a.change(ctx, s, words{"重新接管系统代理", "Take the system proxy over again"}, detail, a.retake); err != nil {
 						return nil, err
 					}

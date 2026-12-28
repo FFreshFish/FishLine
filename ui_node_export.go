@@ -85,6 +85,7 @@ func (u *UI) copyNodeYAML(c *ui.Context, n NodeView) {
 // proxy node (List row, Card tile, or Provider node row), supporting single-node
 // clipboard export (URI / YAML / Name), quick latency test, and Toolbox jump.
 func (u *UI) nodeContextMenu(c *ui.Context, m *ui.Menu, rid string, n NodeView) {
+	skinMenu(m, palette())
 	m.Item(i18n.T("导出节点链接到剪贴板 (URI)", "Copy node share URI")).
 		Subtitle(i18n.T("导出单个节点为标准分享链接", "Export this single node as a share URI")).
 		OnClick(func() { u.copyNodeURI(c, n) })
@@ -310,7 +311,7 @@ func (u *UI) provNodeCards(p *pal, items *ui.Memo[[]provTableItem], side float32
 					if len(sc.nodes) == 0 {
 						continue
 					}
-					ui.Row().Key(fmt.Sprintf("pcg:%d", si)).Style(s.Wrap(true), s.Gap(8), s.Align(s.Stretch)).Children(func() {
+					ui.Row().Key(fmt.Sprintf("pcg:%d", si)).Style(s.Wrap(true), s.Gap(8), s.Align(s.Stretch), expandRevealMotion()).Children(func() {
 						for _, r := range sc.nodes {
 							u.provNodeCard(c, p, r)
 						}

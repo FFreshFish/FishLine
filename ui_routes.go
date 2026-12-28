@@ -464,11 +464,17 @@ func scopeChip(p *pal, f scopeField) {
 // scopeAdd is ＋ 筛选: each filter a submenu, its value beside it.
 func scopeAdd(p *pal, fields func() []scopeField) {
 	label := i18n.T("＋ 筛选", "＋ Filter")
+	open := ui.NewSignal(false)
 	b := ui.ButtonBase().Key("fadd").Label(label)
 	col := ctlFrame(b, p, ctlQuiet, ctlChipH)
-	b.Style(style.Radius(p.r(ctlR-1)), style.Padding(0, 9))
+	b.Style(
+		style.Radius(p.r(ctlR-1)), style.Padding(0, 9), style.Pressed(style.Scale(.98)),
+		style.Hover(style.Background(p.hover)),
+		style.When(open.Get, style.Background(p.hover)),
+		colorsFade(),
+	)
 	b.Children(func() { ctlWord(p, label, col, 600).Style(style.FontSize(textMeta), ctlQuietWord(p)) })
-	b.Menu(func(m *ui.Menu) {
+	attachMenu(b, p, open, func(m *ui.Menu) {
 		m.MaxWidth(320)
 		for _, f := range fields() {
 			m.Submenu(f.label, f.build).ID(f.key).Trailing(f.value)
@@ -582,14 +588,15 @@ func (u *UI) routeTestBtn(p *pal, rid string, testing, downloading, byDownload b
 		b.Children(func() { shimmer(ctlWord(p, label, col, 500), true, p) })
 		return
 	}
-	b := selectBtn(p, i18n.T("测速", "Test"), ctlM, false).Key("test")
+	open := ui.NewSignal(false)
+	b := selectBtn(p, i18n.T("测速", "Test"), ctlM, open.Get).Key("test")
 	bwLabel := i18n.T("测下载", "Downloads")
 	bwTip := i18n.T("经延迟最低的几个节点各下载一个测速文件，比较真实的下载速度；会用掉一些流量，开始前会先告诉你", "Download a test file through the few nodes with the lowest delay, to compare real download speeds. It uses some traffic; you're told how much before it starts")
 	if byDownload {
 		bwLabel = i18n.T("现在测一轮", "Test round now")
 		bwTip = i18n.T("不等下一轮，现在就测，测完换到下载最快的节点，下一轮从测完时算起；开始前会先告诉你用掉多少流量", "Run the next round now instead of waiting: the fastest download is chosen, and the next round is counted from then. You're told how much traffic it uses before it starts")
 	}
-	b.Menu(func(m *ui.Menu) {
+	attachMenu(b, p, open, func(m *ui.Menu) {
 		m.Item(i18n.T("全部测速", "Test all")).Subtitle(i18n.T("测列表里每个节点的延迟，在这个分组的测速站点上", "Tests the delay of every node listed, on this group's test sites")).OnClick(func() {
 			u.do(func() error { return u.app.testRoute(bg(), rid) })
 		})
@@ -1056,9 +1063,10 @@ func (u *UI) servicesHead(p *pal, r routes.Route) {
 		// narrow, so the buttons stay in view. The prompt shows on the
 		// button, not as a choice in the menu, which lists the services of
 		// the other groups as it opens.
-		sel := selectBtn(p, i18n.T("移入服务…", "Move here…"), ctlM, false).Key("move-in")
+		open := ui.NewSignal(false)
+		sel := selectBtn(p, i18n.T("移入服务…", "Move here…"), ctlM, open.Get).Key("move-in")
 		sel.Label(i18n.T("移入已有服务…", "Move a service here…")).Style(style.Shrink(1), style.MinWidth(96), style.MaxWidth(200))
-		sel.Menu(func(m *ui.Menu) {
+		attachMenu(sel, p, open, func(m *ui.Menu) {
 			for _, g := range u.builtNow() {
 				if g.ID == rid {
 					continue
@@ -1479,9 +1487,10 @@ func (u *UI) ruleEdit(p *pal, s routes.Service, l routes.Rule) {
 					gl, gids := groupChoices(u.built(), old.Route)
 					return gl[max(0, slices.Index(gids, st.editRoute.Get()))]
 				}
-				sel := selectBtn(p, chosen, ctlM, false).Key("route")
+				open := ui.NewSignal(false)
+				sel := selectBtn(p, chosen, ctlM, open.Get).Key("route")
 				sel.Label(i18n.T("路由组", "Route group")).Style(style.Width(130))
-				sel.Menu(func(m *ui.Menu) {
+				attachMenu(sel, p, open, func(m *ui.Menu) {
 					gl, gids := groupChoices(u.builtNow(), old.Route)
 					for i, id := range gids {
 						m.Item(gl[i]).Radio(id == st.editRoute.Peek()).OnClick(func() {
@@ -1824,9 +1833,10 @@ func (u *UI) groupDeleteDialog(p *pal) {
 				ui.Show(func() bool { return hands(drop(), withPack()) }, func() {
 					ui.Row().Style(style.Gap(10), style.Align(style.Center)).Children(func() {
 						ui.Text(i18n.T("服务交给", "Hand services to")).Style(style.FontSize(textBody), style.TextColor(p.mute), style.NoWrap(true))
-						sel := selectBtn(p, func() string { return names[max(0, slices.Index(ids, st.delTo.Get()))] }, ctlM, false).Key("del-to")
+						open := ui.NewSignal(false)
+						sel := selectBtn(p, func() string { return names[max(0, slices.Index(ids, st.delTo.Get()))] }, ctlM, open.Get).Key("del-to")
 						sel.Label(i18n.T("服务交给", "Hand services to")).Style(style.Grow(1), style.Basis(0), style.MinWidth(0))
-						sel.Menu(func(m *ui.Menu) {
+						attachMenu(sel, p, open, func(m *ui.Menu) {
 							for i, id := range ids {
 								m.Item(names[i]).Radio(id == st.delTo.Peek()).OnClick(func() { st.delTo.Set(id) })
 							}

@@ -591,11 +591,12 @@ func (u *UI) drawerBar(p *pal, rid string, rows *ui.Memo[[]drawRow]) {
 			if cur != "" {
 				shown = word(cur)
 			}
-			b := selectBtn(p, shown, ctlS, false).Key("f-" + key)
+			open := ui.NewSignal(false)
+			b := selectBtn(p, shown, ctlS, open.Get).Key("f-" + key)
 			if cur != "" {
 				b.Style(s.BorderColor(p.ink), s.Background(p.card))
 			}
-			b.Menu(func(m *ui.Menu) {
+			attachMenu(b, p, open, func(m *ui.Menu) {
 				m.Item(fmt.Sprintf(i18n.T("全部%s", "Any %s"), strings.ToLower(name))).ID("all").Radio(cur == "").Trailing(count(of, "")).OnClick(func() { sig.Set("") })
 				var seen []string
 				for _, n := range u.snap.Peek().Nodes {
@@ -719,7 +720,9 @@ func (u *UI) drawerTests(p *pal, rid string, names func() []string) {
 			b.Children(func() { shimmer(ctlWord(p, busy, col, 500), true, p) })
 			return
 		}
-		selectBtn(p, i18n.T("测速", "Test"), ctlM, false).Key("test").Menu(func(m *ui.Menu) {
+		open := ui.NewSignal(false)
+		b := selectBtn(p, i18n.T("测速", "Test"), ctlM, open.Get).Key("test")
+		attachMenu(b, p, open, func(m *ui.Menu) {
 			r := u.routeNow(rid)
 			m.Item(i18n.T("全部测速", "Test all")).Subtitle(i18n.T("测列表里每个节点的延迟，在这个分组的测速站点上", "Tests the delay of every node listed, on this group's test sites")).OnClick(func() {
 				u.do(func() error { return u.app.testRoute(bg(), rid) })
@@ -849,13 +852,15 @@ func (u *UI) drawerRows(p *pal, rid string, rows *ui.Memo[[]drawRow]) {
 					word = g[1]
 				}
 			}
-			ui.ButtonBase().Key("draw-group").Group().Label(word).Style(s.Direction(s.Horizontal), s.Gap(4), s.Align(s.Center), s.NoShrink(true)).Menu(func(m *ui.Menu) {
+			open := ui.NewSignal(false)
+			gb := ui.ButtonBase().Key("draw-group").Group().Label(word).Style(s.Direction(s.Horizontal), s.Gap(4), s.Align(s.Center), s.NoShrink(true))
+			attachMenu(gb, p, open, func(m *ui.Menu) {
 				for _, g := range by {
 					m.Item(g[1]).ID("g" + g[0]).Radio(g[0] == k.group).OnClick(func() { d.group.Set(g[0]) })
 				}
 			}).Children(func() {
 				tableHeadText(p, word, p.mute).Style(s.GroupHover(s.TextColor(p.ink)))
-				chevron(p.mute, false)
+				chevron(p.mute, open.Get)
 			})
 			ui.Text(fmt.Sprintf(i18n.T("%d 个", "%d"), k.n)).Style(s.FontSize(textLabel), s.FontFeatures("tnum"), s.TextColor(p.faint), s.NoWrap(true))
 			ui.Spacer()

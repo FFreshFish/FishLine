@@ -69,7 +69,13 @@ type App struct {
 	tunUp     tunUpProbe  // whether the core's TUN device is up, as last asked (app_tun.go); under mu
 	probePort    int
 	selfProxyURL atomic.Pointer[string] // authenticated loopback proxy URL set by lockCore on Android
-	gw           *gateway.Gateway
+	// Multi-client coexistence (app_coexist.go): live resolved ports & proxy reclaim clock.
+	activeMixedPort atomic.Int32
+	activeDNSPort   atomic.Int32
+	coreBoundMixed  atomic.Int32
+	coreBoundDNS    atomic.Int32
+	lastReclaimAt   atomic.Int64
+	gw              *gateway.Gateway
 	// tunFirewall is whether a firewall that may drop what comes back on
 	// the TUN device was on at the last look (probeTunDNS).
 	tunFirewall atomic.Bool
@@ -882,7 +888,12 @@ func (a *App) look(readCore bool) {
 		}
 	}
 	if a.proxyWanted(st) {
-		if s, err := osProxy.check(st.MixedPort); err == nil {
+		if s, err := osProxy.check(a.effectiveMixedPort(st)); err == nil {
+			if !s.Ours {
+				if next, ok := a.maybeReclaimSystemProxy(st, s); ok {
+					s = next
+				}
+			}
 			a.mu.Lock()
 			a.sys = s
 			if s.Ours {
@@ -891,6 +902,8 @@ func (a *App) look(readCore bool) {
 			}
 			a.mu.Unlock()
 		}
+	} else if a.takeoverOn(st) && st.Tun {
+		a.maybeClearDeadLoopbackProxyForTun(st)
 	}
 	if c, err := a.core.Client(); err == nil && readCore {
 		a.reading.Lock()

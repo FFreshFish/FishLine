@@ -126,7 +126,7 @@ func (a *App) toolboxProxyURL() string {
 		return *p
 	}
 	s := a.settings.Get()
-	port := s.MixedPort
+	port := a.effectiveMixedPort(s)
 	if port <= 0 {
 		return ""
 	}

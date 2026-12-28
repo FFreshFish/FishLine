@@ -65,21 +65,30 @@ func (u *UI) provShareText(id string) (string, error) {
 
 // provScanBtn is 扫码: the ways to read a code.
 func (u *UI) provScanBtn(p *pal) ui.Element {
-	return selectBtn(p, i18n.T("扫码", "Scan QR"), ctlM, false).Key("scan-btn").Menu(u.provScanMenu)
+	open := ui.NewSignal(false)
+	b := selectBtn(p, i18n.T("扫码", "Scan QR"), ctlM, open.Get).Key("scan-btn")
+	return attachMenu(b, p, open, u.provScanMenu)
 }
 
 // provScanIcon is 扫码 as an icon, in front of the add bar's field.
 func (u *UI) provScanIcon(p *pal, h float32) {
+	open := ui.NewSignal(false)
 	b := ui.ButtonBase().Key("scan").Label(i18n.T("扫码", "Scan QR")).Tooltip(i18n.T("扫码", "Scan QR"))
 	col := ctlFrame(b, p, ctlPlain, h)
-	b.Style(style.Width(h), style.Padding(0))
+	b.Style(style.Width(h), style.Padding(0), style.Pressed(style.Scale(.96)))
 	if flat(p) {
 		onGround(b, p).Style(style.Width(padPill), style.Padding(0))
+	} else if !p.draws("button") {
+		b.Style(
+			style.Hover(style.Background(p.hover), style.BorderColor(p.mute)),
+			style.When(open.Get, style.Background(p.hover), style.BorderColor(p.accentLine)),
+			colorsFade(),
+		)
 	}
 	b.Children(func() {
 		ui.Icon(scanIcon).Style(style.Width(17), style.Height(17), style.TextColor(col))
 	})
-	b.Menu(u.provScanMenu)
+	attachMenu(b, p, open, u.provScanMenu)
 }
 
 // provScanMenu are the ways to read a code.

@@ -124,6 +124,14 @@ func kindPicker(p *pal, kind *ui.Signal[string], inline bool, changed func()) ui
 		ctlFrame(b, p, ctlPlain, ctlM)
 		b.Style(style.Width(140), style.PaddingRight(ctlPadX(ctlM)-2))
 	}
+	open := ui.NewSignal(false)
+	if !p.draws("button") && !flat(p) {
+		b.Style(
+			style.Hover(style.Background(p.hover), style.BorderColor(p.mute)),
+			style.When(open.Get, style.Background(p.hover), style.BorderColor(p.accentLine)),
+			colorsFade(),
+		)
+	}
 	b.Label(i18n.T("匹配方式", "Match"))
 	b.Children(func() {
 		ui.DynamicOn(kind.Get, func(k string) {
@@ -135,10 +143,9 @@ func kindPicker(p *pal, kind *ui.Signal[string], inline bool, changed func()) ui
 		} else {
 			w.Style(style.Grow(1), style.Basis(0), style.MinWidth(0))
 		}
-		chevron(p.mute, false)
+		chevron(p.mute, open.Get)
 	})
-	// The system's menu, as every menu here.
-	b.Menu(func(m *ui.Menu) {
+	attachMenu(b, p, open, func(m *ui.Menu) {
 		now := kind.Peek()
 		for _, k := range kinds {
 			m.Item(name(k)).Radio(k == now).OnClick(func() {

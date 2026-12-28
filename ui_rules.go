@@ -100,7 +100,9 @@ func (u *UI) routeExit(rv RouteView) string {
 // that is more or less than the name promises (routes.AppNote): a page in
 // Safari is the WebKit process's connection, shared with other apps.
 func (u *UI) actRouteBtn(p *pal, cn Conn) {
-	btnChevron(p, i18n.T("让它走…", "Send via…"), false).Key("route").Menu(func(m *ui.Menu) {
+	open := ui.NewSignal(false)
+	b := btnChevronOpen(p, i18n.T("让它走…", "Send via…"), open.Get).Key("route")
+	attachMenu(b, p, open, func(m *ui.Menu) {
 		m.MaxWidth(340)
 		items := func(m *ui.Menu, r routes.UserRule) {
 			for _, rv := range u.snap.Peek().Routes {

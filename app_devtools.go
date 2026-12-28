@@ -38,7 +38,7 @@ const toolsEvery = 15
 func (a *App) toolOptions() devtools.Options {
 	home, _ := os.UserHomeDir()
 	s := a.settings.Get()
-	return devtools.Options{Home: home, DataDir: a.dataDir, Port: s.MixedPort, NoProxy: overlayOf(s, a.devEnv()).NoProxy}
+	return devtools.Options{Home: home, DataDir: a.dataDir, Port: a.effectiveMixedPort(s), NoProxy: overlayOf(s, a.devEnv()).NoProxy}
 }
 
 // refreshTools reads the tools again, unless that is already happening.
@@ -105,7 +105,7 @@ func (a *App) probeSources() {
 	a.refreshSources()
 	port := 0
 	if a.core.Status().State == core.Running {
-		port = a.settings.Get().MixedPort
+		port = a.effectiveMixedPort(a.settings.Get())
 	}
 	prober := devtools.NewProber(port)
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)

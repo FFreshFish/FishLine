@@ -652,7 +652,9 @@ func (u *UI) window(p *pal) {
 	c := ui.Current()
 	if remoteUI() { // before its parts are made, which it goes among
 		c.SetSpatialFocus(true)
-		// The system's menus show the focus their own way.
+	}
+	if useSkinMenus() {
+		// Draw every menu and submenu in GPU with the active skin & animation.
 		c.SetMenuPresentation(ui.PopoverMenus)
 	}
 	size := c.Size()
@@ -1337,7 +1339,32 @@ func chevron[V bool | func() bool](col style.Color, up V) ui.Element {
 	get := boolOf(up)
 	e := ui.Box().Style(style.Width(chevronW), style.Height(chevronH), style.NoShrink(true)).AccessHidden(true)
 	if _, follows := any(up).(func() bool); follows {
-		repaintOn(e, get)
+		init := float32(0)
+		if ui.Untrack(get) {
+			init = 1
+		}
+		turn := ui.NewAnimated(init, chevronAnim)
+		ui.Watch(get, func(v, _ bool) {
+			to := float32(0)
+			if v {
+				to = 1
+			}
+			if themeStill {
+				turn.Jump(to)
+			} else {
+				turn.Set(to)
+			}
+		})
+		ui.Watch(turn.Get, func(float32, float32) { e.Repaint() })
+		return e.Draw(func(pt *ui.Painter, r ui.Rect) {
+			f := ui.Untrack(turn.Get)
+			downTip, downEnds := r.Y+r.H-chevronInset, r.Y+chevronInset
+			tip := downTip + (downEnds-downTip)*f
+			ends := downEnds + (downTip-downEnds)*f
+			var path ui.Path
+			path.MoveTo(r.X+chevronInset, ends).LineTo(r.X+r.W/2, tip).LineTo(r.X+r.W-chevronInset, ends).Cap(ui.RoundCap)
+			pt.StrokePath(&path, 1.3, col)
+		})
 	}
 	return e.Draw(func(pt *ui.Painter, r ui.Rect) {
 		tip, ends := r.Y+r.H-chevronInset, r.Y+chevronInset
@@ -1362,6 +1389,12 @@ const (
 // (down) or closes (up) what is under it.
 func btnChevron(p *pal, label string, up bool) ui.Element {
 	return selectBtn(p, label, ctlS, up)
+}
+
+// btnChevronOpen is btnChevron bound to a live open-state binding so the
+// chevron smoothly rotates and the control highlights while its menu is open.
+func btnChevronOpen(p *pal, label string, open func() bool) ui.Element {
+	return selectBtn(p, label, ctlS, open)
 }
 
 // iconBtn is a bare glyph button (‹, ×) with a 32pt target, filled while

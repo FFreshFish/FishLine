@@ -75,11 +75,15 @@ func dnsFenced(s settings.Settings, tun bool) bool {
 }
 
 // tunOptions are the core's options for s: strict-route also where
-// dnsFenced asks for it.
+// dnsFenced asks for it, and a dedicated Windows Wintun adapter name
+// ("FishLine") when unset so it never collides with Bettbox/Mihomo's "Meta".
 func tunOptions(s settings.Settings, tun bool) core.Options {
 	o := coreOptions(s.Options)
 	if dnsFenced(s, tun) {
 		o.StrictRoute = true
+	}
+	if tun && runtime.GOOS == "windows" && !onMobile && o.TunDevice == "" {
+		o.TunDevice = defaultWindowsTunDevice
 	}
 	return o
 }

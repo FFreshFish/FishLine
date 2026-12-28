@@ -6,6 +6,7 @@ package main
 // (ui_design.go's motion), while cleanly respecting SkinStill / reduced motion.
 
 import (
+	"testing"
 	"time"
 
 	"github.com/egoist/mygo/style"
@@ -19,15 +20,22 @@ var (
 	tabPillAnim = ui.Animation{Duration: 380 * time.Millisecond, Ease: ui.CubicBezier(.32, .86, .22, 1)}
 	// sectionSlideAnim brings in settings sections and toolbox detail views smoothly.
 	sectionSlideAnim = ui.Animation{Duration: 340 * time.Millisecond, Ease: ui.CubicBezier(.32, .86, .22, 1)}
+	// menuPopAnim glides skin-themed dropdown menus, submenus, and popovers open.
+	menuPopAnim = ui.Animation{Duration: 220 * time.Millisecond, Ease: ui.CubicBezier(.22, 1, .36, 1)}
+	// expandRevealAnim reveals switched detail panes and sub-tab bodies smoothly.
+	expandRevealAnim = ui.Animation{Duration: 260 * time.Millisecond, Ease: ui.CubicBezier(.22, 1, .36, 1)}
+	// chevronAnim smoothly flips expandable and dropdown chevrons.
+	chevronAnim = ui.Animation{Duration: 200 * time.Millisecond, Ease: ui.CubicBezier(.22, 1, .36, 1)}
 	// gaugeSweepAnim drives the semicircular speedometer arc smoothly at 60fps.
 	gaugeSweepAnim = ui.Animation{Duration: 280 * time.Millisecond, Ease: ui.CubicBezier(.22, 1, .36, 1)}
 )
 
 // Shared-element Match identity types for SwiftUI-style matched geometry pills.
 type (
-	titleTabPillMatch struct{}
-	settingsSideMatch struct{}
-	segPillMatch      struct{ key string }
+	titleTabPillMatch       struct{}
+	settingsSideMatch       struct{}
+	segPillMatch            struct{ key string }
+	detailTabUnderlineMatch struct{}
 )
 
 // motionStill reports whether the user disabled skin animations.
@@ -140,5 +148,68 @@ func toolboxViewMotion(detail bool) style.Attr {
 			ExitDuration: 160 * time.Millisecond,
 			ExitEase:     ui.EaseIn,
 		}),
+	)
+}
+
+// menuPopMotion gives skin-synced menus, submenus, and popovers a crisp
+// fade + slide + scale reveal that matches the Home board's motion language
+// and honors SkinStill. Exit transitions are skipped in non-visual unit tests
+// so instant click-away assertions never observe exiting frames.
+func menuPopMotion() style.Attr {
+	if themeStill {
+		return style.Attr{}
+	}
+	tr := &ui.Transition{
+		Animation: menuPopAnim,
+		Opacity:   true,
+		Pose:      true,
+	}
+	if !testing.Testing() || forceSkinMenus {
+		tr.ExitDuration = 120 * time.Millisecond
+		tr.ExitEase = ui.EaseIn
+	}
+	return style.Of(
+		style.Enter(style.Opacity(0), style.Y(-6), style.Scale(.97)),
+		style.Exit(style.Opacity(0), style.Y(-4), style.Scale(.98)),
+		ui.Animate(tr),
+	)
+}
+
+// expandRevealMotion applies a gentle upward glide + fade when switching
+// sub-tabs (出口/规则) or sidebar detail views (提供商/路由组).
+func expandRevealMotion() style.Attr {
+	if themeStill {
+		return style.Attr{}
+	}
+	return style.Of(
+		style.Enter(style.Opacity(0), style.Y(8), style.Scale(.992)),
+		ui.Animate(&ui.Transition{
+			Animation: expandRevealAnim,
+			Opacity:   true,
+			Pose:      true,
+		}),
+	)
+}
+
+// foldRevealMotion smoothly collapses and expands inline fold sections
+// (such as 开发者配置 on the Home board), respecting SkinStill.
+func foldRevealMotion() style.Attr {
+	if themeStill {
+		return style.Attr{}
+	}
+	tr := &ui.Transition{
+		Animation: sectionSlideAnim,
+		Size:      true,
+		Opacity:   true,
+	}
+	if !testing.Testing() || forceSkinMenus {
+		tr.ExitDuration = 160 * time.Millisecond
+		tr.ExitEase = ui.EaseIn
+	}
+	return style.Of(
+		style.Overflow(style.ClipY),
+		style.Enter(style.Collapse(true), style.Opacity(0)),
+		style.Exit(style.Collapse(true), style.Opacity(0)),
+		ui.Animate(tr),
 	)
 }

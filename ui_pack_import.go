@@ -733,9 +733,10 @@ func (u *UI) packConfirm(p *pal, f *pack.Fetched, s packSum, back *packBack) {
 							return routes.Title(r)
 						}
 					}
-					sel := selectBtn(p, label, ctlM, false).Key("pack-group").Label(i18n.T("放进哪个路由组", "Which route group"))
+					open := ui.NewSignal(false)
+					sel := selectBtn(p, label, ctlM, open.Get).Key("pack-group").Label(i18n.T("放进哪个路由组", "Which route group"))
 					sel.Style(style.MaxWidth(260))
-					sel.Menu(func(m *ui.Menu) {
+					attachMenu(sel, p, open, func(m *ui.Menu) {
 						m.Item(fmt.Sprintf(i18n.T("新建分组「%s」", "New group “%s”"), s.Name)).Checked(group.Peek() == newGroup).OnClick(func() { group.Set(newGroup) })
 						for _, r := range routes.Listed(all) {
 							m.Item(routes.Title(r)).Checked(group.Peek() == r.ID).OnClick(func() { group.Set(r.ID) })
@@ -1008,9 +1009,10 @@ func (u *UI) packPolicy(p *pal, s packSum, q *pack.Policy, regions []string, exi
 							}
 							return r
 						}
-						sel := selectBtn(p, label, ctlS, false).Key(fmt.Sprintf("pack-node-%d", i)).Label(fmt.Sprintf(i18n.T("%s 的节点", "Node in %s"), r))
+						open := ui.NewSignal(false)
+						sel := selectBtn(p, label, ctlS, open.Get).Key(fmt.Sprintf("pack-node-%d", i)).Label(fmt.Sprintf(i18n.T("%s 的节点", "Node in %s"), r))
 						sel.Style(style.MaxWidth(300), style.Margin(0, 0, 0, 24))
-						sel.Menu(func(m *ui.Menu) {
+						attachMenu(sel, p, open, func(m *ui.Menu) {
 							for _, n := range nodes {
 								m.Item(u.nodeDisplay(n.Name)).Checked(picks[i].Peek() == n.Name).OnClick(func() { picks[i].Set(n.Name) })
 							}

@@ -159,9 +159,9 @@ func chainSelect(p *pal, key, label string, cur *ui.Signal[string], vals, words 
 		}
 		return "—"
 	}
-	// The system's menu scrolls a subscription's many nodes itself.
-	selectBtn(p, shown, ctlM, false).Key(key).Label(label).
-		Menu(func(m *ui.Menu) { radioItems(m, cur, vals, words) })
+	open := ui.NewSignal(false)
+	b := selectBtn(p, shown, ctlM, open.Get).Key(key).Label(label)
+	attachMenu(b, p, open, func(m *ui.Menu) { radioItems(m, cur, vals, words) })
 }
 
 // chainNodeOpts are a provider's nodes for a select: their names in its

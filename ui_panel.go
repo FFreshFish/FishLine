@@ -71,6 +71,9 @@ func (u *UI) panelShow(apply func()) {
 
 func (u *UI) panelView() {
 	c := ui.Current()
+	if useSkinMenus() {
+		c.SetMenuPresentation(ui.PopoverMenus)
+	}
 	u.watch("panel")
 	c.DisableAnimations() // switches and hovers land at once
 	ui.Shortcut(ui.Cmd, ui.KeyO, func() { u.panelShow(nil) })

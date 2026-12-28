@@ -307,6 +307,9 @@ func (u *UI) setLookIn(theme func() *ui.Theme) setLook {
 
 func (u *UI) settingsView() {
 	c := ui.Current()
+	if useSkinMenus() {
+		c.SetMenuPresentation(ui.PopoverMenus)
+	}
 	u.showSetToasts()
 	u.settingsKeys()
 	ui.DynamicOn(func() setLook { return u.setLookIn(c.Theme) }, func(lk setLook) {

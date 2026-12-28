@@ -336,6 +336,8 @@ jobs:
           ## FishLine $TAG
 
           Native GPU-rendered Mihomo (Clash Meta) client with:
+          - **Skin-Synced Animated Menus, Submenus & Expandable Sections** (all `测速` / `更多` / `＋ 筛选 → 地区` dropdowns, popovers, right-click node menus, `出口 | 规则` matched underline bar, and expandable folds render in GPU with active skin surface, corners, animated chevrons, and Home-card motion)
+          - **TUN & System Proxy Priority + Multi-Client Coexistence (v2rayN / Bettbox)** (auto-fallback for occupied MixedPort `7899` and TUN DNS `1053`, dedicated Windows Wintun adapter `FishLine` on `198.19.248.1/30` pinned to lowest interface metric `1`, automatic System Proxy reclaim when v2rayN/Bettbox clears its proxy or exits, and stale loopback cleanup in TUN-only mode)
           - **Home Real-Time Network / IP Detection Card** (country flag, live exit IP, privacy mask, risk alert, auto-refresh on proxy/node change on Desktop & Mobile)
           - **1:1 Bettbox Bento Toolbox & 12 Dedicated Visual Tool Pages** (240° GPU semicircular Speed Test gauge with latency/jitter/download/upload & history, 3-mode Traceroute, Traffic Stats Donut Ring chart, Media Unlock cards, Ping RTT sparkline, customizable Bento grid)
           - **Unified Silky Home-Card Transitions** across all Desktop/Mobile tabs, title bar pill, Settings sections, segmented controls, and Toolbox views

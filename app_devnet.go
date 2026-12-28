@@ -317,7 +317,7 @@ func (a *App) syncBypass() {
 	if slices.Equal(last, a.bypassOf(s)) {
 		return
 	}
-	if cur, err := osProxy.check(s.MixedPort); err != nil || !cur.Ours {
+	if cur, err := osProxy.check(a.effectiveMixedPort(s)); err != nil || !cur.Ours {
 		return
 	}
 	if err := a.enableProxy(s); err != nil {
@@ -348,7 +348,7 @@ func (a *App) devReport(s settings.Settings, ownTun bool) DevNet {
 	a.dev.mu.Lock()
 	env, fellBack := a.dev.env, a.dev.fellBack
 	a.dev.mu.Unlock()
-	r := DevNet{Env: env, Exports: exportsFor(s, overlayOf(s, env)), Unsets: unsetLine(shellKind())}
+	r := DevNet{Env: env, Exports: exportsForPort(a.effectiveMixedPort(s), overlayOf(s, env)), Unsets: unsetLine(shellKind())}
 	if s.DevOff {
 		return r
 	}
@@ -366,8 +366,9 @@ func (a *App) devReport(s settings.Settings, ownTun bool) DevNet {
 	}
 	foreign := slices.Clone(env.DefaultTunnels)
 	if ownTun {
-		foreign = slices.DeleteFunc(foreign, func(n string) bool { return n == s.TunDevice })
-		if s.TunDevice == "" && len(foreign) > 0 {
+		devName := a.tunDeviceName(s)
+		foreign = slices.DeleteFunc(foreign, func(n string) bool { return devName != "" && strings.EqualFold(n, devName) })
+		if devName == "" && len(foreign) > 0 {
 			foreign = foreign[1:] // one of them is ours, whichever
 		}
 	}
@@ -379,11 +380,15 @@ func (a *App) devReport(s settings.Settings, ownTun bool) DevNet {
 
 // exportsFor is the shell line for this proxy, with what stays off it.
 func exportsFor(s settings.Settings, dev devnet.Overlay) string {
+	return exportsForPort(s.MixedPort, dev)
+}
+
+func exportsForPort(port int, dev devnet.Overlay) string {
 	noProxy := dev.NoProxy
 	if len(noProxy) == 0 {
 		noProxy = []string{"localhost", "127.0.0.1", "::1"}
 	}
-	return exportLine(shellKind(), s.MixedPort, noProxy)
+	return exportLine(shellKind(), port, noProxy)
 }
 
 // shellKind is the syntax of the user's shell: "fishline", or "posix" for zsh,

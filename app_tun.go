@@ -288,6 +288,7 @@ func (a *App) awaitTunUp() {
 		cancel()
 		if known && up {
 			a.noteTunUp(p, true, true)
+			go tun.BoostAdapterMetric(a.tunDeviceName(s))
 			return
 		}
 		if time.Now().After(deadline) {

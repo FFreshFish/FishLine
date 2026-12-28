@@ -90,7 +90,14 @@ type Input struct {
 	UserRules []routes.UserRule // each with its route group, in the order of the list (routes.Lines)
 	Mode      string
 	MixedPort int
-	AllowLan  bool
+	// LocalDNSPort, when > 0, overrides core.LocalDNSPort (1053) for TUN's
+	// local DNS listener so FishLine can coexist when another proxy holds 1053.
+	LocalDNSPort int
+	// TunInet4Address, when set on desktop TUN (TunFD == 0), assigns a
+	// dedicated point-to-point subnet (e.g. 198.19.248.1/30) so FishLine's
+	// Wintun adapter never collides with Bettbox (198.18.0.1/30) or v2rayN.
+	TunInet4Address string
+	AllowLan        bool
 	Tun       bool
 	Gateway   bool // LAN devices use this Mac as gateway and DNS (needs Tun): the resolver answers them on port 53, with fake IPs
 	// GatewayLAN is the network the gateway serves, as this machine's
@@ -581,6 +588,9 @@ func BuildConfig(in Input) ([]byte, error) {
 		if o.TunDevice != "" {
 			tun["device"] = o.TunDevice
 		}
+		if TunFD == 0 && in.TunInet4Address != "" {
+			tun["inet4-address"] = []string{in.TunInet4Address}
+		}
 		if TunFD > 0 {
 			// The system made the device (Android's VpnService) and routes
 			// to it: the core reads the descriptor it was handed.
@@ -680,7 +690,11 @@ func BuildConfig(in Input) ([]byte, error) {
 		case gateway:
 			dns["listen"] = gatewayDNSListen(in.GatewayAddr)
 		case in.Tun:
-			dns["listen"] = fmt.Sprintf("127.0.0.1:%d", LocalDNSPort)
+			dnsPort := LocalDNSPort
+			if in.LocalDNSPort > 0 {
+				dnsPort = in.LocalDNSPort
+			}
+			dns["listen"] = fmt.Sprintf("127.0.0.1:%d", dnsPort)
 		}
 		directDNS(dns, o, local)
 		cfg["dns"] = dns

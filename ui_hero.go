@@ -276,13 +276,16 @@ func (u *UI) heroGroupMenu(p *pal) {
 		}
 		say := i18n.T("换一个路由组显示", "Show another route group")
 		lit := style.Background(p.ink.Alpha(.06))
-		b := ui.ButtonBase().Key("hero-route").Style(style.Direction(style.Horizontal), style.Gap(4), style.Align(style.Center), style.Padding(1, 6), style.Margin(-1, -2), style.Radius(p.r(radiusTag)), style.Pressed(lit)).
-			Label(say).Tooltip(say)
+		open := ui.NewSignal(false)
+		b := ui.ButtonBase().Key("hero-route").Style(
+			style.Direction(style.Horizontal), style.Gap(4), style.Align(style.Center), style.Padding(1, 6), style.Margin(-1, -2),
+			style.Radius(p.r(radiusTag)), style.Hover(lit), style.Pressed(lit), style.When(open.Get, lit), colorsFade(),
+		).Label(say).Tooltip(say)
 		b.Children(func() {
 			ui.Text(l.name).Style(style.FontSize(textMeta), style.FontWeight(600), style.TextColor(p.ink), style.NoWrap(true))
-			chevron(p.ink2, false)
+			chevron(p.ink2, open.Get)
 		})
-		b.Menu(func(m *ui.Menu) {
+		attachMenu(b, p, open, func(m *ui.Menu) {
 			m.MaxWidth(340)
 			m.Item(i18n.T("这里显示哪个路由组的出口：", "Show the exit of:")).Disabled(true)
 			for _, r := range u.heroChoices() {
@@ -583,8 +586,9 @@ func (u *UI) heroNodeButtons(p *pal, rid string) {
 					label = t[1]
 				}
 			}
-			b := btnChevron(p, label, false).Key("hero-policy").Style(style.NoShrink(true)).Label(i18n.T("节点策略", "Node strategy")).Tooltip(i18n.T("节点策略", "Node strategy"))
-			b.Menu(func(m *ui.Menu) {
+			open := ui.NewSignal(false)
+			b := btnChevronOpen(p, label, open.Get).Key("hero-policy").Style(style.NoShrink(true)).Label(i18n.T("节点策略", "Node strategy")).Tooltip(i18n.T("节点策略", "Node strategy"))
+			attachMenu(b, p, open, func(m *ui.Menu) {
 				for _, t := range policyTypes(rid) {
 					key := t[0]
 					it := m.Item(t[1]).Radio(key == st.cur)

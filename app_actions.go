@@ -369,7 +369,7 @@ func (a *App) pointBack() error {
 		return nil // shutdown has put the system proxy back: it stays so
 	}
 	s := a.settings.Get()
-	return a.pointProxy(s, []int{s.MixedPort}, exists(a.proxyBackup()))
+	return a.pointProxy(s, []int{a.effectiveMixedPort(s)}, exists(a.proxyBackup()))
 }
 
 // updateSettings changes the core's options from the 设置 page: it checks
@@ -553,6 +553,10 @@ func (a *App) updateSettingsAnd(fn func(*settings.Settings), reapply bool) error
 		a.refresh()
 		return err
 	}
+	oldEff := a.effectiveMixedPort(old)
+	if next.MixedPort != old.MixedPort {
+		a.activeMixedPort.Store(0)
+	}
 	apply := a.applyConfig
 	if !reapply && routingOnly(old, next) {
 		apply = a.applyRouting
@@ -567,10 +571,11 @@ func (a *App) updateSettingsAnd(fn func(*settings.Settings), reapply bool) error
 	if next.TunKeepDNS != old.TunKeepDNS || (len(next.DNSHijack) == 0) != (len(old.DNSHijack) == 0) {
 		a.applySystemDNS()
 	}
-	if next.MixedPort != old.MixedPort {
-		a.applySystemProxy(old.MixedPort) // points the system at the new port
+	newEff := a.effectiveMixedPort(next)
+	if next.MixedPort != old.MixedPort || newEff != oldEff {
+		a.applySystemProxy(old.MixedPort, oldEff) // points the system at the new port
 	} else if !slices.Equal(next.Bypass, old.Bypass) && a.proxyWanted(next) {
-		if cur, err := osProxy.check(next.MixedPort); err == nil && cur.Ours {
+		if cur, err := osProxy.check(newEff); err == nil && cur.Ours {
 			if err := a.enableProxy(next); err != nil {
 				return err
 			}

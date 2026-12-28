@@ -249,19 +249,21 @@ func (u *UI) takeoverNormal(p *pal) {
 			}
 			u.modeLine(p)
 			ui.Show(u.home.devOpen.Get, func() {
-				dashed()
-				if corePorts() {
-					openAt("lan-rows", "lan", func() { u.lanSwitches(p) })
+				ui.Column().Key("dev-fold-body").Style(foldRevealMotion()).Children(func() {
 					dashed()
-				}
-				if !onMobile {
-					openAt("tools-row", "tools", func() { u.toolsRow(p) })
-					ui.Show(func() bool { return len(u.snap.Get().Sources) > 0 }, func() {
-						openAt("sources-row", "sources", func() { u.sourcesRow(p) })
-					})
-					dashed()
-				}
-				openAt("dev-row", "dev", func() { u.devnetRow(p) })
+					if corePorts() {
+						openAt("lan-rows", "lan", func() { u.lanSwitches(p) })
+						dashed()
+					}
+					if !onMobile {
+						openAt("tools-row", "tools", func() { u.toolsRow(p) })
+						ui.Show(func() bool { return len(u.snap.Get().Sources) > 0 }, func() {
+							openAt("sources-row", "sources", func() { u.sourcesRow(p) })
+						})
+						dashed()
+					}
+					openAt("dev-row", "dev", func() { u.devnetRow(p) })
+				})
 			})
 		})
 	})
@@ -312,7 +314,10 @@ func (u *UI) devFoldRow(p *pal) {
 		}
 		return strings.Join(on, " · ")
 	}
-	ui.ButtonBase().Key("dev-fold").Label(devSetupWord()).Style(style.Grow(1), style.MinWidth(0), style.Gap(8), style.Align(style.Center), style.Cursor(style.CursorPointer)).
+	ui.ButtonBase().Key("dev-fold").Label(devSetupWord()).Style(
+		style.Grow(1), style.MinWidth(0), style.Gap(8), style.Align(style.Center), style.Cursor(style.CursorPointer),
+		style.Padding(2, 6), style.Radius(p.r(radiusInner)), style.Hover(style.Background(p.hover)), colorsFade(),
+	).
 		OnClick(func() { open.Update(func(o bool) bool { return !o }) }).Children(func() {
 		ui.Spacer().Style(style.MinWidth(0))
 		ui.Text(summary).Style(style.FontSize(textMeta), style.Shrink(1), style.MinWidth(0), style.MaxLines(1), style.Ellipsis("…"),

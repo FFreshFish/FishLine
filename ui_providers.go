@@ -1086,7 +1086,7 @@ func (u *UI) moveProvider(id, to string) {
 // another source.
 func (u *UI) provDetail(p *pal, cur *ui.Memo[ProviderView]) {
 	ui.DynamicOn(func() string { return cur.Get().ID }, func(id string) {
-		pagePane(ui.Column().Key("main:"+id).Style(style.Grow(1), style.Basis(0), style.MinHeight(0)), p).Children(func() {
+		pagePane(ui.Column().Key("main:"+id).Style(style.Grow(1), style.Basis(0), style.MinHeight(0), expandRevealMotion()), p).Children(func() {
 			u.provHeader(p, cur)
 			padCard(ui.Column().Key("body").Style(style.Grow(1), style.Basis(0), style.MinHeight(0), style.BorderColor(p.hair), ruleT(p)), p).Children(func() {
 				u.provTable(p, cur)
@@ -1349,15 +1349,23 @@ func (u *UI) provAutoSet(id string, mins []int, words []string, word string) {
 func (u *UI) provAuto(p *pal, pv ProviderView) {
 	cur := provAutoWord(pv.AutoUpdateMinutes)
 	mins, opts := provAutoOptions(pv)
+	open := ui.NewSignal(false)
 	b := ui.ButtonBase().Key("auto").Label(i18n.T("自动更新", "Auto update"))
 	col := ctlFrame(b, p, ctlPlain, ctlS)
-	b.Style(style.PaddingRight(ctlPadX(ctlS) - 2))
+	b.Style(style.PaddingRight(ctlPadX(ctlS)-2), style.Pressed(style.Scale(.985)))
+	if !p.draws("button") && !flat(p) {
+		b.Style(
+			style.Hover(style.Background(p.hover), style.BorderColor(p.mute)),
+			style.When(open.Get, style.Background(p.hover), style.BorderColor(p.accentLine)),
+			colorsFade(),
+		)
+	}
 	b.Children(func() {
 		ui.Text(i18n.T("自动更新", "Auto-update")).Style(style.FontSize(textMeta), style.TextColor(p.mute), style.NoWrap(true))
 		ctlWord(p, cur, col, 600)
-		chevron(p.mute, false)
+		chevron(p.mute, open.Get)
 	})
-	b.Menu(func(m *ui.Menu) {
+	attachMenu(b, p, open, func(m *ui.Menu) {
 		for _, w := range opts {
 			m.Item(w).Radio(w == cur).OnClick(func() {
 				if w != cur {
@@ -1463,8 +1471,9 @@ const (
 // 重命名, 分享 and 删除.
 func (u *UI) provMore(p *pal, pv ProviderView) {
 	c := ui.Current()
-	b := btnChevron(p, i18n.T("更多", "More"), false).Key("more").Label(i18n.T("更多", "More"))
-	b.Menu(func(m *ui.Menu) { u.provMoreItems(c, m, pv) })
+	open := ui.NewSignal(false)
+	b := btnChevronOpen(p, i18n.T("更多", "More"), open.Get).Key("more").Label(i18n.T("更多", "More"))
+	attachMenu(b, p, open, func(m *ui.Menu) { u.provMoreItems(c, m, pv) })
 }
 
 // provMoreItems are 更多's items, for provider pv.
@@ -1557,8 +1566,9 @@ func (u *UI) provTestBtn(p *pal, pv ProviderView) {
 			})
 			return
 		}
-		b := btnChevron(p, i18n.T("测速", "Test"), false).Key("test").Tooltip(provTestTip(pv))
-		b.Menu(func(m *ui.Menu) { u.provTestItems(m, pv) })
+		open := ui.NewSignal(false)
+		b := btnChevronOpen(p, i18n.T("测速", "Test"), open.Get).Key("test").Tooltip(provTestTip(pv))
+		attachMenu(b, p, open, func(m *ui.Menu) { u.provTestItems(m, pv) })
 	})
 }
 

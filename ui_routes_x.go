@@ -370,7 +370,9 @@ func (u *UI) routesPane(p *pal, w float32, inPage bool) {
 					return
 				}
 				if k.sel != "" {
-					u.routeDetailIn(p, k.sel, max(0, w-routeListW), inPage)
+					ui.Column().Key("rg:"+k.sel).Style(style.Grow(1), style.Basis(0), style.MinHeight(0), expandRevealMotion()).Children(func() {
+						u.routeDetailIn(p, k.sel, max(0, w-routeListW), inPage)
+					})
 				}
 			})
 		})
@@ -438,11 +440,12 @@ func (u *UI) restoreGroups(p *pal, look func(ui.Element), wrap func(btn func()))
 		}
 		cs := ui.Untrack(u.restoreChoicesNow)
 		wrap(func() {
-			b := btnChevron(p, i18n.T("恢复分组", "Restore groups"), false).Key("restore-groups")
+			open := ui.NewSignal(false)
+			b := btnChevronOpen(p, i18n.T("恢复分组", "Restore groups"), open.Get).Key("restore-groups")
 			if look != nil {
 				look(b)
 			}
-			b.Menu(func(m *ui.Menu) {
+			attachMenu(b, p, open, func(m *ui.Menu) {
 				for _, c := range cs {
 					m.Item(c.label).Subtitle(c.sub).OnClick(func() {
 						if u.restoreGroup(c) {
@@ -887,10 +890,10 @@ func (u *UI) routeDetailBody(p *pal, rid string, w float32, inPage bool) headFol
 			u.groupPolicyTabOn(p, rv, w, seePage)
 		}
 		if inPage && flat(p) {
-			padCard(ui.Column().Key("tab").Style(style.Grow(1), style.Basis(0), style.MinHeight(0), style.Margin(space2, 0, 0, 0)), p).Children(tab)
+			padCard(ui.Column().Key("tab:"+k.tab).Style(style.Grow(1), style.Basis(0), style.MinHeight(0), style.Margin(space2, 0, 0, 0), expandRevealMotion()), p).Children(tab)
 			return
 		}
-		tab()
+		ui.Column().Key("tab:"+k.tab).Style(style.Grow(1), style.Basis(0), style.MinHeight(0), expandRevealMotion()).Children(tab)
 	})
 	if inPage {
 		u.seeInControl(p, rid)
@@ -1075,8 +1078,9 @@ func (u *UI) groupMore(p *pal, rid string, found, locks bool) {
 	canLock := func() bool { return locks && !u.imported() && routes.Lockable(rid) && !u.policy(rid).Direct }
 	canDel := found && !routes.Fixed(rid)
 	ui.Show(func() bool { return canLock() || canDel }, func() {
-		b := btnChevron(p, i18n.T("更多", "More"), false).Key("more")
-		b.Menu(func(m *ui.Menu) {
+		open := ui.NewSignal(false)
+		b := btnChevronOpen(p, i18n.T("更多", "More"), open.Get).Key("more")
+		attachMenu(b, p, open, func(m *ui.Menu) {
 			m.MaxWidth(300)
 			all := u.builtNow()
 			group, _ := groupOf(all, rid)
@@ -1103,8 +1107,9 @@ func (u *UI) serviceMore(p *pal, s routes.Service) {
 		return
 	}
 	st := &u.routes
-	b := btnChevron(p, i18n.T("更多", "More"), false).Key("svc-more").Label(i18n.T("服务更多", "Service actions"))
-	b.Menu(func(m *ui.Menu) {
+	open := ui.NewSignal(false)
+	b := btnChevronOpen(p, i18n.T("更多", "More"), open.Get).Key("svc-more").Label(i18n.T("服务更多", "Service actions"))
+	attachMenu(b, p, open, func(m *ui.Menu) {
 		m.MaxWidth(300)
 		all := u.builtNow()
 		group, _ := groupOf(all, s.Group)
@@ -1337,8 +1342,10 @@ func (u *UI) headFolds(held func() bool, full func() float32) headFold {
 // count, if given, follows the group.
 func (u *UI) detailTab(p *pal, key, label string, count func() string) {
 	on := func() bool { return u.cellTab().Get() == key }
-	b := ui.ButtonBase().Key("tab:"+key).Group().Style(style.Direction(style.Horizontal), style.Gap(4), style.Align(style.Baseline), style.Padding(4, 0, 6, 0),
-		style.BorderColor(style.RGBA(0, 0, 0, 0)), style.BorderWidth(0, 0, 2, 0), style.When(on, style.BorderColor(p.ink))).Label(label)
+	b := ui.ButtonBase().Key("tab:"+key).Group().Style(
+		style.Position(style.Relative), style.Direction(style.Horizontal), style.Gap(4), style.Align(style.Baseline), style.Padding(4, 0, 8, 0),
+		colorsFade(),
+	).Label(label)
 	b.FocusStart(on)
 	b.OnClick(func() {
 		if u.cellTab().Peek() == key && key == "rules" { // the chosen tab again: back to its list
@@ -1347,12 +1354,21 @@ func (u *UI) detailTab(p *pal, key, label string, count func() string) {
 		u.cellTab().Set(key)
 	}).Children(func() {
 		p.word(label).Style(style.FontSize(textBody), style.FontWeight(500), style.TextColor(p.mute), style.NoWrap(true),
-			style.When(on, style.TextColor(p.ink), style.FontWeight(600)))
+			style.When(on, style.TextColor(p.ink), style.FontWeight(600)), colorsFade())
 		if count != nil {
 			ui.Show(func() bool { return count() != "" }, func() {
 				ui.Text(count).Style(style.FontSize(textLabel), style.FontFeatures("tnum"), style.TextColor(p.mute), style.NoWrap(true))
 			})
 		}
+		ui.Show(on, func() {
+			bar := ui.Box().Key("tab-bar-"+key).Style(
+				style.Position(style.Absolute), style.Left(0), style.Right(0), style.Bottom(0),
+				style.Height(2), style.Radius(p.r(radiusMark)), style.Background(p.ink),
+			).IgnoreInput(true).AccessHidden(true)
+			if !themeStill {
+				bar.Style(ui.Animate(&ui.Transition{Animation: tabPillAnim, Match: detailTabUnderlineMatch{}, Colors: true}))
+			}
+		})
 	})
 }
 
@@ -1499,8 +1515,9 @@ func (u *UI) policyPick(p *pal, rid string) {
 		return
 	}
 	hangs(ui.Row(), p, true, false).Key("policy").Style(style.Gap(space3), style.Align(style.Center)).Children(func() {
-		b := selectBtn(p, name, ctlM, false).Key("policy-menu").Style(style.NoShrink(true), style.MinWidth(112))
-		b.Menu(func(m *ui.Menu) {
+		open := ui.NewSignal(false)
+		b := selectBtn(p, name, ctlM, open.Get).Key("policy-menu").Style(style.NoShrink(true), style.MinWidth(112))
+		attachMenu(b, p, open, func(m *ui.Menu) {
 			now := ui.Untrack(cur)
 			for _, t := range types {
 				key := t[0]
@@ -1887,14 +1904,20 @@ func pageChevron(col style.Color, back bool) {
 // as 活动's conditions are: what it is, muted, what is chosen, and a
 // chevron opening build.
 func scopePill(p *pal, key, label, value string, build func(m *ui.Menu)) ui.Element {
-	b := ui.ButtonBase().Key(key).Style(style.Direction(style.Horizontal), style.Gap(5), style.Padding(2, 7, 2, 8), style.Radius(p.r(radiusInner)), style.Background(p.hair2), style.BorderWidth(1), style.BorderColor(p.hair), style.Align(style.Center), style.NoShrink(true)).
-		Label(label + " " + value)
+	open := ui.NewSignal(false)
+	b := ui.ButtonBase().Key(key).Style(
+		style.Direction(style.Horizontal), style.Gap(5), style.Padding(2, 7, 2, 8), style.Radius(p.r(radiusInner)),
+		style.Background(p.hair2), style.BorderWidth(1), style.BorderColor(p.hair), style.Align(style.Center), style.NoShrink(true),
+		style.Hover(style.Background(p.hover), style.BorderColor(p.mute)),
+		style.When(open.Get, style.Background(p.hover), style.BorderColor(p.accentLine)),
+		colorsFade(),
+	).Label(label + " " + value)
 	b.Children(func() {
 		p.word(label).Style(style.FontSize(textMeta), style.TextColor(p.mute), style.NoWrap(true))
 		p.word(value).Style(style.FontSize(textMeta), style.FontWeight(600), style.TextColor(p.ink), style.NoWrap(true))
-		chevron(p.mute, false)
+		chevron(p.mute, open.Get)
 	})
-	b.Menu(func(m *ui.Menu) {
+	attachMenu(b, p, open, func(m *ui.Menu) {
 		m.MaxWidth(320)
 		build(m)
 	})

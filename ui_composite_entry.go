@@ -328,7 +328,7 @@ func (u *UI) chainEntryDialog(p *pal) {
 							for i, k := range keys {
 								words[i] = phonePickSortWord(k)
 							}
-							b.Menu(func(m *ui.Menu) { radioItems(m, sortBy, keys, words) })
+							attachMenu(b, p, nil, func(m *ui.Menu) { radioItems(m, sortBy, keys, words) })
 						}).Style(s.Background(ground))
 						return
 					}

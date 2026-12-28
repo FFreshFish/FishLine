@@ -109,6 +109,10 @@ func Launch(args []string) int {
 		return launchNoCore
 	}
 	defer windows.CloseHandle(h)
+	// Pin FishLine's Wintun adapter to metric 1 so it wins route priority over
+	// coexisting virtual adapters (v2rayN / Bettbox) while running elevated.
+	stopBoost := startMetricBooster(l.args)
+	defer stopBoost()
 	// The gateway's part, while the core runs; what it changed is put back
 	// before the launcher returns, however the core ends.
 	if fwd != 0 {

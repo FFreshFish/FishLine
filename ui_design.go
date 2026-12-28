@@ -119,7 +119,7 @@ func cardFrame(e ui.Element, p *pal) ui.Element {
 
 // popFrame makes panel, a PopoverBase's, the sheet of a popover.
 func popFrame(panel ui.Element, p *pal) ui.Element {
-	return panel.Style(style.Radius(p.r(radiusPanel)), style.Background(p.sheet), style.BorderWidth(1), style.BorderColor(p.hair), style.Shadow(shadowPop))
+	return panel.Style(style.Radius(p.r(radiusPanel)), style.Background(p.sheet), style.BorderWidth(1), style.BorderColor(p.hair), style.Shadow(shadowPop), menuPopMotion())
 }
 
 // meter is a bar h tall filled to frac, 0 to 1, with col, on a quiet

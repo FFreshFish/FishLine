@@ -3,6 +3,7 @@ package netif
 import (
 	"context"
 	"net/netip"
+	"strings"
 	"sync"
 	"time"
 	"unsafe"
@@ -222,4 +223,56 @@ func SetForwarding(index uint32, on bool) error {
 		return windows.Errno(r)
 	}
 	return nil
+}
+
+// FindAdapterIndex looks up a Windows adapter by friendly name bypassing the
+// 2-second cache so freshly created Wintun adapters are discovered right away.
+func FindAdapterIndex(name string) (uint32, bool) {
+	if name == "" {
+		return 0, false
+	}
+	for _, a := range readAdapters() {
+		if a.Index != 0 && strings.EqualFold(a.Name, name) {
+			return a.Index, true
+		}
+	}
+	return 0, false
+}
+
+// SetInterfaceMetric disables automatic metric calculation and pins the
+// adapter's IPv4 (and IPv6 when present) interface metric to metric so that
+// FishLine's Wintun adapter wins routing priority over coexisting virtual
+// adapters (such as v2rayN or Bettbox). Requires elevated privileges.
+func SetInterfaceMetric(index uint32, metric uint32) error {
+	var firstErr error
+	applied := 0
+	for _, fam := range []uint16{windows.AF_INET, windows.AF_INET6} {
+		row := windows.MibIpInterfaceRow{Family: fam, InterfaceIndex: index}
+		if err := windows.GetIpInterfaceEntry(&row); err != nil {
+			if firstErr == nil {
+				firstErr = err
+			}
+			continue
+		}
+		if row.UseAutomaticMetric == 0 && row.Metric == metric {
+			applied++
+			continue
+		}
+		row.UseAutomaticMetric = 0
+		row.Metric = metric
+		if fam == windows.AF_INET {
+			row.SitePrefixLength = 0
+		}
+		if r, _, _ := procSetIpInterfaceEntry.Call(uintptr(unsafe.Pointer(&row))); r != 0 {
+			if firstErr == nil {
+				firstErr = windows.Errno(r)
+			}
+			continue
+		}
+		applied++
+	}
+	if applied > 0 {
+		return nil
+	}
+	return firstErr
 }

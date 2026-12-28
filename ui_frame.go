@@ -127,7 +127,7 @@ func stripCard(p *pal, key string, on func() bool, shift func(by int), mark, nam
 		ui.Row().Style(style.Gap(space2), style.Align(style.Center), style.MinWidth(0)).Children(stand)
 	})
 	if shift != nil {
-		b.ContextMenu(func(m *ui.Menu) {
+		attachContextMenu(b, p, func(m *ui.Menu) {
 			m.Item(i18n.T("前移", "Move left")).OnClick(func() { shift(-1) })
 			m.Item(i18n.T("后移", "Move right")).OnClick(func() { shift(1) })
 		})

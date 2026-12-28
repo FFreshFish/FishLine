@@ -491,3 +491,118 @@ func TestFishLineSilkyTabAndSettingsTransitions(t *testing.T) {
 	}
 	noUntracked(t, mtt)
 }
+
+func TestFishLineSkinMenusAndExpandables(t *testing.T) {
+	defer i18n.Set("zh")
+	i18n.Set("zh")
+	prevSkinMenus := forceSkinMenus
+	forceSkinMenus = true
+	defer func() { forceSkinMenus = prevSkinMenus }()
+
+	u := fixtureUI()
+	u.editSnap(func(s *Snapshot) { s.Settings.Skin = "fish-ocean" })
+	tt := ui.NewTester(u.view, 1180, 760)
+	defer tt.Close()
+	phoneSettle(tt)
+
+	// 1. Providers page: GPU skin-themed 测速 & 更多 menus in fish-ocean skin
+	u.page.Set("providers")
+	phoneSettle(tt)
+
+	if err := tt.Click("测速"); err != nil {
+		t.Fatalf("click providers test menu: %v", err)
+	}
+	for range 12 {
+		tt.Frame()
+		tt.Advance(24 * time.Millisecond)
+	}
+	if !tt.HasText("检测连通性") {
+		t.Fatalf("expected GPU skin menu item 检测连通性, texts: %q", tt.Texts())
+	}
+	dumpShotIfSet(tt, "desktop_menu_prov_test_ocean.png")
+
+	tt.Key(0, ui.KeyEscape)
+	phoneSettle(tt)
+
+	if err := tt.Click("更多"); err != nil {
+		t.Fatalf("click providers more menu: %v", err)
+	}
+	for range 12 {
+		tt.Frame()
+		tt.Advance(24 * time.Millisecond)
+	}
+	if !tt.HasText("重命名") || !tt.HasText("删除") {
+		t.Fatalf("expected GPU skin more menu items 重命名 & 删除, texts: %q", tt.Texts())
+	}
+	dumpShotIfSet(tt, "desktop_menu_prov_more_ocean.png")
+	tt.Key(0, ui.KeyEscape)
+	phoneSettle(tt)
+
+	// 2. Routes page: select AI 服务 (has nodes + ＋ 筛选 + 测速 + 更多),
+	// verify ＋ 筛选 -> 地区 nested skin submenu + 出口/规则 matched underline glide.
+	u.page.Set("routes")
+	phoneSettle(tt)
+	if err := tt.Click("AI 服务"); err != nil {
+		t.Fatalf("select AI 服务 route group: %v", err)
+	}
+	phoneSettle(tt)
+	if err := tt.Click("＋ 筛选"); err != nil {
+		t.Fatalf("click routes + filter menu: %v", err)
+	}
+	for range 12 {
+		tt.Frame()
+		tt.Advance(24 * time.Millisecond)
+	}
+	if !tt.HasText("地区") {
+		t.Fatalf("expected + filter skin menu item 地区, texts: %q", tt.Texts())
+	}
+	// Open nested 地区 submenu so visual shot verifies cascaded submenu styling too
+	_ = tt.Hover("地区")
+	for range 14 {
+		tt.Frame()
+		tt.Advance(30 * time.Millisecond)
+	}
+	if !tt.HasText("全部地区") {
+		_ = tt.Click("地区")
+		for range 12 {
+			tt.Frame()
+			tt.Advance(24 * time.Millisecond)
+		}
+	}
+	dumpShotIfSet(tt, "desktop_menu_routes_filter_ocean.png")
+	tt.Key(0, ui.KeyEscape)
+	phoneSettle(tt)
+
+	// Verify 出口 <-> 规则 tab glide and expandRevealMotion
+	if err := tt.Click("规则"); err != nil {
+		t.Fatalf("click rules sub-tab: %v", err)
+	}
+	for range 10 {
+		tt.Frame()
+		tt.Advance(24 * time.Millisecond)
+	}
+	if err := tt.Click("出口"); err != nil {
+		t.Fatalf("click exit sub-tab: %v", err)
+	}
+	phoneSettle(tt)
+
+	// 3. Home page: smooth expandable 工具箱 grid fold on desktop board
+	u.page.Set("home")
+	phoneSettle(tt)
+	if err := tt.Click("展开工具箱"); err != nil {
+		t.Fatalf("click expand toolbox: %v", err)
+	}
+	for range 10 {
+		tt.Frame()
+		tt.Advance(24 * time.Millisecond)
+	}
+	if !u.toolbox.homeOpen.Peek() {
+		t.Fatalf("home toolbox fold did not open")
+	}
+	if err := tt.Click("展开工具箱"); err != nil {
+		t.Fatalf("collapse toolbox: %v", err)
+	}
+	phoneSettle(tt)
+
+	noUntracked(t, tt)
+}

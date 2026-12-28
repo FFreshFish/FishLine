@@ -47,7 +47,7 @@ func (a *App) ownProxy(req *http.Request) *url.URL {
 	if h := req.URL.Hostname(); h == "" || loopbackAddr(h) || a.core.Status().State != core.Running || a.guarding(s) {
 		return nil
 	}
-	own := &url.URL{Scheme: "http", Host: "127.0.0.1:" + strconv.Itoa(s.MixedPort)}
+	own := &url.URL{Scheme: "http", Host: "127.0.0.1:" + strconv.Itoa(a.effectiveMixedPort(s))}
 	if u, _ := systemProxyFor(req); u != nil && u.Port() == own.Port() && loopbackAddr(u.Hostname()) {
 		return nil
 	}

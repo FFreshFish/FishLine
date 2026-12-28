@@ -11,6 +11,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"runtime"
 	"slices"
 	"strconv"
 	"strings"
@@ -111,11 +112,27 @@ func (a *App) applyConfigKeep(keep, sameNodes bool) error {
 	a.useTunCore(s)
 	a.ensureIPv6(s)
 	im := a.sourceRouting(s)
+	prevMixed := a.effectiveMixedPort(s)
 	var build time.Duration
 	kept, err := a.applyDev(s, func(dev devnet.Overlay) ([]byte, error) {
 		defer func(t time.Time) { build += time.Since(t) }(time.Now())
 		return a.buildConfig(s, dev, im)
 	}, keep)
+	if err == nil {
+		newMixed := a.effectiveMixedPort(s)
+		a.coreBoundMixed.Store(int32(newMixed))
+		if a.tunOn(s) {
+			a.coreBoundDNS.Store(a.activeDNSPort.Load())
+		} else {
+			a.coreBoundDNS.Store(0)
+		}
+		if prevMixed > 0 && newMixed != prevMixed && a.proxyWanted(s) {
+			a.applySystemProxy(prevMixed)
+		}
+	} else if !a.coreIsRunning() {
+		a.coreBoundMixed.Store(0)
+		a.coreBoundDNS.Store(0)
+	}
 	if kept {
 		a.mon.Note("fishline: config unchanged, the core keeps it (build " + strconv.FormatInt(build.Milliseconds(), 10) + "ms)")
 		a.syncGateway()
@@ -220,9 +237,18 @@ func (a *App) buildConfig(s settings.Settings, dev devnet.Overlay, im *core.Impo
 	}
 	scopes, orders := a.nodeLists(all)
 	tun := a.tunOn(s)
+	mixedPort := a.resolveMixedPort(s)
+	dnsPort := 0
+	tunInet4 := ""
+	if tun {
+		dnsPort = a.resolveLocalDNSPort()
+		if runtime.GOOS == "windows" && !onMobile {
+			tunInet4 = defaultWindowsTunInet4
+		}
+	}
 	refused := core.Refusals{}
 	b, err := core.BuildConfig(core.Input{
-		Refused: refused, Providers: refs, Entries: entries, RuleSets: a.ruleSetRefs(s), Routes: all, UserRules: routes.Active(all, s.Rules), Scopes: scopes, Orders: orders, Mode: s.Mode, MixedPort: s.MixedPort, AllowLan: s.AllowLan,
+		Refused: refused, Providers: refs, Entries: entries, RuleSets: a.ruleSetRefs(s), Routes: all, UserRules: routes.Active(all, s.Rules), Scopes: scopes, Orders: orders, Mode: s.Mode, MixedPort: mixedPort, LocalDNSPort: dnsPort, TunInet4Address: tunInet4, AllowLan: s.AllowLan,
 		Tun:     tun,
 		Guard:   a.guarding(s),
 		Gateway: a.gatewayOn(s), GatewayLAN: a.stunLAN(s), GatewayAddr: a.gatewayAddr(s),
@@ -282,8 +308,9 @@ func (a *App) applySystemProxy(prev ...int) {
 		return // shutdown has put the system proxy back: it stays so
 	}
 	s := a.settings.Get()
+	port := a.effectiveMixedPort(s)
 	want := a.proxyWanted(s)
-	cur, err := osProxy.check(s.MixedPort)
+	cur, err := osProxy.check(port)
 	if err != nil {
 		return
 	}
@@ -293,11 +320,14 @@ func (a *App) applySystemProxy(prev ...int) {
 			log.Println("system proxy:", err)
 		}
 	case !want && cur.Ours:
-		if err := a.disableProxy(context.Background(), s.MixedPort); err != nil {
+		if err := a.disableProxy(context.Background(), port); err != nil {
 			log.Println("system proxy:", err)
 		}
 	case !want:
 		a.dropProxyBackup() // left by a crash, and the proxy has moved on since
+		if a.takeoverOn(s) && s.Tun {
+			a.clearDeadLoopbackProxy(cur)
+		}
 	}
 }
 
@@ -310,7 +340,11 @@ func (a *App) proxyBackup() string { return filepath.Join(a.dataDir, "sysproxy-b
 // system still points at FishLine (s's port, or one of prev), it keeps the
 // first copy.
 func (a *App) enableProxy(s settings.Settings, prev ...int) error {
-	ports := append([]int{s.MixedPort}, prev...)
+	port := a.effectiveMixedPort(s)
+	ports := append([]int{port}, prev...)
+	if s.MixedPort != port && s.MixedPort > 0 {
+		ports = append(ports, s.MixedPort)
+	}
 	keep := false
 	if exists(a.proxyBackup()) {
 		for _, p := range ports {
@@ -355,7 +389,7 @@ func (a *App) writeProxy(s settings.Settings, ports []int, keep bool) (*failedWr
 		}
 	}
 	bypass := a.bypassOf(s)
-	err := osProxy.enable("127.0.0.1", s.MixedPort, bypass)
+	err := osProxy.enable("127.0.0.1", a.effectiveMixedPort(s), bypass)
 	a.noteWritten()
 	if err != nil {
 		left, serr := osProxy.snapshot()
@@ -438,7 +472,8 @@ func (a *App) retryWrite(s settings.Settings) {
 		f.wait--
 		return
 	}
-	cur, err := osProxy.check(s.MixedPort)
+	port := a.effectiveMixedPort(s)
+	cur, err := osProxy.check(port)
 	if err != nil || cur.Ours {
 		return // the next refresh clears the failure of a proxy that is ours
 	}
@@ -455,7 +490,7 @@ func (a *App) retryWrite(s settings.Settings) {
 	}
 	// The copy on disk is from before the first failure. What the system has
 	// now may be half of fishline's write, so it must not replace that copy.
-	err = a.pointProxy(s, []int{s.MixedPort}, exists(a.proxyBackup()))
+	err = a.pointProxy(s, []int{port}, exists(a.proxyBackup()))
 	if err == nil {
 		log.Println("system proxy: taken over on try", f.tries+2)
 		return

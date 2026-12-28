@@ -266,7 +266,23 @@ func busyButton(p *pal, label, busyLabel string, k ctlKind, h float32, busy func
 func selectBtn[L string | func() string, V bool | func() bool](p *pal, label L, h float32, open V) ui.Element {
 	b := ui.ButtonBase().Label(label)
 	col := ctlFrame(b, p, ctlPlain, h)
-	b.Style(style.Justify(style.SpaceBetween), style.PaddingRight(ctlPadX(h)-2))
+	openFn := boolOf(open)
+	b.Style(style.Justify(style.SpaceBetween), style.PaddingRight(ctlPadX(h)-2), style.Pressed(style.Scale(.985)))
+	if !p.draws("button") {
+		if flat(p) {
+			b.Style(
+				style.Hover(style.Background(focusFill(p))),
+				style.When(openFn, style.Background(focusFill(p))),
+				colorsFade(),
+			)
+		} else {
+			b.Style(
+				style.Hover(style.Background(p.hover), style.BorderColor(p.mute)),
+				style.When(openFn, style.Background(p.hover), style.BorderColor(p.accentLine)),
+				colorsFade(),
+			)
+		}
+	}
 	return b.Children(func() {
 		ctlWord(p, label, col, 500).Style(style.Ellipsis("…"), style.Shrink(1), style.MinWidth(0))
 		chevron(p.mute, open)

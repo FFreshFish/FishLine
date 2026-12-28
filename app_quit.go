@@ -181,7 +181,7 @@ func (a *App) quitGateway(context.Context) {
 func (a *App) quitSystemProxy(ctx context.Context) {
 	a.proxyMu.Lock()
 	defer a.proxyMu.Unlock()
-	port := a.settings.Get().MixedPort
+	port := a.effectiveMixedPort(a.settings.Get())
 	s, err := osProxy.check(port)
 	if err != nil {
 		log.Println("system proxy:", err)
