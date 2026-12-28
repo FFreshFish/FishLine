@@ -16,7 +16,7 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/routes"
 )
 
 // A provider given as a payload (a config whose nodes are in its inline

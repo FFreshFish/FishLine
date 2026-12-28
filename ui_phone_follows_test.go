@@ -15,10 +15,10 @@ import (
 	"github.com/egoist/mygo"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/FishLine/FishLine/internal/core"
-	"github.com/FishLine/FishLine/internal/routes"
-	"github.com/FishLine/FishLine/internal/settings"
-	"github.com/FishLine/FishLine/internal/sysproxy"
+	"github.com/FFreshFish/FishLine/internal/core"
+	"github.com/FFreshFish/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/internal/sysproxy"
 )
 
 // takeoverApp is an app in a directory of its own that takes over by TUN

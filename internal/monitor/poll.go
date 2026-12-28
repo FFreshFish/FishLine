@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/mihomo"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/mihomo"
 )
 
 // unknownApp is the app of a connection whose process no one knows.

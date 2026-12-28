@@ -9,9 +9,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/core"
-	"github.com/FishLine/FishLine/internal/mihomo"
-	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/internal/core"
+	"github.com/FFreshFish/FishLine/internal/mihomo"
+	"github.com/FFreshFish/FishLine/internal/settings"
 )
 
 // Why a node's test failed, when that is known: its server's name did not

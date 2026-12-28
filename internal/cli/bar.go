@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/i18n"
 )
 
 // fishline bar: a line for a status bar (waybar, polybar, i3blocks and the

@@ -10,7 +10,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/FishLine/FishLine/internal/nowindow"
+	"github.com/FFreshFish/FishLine/internal/nowindow"
 )
 
 // runGH runs the real gh. Its error carries what gh wrote to stderr, which

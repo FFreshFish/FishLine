@@ -7,10 +7,10 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/FishLine/FishLine/internal/core"
-	"github.com/FishLine/FishLine/internal/geodata"
-	"github.com/FishLine/FishLine/internal/routes"
-	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/internal/core"
+	"github.com/FFreshFish/FishLine/internal/geodata"
+	"github.com/FFreshFish/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/settings"
 )
 
 // On Android this app replaces the Flutter one as an update: the same

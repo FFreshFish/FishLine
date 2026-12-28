@@ -14,9 +14,9 @@ import (
 	"github.com/egoist/mygo"
 	"github.com/egoist/mygo/apptest"
 
-	"github.com/FishLine/FishLine/internal/backup"
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/qr"
+	"github.com/FFreshFish/FishLine/internal/backup"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/qr"
 )
 
 // aDocument is where Android's picker says a copy went.

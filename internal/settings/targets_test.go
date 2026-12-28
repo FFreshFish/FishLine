@@ -3,7 +3,7 @@ package settings
 import (
 	"testing"
 
-	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/routes"
 )
 
 func TestTargetsOf(t *testing.T) {

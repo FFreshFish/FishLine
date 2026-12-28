@@ -3,7 +3,7 @@ package geo
 import (
 	"testing"
 
-	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/i18n"
 )
 
 func TestEnglishNames(t *testing.T) {

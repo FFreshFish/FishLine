@@ -10,7 +10,7 @@ import (
 	"syscall"
 	"testing"
 
-	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/internal/settings"
 )
 
 func TestParseWinServer(t *testing.T) {

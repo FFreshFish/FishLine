@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/pack"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/pack"
 )
 
 // runPackCheck is fishline pack check: the findings of a pack file, one a

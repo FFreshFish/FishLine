@@ -40,10 +40,10 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/FishLine/FishLine/internal/core"
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/routes"
-	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/internal/core"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/settings"
 )
 
 // coreOptions are the options as the core is given them: in a container,

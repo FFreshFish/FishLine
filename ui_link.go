@@ -10,9 +10,9 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/nearby"
-	"github.com/FishLine/FishLine/internal/provider"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/nearby"
+	"github.com/FFreshFish/FishLine/internal/provider"
 )
 
 // linkAsk is a fishline:// or clash:// link waiting for the user: what it would add, or

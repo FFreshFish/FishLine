@@ -6,7 +6,7 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/routes"
 )
 
 // dnsOf builds the config of in and returns its dns section.

@@ -14,8 +14,8 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/FishLine/FishLine/internal/devtools"
-	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/devtools"
+	"github.com/FFreshFish/FishLine/internal/i18n"
 )
 
 func toolName(id string) string {

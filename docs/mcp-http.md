@@ -30,7 +30,7 @@ The endpoint is plain HTTP unless TLS is turned on, and then the token and every
 docker run -d --name fishline --restart unless-stopped \
   -p 7899:7899 -p 7900:7900 -v fishline:/data \
   -e FISHLINE_MCP_TLS=on -e FISHLINE_MCP_TLS_HOSTS=nas.lan,192.168.1.5 \
-  ghcr.io/FishLine/FishLine
+  ghcr.io/FFreshFish/FishLine
 ```
 
 The certificate stays the same across restarts. A name added to `FISHLINE_MCP_TLS_HOSTS` later makes a new one, with a new fingerprint, which the clients then trust again.
@@ -40,7 +40,7 @@ The certificate stays the same across restarts. A name added to `FISHLINE_MCP_TL
 ```bash
 mkdir -p ~/.config/fishline
 ssh nas 'docker exec fishline fishline mcp cert' > ~/.__KEEP_FISHLINE_CFG__fishline-home.pem
-ssh vps 'sudo FISHLINE_DATA_DIR=/var/lib/fishline /opt/FishLine/FishLine mcp cert' > ~/.__KEEP_FISHLINE_CFG__fishline-vps.pem
+ssh vps 'sudo FISHLINE_DATA_DIR=/var/lib/fishline /opt/FFreshFish/FishLine mcp cert' > ~/.__KEEP_FISHLINE_CFG__fishline-vps.pem
 cat ~/.__KEEP_FISHLINE_CFG__fishline-*.pem > ~/.__KEEP_FISHLINE_CFG__trust.pem
 ```
 

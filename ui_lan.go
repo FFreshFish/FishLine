@@ -6,7 +6,7 @@ import (
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/i18n"
 )
 
 // Sharing with the LAN, in the hero: on the board two switches under

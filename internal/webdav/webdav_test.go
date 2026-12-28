@@ -113,7 +113,7 @@ func TestListAndDelete(t *testing.T) {
 <D:multistatus xmlns:D="DAV:">
   <D:response><D:href>/dav/fishline/</D:href>
     <D:propstat><D:prop><D:resourcetype><D:collection/></D:resourcetype></D:prop></D:propstat></D:response>
-  <D:response><D:href>/dav/FishLine/FishLine-20260101-000000.000000000.fishline</D:href>
+  <D:response><D:href>/dav/FFreshFish/FishLine-20260101-000000.000000000.fishline</D:href>
     <D:propstat><D:prop><D:resourcetype/></D:prop></D:propstat></D:response>
   <D:response><D:href>/dav/fishline/latest.fishline</D:href>
     <D:propstat><D:prop><D:resourcetype/></D:prop></D:propstat></D:response>

@@ -14,7 +14,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/nowindow"
+	"github.com/FFreshFish/FishLine/internal/nowindow"
 )
 
 // detached is the core started so that it is not the app's child.

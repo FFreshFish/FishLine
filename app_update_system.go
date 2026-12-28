@@ -14,7 +14,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/i18n"
 )
 
 // updateGTKMinor is the GTK 4 an update needs: 4.14.

@@ -6,8 +6,8 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/FishLine/FishLine/internal/routes"
-	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/settings"
 )
 
 // quicTitle is 拦下 QUIC's name, as the switch is labelled.

@@ -1,10 +1,10 @@
-module github.com/FishLine/FishLine/mobile/bridge
+module github.com/FFreshFish/FishLine/mobile/bridge
 
 go 1.27.3
 
 require (
 	github.com/metacubex/mihomo v1.19.35
-	github.com/FishLine/FishLine/process v0.0.0-00010101000000-000000000000
+	github.com/FFreshFish/FishLine/process v0.0.0-00010101000000-000000000000
 	google.golang.org/protobuf v1.34.2
 	gopkg.in/yaml.v3 v3.0.1
 )
@@ -147,4 +147,4 @@ require (
 
 tool golang.org/x/mobile/cmd/gobind
 
-replace github.com/FishLine/FishLine/process => ../../process
+replace github.com/FFreshFish/FishLine/process => ../../process

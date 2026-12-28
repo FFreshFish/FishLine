@@ -20,8 +20,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/nowindow"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/nowindow"
 )
 
 // Supported says whether fishline can connect developer tools on this

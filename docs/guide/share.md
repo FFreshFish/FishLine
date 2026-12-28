@@ -73,4 +73,4 @@ fishline://add-pack?url=<service pack link>
 
 Opens FishLine to import a service pack (a set of site rules, rule sets and apps), under the same rules as `add-provider`: only `https://`, no user name or password, and nothing is added before you confirm in the import panel, which shows what the pack would take. See [Service packs](routes.md#service-packs). A link to a pack in the gallery at `fishline.dev/packs/` imports the gallery's current version, its signature checked, whichever version the link names.
 
-If you have thoughts on the format, [open an issue](https://github.com/FishLine/FishLine/issues) on GitHub.
+If you have thoughts on the format, [open an issue](https://github.com/FFreshFish/FishLine/issues) on GitHub.

@@ -5,7 +5,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/FishLine/FishLine/internal/model"
+	"github.com/FFreshFish/FishLine/internal/model"
 )
 
 // FormatTrafficStats turns live Tick, Snapshot, and Spent data into a compact

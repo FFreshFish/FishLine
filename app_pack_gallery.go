@@ -16,10 +16,10 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/pack"
-	"github.com/FishLine/FishLine/internal/routes"
-	"github.com/FishLine/FishLine/internal/skingallery"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/pack"
+	"github.com/FFreshFish/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/skingallery"
 )
 
 var (

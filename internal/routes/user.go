@@ -13,7 +13,7 @@ import (
 	"golang.org/x/net/idna"
 	"golang.org/x/net/publicsuffix"
 
-	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/i18n"
 )
 
 // UserRule is a rule people add: what it matches and the route it sends

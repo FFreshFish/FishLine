@@ -7,10 +7,10 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/FishLine/FishLine/internal/brand"
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/routes"
-	"github.com/FishLine/FishLine/internal/toolbox"
+	"github.com/FFreshFish/FishLine/internal/brand"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/toolbox"
 )
 
 func TestHomeToolboxStripAndToolboxPage(t *testing.T) {

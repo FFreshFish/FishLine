@@ -13,8 +13,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/routes"
-	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/settings"
 )
 
 // failedConn is the failed connection the core's log tells of once a client

@@ -162,7 +162,7 @@ func TestWindowsPackageManifests(t *testing.T) {
 		}
 		t.Errorf("%s: the desktop jobs upload no file of that name", url)
 	}
-	download := "https://github.com/FishLine/FishLine/releases/download/v" + app.Version + "/"
+	download := "https://github.com/FFreshFish/FishLine/releases/download/v" + app.Version + "/"
 	sums := map[string]string{"amd64": strings.Repeat("0a", 32), "arm64": strings.Repeat("b1", 32)}
 
 	t.Run("winget", func(t *testing.T) {
@@ -334,7 +334,7 @@ func TestWindowsPackageManifests(t *testing.T) {
 		if want := [][]string{{app.Name + ".exe", app.Name}}; !slices.EqualFunc(m.Shortcuts, want, slices.Equal) {
 			t.Errorf("shortcuts %q, not %q", m.Shortcuts, want)
 		}
-		if m.Checkver.Github != "https://github.com/FishLine/FishLine" {
+		if m.Checkver.Github != "https://github.com/FFreshFish/FishLine" {
 			t.Errorf("checkver looks at %q", m.Checkver.Github)
 		}
 	})

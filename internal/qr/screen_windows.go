@@ -3,7 +3,7 @@ package qr
 import (
 	"path/filepath"
 
-	"github.com/FishLine/FishLine/internal/nowindow"
+	"github.com/FFreshFish/FishLine/internal/nowindow"
 )
 
 // screenScript copies the whole virtual screen (every display) into a

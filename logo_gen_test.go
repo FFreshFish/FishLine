@@ -8,8 +8,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/FishLine/FishLine/internal/brand"
-	brandlogo "github.com/FishLine/FishLine/internal/brand/logo"
+	"github.com/FFreshFish/FishLine/internal/brand"
+	brandlogo "github.com/FFreshFish/FishLine/internal/brand/logo"
 )
 
 // TestLogoIcons writes the tray's icons to $FISHLINE_ICONS when set:

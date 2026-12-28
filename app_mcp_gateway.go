@@ -22,9 +22,9 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/FishLine/FishLine/internal/gateway"
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/mcp"
+	"github.com/FFreshFish/FishLine/internal/gateway"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/mcp"
 )
 
 // gatewayInstructions add the gateway to what the server tells an agent.

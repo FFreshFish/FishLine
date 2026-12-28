@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/FishLine/FishLine/internal/model"
+	"github.com/FFreshFish/FishLine/internal/model"
 )
 
 func TestCatalogCoversAll12BettboxTools(t *testing.T) {

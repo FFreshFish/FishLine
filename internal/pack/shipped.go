@@ -10,8 +10,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/routes"
 )
 
 // ShippedSince is the first version that opens ShippedLink.

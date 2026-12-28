@@ -6,11 +6,11 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/FishLine/FishLine/internal/configmerge"
-	"github.com/FishLine/FishLine/internal/core"
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/nearby"
-	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/internal/configmerge"
+	"github.com/FFreshFish/FishLine/internal/core"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/nearby"
+	"github.com/FFreshFish/FishLine/internal/settings"
 )
 
 // TestNearbyPage: 附近的 FishLine lists who was found with a way to send to

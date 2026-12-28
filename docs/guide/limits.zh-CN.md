@@ -26,7 +26,7 @@ Android 上也没有「只代理选中的 App」的模式。
 - **Windows**：在其他系统上交叉编译和检查，不依赖 Windows 接口的逻辑在其他系统上测试。**我们这边没有在 Windows 上运行过任何部分**，真机上的表现来自用户的报告。
 - **iOS**：暂未发布。
 
-遇到问题请[提 issue](https://github.com/FishLine/FishLine/issues)，写上系统和版本。
+遇到问题请[提 issue](https://github.com/FFreshFish/FishLine/issues)，写上系统和版本。
 
 ## Linux 的系统代理
 

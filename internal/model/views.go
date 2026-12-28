@@ -7,7 +7,7 @@ package model
 import (
 	"time"
 
-	"github.com/FishLine/FishLine/internal/devnet"
+	"github.com/FFreshFish/FishLine/internal/devnet"
 )
 
 // ClashLinksView is the option as the settings show it.

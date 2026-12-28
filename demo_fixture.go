@@ -9,7 +9,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/routes"
 )
 
 // fixture is a realistic state for rendering the interface without a core.

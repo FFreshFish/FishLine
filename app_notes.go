@@ -14,9 +14,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/monitor"
-	"github.com/FishLine/FishLine/internal/routes"
-	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/internal/monitor"
+	"github.com/FFreshFish/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/settings"
 )
 
 // The kinds of a Note.

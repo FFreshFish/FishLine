@@ -11,12 +11,12 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/FishLine/FishLine/internal/core"
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/mcp"
-	"github.com/FishLine/FishLine/internal/routes"
-	"github.com/FishLine/FishLine/internal/settings"
-	"github.com/FishLine/FishLine/internal/sysproxy"
+	"github.com/FFreshFish/FishLine/internal/core"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/mcp"
+	"github.com/FFreshFish/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/internal/sysproxy"
 )
 
 // mcpApp is an App on a data folder of its own, with the system proxy out

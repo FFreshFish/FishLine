@@ -15,7 +15,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FFreshFish/FishLine/internal/core"
 )
 
 // reviveDelays are the waits before each try in a row; the last one repeats.

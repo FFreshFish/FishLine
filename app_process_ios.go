@@ -12,8 +12,8 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/process"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/process"
 )
 
 // certServer hands the certificate to Safari: an app may not install one by

@@ -22,9 +22,9 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/settings"
-	"github.com/FishLine/FishLine/internal/skinpack"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/internal/skinpack"
 )
 
 // Only the default pack is built in. The other folders of skins/ are in the

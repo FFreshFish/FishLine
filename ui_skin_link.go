@@ -8,7 +8,7 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/FishLine/FishLine/internal/provider"
+	"github.com/FFreshFish/FishLine/internal/provider"
 )
 
 // skinLinkID reads a fishline://skin/<id> link (or fishline:skin/<id>). ok says

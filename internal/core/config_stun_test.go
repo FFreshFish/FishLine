@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/routes"
 	"gopkg.in/yaml.v3"
 )
 

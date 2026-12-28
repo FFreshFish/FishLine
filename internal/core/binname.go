@@ -3,7 +3,7 @@ package core
 import (
 	"runtime"
 
-	"github.com/FishLine/FishLine/internal/brand"
+	"github.com/FFreshFish/FishLine/internal/brand"
 )
 
 // BinName is the file name of the core among the app's resources.

@@ -3,7 +3,7 @@ package core
 import (
 	"strings"
 
-	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/routes"
 )
 
 // Why a connection was refused (Refusal.Why).

@@ -10,7 +10,7 @@ import (
 	"github.com/egoist/mygo"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/FishLine/FishLine/internal/qr"
+	"github.com/FFreshFish/FishLine/internal/qr"
 )
 
 func TestProviderShareQR(t *testing.T) {

@@ -11,11 +11,11 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/FishLine/FishLine/internal/brand"
-	"github.com/FishLine/FishLine/internal/core"
-	"github.com/FishLine/FishLine/internal/devnet"
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/internal/brand"
+	"github.com/FFreshFish/FishLine/internal/core"
+	"github.com/FFreshFish/FishLine/internal/devnet"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/settings"
 )
 
 func (u *UI) generalSection(p *pal, _ settings.Settings) {
@@ -857,7 +857,7 @@ func (u *UI) aboutRows() [][2]string {
 	if !onIOS { // a path nothing on an iPhone can open, wider than its screen
 		rows = append(rows, [2]string{i18n.T("运行配置", "Running config"), path})
 	}
-	rows = append(rows, [2]string{i18n.T("代理内核", "Proxy core"), i18n.T("mihomo · GPL-3.0 · 不提供任何担保 · 许可证随应用附带，源码见 github.com/FishLine/FishLine/releases", "mihomo · GPL-3.0 · no warranty · license included in the app, source at github.com/FishLine/FishLine/releases")})
+	rows = append(rows, [2]string{i18n.T("代理内核", "Proxy core"), i18n.T("mihomo · GPL-3.0 · 不提供任何担保 · 许可证随应用附带，源码见 github.com/FFreshFish/FishLine/releases", "mihomo · GPL-3.0 · no warranty · license included in the app, source at github.com/FFreshFish/FishLine/releases")})
 	if snap.Core.Memory > 0 {
 		rows = append(rows, [2]string{i18n.T("内核内存", "Core memory"), fmtBytes(snap.Core.Memory)})
 	}

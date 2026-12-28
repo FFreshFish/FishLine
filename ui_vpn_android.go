@@ -9,9 +9,9 @@ import (
 
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
-	"github.com/FishLine/FishLine/internal/droidvpn"
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/internal/droidvpn"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/settings"
 )
 
 // 设置 › 后台与 VPN, on Android: what the Flutter app's settings had for the

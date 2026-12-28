@@ -13,10 +13,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/core"
-	"github.com/FishLine/FishLine/internal/routes"
-	"github.com/FishLine/FishLine/internal/settings"
-	"github.com/FishLine/FishLine/internal/speed"
+	"github.com/FFreshFish/FishLine/internal/core"
+	"github.com/FFreshFish/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/internal/speed"
 )
 
 // throttledExit is exitTo with the way back held to bytesPerSec: a node

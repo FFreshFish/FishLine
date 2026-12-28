@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/routes"
 )
 
 // outside is a core started as Windows' task starts it: not through the

@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/mcp"
+	"github.com/FFreshFish/FishLine/internal/mcp"
 )
 
 // What the core says of its groups and nodes is read every 2 s while

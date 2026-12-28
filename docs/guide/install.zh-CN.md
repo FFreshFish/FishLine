@@ -11,7 +11,7 @@ brew install --cask FishLine/tap/fishline
 Windows，在 PowerShell 中运行：
 
 ```powershell
-irm https://github.com/FishLine/FishLine/releases/latest/download/install.ps1 | iex
+irm https://github.com/FFreshFish/FishLine/releases/latest/download/install.ps1 | iex
 ```
 
 Debian、Ubuntu 和 Fedora。这条命令会添加一个已签名的软件源，之后由 `apt` 或 `dnf` 更新 FishLine：
@@ -20,7 +20,7 @@ Debian、Ubuntu 和 Fedora。这条命令会添加一个已签名的软件源，
 curl -fsSL https://FishLine.github.io/packages/install.sh | sh
 ```
 
-也可以从 [Releases](https://github.com/FishLine/FishLine/releases/latest) 下载对应平台的安装包：
+也可以从 [Releases](https://github.com/FFreshFish/FishLine/releases/latest) 下载对应平台的安装包：
 
 | 平台 | 文件 | 要求 |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ curl -fsSL https://FishLine.github.io/packages/install.sh | sh
 
 - **macOS**：把 FishLine 拖进「应用程序」。安装包用 Developer ID 签名，并经过 Apple 公证。
 - **Windows**：运行安装程序。安装包没有代码签名，运行前 Windows 可能会弹出提示。
-- **Linux**：安装 `.deb` 或 `.rpm`。要安装到当前用户的 `~/.local`，从同一个 Release 下载 `install.sh` 和 `.tar.gz`，不用解压，运行 `sh install.sh fishline-<版本>-linux-<架构>.tar.gz`。系统的 GTK 低于 4.14 时脚本不会安装，并写明这台电脑是哪个版本。这个脚本与上面添加软件源的脚本不同。窗口用 Vulkan 画，没有可用的显卡时用 CPU 画。系统的 GTK 不够新时，软件包会被依赖挡住、留在原来的版本；装在 `~/.local` 的不会自己更新，并写明新版本需要哪个 GTK。0.4.x 装在 `~/.local` 的还不会先看，GTK 不够新时请不要从 0.4.x 更新；已经更新、打不开了，用同样的方法装回 0.4.13，设置和数据都还在：从 [v0.4.13](https://github.com/FishLine/FishLine/releases/tag/v0.4.13) 下载 `install.sh` 和 `fishline-0.4.13-linux-<架构>.tar.gz`，运行 `sh install.sh fishline-0.4.13-linux-<架构>.tar.gz`。
+- **Linux**：安装 `.deb` 或 `.rpm`。要安装到当前用户的 `~/.local`，从同一个 Release 下载 `install.sh` 和 `.tar.gz`，不用解压，运行 `sh install.sh fishline-<版本>-linux-<架构>.tar.gz`。系统的 GTK 低于 4.14 时脚本不会安装，并写明这台电脑是哪个版本。这个脚本与上面添加软件源的脚本不同。窗口用 Vulkan 画，没有可用的显卡时用 CPU 画。系统的 GTK 不够新时，软件包会被依赖挡住、留在原来的版本；装在 `~/.local` 的不会自己更新，并写明新版本需要哪个 GTK。0.4.x 装在 `~/.local` 的还不会先看，GTK 不够新时请不要从 0.4.x 更新；已经更新、打不开了，用同样的方法装回 0.4.13，设置和数据都还在：从 [v0.4.13](https://github.com/FFreshFish/FishLine/releases/tag/v0.4.13) 下载 `install.sh` 和 `fishline-0.4.13-linux-<架构>.tar.gz`，运行 `sh install.sh fishline-0.4.13-linux-<架构>.tar.gz`。
 - **Android**：安装 APK，如有提示请允许浏览器安装应用。首次连接时系统会请求 VPN 权限。
 - **iOS**：暂未发布。发布流程构建的未签名 `.ipa`（自己签名安装用）需要 iOS 17 或更高。
 

@@ -24,7 +24,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/i18n"
 )
 
 // ErrCanceled is a UAC prompt the user dismissed: nothing changed, and

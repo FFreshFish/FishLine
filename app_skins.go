@@ -20,11 +20,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/nowindow"
-	"github.com/FishLine/FishLine/internal/settings"
-	"github.com/FishLine/FishLine/internal/skingallery"
-	"github.com/FishLine/FishLine/internal/skinpack"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/nowindow"
+	"github.com/FFreshFish/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/internal/skingallery"
+	"github.com/FFreshFish/FishLine/internal/skinpack"
 )
 
 // mySkinsDir is the user's own packs' folder, in the data folder.

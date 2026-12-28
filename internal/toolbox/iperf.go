@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/nowindow"
+	"github.com/FFreshFish/FishLine/internal/nowindow"
 )
 
 // IPerfResult summarizes an iPerf3 client run (or fallback TCP check).

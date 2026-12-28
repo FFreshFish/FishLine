@@ -8,7 +8,7 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/FishLine/FishLine/internal/brand"
+	"github.com/FFreshFish/FishLine/internal/brand"
 )
 
 // inTest: this process is a test binary. A core a test starts must end

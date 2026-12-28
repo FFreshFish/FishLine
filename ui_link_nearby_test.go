@@ -5,8 +5,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/nearby"
-	"github.com/FishLine/FishLine/internal/provider"
+	"github.com/FFreshFish/FishLine/internal/nearby"
+	"github.com/FFreshFish/FishLine/internal/provider"
 )
 
 // The links Android opens FishLine with: a FishLine's code (the camera scanned

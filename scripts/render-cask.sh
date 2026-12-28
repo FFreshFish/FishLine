@@ -16,7 +16,7 @@ cask "fishline" do
   sha256 arm:   "$ARM64",
          intel: "$AMD64"
 
-  url "https://github.com/FishLine/FishLine/releases/download/v#{version}/fishline-#{version}-#{arch}.dmg"
+  url "https://github.com/FFreshFish/FishLine/releases/download/v#{version}/fishline-#{version}-#{arch}.dmg"
   name "fishline"
   desc "Desktop client for mihomo"
   homepage "https://fishline.dev/"

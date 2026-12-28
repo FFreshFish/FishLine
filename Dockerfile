@@ -47,7 +47,7 @@ RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache
     version=$(sed -n 's/^ *"version": *"\([^"]*\)".*/\1/p' mygo.json | head -n1) \
  && m=github.com/egoist/mygo \
  && CGO_ENABLED=0 GOOS=linux GOARCH=$TARGETARCH GOARM=${TARGETVARIANT#v} \
-    go build -trimpath -o /out/opt/FishLine/FishLine \
+    go build -trimpath -o /out/opt/FFreshFish/FishLine \
       -ldflags "-s -w -X $m.production=1 -X $m.packageName=fishline -X $m.packageVersion=$version -X $m.packageIdentifier=dev.fishline.app" . \
  && mkdir -p /out/opt/fishline/licenses/fishline /out/data \
  && cp LICENSE PACKAGING-EXCEPTION.md /out/opt/fishline/licenses/fishline/
@@ -63,9 +63,9 @@ COPY --from=core /out/ /
 ARG VERSION=dev
 LABEL org.opencontainers.image.title="fishline" \
       org.opencontainers.image.description="fishline without a window: a mihomo proxy with routes, a terminal interface and an MCP server for agents" \
-      org.opencontainers.image.source="https://github.com/FishLine/FishLine" \
+      org.opencontainers.image.source="https://github.com/FFreshFish/FishLine" \
       org.opencontainers.image.url="https://fishline.dev" \
-      org.opencontainers.image.documentation="https://github.com/FishLine/FishLine/blob/main/docs/docker.md" \
+      org.opencontainers.image.documentation="https://github.com/FFreshFish/FishLine/blob/main/docs/docker.md" \
       org.opencontainers.image.licenses="PolyForm-Noncommercial-1.0.0 AND GPL-3.0-only" \
       org.opencontainers.image.version="${VERSION}"
 

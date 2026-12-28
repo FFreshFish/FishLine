@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/nowindow"
+	"github.com/FFreshFish/FishLine/internal/nowindow"
 )
 
 // Stale reports whether the root copy at installed is another version of

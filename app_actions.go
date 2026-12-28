@@ -19,15 +19,15 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/FishLine/FishLine/internal/core"
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/locate"
-	"github.com/FishLine/FishLine/internal/mihomo"
-	"github.com/FishLine/FishLine/internal/provider"
-	"github.com/FishLine/FishLine/internal/routes"
-	"github.com/FishLine/FishLine/internal/settings"
-	"github.com/FishLine/FishLine/internal/speed"
-	"github.com/FishLine/FishLine/internal/tun"
+	"github.com/FFreshFish/FishLine/internal/core"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/locate"
+	"github.com/FFreshFish/FishLine/internal/mihomo"
+	"github.com/FFreshFish/FishLine/internal/provider"
+	"github.com/FFreshFish/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/internal/speed"
+	"github.com/FFreshFish/FishLine/internal/tun"
 )
 
 // ---- Pending (loading states) ----

@@ -11,8 +11,8 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/settings"
 )
 
 func TestFmtRateShort(t *testing.T) {

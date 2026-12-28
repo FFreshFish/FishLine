@@ -11,7 +11,7 @@ brew install --cask FishLine/tap/fishline
 Windows, in PowerShell:
 
 ```powershell
-irm https://github.com/FishLine/FishLine/releases/latest/download/install.ps1 | iex
+irm https://github.com/FFreshFish/FishLine/releases/latest/download/install.ps1 | iex
 ```
 
 Debian, Ubuntu and Fedora. This adds a signed package repository, so `apt` or `dnf` updates FishLine from then on:
@@ -20,7 +20,7 @@ Debian, Ubuntu and Fedora. This adds a signed package repository, so `apt` or `d
 curl -fsSL https://FishLine.github.io/packages/install.sh | sh
 ```
 
-Or download the file for your platform from [Releases](https://github.com/FishLine/FishLine/releases/latest):
+Or download the file for your platform from [Releases](https://github.com/FFreshFish/FishLine/releases/latest):
 
 | Platform | File | Needs |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ Or download the file for your platform from [Releases](https://github.com/FishLi
 
 - **macOS**: Drag FishLine into Applications. The app is signed with a Developer ID and notarized by Apple.
 - **Windows**: Run the installer. It isn't code-signed, so Windows may warn you before it runs.
-- **Linux**: Install the `.deb` or `.rpm`. For a user install in `~/.local`, download `install.sh` and the `.tar.gz` from the same release, then run `sh install.sh fishline-<version>-linux-<arch>.tar.gz` without unpacking the archive. On a GTK older than 4.14 the script installs nothing and says which GTK the system has. This is separate from the package-repository script above. The window is drawn with Vulkan, or on the CPU where there is no GPU to use. On a system with an older GTK the packages are held back by their dependencies, and a user install doesn't update itself: it says which GTK the new version needs. A user install of 0.4.x doesn't check yet, so on an older GTK don't update it from 0.4.x. If it already updated and no longer opens, the same way with 0.4.13 puts it back, keeping your settings and data: download `install.sh` and `fishline-0.4.13-linux-<arch>.tar.gz` from [v0.4.13](https://github.com/FishLine/FishLine/releases/tag/v0.4.13) and run `sh install.sh fishline-0.4.13-linux-<arch>.tar.gz`.
+- **Linux**: Install the `.deb` or `.rpm`. For a user install in `~/.local`, download `install.sh` and the `.tar.gz` from the same release, then run `sh install.sh fishline-<version>-linux-<arch>.tar.gz` without unpacking the archive. On a GTK older than 4.14 the script installs nothing and says which GTK the system has. This is separate from the package-repository script above. The window is drawn with Vulkan, or on the CPU where there is no GPU to use. On a system with an older GTK the packages are held back by their dependencies, and a user install doesn't update itself: it says which GTK the new version needs. A user install of 0.4.x doesn't check yet, so on an older GTK don't update it from 0.4.x. If it already updated and no longer opens, the same way with 0.4.13 puts it back, keeping your settings and data: download `install.sh` and `fishline-0.4.13-linux-<arch>.tar.gz` from [v0.4.13](https://github.com/FFreshFish/FishLine/releases/tag/v0.4.13) and run `sh install.sh fishline-0.4.13-linux-<arch>.tar.gz`.
 - **Android**: Install the APK, allowing your browser to install apps if asked. Android asks for VPN permission the first time you connect.
 - **iOS**: Not released yet. The unsigned `.ipa` the release workflow builds, for signing yourself, needs iOS 17 or later.
 

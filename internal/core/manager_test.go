@@ -13,8 +13,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/mihomo"
-	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/mihomo"
+	"github.com/FFreshFish/FishLine/internal/routes"
 )
 
 func coreBin(t *testing.T) string {

@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/mihomo"
+	"github.com/FFreshFish/FishLine/internal/mihomo"
 )
 
 // What was held lies under the new core's tests, which stand; a node the

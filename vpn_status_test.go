@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/monitor"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/monitor"
 )
 
 // The notification has the rates unless they are turned off; off, it is

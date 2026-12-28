@@ -73,4 +73,4 @@ fishline://add-pack?url=<服务包链接>
 
 打开 FishLine 导入服务包（一组网站规则、规则集和应用），规矩和 `add-provider` 一样：只接收 `https://`，不能带用户名或密码，在导入面板上确认之前什么都不加，面板会写明这个包要拿走什么。见[服务包](routes.zh-CN.md#服务包)。指向 `fishline.dev/packs/` 服务包库里的包的链接，会核对签名后导入服务包库现在的版本，不管链接里写的是哪个版本。
 
-对格式有想法，在 GitHub 上[提 issue](https://github.com/FishLine/FishLine/issues)。
+对格式有想法，在 GitHub 上[提 issue](https://github.com/FFreshFish/FishLine/issues)。

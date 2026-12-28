@@ -43,7 +43,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/internal/settings"
 )
 
 const (

@@ -1714,10 +1714,10 @@
     "ja": "0.5.10 より新しい FishLine（macOS、Windows、Linux）が必要です。",
     "ko": "0.5.10보다 최신 버전의 FishLine이 필요합니다(macOS, Windows, Linux)."
   },
-  "Make me a skin for FishLine that looks like: (say what you want). Read https://raw.githubusercontent.com/FishLine/FishLine/main/skills/fishline-skin/SKILL.md first and follow it. Show me how it looks in light and dark before you put it on.": {
-    "zh-Hant": "幫我給 FishLine 做一款外觀主題，風格是：（寫下你想要的樣子）。先讀 https://raw.githubusercontent.com/FishLine/FishLine/main/skills/fishline-skin/SKILL.md ，並照著做。換上之前，先給我看淺色和深色的效果圖。",
-    "ja": "FishLine のスキンを作ってください。雰囲気は：（希望を書いてください）。まず https://raw.githubusercontent.com/FishLine/FishLine/main/skills/fishline-skin/SKILL.md を読み、その手順に従ってください。適用する前に、ライトとダークの見た目を見せてください。",
-    "ko": "FishLine 스킨을 만들어 주세요. 원하는 모습: (여기에 적으세요). 먼저 https://raw.githubusercontent.com/FishLine/FishLine/main/skills/fishline-skin/SKILL.md 를 읽고 그대로 따라 주세요. 적용하기 전에 라이트와 다크 모습을 보여 주세요."
+  "Make me a skin for FishLine that looks like: (say what you want). Read https://raw.githubusercontent.com/FFreshFish/FishLine/main/skills/fishline-skin/SKILL.md first and follow it. Show me how it looks in light and dark before you put it on.": {
+    "zh-Hant": "幫我給 FishLine 做一款外觀主題，風格是：（寫下你想要的樣子）。先讀 https://raw.githubusercontent.com/FFreshFish/FishLine/main/skills/fishline-skin/SKILL.md ，並照著做。換上之前，先給我看淺色和深色的效果圖。",
+    "ja": "FishLine のスキンを作ってください。雰囲気は：（希望を書いてください）。まず https://raw.githubusercontent.com/FFreshFish/FishLine/main/skills/fishline-skin/SKILL.md を読み、その手順に従ってください。適用する前に、ライトとダークの見た目を見せてください。",
+    "ko": "FishLine 스킨을 만들어 주세요. 원하는 모습: (여기에 적으세요). 먼저 https://raw.githubusercontent.com/FFreshFish/FishLine/main/skills/fishline-skin/SKILL.md 를 읽고 그대로 따라 주세요. 적용하기 전에 라이트와 다크 모습을 보여 주세요."
   },
   "For example: “a rainy night in Tokyo, dark blue with neon reflections” or “like Sakura, but warmer and with square corners”.": {
     "zh-Hant": "例如：「東京的雨夜，深藍色，帶霓虹倒影」，或「像櫻，但更暖一點，用直角」。",

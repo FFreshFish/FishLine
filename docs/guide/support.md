@@ -3,7 +3,7 @@
 How to reach the people who make FishLine.
 
 - **Email**: [support@willingforce.com](mailto:support@willingforce.com)
-- **Bugs and requests**: [open an issue](https://github.com/FishLine/FishLine/issues) on GitHub, which is public
+- **Bugs and requests**: [open an issue](https://github.com/FFreshFish/FishLine/issues) on GitHub, which is public
 
 Say which system you use, its version and FishLine's, which Settings > About shows. Take subscription links and passwords out of anything you send: whoever has the link can use your subscription.
 

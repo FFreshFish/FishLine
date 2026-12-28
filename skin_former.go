@@ -13,9 +13,9 @@ import (
 	"log"
 	"slices"
 
-	"github.com/FishLine/FishLine/internal/settings"
-	"github.com/FishLine/FishLine/internal/skingallery"
-	"github.com/FishLine/FishLine/internal/skinpack"
+	"github.com/FFreshFish/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/internal/skingallery"
+	"github.com/FFreshFish/FishLine/internal/skinpack"
 )
 
 // formerSkin is the files of the pack id, one that was built in once; nil

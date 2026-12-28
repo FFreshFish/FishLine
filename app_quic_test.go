@@ -4,9 +4,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/FishLine/FishLine/internal/cli"
-	"github.com/FishLine/FishLine/internal/mcp"
-	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/internal/cli"
+	"github.com/FFreshFish/FishLine/internal/mcp"
+	"github.com/FFreshFish/FishLine/internal/settings"
 )
 
 // quicLine is what refuses a rule's UDP 443 in the core's config.

@@ -119,4 +119,4 @@ FishLine 默认用 `doh.pub` 和 `dns.alidns.com` 解析节点的域名。有的
 
 ## 在哪里提问？
 
-先按提示原文在[出问题时](troubleshooting.zh-CN.md)里找一找。要提问时，在 [Telegram](https://t.me/+BI3KVgBn7SE3YjVh) 群里，或者在 GitHub 上[提 issue](https://github.com/FishLine/FishLine/issues)。
+先按提示原文在[出问题时](troubleshooting.zh-CN.md)里找一找。要提问时，在 [Telegram](https://t.me/+BI3KVgBn7SE3YjVh) 群里，或者在 GitHub 上[提 issue](https://github.com/FFreshFish/FishLine/issues)。

@@ -9,8 +9,8 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/FishLine/FishLine/internal/core"
-	"github.com/FishLine/FishLine/internal/locate"
+	"github.com/FFreshFish/FishLine/internal/core"
+	"github.com/FFreshFish/FishLine/internal/locate"
 )
 
 // TestPrivateNodesNotLocated: a node whose config lets it reach a private

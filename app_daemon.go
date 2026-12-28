@@ -24,9 +24,9 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/FishLine/FishLine/internal/brand"
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/tun"
+	"github.com/FFreshFish/FishLine/internal/brand"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/tun"
 )
 
 // dataDirEnv names a data folder other than the user's default: for a

@@ -11,7 +11,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/i18n"
 )
 
 // client goes straight to the address: never through a proxy, FishLine's own

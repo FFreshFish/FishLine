@@ -7,7 +7,7 @@ import (
 	"context"
 	"encoding/json"
 
-	"github.com/FishLine/FishLine/internal/mcp"
+	"github.com/FFreshFish/FishLine/internal/mcp"
 )
 
 func (a *App) deviceRouteTool() mcp.Tool {

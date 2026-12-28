@@ -232,7 +232,7 @@ func TestChangelogMarkdown(t *testing.T) {
 	if _, ok := tt.AccessByRole(ui.RoleLink, "other/repo#7"); ok {
 		t.Error("another repository's issue is a link")
 	}
-	want := []string{"https://github.com/FishLine/FishLine/issues/288", "https://fishline.dev/docs/"}
+	want := []string{"https://github.com/FFreshFish/FishLine/issues/288", "https://fishline.dev/docs/"}
 	if got := tt.OpenedURLs(); !slices.Equal(got, want) {
 		t.Errorf("opened %q, want %q", got, want)
 	}

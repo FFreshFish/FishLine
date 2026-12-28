@@ -136,7 +136,7 @@ Open a route group; on a service you can:
 
 A service pack is one service written down by someone else: its sites, its rule sets, the apps whose traffic is all of it, and what exit it needs. ＋ Import service pack (next to ＋ Import rule set) takes a link or a local `.yaml` / `.json` file; GitHub and gist page links work too. A service pack pasted into Import rule set, or dropped on the window, is recognised and offered as a pack.
 
-The same dialog lists the **pack gallery** first: packs reviewed in the [FishLine repository](https://github.com/FishLine/FishLine/tree/main/packs) and published at `fishline.dev/packs/`. FishLine checks the gallery's signature and the file's hash before showing the confirmation, so a pack from it is exactly what was reviewed. Anyone can add one with a pull request; `packs/README.md` says how.
+The same dialog lists the **pack gallery** first: packs reviewed in the [FishLine repository](https://github.com/FFreshFish/FishLine/tree/main/packs) and published at `fishline.dev/packs/`. FishLine checks the gallery's signature and the file's hash before showing the confirmation, so a pack from it is exactly what was reviewed. Anyone can add one with a pull request; `packs/README.md` says how.
 
 Type in **Search packs** to narrow the list. It looks in names and descriptions in every language, tags and ids; the name of a built-in service, such as Netflix, finds the route group it comes in. Packs you haven't imported are listed first.
 

@@ -13,7 +13,7 @@
   <a href="README.zh-CN.md">简体中文</a> ·
   <a href="docs/architecture.md">Architecture</a> ·
   <a href="CHANGELOG.md">Changelog</a> ·
-  <a href="https://github.com/FishLine/FishLine">GitHub</a>
+  <a href="https://github.com/FFreshFish/FishLine">GitHub</a>
 </p>
 
 <p align="center">

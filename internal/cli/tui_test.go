@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/settings"
 )
 
 func TestParseKeys(t *testing.T) {

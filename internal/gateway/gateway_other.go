@@ -6,7 +6,7 @@ import (
 	"errors"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/tun"
+	"github.com/FFreshFish/FishLine/internal/tun"
 )
 
 var errUnsupported = errors.New("not supported")

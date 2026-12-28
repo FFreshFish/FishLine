@@ -50,7 +50,7 @@ PRIVATE
 • Your subscriptions, rules and logs stay on your device
 • Back up to a file or to your own WebDAV server, or send your settings to another device running FishLine nearby
 
-FishLine uses the system's VPN to route traffic on your device. The VPN extension is open source under GPL-3.0 and built on the mihomo core; its source is at github.com/FishLine/FishLine.
+FishLine uses the system's VPN to route traffic on your device. The VPN extension is open source under GPL-3.0 and built on the mihomo core; its source is at github.com/FFreshFish/FishLine.
 
 Privacy policy: https://fishline.dev/en/docs/privacy/
 Help: https://fishline.dev/en/docs/support/
@@ -94,7 +94,7 @@ PRIVATE
 • No account, no analytics, no ads
 • Your subscriptions, rules and logs stay on your device
 
-FishLine uses the system's VPN to route traffic on your device. The VPN extension is open source under GPL-3.0 and built on the mihomo core; its source is at github.com/FishLine/FishLine.
+FishLine uses the system's VPN to route traffic on your device. The VPN extension is open source under GPL-3.0 and built on the mihomo core; its source is at github.com/FFreshFish/FishLine.
 
 Privacy policy: https://fishline.dev/en/docs/privacy/
 Help: https://fishline.dev/en/docs/support/

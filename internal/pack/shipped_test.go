@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/routes"
 )
 
 // Every shipped thing has a link that comes back to it, and nothing else in

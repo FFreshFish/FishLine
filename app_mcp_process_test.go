@@ -6,9 +6,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/mcp"
-	"github.com/FishLine/FishLine/process"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/mcp"
+	"github.com/FFreshFish/FishLine/process"
 )
 
 // seen is a process.Control with one request, whose secrets are all "hush".

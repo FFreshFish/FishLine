@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/FishLine/FishLine/internal/devtools"
-	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/devtools"
+	"github.com/FFreshFish/FishLine/internal/i18n"
 )
 
 // Each system's lines name that system's own things, and no other's.

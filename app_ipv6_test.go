@@ -9,10 +9,10 @@ import (
 	"time"
 
 	"github.com/egoist/mygo"
-	"github.com/FishLine/FishLine/internal/core"
-	"github.com/FishLine/FishLine/internal/devnet"
-	"github.com/FishLine/FishLine/internal/settings"
-	"github.com/FishLine/FishLine/internal/sysproxy"
+	"github.com/FFreshFish/FishLine/internal/core"
+	"github.com/FFreshFish/FishLine/internal/devnet"
+	"github.com/FFreshFish/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/internal/sysproxy"
 )
 
 // fakeIPv6 stands in for the network, and is every test's: none of them

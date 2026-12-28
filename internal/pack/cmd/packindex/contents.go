@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/FishLine/FishLine/internal/pack"
+	"github.com/FFreshFish/FishLine/internal/pack"
 )
 
 // contentsFile is what the gallery's page, site/packs/packs.js, reads beside

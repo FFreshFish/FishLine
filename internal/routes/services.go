@@ -3,7 +3,7 @@ package routes
 import (
 	"strings"
 
-	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/i18n"
 )
 
 // A builtin is a service FishLine ships: a name, the route group it starts in

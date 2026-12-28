@@ -12,12 +12,12 @@ import (
 	"os"
 	"slices"
 
-	"github.com/FishLine/FishLine/internal/backup"
-	"github.com/FishLine/FishLine/internal/configmerge"
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/pack"
-	"github.com/FishLine/FishLine/internal/routes"
-	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/internal/backup"
+	"github.com/FFreshFish/FishLine/internal/configmerge"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/pack"
+	"github.com/FFreshFish/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/settings"
 )
 
 // packStock is what was opened, and how it differs from what is here.

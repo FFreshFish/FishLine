@@ -12,9 +12,9 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/FishLine/FishLine/internal/pack"
-	"github.com/FishLine/FishLine/internal/routes"
-	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/internal/pack"
+	"github.com/FFreshFish/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/settings"
 )
 
 // packSite serves a pack at /hit.yaml, which can change, and a rule set at

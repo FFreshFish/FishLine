@@ -9,7 +9,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/i18n"
 )
 
 // tailnetRange is where Tailscale gives its nodes their addresses: it goes

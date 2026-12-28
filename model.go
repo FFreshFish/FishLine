@@ -4,7 +4,7 @@ package main
 // internal/model so package main UI and app code share the exact same types
 // with zero duplication. New packages should import internal/model directly.
 
-import "github.com/FishLine/FishLine/internal/model"
+import "github.com/FFreshFish/FishLine/internal/model"
 
 type State = model.State
 

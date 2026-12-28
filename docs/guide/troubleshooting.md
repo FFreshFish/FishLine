@@ -198,7 +198,7 @@ Only a node that has been tested counts as down; one not tested yet counts as wo
 
 ### Update failed
 
-FishLine couldn't download or install the new version; hover over it for why, or see Software update under Settings › About. Click Retry. If it keeps failing, download the installer from [Releases](https://github.com/FishLine/FishLine/releases) and install it over this one.
+FishLine couldn't download or install the new version; hover over it for why, or see Software update under Settings › About. Click Retry. If it keeps failing, download the installer from [Releases](https://github.com/FFreshFish/FishLine/releases) and install it over this one.
 
 ### The update did not finish: still on …
 
@@ -244,7 +244,7 @@ The full core log is:
 
 ## What to attach to an issue
 
-When you [open an issue](https://github.com/FishLine/FishLine/issues) on GitHub or ask in the [Telegram](https://t.me/+BI3KVgBn7SE3YjVh) group, include:
+When you [open an issue](https://github.com/FFreshFish/FishLine/issues) on GitHub or ask in the [Telegram](https://t.me/+BI3KVgBn7SE3YjVh) group, include:
 
 - FishLine's version (`fishline version`, or Settings › About) and the system's;
 - the whole message, with the details that show when you hover over it;

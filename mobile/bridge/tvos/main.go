@@ -12,7 +12,7 @@ package main
 // #include <stdint.h>
 import "C"
 
-import "github.com/FishLine/FishLine/mobile/bridge/tunnel"
+import "github.com/FFreshFish/FishLine/mobile/bridge/tunnel"
 
 // fishlineTunnelStart is tunnel.Start: why it failed, for the caller to free,
 // or NULL.

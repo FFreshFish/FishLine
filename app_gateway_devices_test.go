@@ -7,10 +7,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/dhcp"
-	"github.com/FishLine/FishLine/internal/gateway"
-	"github.com/FishLine/FishLine/internal/mcp"
-	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/internal/dhcp"
+	"github.com/FFreshFish/FishLine/internal/gateway"
+	"github.com/FFreshFish/FishLine/internal/mcp"
+	"github.com/FFreshFish/FishLine/internal/settings"
 )
 
 var (

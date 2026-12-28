@@ -7,10 +7,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/FishLine/FishLine/internal/gateway"
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/mcp"
-	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/internal/gateway"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/mcp"
+	"github.com/FFreshFish/FishLine/internal/settings"
 )
 
 func TestGatewayOffRisk(t *testing.T) {

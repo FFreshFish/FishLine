@@ -5,7 +5,7 @@
 #   docker exec -it fishline fishline tui
 services:
   fishline:
-    image: ghcr.io/FishLine/FishLine
+    image: ghcr.io/FFreshFish/FishLine
     container_name: fishline
     restart: unless-stopped
     ports:

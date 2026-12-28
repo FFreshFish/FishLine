@@ -26,7 +26,7 @@ Android has no mode that proxies only chosen apps either.
 - **Windows**: cross-compiled and checked on other systems, where the logic that needs no Windows API is also tested. **Nothing has run on Windows on our side**; how it behaves on a real machine is known from users' reports.
 - **iOS**: not released.
 
-If you run into a problem, [open an issue](https://github.com/FishLine/FishLine/issues) with your system and its version.
+If you run into a problem, [open an issue](https://github.com/FFreshFish/FishLine/issues) with your system and its version.
 
 ## The system proxy on Linux
 

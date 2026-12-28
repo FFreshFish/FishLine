@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FFreshFish/FishLine/internal/core"
 )
 
 // fakeCore is a core as the reviver sees it.

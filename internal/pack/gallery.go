@@ -26,10 +26,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/brand"
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/routes"
-	"github.com/FishLine/FishLine/internal/skingallery"
+	"github.com/FFreshFish/FishLine/internal/brand"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/skingallery"
 )
 
 // IndexFormat is the version of index.json this package reads and writes.

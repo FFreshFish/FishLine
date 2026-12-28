@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/mcp"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/mcp"
 )
 
 // fake serves tools on a socket as the app does, and returns the socket.

@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/FishLine/FishLine/internal/pack"
-	"github.com/FishLine/FishLine/internal/routes"
-	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/internal/pack"
+	"github.com/FFreshFish/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/settings"
 )
 
 // groupHit is a group pack whose service hit takes the test's host and

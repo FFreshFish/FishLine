@@ -4,8 +4,8 @@ import (
 	"net/url"
 	"testing"
 
-	"github.com/FishLine/FishLine/internal/pack"
-	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/pack"
+	"github.com/FFreshFish/FishLine/internal/routes"
 )
 
 // What the gallery's page opens for a group or service FishLine ships keeps

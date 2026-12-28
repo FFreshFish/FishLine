@@ -11,7 +11,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/i18n"
 )
 
 // groupHints are the overview's keys for the route in front; all of them

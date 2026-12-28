@@ -13,8 +13,8 @@ import (
 
 	"golang.org/x/sys/windows"
 
-	"github.com/FishLine/FishLine/internal/brand"
-	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/brand"
+	"github.com/FFreshFish/FishLine/internal/i18n"
 )
 
 // On Windows a TUN adapter (Wintun's, which the core carries) can only be

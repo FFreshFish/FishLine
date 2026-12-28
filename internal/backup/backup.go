@@ -24,7 +24,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/i18n"
 )
 
 // Format is the layout this version writes; a file of a later one is not

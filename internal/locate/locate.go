@@ -18,8 +18,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/geo"
-	"github.com/FishLine/FishLine/internal/mihomo"
+	"github.com/FFreshFish/FishLine/internal/geo"
+	"github.com/FFreshFish/FishLine/internal/mihomo"
 )
 
 // ProbeGroup is the selector the probe listener is bound to (core.ProbeGroup;

@@ -12,7 +12,7 @@ VERSION="$1"
 SHA_AMD64="$2"
 SHA_ARM64="$3"
 
-URL=https://github.com/FishLine/FishLine
+URL=https://github.com/FFreshFish/FishLine
 DOWNLOAD="$URL/releases/download/v"
 
 cat <<EOF

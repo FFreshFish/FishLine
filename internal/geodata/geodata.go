@@ -15,7 +15,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/routes"
 )
 
 // The files the core reads, next to its config.

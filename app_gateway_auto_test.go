@@ -12,10 +12,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/dhcp"
-	"github.com/FishLine/FishLine/internal/gateway"
-	"github.com/FishLine/FishLine/internal/monitor"
-	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/internal/dhcp"
+	"github.com/FFreshFish/FishLine/internal/gateway"
+	"github.com/FFreshFish/FishLine/internal/monitor"
+	"github.com/FFreshFish/FishLine/internal/settings"
 )
 
 // No test of this package sends a packet to the LAN it runs on: the probe

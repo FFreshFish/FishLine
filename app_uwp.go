@@ -4,7 +4,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/FishLine/FishLine/internal/uwploop"
+	"github.com/FFreshFish/FishLine/internal/uwploop"
 )
 
 // The loopback exemption of Windows' packaged apps (internal/uwploop):

@@ -5,7 +5,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/FishLine/FishLine/internal/netif"
+	"github.com/FFreshFish/FishLine/internal/netif"
 )
 
 // What Linux and Windows read of the system, as every system's tests can

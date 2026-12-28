@@ -10,9 +10,9 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/FishLine/FishLine/internal/droidvpn"
-	"github.com/FishLine/FishLine/internal/procinfo"
-	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/droidvpn"
+	"github.com/FFreshFish/FishLine/internal/procinfo"
+	"github.com/FFreshFish/FishLine/internal/routes"
 )
 
 // appChoice is an application the rule editor offers for a rule of kind

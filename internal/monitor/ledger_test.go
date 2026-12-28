@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/mihomo"
+	"github.com/FFreshFish/FishLine/internal/mihomo"
 )
 
 // TestUsageRanges: the polls' bytes add up by group and host over a range

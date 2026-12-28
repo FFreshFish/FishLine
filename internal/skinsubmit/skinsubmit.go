@@ -18,8 +18,8 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/FishLine/FishLine/internal/brand"
-	"github.com/FishLine/FishLine/internal/skingallery"
+	"github.com/FFreshFish/FishLine/internal/brand"
+	"github.com/FFreshFish/FishLine/internal/skingallery"
 )
 
 // Repo is the repository the gallery is built from.

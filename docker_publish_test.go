@@ -16,7 +16,7 @@ func TestDockerHubOverview(t *testing.T) {
 	if _, err := exec.LookPath("bash"); err != nil {
 		t.Skip("needs bash")
 	}
-	const base = "https://github.com/FishLine/FishLine/blob/main/docs/"
+	const base = "https://github.com/FFreshFish/FishLine/blob/main/docs/"
 	out, err := exec.Command("bash", "scripts/render-dockerhub-readme.sh", "docs/docker.md", base).Output()
 	if err != nil {
 		t.Fatal(err)
@@ -69,10 +69,10 @@ func TestUnraidTemplate(t *testing.T) {
 	if err := xml.Unmarshal(data, &tmpl); err != nil {
 		t.Fatal(err)
 	}
-	if tmpl.Version != "2" || tmpl.Name != "fishline" || tmpl.Repository != "ghcr.io/FishLine/FishLine" {
+	if tmpl.Version != "2" || tmpl.Name != "fishline" || tmpl.Repository != "ghcr.io/FFreshFish/FishLine" {
 		t.Errorf("template: version %q, name %q, repository %q", tmpl.Version, tmpl.Name, tmpl.Repository)
 	}
-	if tmpl.TemplateURL != "https://raw.githubusercontent.com/FishLine/FishLine/main/docs/docker/unraid.xml" {
+	if tmpl.TemplateURL != "https://raw.githubusercontent.com/FFreshFish/FishLine/main/docs/docker/unraid.xml" {
 		t.Errorf("TemplateURL %q is not where the template is", tmpl.TemplateURL)
 	}
 	dockerfile, err := os.ReadFile("Dockerfile")

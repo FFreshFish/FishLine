@@ -3,8 +3,8 @@
 package main
 
 import (
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/nowindow"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/nowindow"
 )
 
 // revealFile shows the file at path in Finder, selected.

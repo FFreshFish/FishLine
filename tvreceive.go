@@ -33,8 +33,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/provider"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/provider"
 )
 
 // recvEnd is why a linkReceiver is no longer listening.

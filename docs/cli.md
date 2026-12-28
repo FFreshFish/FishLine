@@ -13,9 +13,9 @@ The same program is a command line for the running FishLine. How to put it in yo
 ```jsonc
 // ~/.config/waybar/config.jsonc: add "custom/fishline" to a modules list too
 "custom/fishline": {
-  "exec": "/opt/FishLine/FishLine bar",
+  "exec": "/opt/FFreshFish/FishLine bar",
   "return-type": "json",
-  "on-click": "/opt/FishLine/FishLine"
+  "on-click": "/opt/FFreshFish/FishLine"
 }
 ```
 
@@ -84,7 +84,7 @@ Every command has `--help` with examples. Reading commands take `--json`, and `l
 ```ini
 # /etc/systemd/system/fishline.service
 [Service]
-ExecStart=/opt/FishLine/FishLine daemon
+ExecStart=/opt/FFreshFish/FishLine daemon
 Environment=FISHLINE_DATA_DIR=/var/lib/fishline
 Restart=on-failure
 ```

@@ -6,7 +6,7 @@ import (
 	"context"
 	"errors"
 
-	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/i18n"
 )
 
 // DefaultBypass is the bypass list a service gets back when Forget clears

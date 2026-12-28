@@ -18,7 +18,7 @@ import (
 
 	"github.com/hashicorp/mdns"
 
-	"github.com/FishLine/FishLine/internal/nearby"
+	"github.com/FFreshFish/FishLine/internal/nearby"
 )
 
 var quiet = log.New(io.Discard, "", 0)

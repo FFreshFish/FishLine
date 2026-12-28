@@ -19,7 +19,7 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/skingallery"
+	"github.com/FFreshFish/FishLine/internal/skingallery"
 )
 
 func main() {

@@ -28,9 +28,9 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/FishLine/FishLine/internal/agecrypt"
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/robustio"
+	"github.com/FFreshFish/FishLine/internal/agecrypt"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/robustio"
 	"golang.org/x/text/encoding/simplifiedchinese"
 )
 

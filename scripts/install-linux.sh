@@ -40,7 +40,7 @@ gpgkey=$repo/fishline.asc
 EOF
 		$sudo dnf install -y fishline
 	else
-		echo "This script supports apt and dnf. Other packages are at https://github.com/FishLine/FishLine/releases/latest" >&2
+		echo "This script supports apt and dnf. Other packages are at https://github.com/FFreshFish/FishLine/releases/latest" >&2
 		exit 1
 	fi
 }

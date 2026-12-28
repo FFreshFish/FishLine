@@ -25,8 +25,8 @@ import (
 
 	"github.com/miekg/dns"
 
-	"github.com/FishLine/FishLine/internal/core"
-	"github.com/FishLine/FishLine/internal/devnet"
+	"github.com/FFreshFish/FishLine/internal/core"
+	"github.com/FFreshFish/FishLine/internal/devnet"
 )
 
 // Lookup is the IPv4 address of host, a node's server, as the DNS servers o

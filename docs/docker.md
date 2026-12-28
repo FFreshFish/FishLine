@@ -6,7 +6,7 @@ The image is `fishline daemon` with the mihomo core beside it, for servers, NAS 
 docker run -d --name fishline --restart unless-stopped \
   -p 7899:7899 -v fishline:/data \
   -e FISHLINE_SUBSCRIPTION='https://example.com/your-subscription' \
-  ghcr.io/FishLine/FishLine
+  ghcr.io/FFreshFish/FishLine
 ```
 
 Then point programs at `http://<host>:7899` (HTTP and SOCKS5 share the port), and open the interface:
@@ -21,11 +21,11 @@ docker exec -it fishline fishline tui
 
 | Tag | What |
 | --- | --- |
-| `ghcr.io/FishLine/FishLine:latest` | the latest release |
-| `ghcr.io/FishLine/FishLine:0.4` | the latest 0.4.x |
-| `ghcr.io/FishLine/FishLine:0.4.9` | one release; 0.4.9 is the first with an image |
+| `ghcr.io/FFreshFish/FishLine:latest` | the latest release |
+| `ghcr.io/FFreshFish/FishLine:0.4` | the latest 0.4.x |
+| `ghcr.io/FFreshFish/FishLine:0.4.9` | one release; 0.4.9 is the first with an image |
 
-The same tags are on Docker Hub as `FishLine/FishLine` (`docker pull FishLine/FishLine`), the registry that Synology's Container Manager and other NAS interfaces search; every command here takes either name. Both are public: pulling needs no `docker login`.
+The same tags are on Docker Hub as `FFreshFish/FishLine` (`docker pull FFreshFish/FishLine`), the registry that Synology's Container Manager and other NAS interfaces search; every command here takes either name. Both are public: pulling needs no `docker login`.
 
 The amd64 image carries mihomo's `v1` build, which runs on every x86-64 CPU, including the Atoms and Celerons of many NAS boxes. Each release pushes the image after the release itself is published; the image does not update itself, so pull a new tag to update (`docker compose pull && docker compose up -d`). The data volume carries over.
 
@@ -36,7 +36,7 @@ The amd64 image carries mihomo's `v1` build, which runs on every x86-64 CPU, inc
 ```yaml
 services:
   fishline:
-    image: ghcr.io/FishLine/FishLine
+    image: ghcr.io/FFreshFish/FishLine
     container_name: fishline
     restart: unless-stopped
     ports:
@@ -55,13 +55,13 @@ volumes:
 
 ## NAS
 
-**Synology** (Container Manager, DSM 7.2 or later). In *Project*, *Create* a project with a folder of its own as its path, create its `docker-compose.yml` in the editor and paste [docker/compose.yaml](docker/compose.yaml), with your subscription in it. Or, without compose: search for `FishLine/FishLine` in *Registry* (Docker Hub is its default) and download it, then select it in *Image* and *Run* it, with local port 7899 for the container's 7899, a folder mounted at `/data`, and `FISHLINE_SUBSCRIPTION` and `TZ` in its environment. The image has no shell, so open the interface over SSH: `sudo docker exec -it fishline fishline tui`.
+**Synology** (Container Manager, DSM 7.2 or later). In *Project*, *Create* a project with a folder of its own as its path, create its `docker-compose.yml` in the editor and paste [docker/compose.yaml](docker/compose.yaml), with your subscription in it. Or, without compose: search for `FFreshFish/FishLine` in *Registry* (Docker Hub is its default) and download it, then select it in *Image* and *Run* it, with local port 7899 for the container's 7899, a folder mounted at `/data`, and `FISHLINE_SUBSCRIPTION` and `TZ` in its environment. The image has no shell, so open the interface over SSH: `sudo docker exec -it fishline fishline tui`.
 
 **Unraid.** [docker/unraid.xml](docker/unraid.xml) is a template for the Docker page: the proxy port, `/data` in `/mnt/user/appdata/fishline`, the subscription and who may use the proxy. Unraid keeps its containers' templates in `/boot/config/plugins/dockerMan/templates-user`; save it there from Unraid's terminal and install it from *Apps*, *Previous Apps* (Community Applications):
 
 ```bash
 curl -fsSL -o /boot/config/plugins/dockerMan/templates-user/my-fishline.xml \
-  https://raw.githubusercontent.com/FishLine/FishLine/main/docs/docker/unraid.xml
+  https://raw.githubusercontent.com/FFreshFish/FishLine/main/docs/docker/unraid.xml
 ```
 
 The interface is `docker exec -it fishline fishline tui` in Unraid's terminal; the container's *Console* has no shell to open. For MCP from other machines, add port 7900 with *Add another Path, Port, Variable, Label or Device*. For TUN, set *Network Type* to *Host*, add `--cap-add=NET_ADMIN` to *Extra Parameters* (*Advanced View*) and `/dev/net/tun` as a *Device*, and set the variable `FISHLINE_MCP_HTTP` to `127.0.0.1:7900` (on the host's network, 7900 is the server's own port); then see [TUN and gateway mode](#tun-and-gateway-mode).
@@ -92,7 +92,7 @@ The proxy port needs nothing special. TUN, which takes all traffic of the networ
 ```bash
 docker run -d --name fishline --restart unless-stopped \
   --network host --cap-add NET_ADMIN --device /dev/net/tun \
-  -v fishline:/data ghcr.io/FishLine/FishLine
+  -v fishline:/data ghcr.io/FFreshFish/FishLine
 docker exec -it fishline fishline tun on
 ```
 
@@ -146,7 +146,7 @@ Each is applied and saved on its own, so one the settings refuse (a port that is
 ```yaml
 services:
   fishline:
-    image: ghcr.io/FishLine/FishLine
+    image: ghcr.io/FFreshFish/FishLine
     cap_add: [NET_ADMIN]
     devices: [/dev/net/tun:/dev/net/tun]
     dns: [1.1.1.1]

@@ -5,7 +5,7 @@ package nodedns
 import (
 	"testing"
 
-	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FFreshFish/FishLine/internal/core"
 )
 
 // With an interface to leave by, the question to a server elsewhere leaves

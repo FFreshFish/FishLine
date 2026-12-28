@@ -3,7 +3,7 @@ package geo
 import (
 	"strings"
 
-	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/i18n"
 )
 
 // Display is a place's name, as Place.City holds it, in the interface's

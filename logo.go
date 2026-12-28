@@ -10,8 +10,8 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/FishLine/FishLine/internal/brand"
-	brandlogo "github.com/FishLine/FishLine/internal/brand/logo"
+	"github.com/FFreshFish/FishLine/internal/brand"
+	brandlogo "github.com/FFreshFish/FishLine/internal/brand/logo"
 )
 
 var (

@@ -21,11 +21,11 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/mcp"
-	"github.com/FishLine/FishLine/internal/skingallery"
-	"github.com/FishLine/FishLine/internal/skinpack"
-	skinfiles "github.com/FishLine/FishLine/skins"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/mcp"
+	"github.com/FFreshFish/FishLine/internal/skingallery"
+	"github.com/FFreshFish/FishLine/internal/skinpack"
+	skinfiles "github.com/FFreshFish/FishLine/skins"
 )
 
 // indentJSON is b indented, nil when it isn't JSON.

@@ -3,8 +3,8 @@ package configmerge
 import (
 	"testing"
 
-	"github.com/FishLine/FishLine/internal/provider"
-	"github.com/FishLine/FishLine/internal/ruleset"
+	"github.com/FFreshFish/FishLine/internal/provider"
+	"github.com/FFreshFish/FishLine/internal/ruleset"
 )
 
 func ids(ps []provider.Provider) []string {

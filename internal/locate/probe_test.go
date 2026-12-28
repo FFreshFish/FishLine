@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/core"
-	"github.com/FishLine/FishLine/internal/locate"
-	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/core"
+	"github.com/FFreshFish/FishLine/internal/locate"
+	"github.com/FFreshFish/FishLine/internal/routes"
 )
 
 func TestProbeDirect(t *testing.T) {

@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/routes"
 )
 
 // iOS's tunnel may run the core already when the app starts it: Control

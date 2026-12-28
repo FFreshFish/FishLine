@@ -5,8 +5,8 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/FishLine/FishLine/internal/provider"
-	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/provider"
+	"github.com/FFreshFish/FishLine/internal/routes"
 )
 
 // Each Provider tells the core to leave out the entries that only say how

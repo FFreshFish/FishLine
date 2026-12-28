@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Writes the winget manifests of a release into a directory: the version,
 # installer and default locale (en-US) manifests, and a zh-CN locale, which
-# microsoft/winget-pkgs keeps in manifests/2/FishLine/FishLine/<version>.
+# microsoft/winget-pkgs keeps in manifests/2/FFreshFish/FishLine/<version>.
 #
 # They install the release's NSIS installers, which mygo build makes: per
 # user, in %LOCALAPPDATA%\Programs\fishline, with no elevation, and listed in
@@ -18,7 +18,7 @@ DATE="${5:-$(date -u +%Y-%m-%d)}"
 
 ID=FishLine.FishLine
 SCHEMA=1.12.0
-URL=https://github.com/FishLine/FishLine
+URL=https://github.com/FFreshFish/FishLine
 DOWNLOAD="$URL/releases/download/v$VERSION"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 COPYRIGHT="$(sed -n 's/^Required Notice: //p' "$HERE/../LICENSE" | tr -d '\r')"

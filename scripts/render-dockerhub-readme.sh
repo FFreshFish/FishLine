@@ -3,7 +3,7 @@
 # (.github/workflows/docker.yml). Docker Hub has none of the files beside the
 # doc, so its relative links are made to point at them on GitHub.
 #
-#   scripts/render-dockerhub-readme.sh docs/docker.md https://github.com/FishLine/FishLine/blob/main/docs/ >overview.md
+#   scripts/render-dockerhub-readme.sh docs/docker.md https://github.com/FFreshFish/FishLine/blob/main/docs/ >overview.md
 set -euo pipefail
 DOC="$1"
 BASE="$2" # the doc's folder on GitHub, ending in /
@@ -14,7 +14,7 @@ NAME="$(basename "$DOC")"
   # gives way to what fishline is.
   echo "# fishline"
   echo
-  echo "[fishline](https://github.com/FishLine/FishLine) is a mihomo (Clash Meta) client for macOS, Windows, Linux and Android. This image is fishline for servers, NAS boxes and routers. [中文说明](${BASE}docker.zh-CN.md)"
+  echo "[fishline](https://github.com/FFreshFish/FishLine) is a mihomo (Clash Meta) client for macOS, Windows, Linux and Android. This image is fishline for servers, NAS boxes and routers. [中文说明](${BASE}docker.zh-CN.md)"
   sed '1{/^# /d;}' "$DOC"
 } | sed -E \
   -e "s|\]\((#[^)]*)\)|](${BASE}${NAME}\1)|g" \

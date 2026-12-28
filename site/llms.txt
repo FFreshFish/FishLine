@@ -4,7 +4,7 @@
 
 Facts an agent needs before acting:
 
-- One program is the app, the command line and the daemon. `fishline` with no command opens the app; `fishline <command>` drives the running one; `fishline daemon` runs it without a window. Paths: `/Applications/fishline.app/Contents/MacOS/fishline` (macOS), `/opt/FishLine/FishLine` (Linux packages).
+- One program is the app, the command line and the daemon. `fishline` with no command opens the app; `fishline <command>` drives the running one; `fishline daemon` runs it without a window. Paths: `/Applications/fishline.app/Contents/MacOS/fishline` (macOS), `/opt/FFreshFish/FishLine` (Linux packages).
 - Every reading command takes `--json`. Exit codes: 0 done, 1 failed (FishLine not running, a refused change), 2 a wrong command. `fishline <command> --help` has examples.
 - A daemon with a data folder of its own (`FISHLINE_DATA_DIR`, as in the systemd unit) only answers commands that name the same folder.
 - Changes made by an agent are asked of the user first (a dialog in the app). A daemon cannot ask and refuses; only the user can allow them, with `fishline settings set mcpPolicy allow` at their own terminal, where it asks them to type `allow`. Without a terminal (`docker exec` without `-it`, `ssh` without `-t`, a script) it is refused. In the Docker image, a command run through `docker exec` without a terminal counts as an agent's: it reads, and its changes follow the same policy. Reading never asks. Do not try to get round this: do not answer that question, and do not add `-t` or `-it` to pass as the user.
@@ -53,7 +53,7 @@ Do not stop FishLine, turn the gateway off or go back to manual as a test while 
 
 The gateway is reachable over MCP too, with no shell on G: `get_gateway` (the state, and `next`: each next step and whether it is the user's or yours), `check_dhcp`, `set_gateway` (on/off), `set_gateway_auto` (auto/manual), `list_devices`, and `provider_add` for step 2. The rules above are built in: automatic is refused while another DHCP server answers or G's address is leased, and an agent's off or manual is refused, with the reason, while it would take devices offline. Pass `force: true` only after the user heard the reason and agreed.
 
-- [Gateway mode, in full](https://raw.githubusercontent.com/FishLine/FishLine/main/docs/gateway.md): how it works, the systemd unit for a Linux server, pointing devices, what survives a crash or a restart, troubleshooting by symptom, limits
+- [Gateway mode, in full](https://raw.githubusercontent.com/FFreshFish/FishLine/main/docs/gateway.md): how it works, the systemd unit for a Linux server, pointing devices, what survives a crash or a restart, troubleshooting by symptom, limits
 
 ## Route groups: set them up without the window
 
@@ -90,31 +90,31 @@ Over MCP: `get_skin_guide`, `read_skin`, `preview_skin`, `use_skin`. `fishline s
 
 The same pages are on the website, at https://fishline.dev/en/docs/ (Chinese: https://fishline.dev/docs/).
 
-- [Install and get started](https://raw.githubusercontent.com/FishLine/FishLine/main/docs/guide/install.md): installing on each system, adding a provider, turning on takeover, what each platform has
-- [Route groups and nodes](https://raw.githubusercontent.com/FishLine/FishLine/main/docs/guide/routes.md): the built-in groups, node strategies, test sites and why a node shows Denied, the download test, setting groups up without the window, rules and routing by app
-- [Takeover, TUN and the exit lock](https://raw.githubusercontent.com/FishLine/FishLine/main/docs/guide/takeover.md): system proxy or TUN, what TUN asks for on each system, what the exit lock holds
-- [Mesh networks and VPNs](https://raw.githubusercontent.com/FishLine/FishLine/main/docs/guide/headscale.md): what stays off the proxy beside Tailscale, WireGuard, ZeroTier, EasyTier and company VPNs, VPNs that take all traffic, Android's built-in Tailscale node on a self-hosted Headscale (control server, MagicDNS domain, auth key), and WireGuard as a node
-- [Proxy chains (composite nodes)](https://raw.githubusercontent.com/FishLine/FishLine/main/docs/guide/chain.md): a landing node reached through an entry node (前置代理 / 链式代理), choosing the entry, UDP, what a broken chain says, `dialer-proxy` in your own config
-- [Questions](https://raw.githubusercontent.com/FishLine/FishLine/main/docs/guide/faq.md): moving from another Clash client, protocols, data, the license
-- [Privacy policy](https://raw.githubusercontent.com/FishLine/FishLine/main/docs/guide/privacy.md): what stays on the device, whom FishLine connects to
+- [Install and get started](https://raw.githubusercontent.com/FFreshFish/FishLine/main/docs/guide/install.md): installing on each system, adding a provider, turning on takeover, what each platform has
+- [Route groups and nodes](https://raw.githubusercontent.com/FFreshFish/FishLine/main/docs/guide/routes.md): the built-in groups, node strategies, test sites and why a node shows Denied, the download test, setting groups up without the window, rules and routing by app
+- [Takeover, TUN and the exit lock](https://raw.githubusercontent.com/FFreshFish/FishLine/main/docs/guide/takeover.md): system proxy or TUN, what TUN asks for on each system, what the exit lock holds
+- [Mesh networks and VPNs](https://raw.githubusercontent.com/FFreshFish/FishLine/main/docs/guide/headscale.md): what stays off the proxy beside Tailscale, WireGuard, ZeroTier, EasyTier and company VPNs, VPNs that take all traffic, Android's built-in Tailscale node on a self-hosted Headscale (control server, MagicDNS domain, auth key), and WireGuard as a node
+- [Proxy chains (composite nodes)](https://raw.githubusercontent.com/FFreshFish/FishLine/main/docs/guide/chain.md): a landing node reached through an entry node (前置代理 / 链式代理), choosing the entry, UDP, what a broken chain says, `dialer-proxy` in your own config
+- [Questions](https://raw.githubusercontent.com/FFreshFish/FishLine/main/docs/guide/faq.md): moving from another Clash client, protocols, data, the license
+- [Privacy policy](https://raw.githubusercontent.com/FFreshFish/FishLine/main/docs/guide/privacy.md): what stays on the device, whom FishLine connects to
 
 ## Command line
 
-- [README: the command line](https://raw.githubusercontent.com/FishLine/FishLine/main/README.md): `status`, `on`/`off`, `mode`, `routes`, `route use`, `nodes`, `providers`, `rules`, `conns`, `logs`, `settings`, `tun`, `gateway`, `tui`, `bar`
-- [The command line, in full](https://raw.githubusercontent.com/FishLine/FishLine/main/docs/cli.md): `tui`, `bar` for status bars, route groups (`route new`, `move`, `strategy`, `order`, `scope`, `sites`, `routing`), a port per route group, `--json` and exit codes, `daemon` and `stop`, what agents may change
-- [README（中文）](https://raw.githubusercontent.com/FishLine/FishLine/main/README.zh-CN.md): the same in Chinese, with installation for each system
+- [README: the command line](https://raw.githubusercontent.com/FFreshFish/FishLine/main/README.md): `status`, `on`/`off`, `mode`, `routes`, `route use`, `nodes`, `providers`, `rules`, `conns`, `logs`, `settings`, `tun`, `gateway`, `tui`, `bar`
+- [The command line, in full](https://raw.githubusercontent.com/FFreshFish/FishLine/main/docs/cli.md): `tui`, `bar` for status bars, route groups (`route new`, `move`, `strategy`, `order`, `scope`, `sites`, `routing`), a port per route group, `--json` and exit codes, `daemon` and `stop`, what agents may change
+- [README（中文）](https://raw.githubusercontent.com/FFreshFish/FishLine/main/README.zh-CN.md): the same in Chinese, with installation for each system
 
 ## Several machines
 
-- [One agent, several fishlines](https://raw.githubusercontent.com/FishLine/FishLine/main/docs/mcp-http.md): MCP over HTTP on each machine (`FISHLINE_MCP_HTTP`), TLS (`FISHLINE_MCP_TLS=on`, `fishline mcp cert`, `NODE_EXTRA_CA_CERTS`), one server per machine (`fishline mcp token --name fishline-home`), and what the gateway's and the providers' tools refuse. A call changes only the machine of the server it is made on.
+- [One agent, several fishlines](https://raw.githubusercontent.com/FFreshFish/FishLine/main/docs/mcp-http.md): MCP over HTTP on each machine (`FISHLINE_MCP_HTTP`), TLS (`FISHLINE_MCP_TLS=on`, `fishline mcp cert`, `NODE_EXTRA_CA_CERTS`), one server per machine (`fishline mcp token --name fishline-home`), and what the gateway's and the providers' tools refuse. A call changes only the machine of the server it is made on.
 
 ## How it works
 
-- [Architecture](https://raw.githubusercontent.com/FishLine/FishLine/main/docs/architecture.md): providers, routes, rules, the core as a sidecar, TUN, the gateway, MCP, the daemon
-- [Platform parity](https://raw.githubusercontent.com/FishLine/FishLine/main/docs/platform-parity.md): what each system has, how far each has been tried, and what an authorization leaves behind
-- [Developer networks](https://raw.githubusercontent.com/FishLine/FishLine/main/docs/dev-network.md): what stays off the proxy (LAN, Tailscale, VPN) and why
+- [Architecture](https://raw.githubusercontent.com/FFreshFish/FishLine/main/docs/architecture.md): providers, routes, rules, the core as a sidecar, TUN, the gateway, MCP, the daemon
+- [Platform parity](https://raw.githubusercontent.com/FFreshFish/FishLine/main/docs/platform-parity.md): what each system has, how far each has been tried, and what an authorization leaves behind
+- [Developer networks](https://raw.githubusercontent.com/FFreshFish/FishLine/main/docs/dev-network.md): what stays off the proxy (LAN, Tailscale, VPN) and why
 
 ## Optional
 
-- [Changelog](https://raw.githubusercontent.com/FishLine/FishLine/main/CHANGELOG.md): what each version changed, in Chinese
-- [Releases](https://github.com/FishLine/FishLine/releases/latest): installers for every system
+- [Changelog](https://raw.githubusercontent.com/FFreshFish/FishLine/main/CHANGELOG.md): what each version changed, in Chinese
+- [Releases](https://github.com/FFreshFish/FishLine/releases/latest): installers for every system

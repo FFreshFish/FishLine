@@ -14,11 +14,11 @@ const (
 	Name        = "FishLine"
 	Slug        = "fishline"
 	DisplayName = "FishLine"
-	Module      = "github.com/FishLine/FishLine"
-	Repo        = "FishLine/FishLine"
-	RepoURL     = "https://github.com/FishLine/FishLine"
-	ReleasesURL = "https://github.com/FishLine/FishLine/releases"
-	IssuesURL   = "https://github.com/FishLine/FishLine/issues"
+	Module      = "github.com/FFreshFish/FishLine"
+	Repo        = "FFreshFish/FishLine"
+	RepoURL     = "https://github.com/FFreshFish/FishLine"
+	ReleasesURL = "https://github.com/FFreshFish/FishLine/releases"
+	IssuesURL   = "https://github.com/FFreshFish/FishLine/issues"
 	Version     = "0.1.0"
 
 	// Platform and bundle identifiers.

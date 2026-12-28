@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/i18n"
 )
 
 // Written is what the last Enable gave the OS, for a report to show. Only

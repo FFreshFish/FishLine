@@ -9,7 +9,7 @@ FishLine; macOS, Windows, Linux ve Android için <a href="https://github.com/Met
 </p>
 
 <p align="center">
-  <a href="https://github.com/FishLine/FishLine/releases/latest"><b>İndir</b></a> ·
+  <a href="https://github.com/FFreshFish/FishLine/releases/latest"><b>İndir</b></a> ·
   <a href="https://fishline.dev/">Web Sitesi</a> ·
   <a href="https://fishline.dev/en/docs/">Belgeler</a> ·
   <a href="https://t.me/+BI3KVgBn7SE3YjVh">Telegram</a> ·
@@ -21,8 +21,8 @@ FishLine; macOS, Windows, Linux ve Android için <a href="https://github.com/Met
 > Bu sayfa topluluk tarafından çevrilmiştir ve 27 Kasım 2026 tarihli İngilizce sürüme dayanır; sonraki değişiklikler buraya yansımamış olabilir. Güncel ve geçerli sürüm için [İngilizce README](README.md)'ye bakın.
 
 <p align="center">
-  <a href="https://github.com/FishLine/FishLine/releases/latest"><img src="https://img.shields.io/github/v/release/FishLine/FishLine?label=release" alt="Son sürüm"></a>
-  <a href="https://github.com/FishLine/FishLine/releases"><img src="https://img.shields.io/github/downloads/FishLine/FishLine/total?label=downloads" alt="İndirmeler"></a>
+  <a href="https://github.com/FFreshFish/FishLine/releases/latest"><img src="https://img.shields.io/github/v/release/FFreshFish/FishLine?label=release" alt="Son sürüm"></a>
+  <a href="https://github.com/FFreshFish/FishLine/releases"><img src="https://img.shields.io/github/downloads/FFreshFish/FishLine/total?label=downloads" alt="İndirmeler"></a>
 </p>
 
 <p align="center">
@@ -134,7 +134,7 @@ brew install --cask FishLine/tap/fishline
 Windows, PowerShell'de:
 
 ```powershell
-irm https://github.com/FishLine/FishLine/releases/latest/download/install.ps1 | iex
+irm https://github.com/FFreshFish/FishLine/releases/latest/download/install.ps1 | iex
 ```
 
 Debian, Ubuntu ve Fedora. Bu işlem imzalı bir paket deposu ekler, böylece `apt` veya `dnf` bundan sonra FishLine'ı günceller:
@@ -143,14 +143,14 @@ Debian, Ubuntu ve Fedora. Bu işlem imzalı bir paket deposu ekler, böylece `ap
 curl -fsSL https://FishLine.github.io/packages/install.sh | sh
 ```
 
-Ekranı olmayan bir sunucu, NAS veya yönlendirici, Docker'da (amd64, arm64, armv7): imaj `ghcr.io/FishLine/FishLine`; NAS arayüzlerinin arama yaptığı Docker Hub'da ise `FishLine/FishLine`. Ardından `docker exec -it fishline fishline tui`; TUN, ağ geçidi modu, compose dosyaları, Synology ve Unraid ile ajanlar için MCP [docs/docker.md](docs/docker.md) dosyasındadır:
+Ekranı olmayan bir sunucu, NAS veya yönlendirici, Docker'da (amd64, arm64, armv7): imaj `ghcr.io/FFreshFish/FishLine`; NAS arayüzlerinin arama yaptığı Docker Hub'da ise `FFreshFish/FishLine`. Ardından `docker exec -it fishline fishline tui`; TUN, ağ geçidi modu, compose dosyaları, Synology ve Unraid ile ajanlar için MCP [docs/docker.md](docs/docker.md) dosyasındadır:
 
 ```bash
 docker run -d --name fishline --restart unless-stopped -p 7899:7899 -v fishline:/data \
-  -e FISHLINE_SUBSCRIPTION='<subscription URL>' ghcr.io/FishLine/FishLine
+  -e FISHLINE_SUBSCRIPTION='<subscription URL>' ghcr.io/FFreshFish/FishLine
 ```
 
-Veya platformunuz için dosyayı [Releases](https://github.com/FishLine/FishLine/releases/latest) sayfasından indirin:
+Veya platformunuz için dosyayı [Releases](https://github.com/FFreshFish/FishLine/releases/latest) sayfasından indirin:
 
 | Platform | Dosya | Gereksinim |
 | --- | --- | --- |
@@ -262,7 +262,7 @@ go tool mygo build -platform tvos/simulator .  # the Apple TV app, for its simul
 - Web sitesi statiktir ve `site/` içindedir: sayfalar İngilizce yazılır, Geleneksel Çince, Japonca ve Korece `scripts/site-i18n.json` içindedir. `python3 scripts/build-site.py --no-docs` sayfaları Node.js olmadan `build/site/` içine yazar; `python3 -m http.server -d build/site` ile önizleyin. Belgeleri `docs/guide/` içindeki Markdown dosyalarından (ve `docs/cli*.md`, `docs/gateway.md`) `docs-site/` içindeki Fumadocs uygulamasıyla oluşturulur; sayfaların sırası onun `pages.ts` dosyasındadır: Node.js 22 kuruluyken `python3 scripts/build-site.py` tüm siteyi `build/site/` içine yazar. Değişiklikler `main` dalına ulaştığında yayına girer. FishLine'ın nasıl kullanıldığına dair bir değişiklik, aynı pull request içinde her iki dildeki `docs/guide/` sayfasını da günceller.
 - Sürüm yayınlamak için `mygo.json` içinde sürümü ayarlayın ve `v0.2.0` gibi eşleşen bir etiket (tag) gönderin. GitHub Actions macOS, Windows, Linux ve Android sürümlerini derler ve tek bir sürüm olarak yayınlar. iOS yalnızca iş akışı elle çalıştırıldığında derlenir ve yayınlanmaz.
 
-FishLine eskiden FishLine olarak adlandırılıyordu. Go modülü hâlâ `github.com/FishLine/FishLine` ve paket kimliği `dev.fishline.app` şeklindedir; bu da macOS'in kamera ve ekran kaydı izinlerini korur. İlk açılışta `~/Library/Application Support/FishLine` içindeki veriler `…/fishline` konumuna taşınır.
+FishLine eskiden FishLine olarak adlandırılıyordu. Go modülü hâlâ `github.com/FFreshFish/FishLine` ve paket kimliği `dev.fishline.app` şeklindedir; bu da macOS'in kamera ve ekran kaydı izinlerini korur. İlk açılışta `~/Library/Application Support/FishLine` içindeki veriler `…/fishline` konumuna taşınır.
 
 ## Teşekkürler
 
@@ -272,11 +272,11 @@ FishLine eskiden FishLine olarak adlandırılıyordu. Go modülü hâlâ `github
 
 ## Katkıda bulunanlar
 
-<a href="https://github.com/FishLine/FishLine/graphs/contributors"><img src="https://contrib.rocks/image?repo=FishLine/FishLine" alt="Katkıda bulunanlar"></a>
+<a href="https://github.com/FFreshFish/FishLine/graphs/contributors"><img src="https://contrib.rocks/image?repo=FFreshFish/FishLine" alt="Katkıda bulunanlar"></a>
 
 ## Lisans
 
-FishLine, yalnızca ticari olmayan kullanıma izin veren [PolyForm Noncommercial License 1.0.0](LICENSE) altında lisanslanmıştır. Ticari lisansları, FishLine'ı işleten Willingforce LLC verir: [support@willingforce.com](mailto:support@willingforce.com) adresine yazın veya [bir issue açın](https://github.com/FishLine/FishLine/issues).
+FishLine, yalnızca ticari olmayan kullanıma izin veren [PolyForm Noncommercial License 1.0.0](LICENSE) altında lisanslanmıştır. Ticari lisansları, FishLine'ı işleten Willingforce LLC verir: [support@willingforce.com](mailto:support@willingforce.com) adresine yazın veya [bir issue açın](https://github.com/FFreshFish/FishLine/issues).
 
 Linux dağıtımları, paket depoları ve uygulama mağazaları, bir işletme olup olmadıklarına bakılmaksızın [paketleme istisnası](PACKAGING-EXCEPTION.md) kapsamında FishLine'ı kaynaktan derleyip dağıtabilir. Kullanıcıları yine FishLine'ı yalnızca ticari olmayan amaçlarla edinir.
 
@@ -286,9 +286,9 @@ iOS uygulamasının VPN tüneli mihomo çekirdeğini bağladığı için o da GP
 
 ## Yıldız geçmişi
 
-<a href="https://star-history.com/#FishLine/FishLine&Date">
+<a href="https://star-history.com/#FFreshFish/FishLine&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=FishLine/FishLine&type=Date&theme=dark">
-    <img src="https://api.star-history.com/svg?repos=FishLine/FishLine&type=Date" width="600" alt="Yıldız geçmişi">
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=FFreshFish/FishLine&type=Date&theme=dark">
+    <img src="https://api.star-history.com/svg?repos=FFreshFish/FishLine&type=Date" width="600" alt="Yıldız geçmişi">
   </picture>
 </a>

@@ -4,18 +4,18 @@
   "display_name": "FishLine",
   "version": "0.1.0",
   "description": "Read and troubleshoot FishLine (modified from 21stware/bowel), a mihomo (Clash Meta) proxy client; changes ask you first.",
-  "long_description": "fishline's MCP server lets an agent read its status, routes, nodes, rules, connections and the core's log, test where an address would go, and troubleshoot connections. It can also make a skin for the app: write it, draw it and put it on. Changes such as the mode, a route's node or a rule follow the policy in fishline's settings, which by default asks you first in a dialog.\n\nThis bundle runs the MCP server of the fishline app installed on this computer (`fishline mcp`), so fishline must be installed: https://github.com/FishLine/FishLine/releases/latest. On macOS it opens fishline when it isn't running; on Windows and Linux, start fishline first.",
+  "long_description": "fishline's MCP server lets an agent read its status, routes, nodes, rules, connections and the core's log, test where an address would go, and troubleshoot connections. It can also make a skin for the app: write it, draw it and put it on. Changes such as the mode, a route's node or a rule follow the policy in fishline's settings, which by default asks you first in a dialog.\n\nThis bundle runs the MCP server of the fishline app installed on this computer (`fishline mcp`), so fishline must be installed: https://github.com/FFreshFish/FishLine/releases/latest. On macOS it opens fishline when it isn't running; on Windows and Linux, start fishline first.",
   "author": {
     "name": "FishLine",
-    "url": "https://github.com/FishLine/FishLine"
+    "url": "https://github.com/FFreshFish/FishLine"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/FishLine/FishLine"
+    "url": "https://github.com/FFreshFish/FishLine"
   },
   "homepage": "https://fishline.dev/en/",
-  "documentation": "https://github.com/FishLine/FishLine#readme",
-  "support": "https://github.com/FishLine/FishLine/issues",
+  "documentation": "https://github.com/FFreshFish/FishLine#readme",
+  "support": "https://github.com/FFreshFish/FishLine/issues",
   "icon": "icon.png",
   "server": {
     "type": "node",
@@ -32,7 +32,7 @@
     "fishline_path": {
       "type": "file",
       "title": "fishline program",
-      "description": "Only if fishline is not in the usual place: /Applications/fishline.app/Contents/MacOS/fishline on macOS, %LOCALAPPDATA%\\Programs\\fishline\\fishline.exe on Windows, /opt/FishLine/FishLine on Linux.",
+      "description": "Only if fishline is not in the usual place: /Applications/fishline.app/Contents/MacOS/fishline on macOS, %LOCALAPPDATA%\\Programs\\fishline\\fishline.exe on Windows, /opt/FFreshFish/FishLine on Linux.",
       "required": false
     }
   },

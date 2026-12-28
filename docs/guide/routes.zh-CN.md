@@ -136,7 +136,7 @@ fishline rules test api.openai.com   # 这个地址命中哪条规则、走哪�
 
 服务包是别人写好的一个服务：它的网站、规则集、全部流量都属于它的应用，以及它需要的出口。「＋ 导入服务包」（在「＋ 导入规则集」旁边）接收链接或本地 `.yaml` / `.json` 文件，GitHub 和 gist 的页面链接也可以。把服务包粘贴到「导入规则集」里，或者拖到窗口上，FishLine 会认出来，改按服务包导入。
 
-同一个对话框最上面是**服务包库**：在 [FishLine 仓库](https://github.com/FishLine/FishLine/tree/main/packs) 里审核过、发布在 `fishline.dev/packs/` 的服务包。显示确认面板之前，FishLine 会核对服务包库的签名和文件的哈希，所以从这里导入的就是审核过的那一份。任何人都可以提 PR 加一个，做法见 `packs/README.md`。
+同一个对话框最上面是**服务包库**：在 [FishLine 仓库](https://github.com/FFreshFish/FishLine/tree/main/packs) 里审核过、发布在 `fishline.dev/packs/` 的服务包。显示确认面板之前，FishLine 会核对服务包库的签名和文件的哈希，所以从这里导入的就是审核过的那一份。任何人都可以提 PR 加一个，做法见 `packs/README.md`。
 
 在「搜索服务包」里输入文字可以筛选列表：会匹配各种语言的名称和说明、标签和 id；输入自带服务的名字（比如 Netflix），会找到它所在的路由组。还没导入的服务包排在前面。
 

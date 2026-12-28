@@ -4,9 +4,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/monitor"
-	"github.com/FishLine/FishLine/internal/routes"
-	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/internal/monitor"
+	"github.com/FFreshFish/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/settings"
 )
 
 // What changed in the settings is told whoever changed it, once per thing.

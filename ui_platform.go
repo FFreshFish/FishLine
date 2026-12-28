@@ -9,10 +9,10 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/FishLine/FishLine/internal/devtools"
-	"github.com/FishLine/FishLine/internal/gateway"
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/tun"
+	"github.com/FFreshFish/FishLine/internal/devtools"
+	"github.com/FFreshFish/FishLine/internal/gateway"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/tun"
 )
 
 // gatewaySupported says whether this system can be made a gateway, and

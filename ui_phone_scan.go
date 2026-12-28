@@ -10,9 +10,9 @@ import (
 
 	"github.com/egoist/mygo/style"
 
-	"github.com/FishLine/FishLine/internal/droidscan"
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/provider"
+	"github.com/FFreshFish/FishLine/internal/droidscan"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/provider"
 )
 
 var (

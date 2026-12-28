@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/routes"
 )
 
 // domain is a GeoSite list's domain of type kind, marked with attrs.

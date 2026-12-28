@@ -6,7 +6,7 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/FishLine/FishLine/internal/speed"
+	"github.com/FFreshFish/FishLine/internal/speed"
 )
 
 type pageView struct {

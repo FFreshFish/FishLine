@@ -3,7 +3,7 @@ package main
 import (
 	"strings"
 
-	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/i18n"
 )
 
 // The exit lock as it really stands. It holds only where something brings

@@ -7,9 +7,9 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/core"
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/process"
+	"github.com/FFreshFish/FishLine/internal/core"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/process"
 )
 
 // Processing (请求处理) is which sites' requests FishLine reads, and what it

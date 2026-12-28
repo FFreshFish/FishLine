@@ -70,9 +70,9 @@ docker cp -q "$WORK/node.yaml" fishline-e2e-node:/node/config.yaml
 docker exec -d fishline-e2e-node sh -c '/node/mihomo -d /node >/node/log 2>&1'
 
 docker exec fishline-e2e-gw mkdir -p /opt/fishline
-docker cp -q "$WORK/fishline" fishline-e2e-gw:/opt/FishLine/FishLine
+docker cp -q "$WORK/fishline" fishline-e2e-gw:/opt/FFreshFish/FishLine
 docker cp -q "$WORK/mihomo" fishline-e2e-gw:/opt/fishline/mihomo
-docker exec fishline-e2e-gw ln -sf /opt/FishLine/FishLine /usr/local/bin/fishline
+docker exec fishline-e2e-gw ln -sf /opt/FFreshFish/FishLine /usr/local/bin/fishline
 
 gw() { docker exec fishline-e2e-gw sh -c "$1"; }
 client() { docker exec fishline-e2e-client sh -c "$1"; }

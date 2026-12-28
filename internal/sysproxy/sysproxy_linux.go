@@ -11,7 +11,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/i18n"
 )
 
 // DefaultBypass is GNOME's own list, which KDE's has no equal of: what a

@@ -75,7 +75,7 @@ After=network-online.target
 Wants=network-online.target
 
 [Service]
-ExecStart=/opt/FishLine/FishLine daemon
+ExecStart=/opt/FFreshFish/FishLine daemon
 Environment=FISHLINE_DATA_DIR=/var/lib/fishline
 Restart=always
 RestartSec=2
@@ -91,7 +91,7 @@ sudo systemctl enable --now fishline
 Every command must name the same data folder as the service. An alias saves typing:
 
 ```bash
-alias fishline='sudo FISHLINE_DATA_DIR=/var/lib/fishline /opt/FishLine/FishLine'
+alias fishline='sudo FISHLINE_DATA_DIR=/var/lib/fishline /opt/FFreshFish/FishLine'
 fishline providers add 'https://example.com/your-subscription'
 fishline gateway on
 fishline status

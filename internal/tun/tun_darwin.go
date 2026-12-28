@@ -12,7 +12,7 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/i18n"
 )
 
 // Path is where the copy of the core that TUN runs on is kept: in the

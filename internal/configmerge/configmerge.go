@@ -3,8 +3,8 @@
 package configmerge
 
 import (
-	"github.com/FishLine/FishLine/internal/provider"
-	"github.com/FishLine/FishLine/internal/ruleset"
+	"github.com/FFreshFish/FishLine/internal/provider"
+	"github.com/FFreshFish/FishLine/internal/ruleset"
 )
 
 // Mode is how an import meets the local configuration.

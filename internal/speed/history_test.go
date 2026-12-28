@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/mihomo"
+	"github.com/FFreshFish/FishLine/internal/mihomo"
 )
 
 func TestLastExpiresOldFailures(t *testing.T) {

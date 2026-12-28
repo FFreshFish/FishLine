@@ -9,7 +9,7 @@ A skin is one JSON file, drawn by the installed app. Never clone or build FishLi
 
 ## 1. Find the program and read its guide
 
-`fishline` may not be on the `PATH`. Then use the app's own program: `/Applications/fishline.app/Contents/MacOS/fishline` on macOS, `/opt/FishLine/FishLine` from a Linux package, the installed `fishline.exe` on Windows.
+`fishline` may not be on the `PATH`. Then use the app's own program: `/Applications/fishline.app/Contents/MacOS/fishline` on macOS, `/opt/FFreshFish/FishLine` from a Linux package, the installed `fishline.exe` on Windows.
 
 ```sh
 fishline skin guide            # how to write a skin, for the version installed; read all of it

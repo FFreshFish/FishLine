@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/routes"
 )
 
 // signedAs is the code-signing identifier of the program at bin.

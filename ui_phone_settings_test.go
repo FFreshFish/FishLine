@@ -9,8 +9,8 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/FishLine/FishLine/internal/droidscan"
-	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/droidscan"
+	"github.com/FFreshFish/FishLine/internal/routes"
 )
 
 // phoneW, phoneH are a phone's window, in DIPs.

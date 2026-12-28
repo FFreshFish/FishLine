@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/i18n"
 )
 
 func TestAPKUpdateArch(t *testing.T) {
@@ -17,7 +17,7 @@ func TestAPKUpdateArch(t *testing.T) {
 			t.Errorf("apkArch(%q) = %q, want %q", goarch, got, want)
 		}
 	}
-	r := "https://github.com/FishLine/FishLine/releases"
+	r := "https://github.com/FFreshFish/FishLine/releases"
 	if got, want := apkURL(r, "v0.4.14", "arm"), r+"/download/v0.4.14/fishline-0.4.14-android-armv7.apk"; got != want {
 		t.Errorf("apkURL = %q, want %q", got, want)
 	}

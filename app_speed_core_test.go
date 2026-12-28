@@ -16,12 +16,12 @@ import (
 
 	"github.com/miekg/dns"
 
-	"github.com/FishLine/FishLine/internal/core"
-	"github.com/FishLine/FishLine/internal/nodedns"
-	"github.com/FishLine/FishLine/internal/ping"
-	"github.com/FishLine/FishLine/internal/routes"
-	"github.com/FishLine/FishLine/internal/settings"
-	"github.com/FishLine/FishLine/internal/speed"
+	"github.com/FFreshFish/FishLine/internal/core"
+	"github.com/FFreshFish/FishLine/internal/nodedns"
+	"github.com/FFreshFish/FishLine/internal/ping"
+	"github.com/FFreshFish/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/internal/speed"
 )
 
 // testHits counts the test requests that reach a local server, by path, and

@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/mihomo"
+	"github.com/FFreshFish/FishLine/internal/mihomo"
 )
 
 // dialFailure is what a log line of mihomo says about a connection that

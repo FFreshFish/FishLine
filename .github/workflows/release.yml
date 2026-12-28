@@ -49,10 +49,10 @@
 # release carries. It is the secret half of updates.publicKey in mygo.json.
 #
 # The Docker image (Dockerfile, docs/docker.md) is pushed to
-# ghcr.io/FishLine/FishLine with the workflow's own token once the release is
+# ghcr.io/FFreshFish/FishLine with the workflow's own token once the release is
 # published, for amd64, arm64 and armv7, by docker.yml, which checks that
 # anyone can pull it. It goes to Docker Hub as well when the repository
-# variable DOCKERHUB_IMAGE names a repository there (such as FishLine/FishLine)
+# variable DOCKERHUB_IMAGE names a repository there (such as FFreshFish/FishLine)
 # and these secrets are set:
 #   DOCKERHUB_USERNAME           the account, or the organization's bot
 #   DOCKERHUB_TOKEN              an access token with read, write and delete
@@ -654,7 +654,7 @@ jobs:
           date="$(gh release view "$TAG" --json publishedAt --jq .publishedAt | cut -c1-10)"
           ./scripts/render-winget.sh "$VERSION" "$amd64" "$arm64" winget "$date"
           # winget-pkgs titles the first pull request of a package apart.
-          if gh api repos/microsoft/winget-pkgs/contents/manifests/2/FishLine/FishLine --silent 2>/dev/null; then
+          if gh api repos/microsoft/winget-pkgs/contents/manifests/2/FFreshFish/FishLine --silent 2>/dev/null; then
             kind="New version"
           else
             kind="New package"

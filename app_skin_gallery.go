@@ -17,10 +17,10 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/FishLine/FishLine/internal/settings"
-	"github.com/FishLine/FishLine/internal/skingallery"
-	"github.com/FishLine/FishLine/internal/skinpack"
-	skinfiles "github.com/FishLine/FishLine/skins"
+	"github.com/FFreshFish/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/internal/skingallery"
+	"github.com/FFreshFish/FishLine/internal/skinpack"
+	skinfiles "github.com/FFreshFish/FishLine/skins"
 )
 
 // skinEngine is the engine the gallery hands packs to (internal/skinpack),

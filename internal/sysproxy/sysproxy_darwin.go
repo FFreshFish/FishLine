@@ -15,7 +15,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/netsetup"
+	"github.com/FFreshFish/FishLine/internal/netsetup"
 )
 
 // DefaultBypass is macOS's own bypass list for a new service.

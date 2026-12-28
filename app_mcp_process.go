@@ -10,9 +10,9 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/FishLine/FishLine/internal/mcp"
-	"github.com/FishLine/FishLine/internal/settings"
-	"github.com/FishLine/FishLine/process"
+	"github.com/FFreshFish/FishLine/internal/mcp"
+	"github.com/FFreshFish/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/process"
 )
 
 const processInstructions = `FishLine can read and rewrite the HTTP(S) requests of sites the user picks: get_processing says which and by what rules, set_processing changes them, list_requests lists what was seen and get_request has one whole. HTTPS is read only while the system trusts FishLine's certificate (get_processing's cert.trusted): installing it is the user's to do, in Settings > Requests. Apps that take only a certificate of their own stop connecting to a site that is decrypted (a request's failed is "cert"): take that site off.`

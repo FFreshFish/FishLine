@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/nowindow"
+	"github.com/FFreshFish/FishLine/internal/nowindow"
 )
 
 // TraceHop represents one hop from a traceroute execution.

@@ -12,8 +12,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/FishLine/FishLine/internal/devnet"
-	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/devnet"
+	"github.com/FFreshFish/FishLine/internal/i18n"
 )
 
 // ExtraPort is a mixed port whose traffic all leaves by one route group,

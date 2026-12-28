@@ -13,7 +13,7 @@ SHA_ARM64="$3"
 OUT="$4"
 
 DESC="A desktop client for mihomo"
-URL="https://github.com/FishLine/FishLine"
+URL="https://github.com/FFreshFish/FishLine"
 LICENSE="PolyForm-Noncommercial-1.0.0"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 mkdir -p "$OUT"
@@ -26,7 +26,7 @@ mkdir -p "$OUT"
 } >"$OUT/fishline-bin.install"
 
 cat >"$OUT/PKGBUILD" <<EOF
-# Maintainer: FishLine <https://github.com/FishLine/FishLine>
+# Maintainer: FishLine <https://github.com/FFreshFish/FishLine>
 # Updated by the release workflow of $URL
 pkgname=fishline-bin
 pkgver=$VERSION

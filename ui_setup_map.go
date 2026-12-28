@@ -19,8 +19,8 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	brandlogo "github.com/FishLine/FishLine/internal/brand/logo"
-	"github.com/FishLine/FishLine/internal/geo"
+	brandlogo "github.com/FFreshFish/FishLine/internal/brand/logo"
+	"github.com/FFreshFish/FishLine/internal/geo"
 )
 
 const (

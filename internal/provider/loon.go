@@ -8,7 +8,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/i18n"
 )
 
 // Loon's links (https://nsloon.app/docs/Scheme/), read where a subscription

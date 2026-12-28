@@ -23,7 +23,7 @@ arch: $(dpkg-deb -f "$DEB" Architecture)
 platform: linux
 section: Applications/Internet
 vendor: fishline
-homepage: https://github.com/FishLine/FishLine
+homepage: https://github.com/FFreshFish/FishLine
 license: PolyForm-Noncommercial-1.0.0
 description: $(dpkg-deb -f "$DEB" Description | head -1)
 depends:

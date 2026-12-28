@@ -1,5 +1,5 @@
 # Publishes a release to the MCP Registry (registry.modelcontextprotocol.io)
-# as io.github.FishLine/FishLine. It builds the MCPB bundle in mcp/, which runs
+# as io.github.FFreshFish/FishLine. It builds the MCPB bundle in mcp/, which runs
 # the installed app's `fishline mcp`, attaches it to the release, and publishes a
 # server.json that points at it with its SHA-256.
 #

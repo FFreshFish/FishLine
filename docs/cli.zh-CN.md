@@ -13,9 +13,9 @@
 ```jsonc
 // ~/.config/waybar/config.jsonc：同时把 "custom/fishline" 加进某个 modules 列表
 "custom/fishline": {
-  "exec": "/opt/FishLine/FishLine bar",
+  "exec": "/opt/FFreshFish/FishLine bar",
   "return-type": "json",
-  "on-click": "/opt/FishLine/FishLine"
+  "on-click": "/opt/FFreshFish/FishLine"
 }
 ```
 
@@ -82,7 +82,7 @@ fishline route restore media                         # 恢复删掉的内置路�
 ```ini
 # /etc/systemd/system/fishline.service
 [Service]
-ExecStart=/opt/FishLine/FishLine daemon
+ExecStart=/opt/FFreshFish/FishLine daemon
 Environment=FISHLINE_DATA_DIR=/var/lib/fishline
 Restart=on-failure
 ```

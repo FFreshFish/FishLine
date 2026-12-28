@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/speed"
+	"github.com/FFreshFish/FishLine/internal/speed"
 )
 
 // recheckWait is how long a failure's second test may take before the

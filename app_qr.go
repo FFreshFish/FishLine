@@ -18,9 +18,9 @@ import (
 	"github.com/egoist/mygo/transfer"
 	xdraw "golang.org/x/image/draw"
 
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/provider"
-	"github.com/FishLine/FishLine/internal/qr"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/provider"
+	"github.com/FFreshFish/FishLine/internal/qr"
 )
 
 // providerShare is what shares a provider: its subscription URL, or its

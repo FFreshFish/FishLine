@@ -14,7 +14,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/backup"
+	"github.com/FFreshFish/FishLine/internal/backup"
 )
 
 // Offer is a configuration someone sends here, as it waits for an answer.

@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/tun"
+	"github.com/FFreshFish/FishLine/internal/tun"
 )
 
 // fake is a system whose forwarding is a variable: nothing here touches

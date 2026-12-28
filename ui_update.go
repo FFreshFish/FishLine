@@ -15,7 +15,7 @@ import (
 	"github.com/egoist/mygo/ui/markdown"
 	mdparser "github.com/egoist/mygo/ui/markdown/parser"
 
-	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/i18n"
 )
 
 // ---- What the update says ----
@@ -523,7 +523,7 @@ func (u *UI) notesMarkdown(p *pal) *markdown.Options {
 // request when it is one. Another repository's stays text.
 func issueLink(in mdparser.Inline) (string, bool) {
 	repo, n := in.Ref()
-	if in.Kind != mdparser.Reference || n <= 0 || repo != "" && !strings.EqualFold(repo, "FishLine/FishLine") {
+	if in.Kind != mdparser.Reference || n <= 0 || repo != "" && !strings.EqualFold(repo, "FFreshFish/FishLine") {
 		return "", false
 	}
 	return fmt.Sprintf("%s/issues/%d", projectURL, n), true

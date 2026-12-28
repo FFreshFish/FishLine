@@ -8,7 +8,7 @@ import (
 	"net"
 	"sync"
 
-	"github.com/FishLine/FishLine/internal/droidtv"
+	"github.com/FFreshFish/FishLine/internal/droidtv"
 )
 
 var (

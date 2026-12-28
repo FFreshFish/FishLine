@@ -12,7 +12,7 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/i18n"
 )
 
 // hotkeyState is the shortcut the system has __KEEP_FOR_FISHLINE__. mu orders its

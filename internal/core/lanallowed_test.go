@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/routes"
 )
 
 // TestNarrowedLanKeepsThisComputerRealCore: with allowLan on and only the

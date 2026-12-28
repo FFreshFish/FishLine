@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/routes"
 )
 
 // TestCoreEndsWithTestProcess: a core a test starts the usual way ends with

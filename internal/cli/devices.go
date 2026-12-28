@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/i18n"
 )
 
 // gatewayDevice is a device as list_devices and set_device_route give it.

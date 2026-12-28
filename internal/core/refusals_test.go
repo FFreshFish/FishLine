@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/devnet"
-	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/devnet"
+	"github.com/FFreshFish/FishLine/internal/routes"
 )
 
 // The real core names every line that refuses as Refusals has it: each kind

@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FFreshFish/FishLine/internal/core"
 )
 
 // TestExtraPorts: an extra port is a listener like the others, on a port of

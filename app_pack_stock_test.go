@@ -5,9 +5,9 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/FishLine/FishLine/internal/configmerge"
-	"github.com/FishLine/FishLine/internal/routes"
-	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/internal/configmerge"
+	"github.com/FFreshFish/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/settings"
 )
 
 // Overwriting a shipped group reaches the core's config, and undoing the

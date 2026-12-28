@@ -8,11 +8,11 @@ package model
 import (
 	"time"
 
-	"github.com/FishLine/FishLine/internal/devtools"
-	"github.com/FishLine/FishLine/internal/gateway"
-	"github.com/FishLine/FishLine/internal/routes"
-	"github.com/FishLine/FishLine/internal/settings"
-	"github.com/FishLine/FishLine/internal/sysproxy"
+	"github.com/FFreshFish/FishLine/internal/devtools"
+	"github.com/FFreshFish/FishLine/internal/gateway"
+	"github.com/FFreshFish/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/internal/sysproxy"
 )
 
 // ---- State ----

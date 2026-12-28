@@ -50,7 +50,7 @@ FishLine はクライアントです。サーバーは付属せず、VPN サー�
 • サブスクリプション、ルール、ログは端末内にだけ保存
 • ファイルやご自身の WebDAV サーバーにバックアップ。近くにある FishLine に設定を送ることも可能
 
-FishLine は、システムの VPN 機能を使って端末内で通信を振り分けます。VPN 機能拡張は mihomo コアをもとにしたオープンソース（GPL-3.0）で、ソースコードは github.com/FishLine/FishLine にあります。
+FishLine は、システムの VPN 機能を使って端末内で通信を振り分けます。VPN 機能拡張は mihomo コアをもとにしたオープンソース（GPL-3.0）で、ソースコードは github.com/FFreshFish/FishLine にあります。
 
 プライバシーポリシー：https://fishline.dev/en/docs/privacy/
 ヘルプ：https://fishline.dev/en/docs/support/
@@ -94,7 +94,7 @@ APPLE TV の VPN は別途購入が必要です
 • アカウント、アクセス解析、広告はありません
 • サブスクリプション、ルール、ログは端末内にだけ保存
 
-FishLine は、システムの VPN 機能を使って端末内で通信を振り分けます。VPN 機能拡張は mihomo コアをもとにしたオープンソース（GPL-3.0）で、ソースコードは github.com/FishLine/FishLine にあります。
+FishLine は、システムの VPN 機能を使って端末内で通信を振り分けます。VPN 機能拡張は mihomo コアをもとにしたオープンソース（GPL-3.0）で、ソースコードは github.com/FFreshFish/FishLine にあります。
 
 プライバシーポリシー：https://fishline.dev/en/docs/privacy/
 ヘルプ：https://fishline.dev/en/docs/support/

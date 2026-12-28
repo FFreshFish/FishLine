@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/FishLine/FishLine/internal/tun"
+	"github.com/FFreshFish/FishLine/internal/tun"
 )
 
 func TestParseGlobal(t *testing.T) {

@@ -19,7 +19,7 @@ import (
 
 const (
 	root      = "../../"
-	appModule = "github.com/FishLine/FishLine"
+	appModule = "github.com/FFreshFish/FishLine"
 	core      = "github.com/metacubex/mihomo"
 	spdx      = "SPDX-License-Identifier: GPL-3.0-only"
 	// shared is the one module both use. It is offered under the GPL and

@@ -4,7 +4,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/routes"
 )
 
 // TestFakeIPRangeV6: the IPv6 range goes to the core under mihomo's own

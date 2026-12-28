@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/i18n"
 )
 
 // groupScreen is a tui on a fake fishline with an AI group above the default

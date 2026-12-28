@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/internal/settings"
 )
 
 func noRedirect() *http.Client {

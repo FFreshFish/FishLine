@@ -3,7 +3,7 @@ package routes
 import (
 	"slices"
 
-	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/i18n"
 )
 
 // What the pack gallery offers that this copy has already

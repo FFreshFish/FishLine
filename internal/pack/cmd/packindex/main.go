@@ -18,8 +18,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/pack"
-	"github.com/FishLine/FishLine/internal/skingallery"
+	"github.com/FFreshFish/FishLine/internal/pack"
+	"github.com/FFreshFish/FishLine/internal/skingallery"
 )
 
 func main() {

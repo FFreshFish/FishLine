@@ -19,7 +19,7 @@ func TestOwnerIsUnderTheCoresLicense(t *testing.T) {
 	const (
 		root   = "../../"
 		owner  = "mobile/android/owner"
-		module = "github.com/FishLine/FishLine"
+		module = "github.com/FFreshFish/FishLine"
 		spdx   = "SPDX-License-Identifier: GPL-3.0-only"
 	)
 	read := func(path string) []byte {

@@ -54,7 +54,7 @@ FishLine isn't directed at children, and we don't knowingly collect data from an
 
 ## Changes
 
-When this policy changes, the new version appears on this page. Its earlier versions are in the [history of this file](https://github.com/FishLine/FishLine/commits/main/docs/guide/privacy.md).
+When this policy changes, the new version appears on this page. Its earlier versions are in the [history of this file](https://github.com/FFreshFish/FishLine/commits/main/docs/guide/privacy.md).
 
 ## Contact
 

@@ -50,7 +50,7 @@ FishLine 是客户端，不提供服务器，也不出售 VPN 服务：你需要
 • 订阅、规则和日志只留在你的设备上
 • 可以备份到文件或你自己的 WebDAV 服务器，也可以把设置发给附近另一台装了 FishLine 的设备
 
-FishLine 通过系统的 VPN 功能在设备上分配流量。VPN 扩展基于 mihomo 内核，按 GPL-3.0 开源，源码在 github.com/FishLine/FishLine。
+FishLine 通过系统的 VPN 功能在设备上分配流量。VPN 扩展基于 mihomo 内核，按 GPL-3.0 开源，源码在 github.com/FFreshFish/FishLine。
 
 隐私政策：https://fishline.dev/docs/privacy/
 帮助：https://fishline.dev/docs/support/
@@ -94,7 +94,7 @@ Apple TV 上的 VPN 需要单独购买
 • 没有账号，没有统计，没有广告
 • 订阅、规则和日志只留在你的设备上
 
-FishLine 通过系统的 VPN 功能在设备上分配流量。VPN 扩展基于 mihomo 内核，按 GPL-3.0 开源，源码在 github.com/FishLine/FishLine。
+FishLine 通过系统的 VPN 功能在设备上分配流量。VPN 扩展基于 mihomo 内核，按 GPL-3.0 开源，源码在 github.com/FFreshFish/FishLine。
 
 隐私政策：https://fishline.dev/docs/privacy/
 帮助：https://fishline.dev/docs/support/

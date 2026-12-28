@@ -3,7 +3,7 @@
 怎样联系到开发 FishLine 的人。
 
 - **邮箱**：[support@willingforce.com](mailto:support@willingforce.com)
-- **问题和建议**：在 GitHub 上[提交 issue](https://github.com/FishLine/FishLine/issues)，内容是公开的
+- **问题和建议**：在 GitHub 上[提交 issue](https://github.com/FFreshFish/FishLine/issues)，内容是公开的
 
 请写明你用的系统和版本，以及 FishLine 的版本（在「设置 > 关于」里）。发送前请删掉订阅链接和密码：拿到链接的人就能用你的订阅。
 

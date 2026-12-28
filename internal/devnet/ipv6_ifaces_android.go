@@ -3,7 +3,7 @@ package devnet
 import (
 	"net"
 
-	"github.com/FishLine/FishLine/internal/droidtv"
+	"github.com/FFreshFish/FishLine/internal/droidtv"
 )
 
 // publicIPv6Ifaces is the current network's interface, if it has a public

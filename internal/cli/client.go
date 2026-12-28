@@ -12,7 +12,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/i18n"
 )
 
 // agentMarkers are environment variables agent harnesses set for the

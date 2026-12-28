@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/nearby"
+	"github.com/FFreshFish/FishLine/internal/nearby"
 )
 
 func TestTXT(t *testing.T) {

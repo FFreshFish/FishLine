@@ -7,7 +7,7 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/routes"
 )
 
 // Rule is an entry of a service's domains as mihomo writes the rule,

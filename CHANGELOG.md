@@ -9,7 +9,7 @@
 ## [0.1.0] - 2026-12-28
 
 - FishLine 初始独立发布版本，基于 [21stware/bowel](https://github.com/21stware/bowel)（`d25e1800`）修改，并参考 [appshubcc/Bettbox](https://github.com/appshubcc/Bettbox) 重塑工具箱、加密配置与节点交互体验。
-- 全仓库品牌重命名为 **FishLine**（Go 模块路径 `github.com/FishLine/FishLine`、Bundle ID `dev.fishline.app` / `com.fishline.app`、URL Scheme `fishline://`、环境变量 `FISHLINE_*`、关于页开源仓库信息与中英文 README）。
+- 全仓库品牌重命名为 **FishLine**（Go 模块路径 `github.com/FFreshFish/FishLine`、Bundle ID `dev.fishline.app` / `com.fishline.app`、URL Scheme `fishline://`、环境变量 `FISHLINE_*`、关于页开源仓库信息与中英文 README）。
 - 更换为新的像素风 **FishLine** Logo（桌面图标、托盘图标、应用内 Logo、Android 自适应图标与 TV Banner、iOS Widget Symbol），并完整保留原项目全部皮肤主题（`skins/` 零改动）。
 - 新增 **Age 加密配置保护**（`internal/agecrypt`）：支持 X25519 公私钥与口令加解密，导入/刷新加密订阅自动透明解密，私钥仅存于本机。
 - 强化 **最小权限、无广告、零遥测** 与 **内存/功耗优化**：移除 Android 多余权限；桌面端新增低内存常驻模式（`64 MB` / `GOGC=30`）与 Windows 工作集回收（`K32EmptyWorkingSet`）；Android 端新增 Doze 休眠与空闲自动启停守卫（`PowerGuard.kt`）；默认真连接测速地址改为 `https://www.gstatic.com/generate_204` 并内置 5 组预设。

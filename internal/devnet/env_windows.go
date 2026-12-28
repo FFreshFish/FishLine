@@ -5,7 +5,7 @@ import (
 
 	"golang.org/x/sys/windows/registry"
 
-	"github.com/FishLine/FishLine/internal/netif"
+	"github.com/FFreshFish/FishLine/internal/netif"
 )
 
 // nrptKeys are where Windows keeps its name resolution policy table: the

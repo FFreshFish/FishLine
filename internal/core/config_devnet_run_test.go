@@ -21,7 +21,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/devnet"
+	"github.com/FFreshFish/FishLine/internal/devnet"
 )
 
 // bundledMihomo is the core this checkout ships, for the tests that need

@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/core"
-	"github.com/FishLine/FishLine/internal/mihomo"
+	"github.com/FFreshFish/FishLine/internal/core"
+	"github.com/FFreshFish/FishLine/internal/mihomo"
 )
 
 // inlineConfig keeps its nodes only in inline proxy-providers, as

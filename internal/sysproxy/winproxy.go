@@ -14,7 +14,7 @@ import (
 	"syscall"
 	"unicode/utf16"
 
-	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/i18n"
 )
 
 // WinINet's INTERNET_PER_CONN_FLAGS bits.

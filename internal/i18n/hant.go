@@ -715,7 +715,7 @@ var hantTable = map[string]string{
 	"内核状态":       "核心狀態",
 	"运行配置":       "執行中的設定",
 	"代理内核":       "代理核心",
-	"mihomo · GPL-3.0 · 不提供任何担保 · 许可证随应用附带，源码见 github.com/FishLine/FishLine/releases": "mihomo · GPL-3.0 · 不提供任何擔保 · 授權條款隨應用程式附帶，原始碼見 github.com/FishLine/FishLine/releases",
+	"mihomo · GPL-3.0 · 不提供任何担保 · 许可证随应用附带，源码见 github.com/FFreshFish/FishLine/releases": "mihomo · GPL-3.0 · 不提供任何擔保 · 授權條款隨應用程式附帶，原始碼見 github.com/FFreshFish/FishLine/releases",
 	"界面字体": "介面字體",
 	"Raise Sans · 由 Figtree 与思源黑体合成 · SIL OFL 1.1 · 许可证随应用附带": "Raise Sans · 由 Figtree 與思源黑體合成 · SIL OFL 1.1 · 授權條款隨應用程式附帶",
 	"网络归属数据": "網路歸屬資料",

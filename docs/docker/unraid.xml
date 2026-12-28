@@ -5,16 +5,16 @@
 -->
 <Container version="2">
   <Name>fishline</Name>
-  <Repository>ghcr.io/FishLine/FishLine</Repository>
+  <Repository>ghcr.io/FFreshFish/FishLine</Repository>
   <Registry>https://github.com/orgs/FishLine/packages/container/package/fishline</Registry>
   <Network>bridge</Network>
   <Privileged>false</Privileged>
-  <Support>https://github.com/FishLine/FishLine/issues</Support>
+  <Support>https://github.com/FFreshFish/FishLine/issues</Support>
   <Project>https://fishline.dev</Project>
-  <ReadMe>https://github.com/FishLine/FishLine/blob/main/docs/docker.md</ReadMe>
+  <ReadMe>https://github.com/FFreshFish/FishLine/blob/main/docs/docker.md</ReadMe>
   <Overview>fishline without a window: a mihomo (Clash Meta) proxy for the LAN, with routes, a terminal interface and MCP for agents. Point programs at http://[server]:7899 (HTTP and SOCKS5 on one port). The interface is "docker exec -it fishline fishline tui" in Unraid's terminal; the image has no shell, so Console opens nothing.</Overview>
   <Category>Network:Proxy</Category>
-  <TemplateURL>https://raw.githubusercontent.com/FishLine/FishLine/main/docs/docker/unraid.xml</TemplateURL>
+  <TemplateURL>https://raw.githubusercontent.com/FFreshFish/FishLine/main/docs/docker/unraid.xml</TemplateURL>
   <Icon>https://fishline.dev/icon.png</Icon>
   <Config Name="Proxy port" Target="7899" Default="7899" Mode="tcp" Description="HTTP and SOCKS5 on one port." Type="Port" Display="always" Required="true" Mask="false">7899</Config>
   <Config Name="Data" Target="/data" Default="/mnt/user/appdata/fishline" Mode="rw" Description="Settings, Providers, rules and statistics." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/fishline</Config>

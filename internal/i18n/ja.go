@@ -714,7 +714,7 @@ var jaTable = map[string]string{
 	"内核状态":       "コアの状態",
 	"运行配置":       "実行中の設定",
 	"代理内核":       "プロキシコア",
-	"mihomo · GPL-3.0 · 不提供任何担保 · 许可证随应用附带，源码见 github.com/FishLine/FishLine/releases": "mihomo · GPL-3.0 · 無保証 · ライセンスはアプリに同梱、ソースは github.com/FishLine/FishLine/releases",
+	"mihomo · GPL-3.0 · 不提供任何担保 · 许可证随应用附带，源码见 github.com/FFreshFish/FishLine/releases": "mihomo · GPL-3.0 · 無保証 · ライセンスはアプリに同梱、ソースは github.com/FFreshFish/FishLine/releases",
 	"界面字体": "インターフェイスフォント",
 	"Raise Sans · 由 Figtree 与思源黑体合成 · SIL OFL 1.1 · 许可证随应用附带": "Raise Sans · Figtree と Noto Sans SC から合成 · SIL OFL 1.1 · ライセンスはアプリに同梱",
 	"网络归属数据": "ネットワーク情報のデータ",

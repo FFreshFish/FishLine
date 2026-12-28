@@ -16,9 +16,9 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/settings"
-	"github.com/FishLine/FishLine/process"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/process"
 )
 
 var processIcon = icon(`<path d="M3 7h11"/><path d="m11 4 3 3-3 3"/><path d="M21 17H10"/><path d="m13 14-3 3 3 3"/><circle cx="19" cy="7" r="2"/><circle cx="5" cy="17" r="2"/>`)

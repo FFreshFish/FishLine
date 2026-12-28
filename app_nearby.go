@@ -21,13 +21,13 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/FishLine/FishLine/internal/backup"
-	"github.com/FishLine/FishLine/internal/configmerge"
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/nearby"
-	"github.com/FishLine/FishLine/internal/nearby/dnssd"
-	"github.com/FishLine/FishLine/internal/nowindow"
-	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/internal/backup"
+	"github.com/FFreshFish/FishLine/internal/configmerge"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/nearby"
+	"github.com/FFreshFish/FishLine/internal/nearby/dnssd"
+	"github.com/FFreshFish/FishLine/internal/nowindow"
+	"github.com/FFreshFish/FishLine/internal/settings"
 )
 
 // nearbyRun is the server and the announcement while the app runs.

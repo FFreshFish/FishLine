@@ -6,7 +6,7 @@
 #   docker exec -it fishline fishline route use ai <node>      # each group's node
 services:
   fishline:
-    image: ghcr.io/FishLine/FishLine
+    image: ghcr.io/FFreshFish/FishLine
     container_name: fishline
     restart: unless-stopped
     ports:

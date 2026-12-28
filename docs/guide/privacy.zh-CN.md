@@ -54,7 +54,7 @@ FishLine 不是面向儿童的应用，我们不会在知情的情况下收集�
 
 ## 变更
 
-本政策有变化时，新版本会发布在本页。以前的版本见[这个文件的历史](https://github.com/FishLine/FishLine/commits/main/docs/guide/privacy.zh-CN.md)。
+本政策有变化时，新版本会发布在本页。以前的版本见[这个文件的历史](https://github.com/FFreshFish/FishLine/commits/main/docs/guide/privacy.zh-CN.md)。
 
 ## 联系我们
 

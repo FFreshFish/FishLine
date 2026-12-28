@@ -6,7 +6,7 @@ import (
 	"net"
 	"net/netip"
 
-	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/i18n"
 )
 
 // GatewayDevice is a device of the gateway's LAN with a route of its own:

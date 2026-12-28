@@ -7,7 +7,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/internal/settings"
 )
 
 // flutterPrefs is what the Flutter app kept outside files/core: its

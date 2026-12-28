@@ -10,8 +10,8 @@ import (
 	"time"
 
 	"github.com/egoist/mygo/netproxy"
-	"github.com/FishLine/FishLine/internal/core"
-	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/core"
+	"github.com/FFreshFish/FishLine/internal/i18n"
 )
 
 // systemProxyFor is the proxy the system's settings give a request; tests

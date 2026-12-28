@@ -7,11 +7,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/FishLine/FishLine/internal/core"
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/netsetup"
-	"github.com/FishLine/FishLine/internal/sysproxy"
-	"github.com/FishLine/FishLine/internal/tun"
+	"github.com/FFreshFish/FishLine/internal/core"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/netsetup"
+	"github.com/FFreshFish/FishLine/internal/sysproxy"
+	"github.com/FFreshFish/FishLine/internal/tun"
 )
 
 // adminRefused is networksetup's refusal as sysproxy and sysdns wrap it.

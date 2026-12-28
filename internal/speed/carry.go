@@ -4,7 +4,7 @@ import (
 	"slices"
 	"sync"
 
-	"github.com/FishLine/FishLine/internal/mihomo"
+	"github.com/FFreshFish/FishLine/internal/mihomo"
 )
 
 // carryKept is how many tests of one URL a node keeps, as the core keeps

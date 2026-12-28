@@ -14,9 +14,9 @@ import (
 	"testing"
 
 	"github.com/egoist/mygo"
-	"github.com/FishLine/FishLine/internal/core"
-	"github.com/FishLine/FishLine/internal/mihomo"
-	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/internal/core"
+	"github.com/FFreshFish/FishLine/internal/mihomo"
+	"github.com/FFreshFish/FishLine/internal/settings"
 )
 
 // TestExtraPortsOnCore: an extra port set as the CLI sets it (a settings

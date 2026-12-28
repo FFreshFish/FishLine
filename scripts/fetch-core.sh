@@ -81,7 +81,7 @@ $1
 Source code for this version:
   https://github.com/MetaCubeX/mihomo/tree/$VERSION
 A copy is attached to each fishline release:
-  https://github.com/FishLine/FishLine/releases
+  https://github.com/FFreshFish/FishLine/releases
 EOF
 }
 
@@ -120,7 +120,7 @@ Public License, version 3.
 
 The extension's own source code is in mobile/bridge, mobile/ios/PacketTunnel
 and mobile/ios/build-tunnel.sh of fishline's, under the tag of the app's version:
-  https://github.com/FishLine/FishLine
+  https://github.com/FFreshFish/FishLine
 TUNNEL-LICENSE.md there says what the license covers. The app itself is under
 a license of its own."
   source_copy

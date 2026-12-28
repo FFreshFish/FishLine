@@ -30,7 +30,7 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/i18n"
 )
 
 // platformUpdate, when set, makes osUpdate this platform's: updateLoop
@@ -47,7 +47,7 @@ func init() {
 // newest release that is neither a draft nor a prerelease, and unlike
 // GitHub's API it is not counted against the address asking, which with a
 // shared node is soon used up.
-var apkReleasesURL = "https://github.com/FishLine/FishLine/releases"
+var apkReleasesURL = "https://github.com/FFreshFish/FishLine/releases"
 
 const (
 	// apkCheckTimeout is the most one way out is given to answer.

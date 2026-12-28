@@ -15,7 +15,7 @@ import (
 
 	"github.com/miekg/dns"
 
-	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FFreshFish/FishLine/internal/core"
 )
 
 // zone answers for the IPv4 addresses of its names, and says any other

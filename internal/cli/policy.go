@@ -18,7 +18,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/i18n"
 )
 
 // ErrNoTerminal is Ask's answer where there is no terminal to ask at.

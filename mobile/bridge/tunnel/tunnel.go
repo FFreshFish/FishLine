@@ -31,7 +31,7 @@ import (
 	"github.com/metacubex/mihomo/tunnel/statistic"
 	"gopkg.in/yaml.v3"
 
-	"github.com/FishLine/FishLine/process"
+	"github.com/FFreshFish/FishLine/process"
 )
 
 var (

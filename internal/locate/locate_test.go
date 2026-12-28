@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/geo"
+	"github.com/FFreshFish/FishLine/internal/geo"
 )
 
 const sampleTrace = `fl=12f345

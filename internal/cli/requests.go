@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/i18n"
 )
 
 // requestsCommand is 请求处理: the requests of the sites that are handled.

@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/skingallery"
+	"github.com/FFreshFish/FishLine/internal/skingallery"
 )
 
 // fakeHub is the part of GitHub that Submit uses, behind a fake gh. A tree

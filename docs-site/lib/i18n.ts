@@ -1,7 +1,7 @@
 import { defineI18n } from 'fumadocs-core/i18n';
 
 export const SITE = 'https://fishline.dev';
-export const REPO = 'https://github.com/FishLine/FishLine';
+export const REPO = 'https://github.com/FFreshFish/FishLine';
 
 export type Lang = 'zh' | 'en';
 

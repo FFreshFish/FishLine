@@ -12,8 +12,8 @@ import (
 	"os"
 	"strings"
 
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/nowindow"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/nowindow"
 )
 
 // Trusted says whether programs of this user take the certificates root

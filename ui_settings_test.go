@@ -12,10 +12,10 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/FishLine/FishLine/internal/core"
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/routes"
-	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/internal/core"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/settings"
 )
 
 // TestSettingsButton: the gear is the title bar's last control, and it
@@ -662,7 +662,7 @@ func TestAboutProjectLinks(t *testing.T) {
 	prev := i18n.Lang()
 	t.Cleanup(func() { i18n.Set(prev) })
 	for _, c := range []struct{ lang, button, url string }{
-		{"zh", "GitHub", "https://github.com/FishLine/FishLine"},
+		{"zh", "GitHub", "https://github.com/FFreshFish/FishLine"},
 		{"zh", "使用指南", "https://fishline.dev/docs/"},
 		{"zh-Hant", "使用指南", "https://fishline.dev/docs/"},
 		{"en", "User guide", "https://fishline.dev/en/docs/"},

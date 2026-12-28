@@ -12,9 +12,9 @@ import (
 	"github.com/egoist/mygo"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/FishLine/FishLine/internal/brand"
-	brandlogo "github.com/FishLine/FishLine/internal/brand/logo"
-	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/brand"
+	brandlogo "github.com/FFreshFish/FishLine/internal/brand/logo"
+	"github.com/FFreshFish/FishLine/internal/i18n"
 )
 
 // The menu bar (L0 of docs/product-ia.md): a template icon, bright when

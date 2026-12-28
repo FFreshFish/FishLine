@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/FishLine/FishLine/internal/devnet"
-	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/devnet"
+	"github.com/FFreshFish/FishLine/internal/routes"
 )
 
 // portUsers are rules for ports of each network, in the AI group.

@@ -4,7 +4,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/FishLine/FishLine/internal/devnet"
+	"github.com/FFreshFish/FishLine/internal/devnet"
 )
 
 // Without TUN, without the built-in DNS switch and with no developer

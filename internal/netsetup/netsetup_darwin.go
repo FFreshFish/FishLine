@@ -11,8 +11,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/tun"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/tun"
 )
 
 // Supported says whether this system has networksetup, and with it the

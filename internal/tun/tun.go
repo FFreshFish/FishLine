@@ -21,7 +21,7 @@ import (
 	"path/filepath"
 	"sync/atomic"
 
-	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/i18n"
 )
 
 // ErrCanceled is returned by Install and Uninstall when the user dismissed

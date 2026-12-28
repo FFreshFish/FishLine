@@ -102,7 +102,7 @@
     "rpm-amd64": /\.x86_64\.rpm$/, "rpm-arm64": /\.aarch64\.rpm$/,
     "tgz-amd64": /-linux-amd64\.tar\.gz$/, "tgz-arm64": /-linux-arm64\.tar\.gz$/
   };
-  var base = "https://github.com/FishLine/FishLine/releases/download/";
+  var base = "https://github.com/FFreshFish/FishLine/releases/download/";
   function release(rel) {
     if (!rel || !Array.isArray(rel.files)) return;
     document.querySelectorAll("a[data-asset]").forEach(function (a) {
@@ -129,12 +129,12 @@
       })
       .catch(function () {});
   }
-  cachedFetch("fishline-release", "https://api.github.com/repos/FishLine/FishLine/releases/latest", function (j) {
+  cachedFetch("fishline-release", "https://api.github.com/repos/FFreshFish/FishLine/releases/latest", function (j) {
     return { tag: j.tag_name, files: j.assets.map(function (a) { return { name: a.name, url: a.browser_download_url }; }) };
   }, release);
 
   // Star buttons and the home page's number show the repository's stars.
-  cachedFetch("fishline-stars", "https://api.github.com/repos/FishLine/FishLine", function (j) { return j.stargazers_count; }, function (n) {
+  cachedFetch("fishline-stars", "https://api.github.com/repos/FFreshFish/FishLine", function (j) { return j.stargazers_count; }, function (n) {
     if (typeof n !== "number" || !(n >= 0)) return;
     var short = n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, "") + "k" : String(n);
     document.querySelectorAll(".star-n").forEach(function (b) { b.textContent = short; b.hidden = false; });

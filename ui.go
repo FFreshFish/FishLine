@@ -24,12 +24,12 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/FishLine/FishLine/internal/geo"
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/provider"
-	"github.com/FishLine/FishLine/internal/routes"
-	"github.com/FishLine/FishLine/internal/settings"
-	"github.com/FishLine/FishLine/internal/skinpack"
+	"github.com/FFreshFish/FishLine/internal/geo"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/provider"
+	"github.com/FFreshFish/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/internal/skinpack"
 )
 
 type UI struct {
@@ -1207,7 +1207,7 @@ func (u *UI) openSite(action string) bool {
 }
 
 // projectURL is FishLine's open-source GitHub repository.
-const projectURL = "https://github.com/FishLine/FishLine"
+const projectURL = "https://github.com/FFreshFish/FishLine"
 
 // docsURL opens FishLine's README documentation in Chinese or English.
 func docsURL() string {

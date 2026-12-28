@@ -21,7 +21,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/FishLine/FishLine/internal/brand"
+	"github.com/FFreshFish/FishLine/internal/brand"
 )
 
 // Service is the DNS-SD service type every FishLine advertises.

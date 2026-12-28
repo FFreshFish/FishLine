@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/FishLine/FishLine/internal/routes"
-	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FFreshFish/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/settings"
 )
 
 // A rule for an app on the list of apps that skip FishLine: refused when

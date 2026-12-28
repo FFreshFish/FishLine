@@ -6,7 +6,7 @@ import (
 	"runtime"
 	"testing"
 
-	"github.com/FishLine/FishLine/internal/mcp"
+	"github.com/FFreshFish/FishLine/internal/mcp"
 )
 
 // TestSocketDir: on Windows the sockets of a data folder in AppData are

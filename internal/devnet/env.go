@@ -17,8 +17,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/netif"
-	"github.com/FishLine/FishLine/internal/nowindow"
+	"github.com/FFreshFish/FishLine/internal/netif"
+	"github.com/FFreshFish/FishLine/internal/nowindow"
 )
 
 // Env is what this machine's networks look like now.

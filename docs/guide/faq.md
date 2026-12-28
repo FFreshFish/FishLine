@@ -119,4 +119,4 @@ Its source is public, and you can read it and build it. Its license, the [PolyFo
 
 ## Where do I ask?
 
-First look for the message you see in [When something goes wrong](troubleshooting.md). To ask, use [Telegram](https://t.me/+BI3KVgBn7SE3YjVh), or [open an issue](https://github.com/FishLine/FishLine/issues) on GitHub.
+First look for the message you see in [When something goes wrong](troubleshooting.md). To ask, use [Telegram](https://t.me/+BI3KVgBn7SE3YjVh), or [open an issue](https://github.com/FFreshFish/FishLine/issues) on GitHub.

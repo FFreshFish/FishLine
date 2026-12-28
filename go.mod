@@ -1,10 +1,10 @@
-module github.com/FishLine/FishLine
+module github.com/FFreshFish/FishLine
 
 go 1.27.3
 
 require (
 	filippo.io/age v1.4.0
-	github.com/FishLine/FishLine/process v0.0.0-00010101000000-000000000000
+	github.com/FFreshFish/FishLine/process v0.0.0-00010101000000-000000000000
 	github.com/dlclark/regexp2 v1.12.0
 	github.com/ebitengine/purego v0.11.1
 	github.com/egoist/mygo v1.0.0-beta.11
@@ -40,4 +40,4 @@ tool github.com/egoist/mygo/cmd/mygo
 
 replace github.com/egoist/mygo => ./third_party/mygo
 
-replace github.com/FishLine/FishLine/process => ./process
+replace github.com/FFreshFish/FishLine/process => ./process

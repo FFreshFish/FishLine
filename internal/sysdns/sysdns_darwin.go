@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/netsetup"
+	"github.com/FFreshFish/FishLine/internal/netsetup"
 )
 
 // Supported says whether this system's DNS servers are fishline's to set.

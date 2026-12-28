@@ -7,7 +7,7 @@ import (
 	"net"
 	"net/http"
 
-	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/i18n"
 )
 
 // directWhenProxyIsDown is the transport of the app's own downloads:

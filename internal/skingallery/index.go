@@ -16,7 +16,7 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/FishLine/FishLine/internal/brand"
+	"github.com/FFreshFish/FishLine/internal/brand"
 )
 
 // IndexFormat is the version of index.json this package reads and writes.

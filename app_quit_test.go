@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/core"
-	"github.com/FishLine/FishLine/internal/sysproxy"
+	"github.com/FFreshFish/FishLine/internal/core"
+	"github.com/FFreshFish/FishLine/internal/sysproxy"
 )
 
 // TestQuitStepsNeverHang: a step that never returns costs the limit and

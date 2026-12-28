@@ -198,7 +198,7 @@ Linux 上的提醒，不是错误。ufw 默认拦下从外面进来的包，在 
 
 ### 升级失败
 
-FishLine 没能下载或装好新版本，鼠标停在上面能看到原因；在「设置 › 关于」的「软件更新」里也能看到。点「重试」。一直失败的话，到 [Releases](https://github.com/FishLine/FishLine/releases) 下载安装包，直接装在原来的上面。
+FishLine 没能下载或装好新版本，鼠标停在上面能看到原因；在「设置 › 关于」的「软件更新」里也能看到。点「重试」。一直失败的话，到 [Releases](https://github.com/FFreshFish/FishLine/releases) 下载安装包，直接装在原来的上面。
 
 ### 升级没有完成，现在仍是 …
 
@@ -244,7 +244,7 @@ time="…" level=error msg="…"
 
 ## 提 issue 时附上什么
 
-在 GitHub 上[提 issue](https://github.com/FishLine/FishLine/issues) 或在 [Telegram](https://t.me/+BI3KVgBn7SE3YjVh) 群里问时，附上：
+在 GitHub 上[提 issue](https://github.com/FFreshFish/FishLine/issues) 或在 [Telegram](https://t.me/+BI3KVgBn7SE3YjVh) 群里问时，附上：
 
 - FishLine 的版本（`fishline version`，或「设置 › 关于」）和系统版本；
 - 完整的提示原文，包括鼠标停在上面时显示的详细说明；

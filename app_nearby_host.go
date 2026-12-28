@@ -2,7 +2,7 @@
 
 package main
 
-import "github.com/FishLine/FishLine/internal/nearby"
+import "github.com/FFreshFish/FishLine/internal/nearby"
 
 // nearbyHostKind is what this device is to the others nearby, where the
 // system alone says it (Android), and an Apple TV's; "" elsewhere, which

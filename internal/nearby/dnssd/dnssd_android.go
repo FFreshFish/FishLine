@@ -14,9 +14,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/droidnsd"
-	"github.com/FishLine/FishLine/internal/droidtv"
-	"github.com/FishLine/FishLine/internal/nearby"
+	"github.com/FFreshFish/FishLine/internal/droidnsd"
+	"github.com/FFreshFish/FishLine/internal/droidtv"
+	"github.com/FFreshFish/FishLine/internal/nearby"
 )
 
 // TXT is d as the service's TXT record says it.

@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/FishLine/FishLine/internal/devnet"
+	"github.com/FFreshFish/FishLine/internal/devnet"
 )
 
 // The phone's own node of a tailnet is a tailscale proxy with its state in

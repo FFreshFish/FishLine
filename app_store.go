@@ -22,8 +22,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/FishLine/FishLine/internal/i18n"
-	"github.com/FishLine/FishLine/internal/iosstore"
+	"github.com/FFreshFish/FishLine/internal/i18n"
+	"github.com/FFreshFish/FishLine/internal/iosstore"
 )
 
 // The names are the same in every language, and in the App Store, which

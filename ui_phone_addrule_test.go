@@ -3,7 +3,7 @@ package main
 import (
 	"testing"
 
-	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FFreshFish/FishLine/internal/routes"
 )
 
 // TestPhoneHomeAddRule: 路由组 on the home has ＋ 加规则; it asks which

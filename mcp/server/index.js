@@ -30,7 +30,7 @@ function candidates() {
       break;
     default:
       // The deb and rpm packages, then install.sh's user install.
-      list.push("/opt/FishLine/FishLine", path.join(home, ".local", "fishline.app", "fishline"));
+      list.push("/opt/FFreshFish/FishLine", path.join(home, ".local", "fishline.app", "fishline"));
   }
   return list;
 }
@@ -49,7 +49,7 @@ const child = spawn(program, ["mcp"], { stdio: "inherit", windowsHide: true });
 child.on("error", (err) => {
   process.stderr.write(
     `fishline: cannot run ${program} (${err.message}). Install fishline from ` +
-      "https://github.com/FishLine/FishLine/releases/latest, or set where it is in this extension's settings.\n",
+      "https://github.com/FFreshFish/FishLine/releases/latest, or set where it is in this extension's settings.\n",
   );
   process.exit(1);
 });
