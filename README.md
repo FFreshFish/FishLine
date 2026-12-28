@@ -26,6 +26,21 @@
 
 ---
 
+## Direct Downloads
+
+Latest stable release assets are built automatically via GitHub Actions with bundled Mihomo core and GeoIP/GeoSite databases:
+
+| Platform | Package | Direct Download |
+| --- | --- | --- |
+| **Windows (x64 Installer)** | `fishline-windows-amd64-setup.exe` | [Direct EXE](https://github.com/FFreshFish/FishLine/releases/latest/download/fishline-windows-amd64-setup.exe) |
+| **Windows (x64 Portable)** | `fishline-windows-amd64-portable.zip` | [Direct ZIP](https://github.com/FFreshFish/FishLine/releases/latest/download/fishline-windows-amd64-portable.zip) |
+| **Windows (ARM64 Installer)** | `fishline-windows-arm64-setup.exe` | [Direct EXE](https://github.com/FFreshFish/FishLine/releases/latest/download/fishline-windows-arm64-setup.exe) |
+| **Android (ARM64 Phones)** | `fishline-android-arm64.apk` | [Direct APK](https://github.com/FFreshFish/FishLine/releases/latest/download/fishline-android-arm64.apk) |
+| **Android (ARMv7 / TV Box)** | `fishline-android-armv7.apk` | [Direct APK](https://github.com/FFreshFish/FishLine/releases/latest/download/fishline-android-armv7.apk) |
+| **iOS (Unsigned IPA)** | `fishline-ios-unsigned.ipa` | [Direct IPA](https://github.com/FFreshFish/FishLine/releases/latest/download/fishline-ios-unsigned.ipa) |
+
+> **iOS Note**: `fishline-ios-unsigned.ipa` includes the full `PacketTunnel.appex` VPN Network Extension and Widgets. Install directly via **TrollStore**, or re-sign with a paid Apple Developer certificate carrying the `Network Extension (Packet Tunnel)` and `App Groups` entitlements (free 7-day Apple ID signing cannot grant VPN Network Extension entitlements). See [All Releases](https://github.com/FFreshFish/FishLine/releases).
+
 ## Highlights
 
 ### 1. Mihomo Mainline, Age Encrypted Configs & Minimal Permissions

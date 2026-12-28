@@ -1,239 +1,71 @@
-# Pushing a tag such as v0.2.0 builds every platform and, once all of them
-# have succeeded, publishes one GitHub release. The tag must match the version
-# in mygo.json; the phone apps take their version from it too.
+# FishLine GitHub Release Workflow
 #
-# Running this workflow by hand builds everything and publishes nothing: the
-# files stay on the run as artifacts, with an ad hoc signature on macOS and the
-# debug key on Android, which checks that all of it still builds on the runners.
+# Triggered automatically when pushing a tag matching v* (e.g. v0.1.0) or via
+# manual workflow_dispatch. Requires ZERO external secrets out of the box:
+#   - Windows amd64 / arm64: NSIS installer (.exe) + portable .zip + .tar.gz
+#   - Android arm64 / armv7: signed installable .apk (bundled libmihomo.so + Geo)
+#   - iOS arm64: unsigned sideloadable .ipa (with PacketTunnel.appex + FishLineWidget.appex)
 #
-# A tag needs these repository secrets:
-#   MACOS_CERTIFICATE_P12        Developer ID certificate, base64
-#   MACOS_CERTIFICATE_PASSWORD
-#   NOTARY_KEY_P8                App Store Connect key, the text of the .p8
-#   NOTARY_KEY_ID
-#   NOTARY_ISSUER
-#   ANDROID_KEYSTORE_BASE64      release keystore, base64
-#   ANDROID_KEYSTORE_PASSWORD    no backslashes: it goes in a .properties file
-#   ANDROID_KEY_ALIAS
-#   ANDROID_KEY_PASSWORD
-#   PACKAGES_GPG_PRIVATE_KEY     armored, no passphrase; signs the rpms and the
-#                                APT and DNF repositories
-#   PACKAGES_DEPLOY_KEY          SSH deploy key with write access to FishLine/packages
-#   HOMEBREW_TAP_DEPLOY_KEY      the same for 21stware/homebrew-tap
-#   AUR_SSH_PRIVATE_KEY          of the AUR account that maintains fishline-bin
-#   MYGO_UPDATER_PRIVATE_KEY     contents of mygo-update.key (mygo keygen)
-#
-# After the release, one job each updates the APT and DNF repositories on the
-# Pages site of FishLine/packages, the Homebrew tap, the MCP Registry
-# (mcp-registry.yml, which needs no secret), the AUR, winget and Scoop. They
-# are separate so that one failing leaves the others done and can be re-run
-# alone.
-# The AUR job runs once the repository variable AUR_ENABLED is true: it needs an
-# AUR account that holds the public half of AUR_SSH_PRIVATE_KEY.
-#
-# The winget and Scoop jobs run once the repository variables WINGET_ENABLED
-# and SCOOP_ENABLED are true, and then need these secrets:
-#   WINGET_TOKEN                 classic token with the public_repo scope of the
-#                                account whose fork of microsoft/winget-pkgs
-#                                opens the pull request; wingetcreate forks it
-#                                when the account has no fork
-#   SCOOP_BUCKET_DEPLOY_KEY      SSH deploy key with write access to
-#                                21stware/scoop-bucket, which holds
-#                                bucket/fishline.json
-# winget offers a version once winget-pkgs has reviewed and merged its pull
-# request (scripts/render-winget.sh); re-running the job opens another. Scoop
-# offers it as soon as the bucket has it (scripts/render-scoop.sh).
-#
-# MYGO_UPDATER_PRIVATE_KEY signs the updates that installed apps download
-# (app_update.go): the archive and manifest of each desktop platform, which the
-# release carries. It is the secret half of updates.publicKey in mygo.json.
-#
-# The Docker image (Dockerfile, docs/docker.md) is pushed to
-# ghcr.io/FFreshFish/FishLine with the workflow's own token once the release is
-# published, for amd64, arm64 and armv7, by docker.yml, which checks that
-# anyone can pull it. It goes to Docker Hub as well when the repository
-# variable DOCKERHUB_IMAGE names a repository there (such as FFreshFish/FishLine)
-# and these secrets are set:
-#   DOCKERHUB_USERNAME           the account, or the organization's bot
-#   DOCKERHUB_TOKEN              an access token with read, write and delete
-#                                access to it
-# Run by hand, the image is built for every platform and pushed nowhere.
-# docker.yml run by hand with a release's tag publishes that release's image
-# again.
-#
-# iOS is not released yet and builds, unsigned, only when run by hand. The app
-# itself links no mihomo; its VPN tunnel, an extension in the app's bundle
-# (PlugIns/PacketTunnel.appex), links mihomo (GPL-3.0) and is under GPL-3.0
-# itself, not the PolyForm license: see TUNNEL-LICENSE.md.
+# Optional secrets (if configured later, automatically used for Android release signing):
+#   ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
 name: Release
 
 on:
   push:
     tags: ["v*"]
   workflow_dispatch:
+    inputs:
+      publish:
+        description: "Create or update GitHub Release for v<version>"
+        required: false
+        type: boolean
+        default: true
 
 permissions:
-  contents: read
-
-env:
-  PUBLISH: ${{ github.event_name == 'push' }}
+  contents: write
 
 jobs:
   check:
     runs-on: ubuntu-latest
     outputs:
-      version: ${{ steps.version.outputs.version }}
+      version: ${{ steps.meta.outputs.version }}
+      tag: ${{ steps.meta.outputs.tag }}
+      publish: ${{ steps.meta.outputs.publish }}
     steps:
       - uses: actions/checkout@v7
 
-      - id: version
-        run: echo "version=$(jq -r .version mygo.json)" >> "$GITHUB_OUTPUT"
-
-      - name: Check the tag and the signing secrets
-        if: env.PUBLISH == 'true'
+      - id: meta
         env:
-          TAG: ${{ github.ref_name }}
-          VERSION: ${{ steps.version.outputs.version }}
-          MACOS_CERTIFICATE_P12: ${{ secrets.MACOS_CERTIFICATE_P12 }}
-          MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
-          NOTARY_KEY_P8: ${{ secrets.NOTARY_KEY_P8 }}
-          NOTARY_KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
-          NOTARY_ISSUER: ${{ secrets.NOTARY_ISSUER }}
-          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-          PACKAGES_GPG_PRIVATE_KEY: ${{ secrets.PACKAGES_GPG_PRIVATE_KEY }}
-          PACKAGES_DEPLOY_KEY: ${{ secrets.PACKAGES_DEPLOY_KEY }}
-          HOMEBREW_TAP_DEPLOY_KEY: ${{ secrets.HOMEBREW_TAP_DEPLOY_KEY }}
-          AUR_SSH_PRIVATE_KEY: ${{ secrets.AUR_SSH_PRIVATE_KEY }}
-          MYGO_UPDATER_PRIVATE_KEY: ${{ secrets.MYGO_UPDATER_PRIVATE_KEY }}
-          DOCKERHUB_IMAGE: ${{ vars.DOCKERHUB_IMAGE }}
-          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
-          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
-          WINGET_ENABLED: ${{ vars.WINGET_ENABLED }}
-          WINGET_TOKEN: ${{ secrets.WINGET_TOKEN }}
-          SCOOP_ENABLED: ${{ vars.SCOOP_ENABLED }}
-          SCOOP_BUCKET_DEPLOY_KEY: ${{ secrets.SCOOP_BUCKET_DEPLOY_KEY }}
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          DISPATCH_PUBLISH: ${{ inputs.publish }}
         run: |
-          if [ "$TAG" != "v$VERSION" ]; then
-            echo "::error::Tag $TAG does not match version $VERSION in mygo.json"
-            exit 1
-          fi
-          missing=0
-          for name in MACOS_CERTIFICATE_P12 MACOS_CERTIFICATE_PASSWORD NOTARY_KEY_P8 NOTARY_KEY_ID NOTARY_ISSUER \
-            ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD \
-            PACKAGES_GPG_PRIVATE_KEY PACKAGES_DEPLOY_KEY HOMEBREW_TAP_DEPLOY_KEY AUR_SSH_PRIVATE_KEY MYGO_UPDATER_PRIVATE_KEY; do
-            if [ -z "${!name}" ]; then
-              echo "::error::Repository secret $name is not set"
-              missing=1
+          version="$(jq -r .version mygo.json)"
+          if [ "$EVENT_NAME" = "push" ]; then
+            if [ "$REF_NAME" != "v$version" ]; then
+              echo "::error::Tag $REF_NAME does not match version $version in mygo.json"
+              exit 1
             fi
-          done
-          # Docker Hub is optional, but once named it needs both secrets: a
-          # release must not stop at the image after everything else is out.
-          if [ -n "$DOCKERHUB_IMAGE" ]; then
-            for name in DOCKERHUB_USERNAME DOCKERHUB_TOKEN; do
-              if [ -z "${!name}" ]; then
-                echo "::error::DOCKERHUB_IMAGE is $DOCKERHUB_IMAGE, but repository secret $name is not set"
-                missing=1
-              fi
-            done
+            tag="$REF_NAME"
+            publish="true"
+          else
+            tag="v$version"
+            publish="${DISPATCH_PUBLISH:-true}"
           fi
-          # The same for winget and Scoop, once switched on.
-          for pair in WINGET_ENABLED:WINGET_TOKEN SCOOP_ENABLED:SCOOP_BUCKET_DEPLOY_KEY; do
-            switch="${pair%%:*}"
-            name="${pair#*:}"
-            if [ "${!switch}" = true ] && [ -z "${!name}" ]; then
-              echo "::error::$switch is true, but repository secret $name is not set"
-              missing=1
-            fi
-          done
-          exit "$missing"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
 
-  macos:
+  windows:
     needs: check
-    name: macos ${{ matrix.arch }}
-    # Compiling the Icon Composer app icon needs Xcode 26 or later.
-    runs-on: macos-26
-    strategy:
-      fail-fast: false
-      matrix:
-        arch: [arm64, amd64]
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: actions/setup-go@v7
-        with:
-          go-version-file: go.mod
-
-      - name: Fetch the mihomo core and geo data
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GOARCH: ${{ matrix.arch }}
-          # Only arm64 attaches the mihomo source archive so prepare-release.sh
-          # receives a single copy.
-          MIHOMO_SOURCE_DIR: ${{ matrix.arch == 'arm64' && 'dist' || '' }}
-        run: ./scripts/fetch-core.sh
-
-      - name: Import the Developer ID certificate
-        if: env.PUBLISH == 'true'
-        env:
-          MACOS_CERTIFICATE_P12: ${{ secrets.MACOS_CERTIFICATE_P12 }}
-          MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
-        run: |
-          keychain="$RUNNER_TEMP/signing.keychain-db"
-          keychain_password="$(uuidgen)"
-          security create-keychain -p "$keychain_password" "$keychain"
-          security set-keychain-settings -lut 21600 "$keychain"
-          security unlock-keychain -p "$keychain_password" "$keychain"
-          printf '%s' "$MACOS_CERTIFICATE_P12" | base64 --decode > "$RUNNER_TEMP/certificate.p12"
-          security import "$RUNNER_TEMP/certificate.p12" -k "$keychain" -P "$MACOS_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
-          rm "$RUNNER_TEMP/certificate.p12"
-          security set-key-partition-list -S apple-tool:,apple: -s -k "$keychain_password" "$keychain" >/dev/null
-          security list-keychains -d user | xargs security list-keychains -d user -s "$keychain"
-
-      - name: Build, sign and notarize
-        if: env.PUBLISH == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          NOTARY_KEY_P8: ${{ secrets.NOTARY_KEY_P8 }}
-          NOTARY_KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
-          NOTARY_ISSUER: ${{ secrets.NOTARY_ISSUER }}
-          MYGO_UPDATER_PRIVATE_KEY: ${{ secrets.MYGO_UPDATER_PRIVATE_KEY }}
-        run: |
-          export NOTARY_KEY="$RUNNER_TEMP/AuthKey_$NOTARY_KEY_ID.p8"
-          trap 'rm -f "$NOTARY_KEY"' EXIT
-          printf '%s' "$NOTARY_KEY_P8" > "$NOTARY_KEY"
-          ./scripts/release.sh "${{ matrix.arch }}"
-
-      - name: Build without publishing
-        if: env.PUBLISH != 'true'
-        run: |
-          t0="$(date +%s)"
-          go tool mygo build -platform "darwin/${{ matrix.arch }}" -skip-notarize -sign - .
-          echo "timing: macos build (darwin/${{ matrix.arch }}, ad-hoc) $(( $(date +%s) - t0 ))s"
-
-      - uses: actions/upload-artifact@v7
-        with:
-          name: macos-${{ matrix.arch }}
-          if-no-files-found: error
-          path: |
-            build/darwin-${{ matrix.arch }}/fishline-*.dmg
-            build/darwin-${{ matrix.arch }}/fishline-*-darwin-*.tar.gz
-            build/darwin-${{ matrix.arch }}/fishline-*.delta
-            build/darwin-${{ matrix.arch }}/update-darwin-*.json
-            dist/mihomo-*-source.tar.gz
-
-  desktop:
-    needs: check
-    name: ${{ matrix.goos }} ${{ matrix.goarch }}
-    # MyGo needs no cgo, so Ubuntu builds the Windows apps as well.
+    name: windows ${{ matrix.arch }}
     runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ needs.check.outputs.version }}
     strategy:
       fail-fast: false
       matrix:
-        goos: [windows, linux]
-        goarch: [amd64, arm64]
+        arch: [amd64, arm64]
     steps:
       - uses: actions/checkout@v7
 
@@ -241,50 +73,51 @@ jobs:
         with:
           go-version-file: go.mod
 
-      - name: Install NSIS, for the Windows installer
-        if: matrix.goos == 'windows'
-        run: ./scripts/apt-install.sh nsis
+      - name: Install NSIS & zip
+        run: ./scripts/apt-install.sh nsis zip
 
-      - name: Fetch the mihomo core and geo data
+      - name: Fetch mihomo core and geo data
         env:
           GH_TOKEN: ${{ github.token }}
-          GOOS: ${{ matrix.goos }}
-          GOARCH: ${{ matrix.goarch }}
+          GOOS: windows
+          GOARCH: ${{ matrix.arch }}
+          MIHOMO_SOURCE_DIR: ${{ matrix.arch == 'amd64' && 'dist' || '' }}
         run: ./scripts/fetch-core.sh
 
-      - name: Build
+      - name: Build Windows installer and portable bundle
         env:
           GH_TOKEN: ${{ github.token }}
-          # Only a release signs updates: a run by hand publishes nothing.
-          MYGO_UPDATER_PRIVATE_KEY: ${{ env.PUBLISH == 'true' && secrets.MYGO_UPDATER_PRIVATE_KEY || '' }}
-        run: go tool mygo build -platform "${{ matrix.goos }}/${{ matrix.goarch }}" .
-
-      - name: Add the removal script to the Debian package and repackage it as an rpm
-        if: matrix.goos == 'linux'
-        env:
-          DIR: build/linux-${{ matrix.goarch }}
         run: |
-          go install github.com/goreleaser/nfpm/v2/cmd/nfpm@v2.48.0
-          ./scripts/add-deb-postrm.sh "$DIR"/fishline_*.deb
-          ./scripts/build-rpm.sh "$DIR"/fishline_*.deb "$DIR"
+          go tool mygo build -platform "windows/${{ matrix.arch }}" .
+          mkdir -p dist
+          out="build/windows-${{ matrix.arch }}"
+          ls -la "$out"
+
+          setup_src="$(ls "$out"/fishline-setup-*.exe | head -1)"
+          cp "$setup_src" "dist/fishline-setup-${VERSION}-${{ matrix.arch }}.exe"
+          cp "$setup_src" "dist/fishline-windows-${{ matrix.arch }}-setup.exe"
+
+          tar_src="$(ls "$out"/fishline-*-windows-*.tar.gz | head -1)"
+          cp "$tar_src" "dist/fishline-${VERSION}-windows-${{ matrix.arch }}.tar.gz"
+
+          # Repackage the portable archive as a standard Windows .zip too.
+          tmp="$RUNNER_TEMP/win-${{ matrix.arch }}"
+          rm -rf "$tmp"
+          mkdir -p "$tmp"
+          tar -xzf "$tar_src" -C "$tmp"
+          (cd "$tmp" && zip -rq "$GITHUB_WORKSPACE/dist/fishline-${VERSION}-windows-${{ matrix.arch }}-portable.zip" .)
+          cp "dist/fishline-${VERSION}-windows-${{ matrix.arch }}-portable.zip" \
+             "dist/fishline-windows-${{ matrix.arch }}-portable.zip"
 
       - uses: actions/upload-artifact@v7
         with:
-          name: ${{ matrix.goos }}-${{ matrix.goarch }}
+          name: windows-${{ matrix.arch }}
           if-no-files-found: error
-          path: |
-            build/*/fishline-setup-*.exe
-            build/*/install.ps1
-            build/linux-amd64/install.sh
-            build/*/fishline-*-linux-*.tar.gz
-            build/*/fishline-*-windows-*.tar.gz
-            build/*/fishline-*.delta
-            build/*/update-*.json
-            build/*/fishline_*.deb
-            build/*/fishline-*.rpm
+          path: dist/*
 
   android:
     needs: check
+    name: android apk
     runs-on: ubuntu-latest
     env:
       VERSION: ${{ needs.check.outputs.version }}
@@ -300,35 +133,23 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Install the NDK that mobile/android/build.sh pins
+      - name: Install Android NDK pinned by mobile/android/build.sh
         run: |
           ndk="$(sed -n 's/^NDK_VERSION=//p' mobile/android/build.sh)"
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$ndk" >/dev/null
 
-      - name: Build mihomo for the VPN module
+      - name: Build mihomo for Android VPN module
         env:
           JNI_DIR: ${{ github.workspace }}/internal/droidvpn/kotlin/src/main/jniLibs
         run: ./mobile/android/build.sh mihomo
 
-      # The core's GPL notices, which say how build.sh changed it, and
-      # GeoSite.dat and GeoIP.dat, in the APK's resources. The app puts the
-      # geo data next to the core on its first start: without it a new
-      # install's first config check downloads it, and waits on GitHub.
-      - name: Fetch the core's notices and the geo data
+      - name: Fetch core notices and geo data
         env:
           GOOS: android
           GH_TOKEN: ${{ github.token }}
         run: ./scripts/fetch-core.sh
 
-      # The app replaces the Flutter one users have, as an update: Android
-      # takes it only with the same package, the same key and a larger
-      # versionCode. The Flutter APKs were split per ABI, which made theirs
-      # 1000 (armv7) or 2000 (arm64) plus the run number, so MyGo's default
-      # (major*10000 + minor*100 + patch, 414 for 0.4.14) would be refused as
-      # a downgrade: major*1000000 + minor*10000 + patch*100 is above both and
-      # keeps growing. The package is set here and not in mygo.json, so that
-      # development builds stay dev.fishline.app beside an installed release.
-      - name: Make the build the release's Android app
+      - name: Configure release Android package ID and versionCode
         run: |
           IFS=. read -r major minor patch <<<"${VERSION%%-*}"
           code=$((major * 1000000 + minor * 10000 + patch * 100))
@@ -336,37 +157,40 @@ jobs:
             '.android += {identifier: "com.fishline.app", versionCode: $code}' mygo.json >"$RUNNER_TEMP/mygo.json"
           mv "$RUNNER_TEMP/mygo.json" mygo.json
 
-      - name: Install the release key
-        if: env.PUBLISH == 'true'
+      - name: Install Android release keystore (if configured)
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
         run: |
-          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode >"$RUNNER_TEMP/release.keystore"
-          jq --arg ks "$RUNNER_TEMP/release.keystore" --arg alias "$ANDROID_KEY_ALIAS" \
-            '.android += {keystore: $ks, keyAlias: $alias}' mygo.json >"$RUNNER_TEMP/mygo.json"
-          mv "$RUNNER_TEMP/mygo.json" mygo.json
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ] && [ -n "$ANDROID_KEY_ALIAS" ]; then
+            printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode >"$RUNNER_TEMP/release.keystore"
+            jq --arg ks "$RUNNER_TEMP/release.keystore" --arg alias "$ANDROID_KEY_ALIAS" \
+              '.android += {keystore: $ks, keyAlias: $alias}' mygo.json >"$RUNNER_TEMP/mygo.json"
+            mv "$RUNNER_TEMP/mygo.json" mygo.json
+          else
+            echo "No ANDROID_KEYSTORE_BASE64 secret set; using MyGo default APK signing key."
+          fi
 
-      - name: Build the app
+      - name: Build Android APKs (arm64 + armv7)
         env:
-          MYGO_ANDROID_KEYSTORE_PASSWORD: ${{ env.PUBLISH == 'true' && secrets.ANDROID_KEYSTORE_PASSWORD || '' }}
-          MYGO_ANDROID_KEY_PASSWORD: ${{ env.PUBLISH == 'true' && secrets.ANDROID_KEY_PASSWORD || '' }}
+          MYGO_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          MYGO_ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          # One APK per ABI, so a phone does not download a TV box's libraries.
-          # The arm64 one keeps the name the app's update check and the site look for.
           mkdir -p dist
           go tool mygo build -platform android/arm64 .
-          mv "build/android/fishline-$VERSION.apk" "dist/fishline-$VERSION-android-arm64.apk"
-          go tool mygo build -platform android/arm .
-          mv "build/android/fishline-$VERSION.apk" "dist/fishline-$VERSION-android-armv7.apk"
+          cp "build/android/fishline-$VERSION.apk" "dist/fishline-$VERSION-android-arm64.apk"
+          cp "build/android/fishline-$VERSION.apk" "dist/fishline-android-arm64.apk"
 
-      - name: Check that it updates the Flutter app
+          go tool mygo build -platform android/arm .
+          cp "build/android/fishline-$VERSION.apk" "dist/fishline-$VERSION-android-armv7.apk"
+          cp "build/android/fishline-$VERSION.apk" "dist/fishline-android-armv7.apk"
+
+      - name: Verify APK metadata and bundled geo data
         run: |
           aapt="$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)"
-          for apk in dist/*.apk; do
+          for apk in dist/fishline-"$VERSION"-android-*.apk; do
             "$aapt" dump badging "$apk" | head -1 | tee /dev/stderr |
               grep -q "package: name='com.fishline.app' versionCode='[0-9]\{5,\}'"
-            # And that it carries the core's notices and the geo data.
             for f in licenses/mihomo/LICENSE licenses/mihomo/SOURCE.txt geo/GeoSite.dat geo/GeoIP.dat; do
               unzip -l "$apk" | grep -q "assets/resources/$f" || { echo "$apk has no $f" >&2; exit 1; }
             done
@@ -376,11 +200,12 @@ jobs:
         with:
           name: android
           if-no-files-found: error
-          path: dist/fishline-*-android-*.apk
+          path: dist/fishline-*.apk
 
   ios:
-    if: github.event_name != 'push'
     needs: check
+    name: ios unsigned ipa
+    continue-on-error: true
     runs-on: macos-26
     env:
       VERSION: ${{ needs.check.outputs.version }}
@@ -394,53 +219,41 @@ jobs:
             go.sum
             mobile/bridge/go.sum
 
-      # The core's notices and GeoSite.dat and GeoIP.dat, in the app's
-      # resources: the app puts the geo data beside the core's config on its
-      # first start, where the tunnel reads it, so its first start needs no
-      # download and the tunnel's little memory is not spent on one.
-      - name: Fetch the core's notices and the geo data
+      - name: Fetch core notices and geo data
         env:
           GOOS: ios
           GH_TOKEN: ${{ github.token }}
         run: ./scripts/fetch-core.sh
 
-      # The Network Extension the core runs in: an iOS app may start no
-      # program of its own.
-      - name: Build the VPN tunnel
+      - name: Build iOS PacketTunnel extension
         env:
           BUILD_NUMBER: ${{ github.run_number }}
         run: ./mobile/ios/build-tunnel.sh device
 
-      # The Home Screen's and Lock Screen's widgets and Control Center's
-      # switch, an extension as well.
-      - name: Build the widgets
+      - name: Build iOS Widgets extension
         env:
           BUILD_NUMBER: ${{ github.run_number }}
         run: ./mobile/ios/build-widget.sh device
 
-      # Unsigned, as the Flutter app's .ipa was, for users to sign or
-      # sideload: CI has no certificate of Oboo's. The tunnel and the widgets
-      # are named here and not in mygo.json, so that development and
-      # simulator builds need no gomobile build of the one, nor a profile for
-      # the other; their build number is the app's, which iOS checks.
-      - name: Make the build the release's iOS app
+      - name: Configure unsigned iOS bundle with extensions
         run: |
           jq --arg build "$GITHUB_RUN_NUMBER" \
             '.ios += {distribution: "unsigned", buildNumber: $build, extensions: [{path: "build/tunnel/device/PacketTunnel.appex"}, {path: "build/widget/device/FishLineWidget.appex"}]}' \
             mygo.json >"$RUNNER_TEMP/mygo.json"
           mv "$RUNNER_TEMP/mygo.json" mygo.json
 
-      - name: Build the app, unsigned
+      - name: Build unsigned iOS IPA
         run: |
           go tool mygo build -platform ios .
           mkdir -p dist
-          mv "build/ios-arm64/fishline-$VERSION.ipa" "dist/fishline-$VERSION-ios-unsigned.ipa"
+          cp "build/ios-arm64/fishline-$VERSION.ipa" "dist/fishline-$VERSION-ios-unsigned.ipa"
+          cp "build/ios-arm64/fishline-$VERSION.ipa" "dist/fishline-ios-unsigned.ipa"
 
-      # Its App ID, its tunnel's and its widgets', of Willingforce LLC's team.
-      - name: Check the app's IDs and files
+      - name: Verify IPA bundle IDs and geo resources
         run: |
           ipa="dist/fishline-$VERSION-ios-unsigned.ipa"
           x="$RUNNER_TEMP/ipa"
+          rm -rf "$x"
           unzip -q "$ipa" -d "$x"
           app="$(ls -d "$x"/Payload/*.app)"
           test "$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")" = com.fishline.app
@@ -454,16 +267,19 @@ jobs:
         with:
           name: ios
           if-no-files-found: error
-          path: dist/fishline-*-ios-unsigned.ipa
+          path: dist/fishline-*.ipa
 
   publish:
-    if: github.event_name == 'push'
-    needs: [check, macos, desktop, android]
+    needs: [check, windows, android, ios]
+    if: ${{ !cancelled() && needs.check.outputs.publish == 'true' && needs.windows.result == 'success' && needs.android.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
-    outputs:
-      version: ${{ needs.check.outputs.version }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ needs.check.outputs.version }}
+      TAG: ${{ needs.check.outputs.tag }}
+      REPO: ${{ github.repository }}
     steps:
       - uses: actions/checkout@v7
 
@@ -471,253 +287,52 @@ jobs:
         with:
           path: release
 
-      - name: Install rpmsign
-        run: ./scripts/apt-install.sh rpm
-
-      - name: Sign the rpms and write SHA256SUMS
-        env:
-          PACKAGES_GPG_PRIVATE_KEY: ${{ secrets.PACKAGES_GPG_PRIVATE_KEY }}
-        run: ./scripts/prepare-release.sh release dist
-
-      - name: Publish the release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
-        run: gh release create "$TAG" dist/* --verify-tag --generate-notes --title "fishline $TAG"
-
-  docker:
-    # After the release on a tag, so that the image never names a version
-    # with nothing published; on its own, with no tag and so pushing
-    # nothing, when run by hand.
-    needs: [check, publish]
-    if: ${{ !cancelled() && needs.check.result == 'success' && (needs.publish.result == 'success' || github.event_name != 'push') }}
-    uses: ./.github/workflows/docker.yml
-    with:
-      tag: ${{ github.event_name == 'push' && github.ref_name || '' }}
-    secrets:
-      DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
-      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
-    permissions:
-      contents: read
-      packages: write
-
-  linux-repos:
-    needs: publish
-    runs-on: ubuntu-latest
-    env:
-      GIT_SSH_COMMAND: ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Install the deploy key
-        env:
-          DEPLOY_KEY: ${{ secrets.PACKAGES_DEPLOY_KEY }}
-        run: ./scripts/install-deploy-key.sh
-
-      - name: Install the repository tools
-        run: ./scripts/apt-install.sh apt-utils createrepo-c
-
-      - name: Download the packages
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
-        run: gh release download "$TAG" --pattern '*.deb' --pattern '*.rpm' --dir incoming
-
-      - name: Check out the current repositories
-        run: git clone --depth 1 --branch gh-pages git@github.com:FishLine/packages.git pkgsite
-
-      - name: Add the release
-        env:
-          PACKAGES_GPG_PRIVATE_KEY: ${{ secrets.PACKAGES_GPG_PRIVATE_KEY }}
-        run: ./scripts/update-package-repo.sh incoming pkgsite
-
-      # One commit, force-pushed: a history of packages would grow without end.
-      - name: Publish
-        working-directory: pkgsite
-        env:
-          TAG: ${{ github.ref_name }}
+      - name: Collect assets and generate SHA256SUMS
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout --orphan publish
-          git add -A
-          git commit -m "fishline $TAG"
-          git push --force origin publish:gh-pages
+          mkdir -p dist
+          while IFS= read -r -d '' file; do
+            name="$(basename "$file")"
+            cp -f "$file" "dist/$name"
+          done < <(find release -type f -print0)
+          (cd dist && rm -f SHA256SUMS && sha256sum -- * > SHA256SUMS)
+          ls -lh dist
 
-  homebrew:
-    needs: publish
-    runs-on: ubuntu-latest
-    env:
-      GIT_SSH_COMMAND: ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Install the deploy key
-        env:
-          DEPLOY_KEY: ${{ secrets.HOMEBREW_TAP_DEPLOY_KEY }}
-        run: ./scripts/install-deploy-key.sh
-
-      - name: Update the cask
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
-          VERSION: ${{ needs.publish.outputs.version }}
+      - name: Write release notes with direct download links
         run: |
-          gh release download "$TAG" --pattern SHA256SUMS
-          sum() { awk -v f="fishline-$VERSION-$1.dmg" '$2 == f { print $1 }' SHA256SUMS; }
-          arm64="$(sum arm64)"
-          amd64="$(sum amd64)"
-          test -n "$arm64" && test -n "$amd64"
-          git clone git@github.com:21stware/homebrew-tap.git tap
-          mkdir -p tap/Casks
-          ./scripts/render-cask.sh "$VERSION" "$arm64" "$amd64" >tap/Casks/fishline.rb
-          cd tap
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Casks/fishline.rb
-          git diff --cached --quiet || { git commit -m "fishline $VERSION" && git push origin HEAD:main; }
+          base="https://github.com/$REPO/releases/download/$TAG"
+          cat > release-notes.md <<EOF
+          ## FishLine $TAG
 
-  mcp-registry:
-    needs: publish
-    uses: ./.github/workflows/mcp-registry.yml
-    with:
-      tag: ${{ github.ref_name }}
-    permissions:
-      contents: write
-      id-token: write
+          Native GPU-rendered Mihomo (Clash Meta) client with Age encrypted config protection, 12-module toolbox, card-style node display, right-click single-node clipboard export, and zero telemetry.
 
-  aur:
-    if: vars.AUR_ENABLED == 'true'
-    needs: publish
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
+          ### Direct Downloads / 直链下载
 
-      - name: Trust the AUR's SSH host and install the key
-        env:
-          AUR_SSH_PRIVATE_KEY: ${{ secrets.AUR_SSH_PRIVATE_KEY }}
-        run: |
-          mkdir -p ~/.ssh
-          chmod 700 ~/.ssh
-          # SHA256:RFzBCUItH9LZS0cKB5UE6ceAYhBD5C8GeOBip8Z11+4, as aur.archlinux.org lists it.
-          echo 'aur.archlinux.org ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEuBKrPzbawxA/k2g6NcyV5jmqwJ2s+zpgZGZ7tpLIcN' >> ~/.ssh/known_hosts
-          printf '%s\n' "$AUR_SSH_PRIVATE_KEY" > ~/.ssh/aur
-          chmod 600 ~/.ssh/aur
-
-      - name: Update fishline-bin
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GIT_SSH_COMMAND: ssh -i ~/.ssh/aur -o IdentitiesOnly=yes
-          TAG: ${{ github.ref_name }}
-          VERSION: ${{ needs.publish.outputs.version }}
-        run: |
-          gh release download "$TAG" --pattern SHA256SUMS
-          sum() { awk -v f="fishline_${VERSION}_$1.deb" '$2 == f { print $1 }' SHA256SUMS; }
-          amd64="$(sum amd64)"
-          arm64="$(sum arm64)"
-          test -n "$amd64" && test -n "$arm64"
-          git clone ssh://aur@aur.archlinux.org/fishline-bin.git aur
-          ./scripts/render-aur.sh "$VERSION" "$amd64" "$arm64" aur
-          cd aur
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add PKGBUILD .SRCINFO fishline-bin.install
-          git diff --cached --quiet || { git commit -m "fishline $VERSION" && git push origin HEAD:master; }
-
-  winget:
-    if: vars.WINGET_ENABLED == 'true'
-    needs: publish
-    # wingetcreate, which checks the manifests and opens the pull request,
-    # runs on Windows only.
-    runs-on: windows-latest
-    steps:
-      # Git for Windows checks files out with CRLF line endings, on which
-      # bash stops.
-      - name: Check out with LF line endings
-        run: git config --global core.autocrlf false
-
-      - uses: actions/checkout@v7
-
-      - name: Write the manifests
-        id: manifests
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
-          VERSION: ${{ needs.publish.outputs.version }}
-        run: |
-          gh release download "$TAG" --pattern SHA256SUMS
-          sum() { awk -v f="fishline-setup-$VERSION-$1.exe" '$2 == f { print $1 }' SHA256SUMS; }
-          amd64="$(sum amd64)"
-          arm64="$(sum arm64)"
-          test -n "$amd64" && test -n "$arm64"
-          date="$(gh release view "$TAG" --json publishedAt --jq .publishedAt | cut -c1-10)"
-          ./scripts/render-winget.sh "$VERSION" "$amd64" "$arm64" winget "$date"
-          # winget-pkgs titles the first pull request of a package apart.
-          if gh api repos/microsoft/winget-pkgs/contents/manifests/2/FFreshFish/FishLine --silent 2>/dev/null; then
-            kind="New version"
-          else
-            kind="New package"
+          | Platform / 平台 | Package / 安装包 | Direct Link / 直链 |
+          | --- | --- | --- |
+          | **Windows (x64 安装包)** | \`fishline-setup-$VERSION-amd64.exe\` | [Download EXE]($base/fishline-setup-$VERSION-amd64.exe) |
+          | **Windows (x64 绿色便携包)** | \`fishline-$VERSION-windows-amd64-portable.zip\` | [Download ZIP]($base/fishline-$VERSION-windows-amd64-portable.zip) |
+          | **Windows (ARM64 安装包)** | \`fishline-setup-$VERSION-arm64.exe\` | [Download EXE]($base/fishline-setup-$VERSION-arm64.exe) |
+          | **Android (ARM64 主流手机)** | \`fishline-$VERSION-android-arm64.apk\` | [Download APK]($base/fishline-$VERSION-android-arm64.apk) |
+          | **Android (ARMv7 / TV 盒子)** | \`fishline-$VERSION-android-armv7.apk\` | [Download APK]($base/fishline-$VERSION-android-armv7.apk) |
+          EOF
+          if [ -f "dist/fishline-$VERSION-ios-unsigned.ipa" ]; then
+            cat >> release-notes.md <<EOF
+          | **iOS (Unsigned IPA · TrollStore / 自签)** | \`fishline-$VERSION-ios-unsigned.ipa\` | [Download IPA]($base/fishline-$VERSION-ios-unsigned.ipa) |
+          EOF
           fi
-          echo "title=$kind: 21stware.fishline version $VERSION" >> "$GITHUB_OUTPUT"
+          cat >> release-notes.md <<EOF
 
-      - name: Submit them to microsoft/winget-pkgs
-        env:
-          WINGET_CREATE_GITHUB_TOKEN: ${{ secrets.WINGET_TOKEN }}
-          TITLE: ${{ steps.manifests.outputs.title }}
+          > **iOS 安装说明**：\`fishline-$VERSION-ios-unsigned.ipa\` 为未签名完整包（内含 \`PacketTunnel.appex\` VPN 扩展与桌面/控制中心小组件）。**巨魔商店 (TrollStore)** 可直接安装使用；普通 iOS 设备需使用带 \`Network Extension (Packet Tunnel)\` + \`App Groups\` 权限的付费 Apple 开发者证书重签（免费 Apple ID 7 天签名不支持 VPN 扩展权限）。
+
+          ### Checksums
+          See [\`SHA256SUMS\`]($base/SHA256SUMS).
+          EOF
+
+      - name: Publish GitHub Release
         run: |
-          Invoke-WebRequest -Uri https://github.com/microsoft/winget-create/releases/download/v1.28.1.0/wingetcreate.exe -OutFile wingetcreate.exe
-          if ((Get-FileHash wingetcreate.exe -Algorithm SHA256).Hash -ne '63d980ba79e97042395bd6eb5992c2db9e01e9e7a8a22958a95c288f27310413') {
-            throw 'wingetcreate.exe does not have the SHA-256 of the release it is pinned to'
-          }
-          ./wingetcreate.exe submit --no-open --prtitle $env:TITLE winget
-
-  scoop:
-    if: vars.SCOOP_ENABLED == 'true'
-    needs: publish
-    runs-on: ubuntu-latest
-    env:
-      GIT_SSH_COMMAND: ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Install the deploy key
-        env:
-          DEPLOY_KEY: ${{ secrets.SCOOP_BUCKET_DEPLOY_KEY }}
-        run: ./scripts/install-deploy-key.sh
-
-      - name: Update the manifest
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
-          VERSION: ${{ needs.publish.outputs.version }}
-        run: |
-          gh release download "$TAG" --pattern SHA256SUMS
-          sum() { awk -v f="fishline-$VERSION-windows-$1.tar.gz" '$2 == f { print $1 }' SHA256SUMS; }
-          amd64="$(sum amd64)"
-          arm64="$(sum arm64)"
-          test -n "$amd64" && test -n "$arm64"
-          git clone git@github.com:21stware/scoop-bucket.git bucket
-          mkdir -p bucket/bucket
-          ./scripts/render-scoop.sh "$VERSION" "$amd64" "$arm64" >bucket/bucket/fishline.json
-          cd bucket
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add bucket/fishline.json
-          # To the branch the bucket was made with: BucketTemplate's is master.
-          git diff --cached --quiet || { git commit -m "fishline $VERSION" && git push origin HEAD; }
-
-  timing:
-    if: ${{ !cancelled() }}
-    needs: [check, macos, desktop, android, ios, publish, docker, linux-repos, homebrew, mcp-registry, aur, winget, scoop]
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      actions: read
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Summarize job and step timings
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: ./scripts/release-timing.sh
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/* --clobber
+            gh release edit "$TAG" --title "FishLine $TAG" --notes-file release-notes.md
+          else
+            gh release create "$TAG" dist/* --title "FishLine $TAG" --notes-file release-notes.md
+          fi

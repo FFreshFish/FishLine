@@ -26,6 +26,21 @@
 
 ---
 
+## 直链下载（Direct Downloads）
+
+以下安装包由 GitHub Actions 自动构建并内置 Mihomo 内核与 GeoIP / GeoSite 规则库，支持点击直链下载：
+
+| 平台 | 文件名 | 直链下载 |
+| --- | --- | --- |
+| **Windows（x64 安装版）** | `fishline-windows-amd64-setup.exe` | [直链下载 EXE](https://github.com/FFreshFish/FishLine/releases/latest/download/fishline-windows-amd64-setup.exe) |
+| **Windows（x64 绿色便携版）** | `fishline-windows-amd64-portable.zip` | [直链下载 ZIP](https://github.com/FFreshFish/FishLine/releases/latest/download/fishline-windows-amd64-portable.zip) |
+| **Windows（ARM64 安装版）** | `fishline-windows-arm64-setup.exe` | [直链下载 EXE](https://github.com/FFreshFish/FishLine/releases/latest/download/fishline-windows-arm64-setup.exe) |
+| **Android（ARM64 主流手机）** | `fishline-android-arm64.apk` | [直链下载 APK](https://github.com/FFreshFish/FishLine/releases/latest/download/fishline-android-arm64.apk) |
+| **Android（ARMv7 / 电视盒子）** | `fishline-android-armv7.apk` | [直链下载 APK](https://github.com/FFreshFish/FishLine/releases/latest/download/fishline-android-armv7.apk) |
+| **iOS（未签名 IPA · 巨魔/自签）** | `fishline-ios-unsigned.ipa` | [直链下载 IPA](https://github.com/FFreshFish/FishLine/releases/latest/download/fishline-ios-unsigned.ipa) |
+
+> **iOS 安装说明**：`fishline-ios-unsigned.ipa` 为未签名完整包，已打包 `PacketTunnel.appex`（Mihomo VPN 隧道扩展）与 `FishLineWidget.appex`（桌面/控制中心小组件）。**巨魔商店（TrollStore）** 用户可直接安装并开启 VPN；普通未越狱设备需使用具备 `Network Extension (Packet Tunnel)` 与 `App Groups` 权限的**付费 Apple 开发者证书**重签（免费 Apple ID 的 7 天自签无法授予 VPN 扩展权限）。查看全部历史版本：[Releases](https://github.com/FFreshFish/FishLine/releases)。
+
 ## 核心特性
 
 ### 1. 内核紧跟 Mihomo 主线 · Age 加密配置保护 · 最小权限零遥测
