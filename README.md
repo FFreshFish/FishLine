@@ -24,6 +24,10 @@
   </sub>
 </p>
 
+<p align="center">
+  <img src="docs/images/showcase-en.jpg" width="100%" alt="FishLine Cross-Platform Showcase (Desktop, Android &amp; iOS)">
+</p>
+
 ---
 
 ## Direct Downloads

@@ -24,6 +24,10 @@
   </sub>
 </p>
 
+<p align="center">
+  <img src="docs/images/showcase-zh.jpg" width="100%" alt="FishLine 全平台界面展示（桌面端、Android 与 iOS）">
+</p>
+
 ---
 
 ## 直链下载（Direct Downloads）
