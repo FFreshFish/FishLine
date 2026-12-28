@@ -97,17 +97,15 @@ jobs:
           cp "$setup_src" "dist/fishline-setup-${VERSION}-${{ matrix.arch }}.exe"
           cp "$setup_src" "dist/fishline-windows-${{ matrix.arch }}-setup.exe"
 
-          tar_src="$(ls "$out"/fishline-*-windows-*.tar.gz | head -1)"
-          cp "$tar_src" "dist/fishline-${VERSION}-windows-${{ matrix.arch }}.tar.gz"
-
-          # Repackage the portable archive as a standard Windows .zip too.
-          tmp="$RUNNER_TEMP/win-${{ matrix.arch }}"
-          rm -rf "$tmp"
-          mkdir -p "$tmp"
-          tar -xzf "$tar_src" -C "$tmp"
-          (cd "$tmp" && zip -rq "$GITHUB_WORKSPACE/dist/fishline-${VERSION}-windows-${{ matrix.arch }}-portable.zip" .)
+          # Package standalone fishline.exe + bundled mihomo + geo/fonts/licenses into a portable .zip
+          (
+            cd "$out"
+            zip -rq "$GITHUB_WORKSPACE/dist/fishline-${VERSION}-windows-${{ matrix.arch }}-portable.zip" \
+              . -x "fishline-setup-*.exe" ".mygo-files"
+          )
           cp "dist/fishline-${VERSION}-windows-${{ matrix.arch }}-portable.zip" \
              "dist/fishline-windows-${{ matrix.arch }}-portable.zip"
+          ls -lh dist
 
       - uses: actions/upload-artifact@v7
         with:
@@ -270,7 +268,7 @@ jobs:
           path: dist/fishline-*.ipa
 
   publish:
-    needs: [check, windows, android, ios]
+    needs: [check, windows, android]
     if: ${{ !cancelled() && needs.check.outputs.publish == 'true' && needs.windows.result == 'success' && needs.android.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
@@ -314,15 +312,9 @@ jobs:
           | **Windows (ARM64 安装包)** | \`fishline-setup-$VERSION-arm64.exe\` | [Download EXE]($base/fishline-setup-$VERSION-arm64.exe) |
           | **Android (ARM64 主流手机)** | \`fishline-$VERSION-android-arm64.apk\` | [Download APK]($base/fishline-$VERSION-android-arm64.apk) |
           | **Android (ARMv7 / TV 盒子)** | \`fishline-$VERSION-android-armv7.apk\` | [Download APK]($base/fishline-$VERSION-android-armv7.apk) |
-          EOF
-          if [ -f "dist/fishline-$VERSION-ios-unsigned.ipa" ]; then
-            cat >> release-notes.md <<EOF
           | **iOS (Unsigned IPA · TrollStore / 自签)** | \`fishline-$VERSION-ios-unsigned.ipa\` | [Download IPA]($base/fishline-$VERSION-ios-unsigned.ipa) |
-          EOF
-          fi
-          cat >> release-notes.md <<EOF
 
-          > **iOS 安装说明**：\`fishline-$VERSION-ios-unsigned.ipa\` 为未签名完整包（内含 \`PacketTunnel.appex\` VPN 扩展与桌面/控制中心小组件）。**巨魔商店 (TrollStore)** 可直接安装使用；普通 iOS 设备需使用带 \`Network Extension (Packet Tunnel)\` + \`App Groups\` 权限的付费 Apple 开发者证书重签（免费 Apple ID 7 天签名不支持 VPN 扩展权限）。
+          > **iOS 安装说明**：\`fishline-$VERSION-ios-unsigned.ipa\` 由 macOS Runner 独立编译并在完成后自动附加到本 Release（内含 \`PacketTunnel.appex\` VPN 扩展与桌面/控制中心小组件）。**巨魔商店 (TrollStore)** 可直接安装使用；普通 iOS 设备需使用带 \`Network Extension (Packet Tunnel)\` + \`App Groups\` 权限的付费 Apple 开发者证书重签（免费 Apple ID 7 天签名不支持 VPN 扩展权限）。
 
           ### Contributors / 贡献者
           - **FFreshFish** (Maintainer)
@@ -341,3 +333,23 @@ jobs:
           else
             gh release create "$TAG" dist/* --title "FishLine $TAG" --notes-file release-notes.md
           fi
+
+  publish-ios:
+    needs: [check, publish, ios]
+    if: ${{ !cancelled() && needs.check.outputs.publish == 'true' && needs.publish.result == 'success' && needs.ios.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ needs.check.outputs.tag }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: ios
+          path: dist
+
+      - name: Attach iOS unsigned IPA to GitHub Release
+        run: |
+          ls -lh dist
+          gh release upload "$TAG" dist/*.ipa --clobber
