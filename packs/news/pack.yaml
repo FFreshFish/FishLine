@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://bowel.dev/packs/schema.json
+# yaml-language-server: $schema=https://fish.dev/packs/schema.json
 format: 1
 id: news
 version: 1.0.0
@@ -9,7 +9,7 @@ notes:
   en: The New York Times, BBC, Reuters, Bloomberg, The Economist and more
   ja: ニューヨーク・タイムズ、BBC、ロイター、ブルームバーグ、エコノミストなど
   zh-Hant: 紐約時報、BBC、路透社、彭博、經濟學人等
-author: Bowel
+author: Fish
 tags: [news]
 group:
   names: {zh: 新闻, en: News, ja: ニュース, zh-Hant: 新聞}

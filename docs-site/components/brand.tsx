@@ -9,7 +9,7 @@ function Brand({ home, href: _, ...props }: ComponentProps<'a'> & { home: string
   return (
     <a {...props} href={home}>
       <img src="/icon.png" alt="" width={24} height={24} className="rounded-md" />
-      <span className="font-semibold tracking-tight">bowel</span>
+      <span className="font-semibold tracking-tight">fish</span>
     </a>
   );
 }

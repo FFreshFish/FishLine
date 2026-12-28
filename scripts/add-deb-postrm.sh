@@ -2,7 +2,7 @@
 # Adds scripts/linux-postrm.sh to a Debian package from `mygo build` as its
 # postrm, in place: MyGo writes no maintainer scripts. Needs dpkg-deb.
 #
-#   scripts/add-deb-postrm.sh build/linux-amd64/bowel_0.3.0_amd64.deb
+#   scripts/add-deb-postrm.sh build/linux-amd64/fish_0.3.0_amd64.deb
 set -euo pipefail
 DEB="$1"
 HERE="$(cd "$(dirname "$0")" && pwd)"

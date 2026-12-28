@@ -3,7 +3,7 @@ package core
 import (
 	"strings"
 
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/routes"
 )
 
 // Why a connection was refused (Refusal.Why).

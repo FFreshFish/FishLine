@@ -6,8 +6,8 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
 )
 
 // chooseIn opens the dropdown showing button and chooses its item.

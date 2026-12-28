@@ -67,7 +67,7 @@ var settingTexts = map[string]settingText{
 	},
 	"allowLan": {
 		name:  words{"允许局域网连接", "Allow LAN connections"},
-		about: words{"同一网络里的设备可以把 Bowel 当代理用", "Devices on the same network can use Bowel as their proxy"},
+		about: words{"同一网络里的设备可以把 Fish 当代理用", "Devices on the same network can use Fish as their proxy"},
 	},
 	"bypass": {
 		name:  words{"不走代理", "Bypass"},
@@ -94,7 +94,7 @@ var settingTexts = map[string]settingText{
 		about: words{"下载订阅时发送的客户端标识；有的服务商会按它放行", "The client identity sent when downloading subscriptions; some services use it to allow access"},
 	},
 	"subscriptionViaProxy": {
-		name:  words{"通过 Bowel 的代理下载订阅", "Download subscriptions through Bowel"},
+		name:  words{"通过 Fish 的代理下载订阅", "Download subscriptions through Fish"},
 		about: words{"没有接管时也经代理下载，去向由当前模式和规则决定；代理用不了时改为直连", "Goes through the proxy even with takeover off, by the current mode and rules; connects directly when the proxy doesn't work"},
 	},
 	"routeTargets": {
@@ -142,16 +142,16 @@ var settingTexts = map[string]settingText{
 		about: words{"读取总是允许；修改时先问你、直接允许，或一律拒绝", "Reading is always allowed; a change asks you first, goes through, or is refused"},
 	},
 	"nearby": {
-		name:  words{"附近的 Bowel", "Nearby Bowel"},
-		about: words{"附近的其他 Bowel 看到的这台机器的名字", "The name other Bowels on this network see"},
+		name:  words{"附近的 Fish", "Nearby Fish"},
+		about: words{"附近的其他 Fish 看到的这台机器的名字", "The name other Fishs on this network see"},
 	},
 	"vpnExcluded": {
-		name:  words{"不走 Bowel 的 App", "Apps that skip Bowel"},
+		name:  words{"不走 Fish 的 App", "Apps that skip Fish"},
 		about: words{"Android 上这些 App 的流量不进 VPN", "On Android, these apps' traffic stays out of the VPN"},
 	},
 	"hideFromRecents": {
 		name:  words{"在最近任务中隐藏", "Hide from recent apps"},
-		about: words{"Android 上不在最近任务列表里显示 Bowel", "On Android, keep Bowel out of the recent apps"},
+		about: words{"Android 上不在最近任务列表里显示 Fish", "On Android, keep Fish out of the recent apps"},
 	},
 	"noBootStart": {
 		name:  words{"开机不自动连接", "Don't connect at boot"},
@@ -167,7 +167,7 @@ var settingTexts = map[string]settingText{
 	},
 
 	// The core's options are embedded in Settings, so their keys are here
-	// beside Bowel's own.
+	// beside Fish's own.
 	"httpPort": {
 		name:  words{"HTTP 端口", "HTTP port"},
 		about: words{"只收 HTTP 代理的端口，0 不开", "A port for HTTP proxying only; 0 is off"},

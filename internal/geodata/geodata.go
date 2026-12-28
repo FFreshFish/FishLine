@@ -15,7 +15,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/routes"
 )
 
 // The files the core reads, next to its config.

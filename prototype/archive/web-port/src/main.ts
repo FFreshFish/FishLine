@@ -157,7 +157,7 @@ async function boot(): Promise<void> {
   api.events.snapshot.on((s) => { applySnapshot(s); render(true); });
   api.events.tick.on(onTick);
   try {
-    const [s, t] = await Promise.all([api.Moho.snapshot(), api.Moho.tick()]);
+    const [s, t] = await Promise.all([api.Fish.snapshot(), api.Fish.tick()]);
     applySnapshot(s);
     onTick(t);
   } catch (err) {

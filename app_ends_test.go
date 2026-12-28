@@ -6,7 +6,7 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/routes"
 )
 
 // endsConfig is issue #735's: its default group, Mode, can be switched to
@@ -106,7 +106,7 @@ func TestGroupEndsWithoutNode(t *testing.T) {
 }
 
 // TestRouteEnds: RouteView.Ends with the config routing alone and below
-// bowel's rules, and in the global mode, where the core has no later rules
+// fish's rules, and in the global mode, where the core has no later rules
 // to go on to and refuses what PASS gets. No word of the core's own is an
 // exit to look up or show.
 func TestRouteEnds(t *testing.T) {
@@ -133,7 +133,7 @@ func TestRouteEnds(t *testing.T) {
 				}
 				a.refresh()
 				s := a.snapshot()
-				r := s.route(routes.Default)
+				r := s.Route(routes.Default)
 				if r.Group != "Mode" || r.Ends != tc[1] || r.Direct {
 					t.Errorf("below %v, %s, %s: %+v, want it to end in %q", below, mode, tc[0], r, tc[1])
 				}

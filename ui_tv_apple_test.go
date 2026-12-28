@@ -10,9 +10,9 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/nearby"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/nearby"
+	"github.com/fish/fish/internal/settings"
 )
 
 // asAppleTV has what follows run as on an Apple TV: iOS's app with a
@@ -173,7 +173,7 @@ func TestAppleTVFirstRun(t *testing.T) {
 	remoteKeys(t, tt, "稍后再添加", ui.KeyDown)
 	remoteKeys(t, tt, "隐私政策", ui.KeyUp)
 	remoteKeys(t, tt, "关闭", ui.KeyEnter)
-	if !hasTextPart(tt, "bowel.dev/docs/privacy") {
+	if !hasTextPart(tt, "fish.dev/docs/privacy") {
 		t.Errorf("no address of the policy: %q", tt.Texts())
 	}
 	remoteKeys(t, tt, "隐私政策", ui.KeyEscape)
@@ -191,13 +191,13 @@ func TestAppleTVLinkIsACode(t *testing.T) {
 		tt := appleTVTester(t, u)
 		u.browse(privacyURL())
 		remoteRun(tt, time.Second)
-		if !hasTextPart(tt, "bowel.dev/docs/privacy") || tvFocused(tt) != "关闭" {
+		if !hasTextPart(tt, "fish.dev/docs/privacy") || tvFocused(tt) != "关闭" {
 			t.Fatalf("%s: no code: focus on %q, %q", name, tvFocused(tt), tt.Texts())
 		}
 		shot(t, tt, "appletv-link-"+name)
 		tt.Key(0, ui.KeyEscape)
 		remoteRun(tt, time.Second)
-		if hasTextPart(tt, "bowel.dev/docs/privacy") {
+		if hasTextPart(tt, "fish.dev/docs/privacy") {
 			t.Errorf("%s: back did not close the code", name)
 		}
 	}
@@ -243,7 +243,7 @@ func TestAppleTVTakesALinkFromAPhone(t *testing.T) {
 	u.editSnap(func(s *Snapshot) { s.Providers, s.Nodes = now.Providers, now.Nodes })
 	remoteRun(tt, 2*time.Second)
 	shot(t, tt, "appletv-ready")
-	if got := tvFocused(tt); got != "开启 Bowel" || !hasTextPart(tt, "1 个节点已就绪") {
+	if got := tvFocused(tt); got != "开启 Fish" || !hasTextPart(tt, "1 个节点已就绪") {
 		t.Errorf("after the link the focus is on %q: %q", got, tt.Texts())
 	}
 	if r.state().Listening {

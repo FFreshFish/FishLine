@@ -4,11 +4,11 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/oboo/moho/internal/backup"
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/provider"
-	"github.com/oboo/moho/internal/ruleset"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/backup"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/provider"
+	"github.com/fish/fish/internal/ruleset"
+	"github.com/fish/fish/internal/settings"
 )
 
 // Summary is what an offer holds, as the receiver is told before answering.

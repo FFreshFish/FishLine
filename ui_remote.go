@@ -14,7 +14,7 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/i18n"
 )
 
 // remoteUI reports whether a remote drives the window, as a TV's does.

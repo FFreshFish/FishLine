@@ -4,7 +4,7 @@ package main
 
 import (
 	"github.com/egoist/mygo"
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/i18n"
 )
 
 // A phone has no file manager to show a file in, and no program to open a

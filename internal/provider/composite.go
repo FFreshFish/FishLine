@@ -23,8 +23,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/robustio"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/robustio"
 )
 
 // Chain is what a composite node is made of.

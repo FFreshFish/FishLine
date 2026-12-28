@@ -8,8 +8,8 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/oboo/moho/internal/devnet"
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/devnet"
+	"github.com/fish/fish/internal/routes"
 )
 
 func devEnv() devnet.Env {
@@ -200,7 +200,7 @@ func TestDevOptionsValidate(t *testing.T) {
 	}
 }
 
-// While bowel has the system's DNS servers set to its placeholder for TUN,
+// While fish has the system's DNS servers set to its placeholder for TUN,
 // the names that are the system's to resolve go to the network's own
 // servers: "system" would be the placeholder (#117).
 func TestDevNetworkLocalDNS(t *testing.T) {

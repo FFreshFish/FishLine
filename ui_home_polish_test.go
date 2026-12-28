@@ -8,7 +8,7 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/routes"
 )
 
 // TestBoardReadingOrder: the board reads 主控 top left beside the map,

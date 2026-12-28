@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<title>Bowel · 主页原型 v7</title>
+<title>Fish · 主页原型 v7</title>
 <style>
 :root {
   color-scheme: light;
@@ -78,7 +78,7 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 .ghost { position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none; white-space: nowrap; transform-origin: 0 0; }
 .pad { position: absolute; inset: 0; padding: 20px 26px 18px; display: flex; flex-direction: column; }
 
-/* ---------- hero: the control. Is Bowel taking traffic, how, and in which mode ---------- */
+/* ---------- hero: the control. Is Fish taking traffic, how, and in which mode ---------- */
 .ctl .krow { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
 .ctl .hstate { font-size: 12px; font-weight: 600; color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; transition: color .3s; }
 .ctl .hstate::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--good); transition: background .3s; }
@@ -582,7 +582,7 @@ const R = (id) => ROUTES.find((r) => r.id === id);
 const nodeOf = (r) => (r.policy === "proxy" && r.node ? NODES[r.node] : null);
 const exitWord = (r) => nodeOf(r)?.name || (r.policy === "reject" ? "拦截" : "直接连接");
 const on = () => S.sys || S.tun;
-// a route carries traffic only when Bowel takes it and the mode lets the route through
+// a route carries traffic only when Fish takes it and the mode lets the route through
 const live = (r) => on() && (S.mode === "rule" || (S.mode === "global" && r.id === "default") || (S.mode === "direct" && r.id === "direct"));
 const isDown = (r) => S.fault && on() && S.mode === "rule" && !!nodeOf(r) && r.node === "jp01";
 const stateWord = () => (S.busy === "master" ? "正在接管…" : S.err ? "接管失效" : on() ? "正在接管" : "未接管");
@@ -659,7 +659,7 @@ const mhintText = () => !on() ? "接管后生效，现在也可以先选好"
 function ctlHTML() {
   const h = headline(), st = stateLine(), pl = placesInner();
   return `<div class="pad ctl${on() ? "" : " isoff"}">
-    <div class="krow"><span class="kicker" data-share="k-hero">BOWEL</span><span class="hstate ${S.err ? "bad" : on() ? "" : "off"}" data-share="hstate">${st}</span></div>
+    <div class="krow"><span class="kicker" data-share="k-hero">FISH</span><span class="hstate ${S.err ? "bad" : on() ? "" : "off"}" data-share="hstate">${st}</span></div>
     <div class="hrow"><span class="hflag" data-ic="${h.rg ? rgIcon(h.rg).replace(/"/g, "&quot;") : ""}">${h.rg ? rgIcon(h.rg) : ""}</span><span class="hnode roll ${h.cls || ""}" data-share="hnode" data-v="${h.t}"><span>${h.t}</span></span><button class="bigswitch" data-master title="系统代理：总开关"></button></div>
     <div class="meth" data-flip="meth"><button data-tk="tun"><i></i>TUN</button><span class="msub">${msubText()}</span></div>
     <div class="exits"><span class="kicker">此刻出口</span><div class="places" data-flip="places" data-k="${pl.k}">${pl.html}</div></div>
@@ -715,7 +715,7 @@ const methods = () => [S.sys && "系统代理", S.tun && "TUN"].filter(Boolean).
 function summary(id) {
   const [dv, du] = fmt(total() * 1e6);
   switch (id) {
-    case "hero": { const h = headline(); return { k: "BOWEL", v: `${h.rg ? rgIcon(h.rg) : ""}<span data-share="hnode" style="${h.cls === "bad" || h.cls === "down" ? "color:var(--signal)" : h.cls === "off" ? "color:var(--mute)" : ""}">${h.t}</span>${on() ? ` <small>${MODES[S.mode][0]} · ${methods()}</small>` : ""}`, s: "" }; }
+    case "hero": { const h = headline(); return { k: "FISH", v: `${h.rg ? rgIcon(h.rg) : ""}<span data-share="hnode" style="${h.cls === "bad" || h.cls === "down" ? "color:var(--signal)" : h.cls === "off" ? "color:var(--mute)" : ""}">${h.t}</span>${on() ? ` <small>${MODES[S.mode][0]} · ${methods()}</small>` : ""}`, s: "" }; }
     case "routes": return { k: "分流", v: `${ROUTES.length} 条路由${ROUTES.some(isDown) ? ` <small style="color:var(--signal)">1 条不通</small>` : ""}${S.mode !== "rule" ? ` <small>${MODES[S.mode][0]}中 · 规则暂停</small>` : ""}`,
       s: ROUTES.map((x) => `<span style="${isDown(x) ? "color:var(--signal)" : ""}">${x.name} → ${exitWord(x)}</span>`).join("　·　"),
       list: ROUTES.map((x) => `<div><i style="background:${col(x.color)}"></i><b style="font-weight:600" data-share="name-${x.id}">${x.name}</b><span style="${isDown(x) ? "color:var(--signal)" : ""}">${exitWord(x)}</span></div>`).join("") };
@@ -990,9 +990,9 @@ function places() {
   return [...m.values()].sort((a, b) => b.share - a.share);
 }
 function placesInner() {
-  if (S.err) return { k: "err" + S.busy, html: `<div class="pmsg bad"><span>有程序改掉了系统代理，网页流量没有经过 Bowel</span><button class="btn danger" data-fix>${S.busy === "fix" ? "正在接管…" : "重新接管"}</button></div>` };
+  if (S.err) return { k: "err" + S.busy, html: `<div class="pmsg bad"><span>有程序改掉了系统代理，网页流量没有经过 Fish</span><button class="btn danger" data-fix>${S.busy === "fix" ? "正在接管…" : "重新接管"}</button></div>` };
   const ps = places();
-  if (!ps.length) return { k: "none" + on(), html: `<div class="pmsg">${on() ? "不经过节点，所有流量直接上网" : "所有应用直接上网，流量不经过 Bowel"}</div>` };
+  if (!ps.length) return { k: "none" + on(), html: `<div class="pmsg">${on() ? "不经过节点，所有流量直接上网" : "所有应用直接上网，流量不经过 Fish"}</div>` };
   return { k: ps.map((p) => p.city + p.down).join(), html: ps.map((p) => `<button class="place${p.down ? " down" : ""}" data-place="${p.city}" data-routes="${p.routes.join(",")}" data-goroute="${p.down ? ROUTES.find(isDown).id : p.top}">
       <span class="pfl">${rgIcon(p.rg)}</span><span class="pc">${p.city}</span><span class="pm num" style="color:${p.down ? "var(--signal)" : latColor(p.ms)}">${p.down ? "不通" : p.ms + " ms"}</span><span class="ps"><i style="width:${Math.min(100, p.share)}%"></i></span></button>`).join("") };
 }
@@ -1189,7 +1189,7 @@ function renderApps() {
     el.querySelector(".an i").style.background = col(r.color);
     const [val, u] = fmt(failing ? 0 : a.bps);
     const sp = el.querySelector(".sp");
-    sp.textContent = failing ? "连不上" : !on() ? "不经过 Bowel" : `${val} ${u}`; sp.style.color = failing ? "var(--signal)" : "";
+    sp.textContent = failing ? "连不上" : !on() ? "不经过 Fish" : `${val} ${u}`; sp.style.color = failing ? "var(--signal)" : "";
     const m = el.querySelector(".meter i");
     if (m) { m.style.width = Math.max(3, Math.sqrt(a.bps / max) * 100) + "%"; m.style.background = col(r.color); }
     el.classList.toggle("dim", !on() || (!!S.hover && !hv(a.r) && S.mode === "rule"));
@@ -1285,7 +1285,7 @@ document.addEventListener("click", (e) => {
     if (k === "sys" && S.err) return fix();
     if (S[k]) { S[k] = false; if (!on()) toast("已停止接管 · 所有应用直接上网"); return renderAll(); }
     S.busy = k; renderAll();
-    setTimeout(() => { S.busy = null; S[k] = true; renderAll(); toast(k === "tun" ? "TUN 已开启 · 所有应用都经过 Bowel" : "已接管系统代理"); }, 1200);
+    setTimeout(() => { S.busy = null; S[k] = true; renderAll(); toast(k === "tun" ? "TUN 已开启 · 所有应用都经过 Fish" : "已接管系统代理"); }, 1200);
     return;
   }
   if (d.strat && detailR()) {

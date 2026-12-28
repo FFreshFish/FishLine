@@ -8,7 +8,7 @@ plugins {
 }
 
 android {
-    namespace = "com.github.oboo.moho.internal.droidvpn"
+    namespace = "com.github.fish.fish.internal.droidvpn"
 }
 
 dependencies {

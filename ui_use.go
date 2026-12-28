@@ -2,7 +2,7 @@ package main
 
 // How a provider's config is used when it brings route groups and rules of
 // its own: merged under the user's, in place of them, or not at all. The
-// same question as what another Bowel sends (ui_nearby.go) and what the pack
+// same question as what another Fish sends (ui_nearby.go) and what the pack
 // library has (ui_pack_stock.go), in one dialog for every screen. Unlike
 // those, nothing is copied: the config stays the subscription's, so its
 // updates come in and it goes with it.
@@ -13,7 +13,7 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/i18n"
 )
 
 // useMode is how a provider's config is used.
@@ -25,7 +25,7 @@ const (
 	useNodes useMode = "nodes" // for its nodes alone
 )
 
-func (r ProviderRouting) use() useMode {
+func routingUseMode(r ProviderRouting) useMode {
 	switch {
 	case r.InUse && r.Below:
 		return useMerge
@@ -49,7 +49,7 @@ func (m useMode) word() string {
 
 // useNow says how r is used now, in a menu or a line.
 func useNow(r ProviderRouting) string {
-	switch r.use() {
+	switch routingUseMode(r) {
 	case useMerge:
 		return i18n.T("现在：合并", "Now: merged")
 	case useOver:
@@ -69,7 +69,7 @@ func (u *UI) provUseOpen(id string, added bool) {
 // provUseOther is the other provider whose config is used now, which using
 // id's would end: only one is at a time. "" when there is none.
 func provUseOther(s *Snapshot, id string) string {
-	if im := s.config(); im != nil && im.Provider != id {
+	if im := s.Config(); im != nil && im.Provider != id {
 		return im.Name
 	}
 	return ""
@@ -77,7 +77,7 @@ func provUseOther(s *Snapshot, id string) string {
 
 // provUse uses provider id's config as m says, if it isn't already.
 func (u *UI) provUse(id string, m useMode) {
-	if u.app == nil || u.providerView(id).Routing.use() == m {
+	if u.app == nil || routingUseMode(u.providerView(id).Routing) == m {
 		return
 	}
 	u.do(func() error {
@@ -102,7 +102,7 @@ func (u *UI) provUseDialog(p *pal) {
 		id, r := pv.ID, pv.Routing
 		rules, sets := len(ui.Untrack(u.shownSettings).Rules), len(snap.RuleSets)
 		other := provUseOther(&snap, id)
-		first := r.use()
+		first := routingUseMode(r)
 		if pr.useAdded && other == "" {
 			first = useMerge // with another in use, adding one doesn't put it out
 		}
@@ -135,7 +135,7 @@ func (u *UI) provUseDialog(p *pal) {
 					ui.Textf(i18n.T("现在用着「%s」的规则，会换成这一份。", "The rules of “%s” are in use now; these take their place."), other).Style(style.FontSize(textMeta), style.TextColor(p.ink2))
 				})
 			}
-			ui.Text(i18n.T("DNS、TUN 和本机端口仍用 Bowel 的设置。", "DNS, TUN and local ports stay as set in Bowel.")).Style(style.FontSize(textMeta), style.TextColor(p.mute))
+			ui.Text(i18n.T("DNS、TUN 和本机端口仍用 Fish 的设置。", "DNS, TUN and local ports stay as set in Fish.")).Style(style.FontSize(textMeta), style.TextColor(p.mute))
 			dialogFoot(func() {
 				button(p, i18n.T("取消", "Cancel"), ctlPlain, ctlM).Key("use-no").OnClick(func() { pr.useOpen.Set(false) })
 				button(p, i18n.T("确定", "OK"), ctlPrimary, ctlM).Key("use-yes").OnClick(func() {

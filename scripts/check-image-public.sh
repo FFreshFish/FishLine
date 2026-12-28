@@ -6,7 +6,7 @@
 # the script exits 1 once all of them are checked. .github/workflows/docker.yml
 # runs it after pushing.
 #
-#   scripts/check-image-public.sh ghcr.io/21stware/bowel:0.4.9 docker.io/21stware/bowel:0.4.9
+#   scripts/check-image-public.sh ghcr.io/fish/fish:0.4.9 docker.io/fish/fish:0.4.9
 set -euo pipefail
 
 ACCEPT='application/vnd.oci.image.index.v1+json, application/vnd.docker.distribution.manifest.list.v2+json, application/vnd.oci.image.manifest.v1+json, application/vnd.docker.distribution.manifest.v2+json'

@@ -9,10 +9,10 @@ import (
 	"runtime"
 	"strings"
 
-	"github.com/oboo/moho/internal/devtools"
-	"github.com/oboo/moho/internal/gateway"
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/tun"
+	"github.com/fish/fish/internal/devtools"
+	"github.com/fish/fish/internal/gateway"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/tun"
 )
 
 // gatewaySupported says whether this system can be made a gateway, and
@@ -45,8 +45,8 @@ const tunAsks = tun.AsksEachStart
 // tunAskNote is why Windows asks each time TUN's core starts, for TUN's
 // card.
 func tunAskNote() string {
-	return i18n.T("每次启动 TUN 的内核，Windows 都会弹出用户账户控制请求授权：Bowel 还没有代码签名，而 Windows Defender 会把注册计划任务、以管理员权限自动运行的未签名程序当成恶意软件拦截，所以 Bowel 不再注册这样的任务",
-		"Windows asks in a User Account Control prompt each time TUN's core starts: Bowel isn't code-signed yet, and Windows Defender blocks as malware an unsigned program that registers a scheduled task to run elevated without asking, so Bowel no longer registers one")
+	return i18n.T("每次启动 TUN 的内核，Windows 都会弹出用户账户控制请求授权：Fish 还没有代码签名，而 Windows Defender 会把注册计划任务、以管理员权限自动运行的未签名程序当成恶意软件拦截，所以 Fish 不再注册这样的任务",
+		"Windows asks in a User Account Control prompt each time TUN's core starts: Fish isn't code-signed yet, and Windows Defender blocks as malware an unsigned program that registers a scheduled task to run elevated without asking, so Fish no longer registers one")
 }
 
 // tunAskWait is what TUN's switch and card say while Windows' prompt for
@@ -80,7 +80,7 @@ func shortcutLabelOn(goos, key string) string {
 }
 
 // toolSubOf is the line under a tool's name. The terminal's is its
-// shell, which is the one whose file bowel reads.
+// shell, which is the one whose file fish reads.
 func toolSubOf(t devtools.Tool) string {
 	if t.ID != devtools.Shell {
 		return toolSub(t.ID)
@@ -94,15 +94,15 @@ func toolSubOf(t devtools.Tool) string {
 	return ""
 }
 
-// actIdleNote says, above the connections, that Bowel is not taking over
-// and which apps show up all the same: on a phone's system, where Bowel
+// actIdleNote says, above the connections, that Fish is not taking over
+// and which apps show up all the same: on a phone's system, where Fish
 // takes over with its VPN, the way to see them all; elsewhere, those
 // pointed at its port.
 func actIdleNote() string { return actIdleNoteOn(runtime.GOOS) }
 
 func actIdleNoteOn(goos string) string {
 	if mobileOS(goos) {
-		return i18n.T("Bowel 现在没有接管流量。开启接管后，经过 Bowel VPN 的应用会出现在这里。", "Bowel is not taking over traffic. Turn takeover on, and the apps going through Bowel's VPN show up here.")
+		return i18n.T("Fish 现在没有接管流量。开启接管后，经过 Fish VPN 的应用会出现在这里。", "Fish is not taking over traffic. Turn takeover on, and the apps going through Fish's VPN show up here.")
 	}
-	return i18n.T("Bowel 现在没有接管流量，只有代理指向 Bowel 端口的应用会出现在这里。", "Bowel is not taking over traffic; only apps pointed at its port show up here.")
+	return i18n.T("Fish 现在没有接管流量，只有代理指向 Fish 端口的应用会出现在这里。", "Fish is not taking over traffic; only apps pointed at its port show up here.")
 }

@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/nearby"
+	"github.com/fish/fish/internal/nearby"
 )
 
 func TestTXT(t *testing.T) {

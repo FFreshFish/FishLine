@@ -3,7 +3,7 @@ package main
 // The devices that use the gateway: who they are, whether they are there
 // now, and when each came and went. What is known of a device comes from
 // three places: the connections it has through the core (its address),
-// the lease bowel gave it (its name, and that it came by itself), and the
+// the lease fish gave it (its name, and that it came by itself), and the
 // system's ARP table (its hardware address).
 
 import (
@@ -14,9 +14,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/oboo/moho/internal/dhcp"
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/monitor"
+	"github.com/fish/fish/internal/dhcp"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/monitor"
 )
 
 const (

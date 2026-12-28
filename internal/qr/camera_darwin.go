@@ -23,7 +23,7 @@ var (
 	camErr  error
 
 	camDelegate   objc.ID
-	camQueueLabel = []byte("dev.moho.camera\x00") // kept: the queue may hold it
+	camQueueLabel = []byte("dev.fish.camera\x00") // kept: the queue may hold it
 	camQueue      uintptr
 	camCurrent    atomic.Pointer[Camera]
 
@@ -83,7 +83,7 @@ func camLoad() error {
 	}
 	avMediaTypeVideo = deref(sym)
 
-	cls, err := objc.RegisterClass("MohoCameraDelegate", objc.GetClass("NSObject"),
+	cls, err := objc.RegisterClass("FishCameraDelegate", objc.GetClass("NSObject"),
 		[]*objc.Protocol{objc.GetProtocol("AVCaptureVideoDataOutputSampleBufferDelegate")}, nil,
 		[]objc.MethodDef{{
 			Cmd: sel("captureOutput:didOutputSampleBuffer:fromConnection:"),
@@ -101,7 +101,7 @@ func camLoad() error {
 	return nil
 }
 
-// ErrNoCamera means the Mac has no camera, or none it lets Moho open.
+// ErrNoCamera means the Mac has no camera, or none it lets Fish open.
 var ErrNoCamera error = &msg{"没有可用的摄像头", "No camera available"}
 
 // Camera is an open camera. Frames come at most every 1/15 s; a frame the

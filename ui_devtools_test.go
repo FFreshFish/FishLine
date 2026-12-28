@@ -12,15 +12,15 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/i18n"
 
-	"github.com/oboo/moho/internal/devtools"
+	"github.com/fish/fish/internal/devtools"
 )
 
 func toolsFixture() []devtools.Tool {
 	return []devtools.Tool{
 		{ID: devtools.Dockerd, State: devtools.Off, Source: devtools.SourceNone, Guard: devtools.GuardNeed, Restart: true, File: "~/.colima/default/colima.yaml"},
-		{ID: devtools.Containers, State: devtools.Stale, Source: devtools.SourceBowel, Applied: devtools.AppliedProxy, Guard: devtools.GuardNeed, Port: 7890, File: "~/.docker/config.json"},
+		{ID: devtools.Containers, State: devtools.Stale, Source: devtools.SourceFish, Applied: devtools.AppliedProxy, Guard: devtools.GuardNeed, Port: 7890, File: "~/.docker/config.json"},
 		{ID: devtools.Shell, State: devtools.On, Source: devtools.SourceOwn, Value: "http://127.0.0.1:7899", File: "~/.zshenv"},
 		{ID: devtools.Langs, State: devtools.On, Source: devtools.SourceFollow},
 		{ID: devtools.GitHTTPS, State: devtools.On, Source: devtools.SourceFollow, File: "~/.gitconfig"},
@@ -28,9 +28,9 @@ func toolsFixture() []devtools.Tool {
 	}
 }
 
-// toolsShot saves the frame when BOWEL_TOOL_SHOTS names a directory.
+// toolsShot saves the frame when FISH_TOOL_SHOTS names a directory.
 func toolsShot(t *testing.T, tt *ui.Tester, name string) {
-	dir := os.Getenv("BOWEL_TOOL_SHOTS")
+	dir := os.Getenv("FISH_TOOL_SHOTS")
 	if dir == "" {
 		return
 	}
@@ -134,7 +134,7 @@ func TestToolsSection(t *testing.T) {
 
 func TestQuitDialog(t *testing.T) {
 	tools := toolsFixture()
-	tools[0].State, tools[0].Applied, tools[0].Source = devtools.On, devtools.AppliedProxy, devtools.SourceBowel
+	tools[0].State, tools[0].Applied, tools[0].Source = devtools.On, devtools.AppliedProxy, devtools.SourceFish
 	if got := len(toolsAtRisk(tools)); got != 2 {
 		t.Fatalf("at risk: %d", got)
 	}
@@ -224,7 +224,7 @@ func toolsPartsOf(t *testing.T, u *UI, tools []devtools.Tool) (*UI, *ui.Tester) 
 }
 
 // needTools skips a test of the developer tools' rows on a system where
-// bowel does not connect them, which leaves the rows out.
+// fish does not connect them, which leaves the rows out.
 func needTools(t *testing.T) {
 	t.Helper()
 	if !devtools.Supported() {
@@ -342,14 +342,14 @@ func TestColimaPreviewSaysRestart(t *testing.T) {
 	noUntracked(t, tt)
 }
 
-// 测试 is offered only on a tool that goes through Bowel and has a check;
+// 测试 is offered only on a tool that goes through Fish and has a check;
 // its result takes the place of the reason under the row.
 func TestToolTestButton(t *testing.T) {
 	needTools(t)
 	_, _, tested := fakeTools(t)
 	u, tt := toolsParts(t, []devtools.Tool{
 		{ID: devtools.Langs, State: devtools.On, Source: devtools.SourceFollow},
-		{ID: devtools.GitSSH, State: devtools.On, Source: devtools.SourceBowel, Applied: devtools.AppliedProxy, Port: 7899, Guard: devtools.GuardAuto},
+		{ID: devtools.GitSSH, State: devtools.On, Source: devtools.SourceFish, Applied: devtools.AppliedProxy, Port: 7899, Guard: devtools.GuardAuto},
 	})
 	if n := strings.Count(strings.Join(tt.Texts(), "\n"), "测试\n"); n != 1 && !tt.HasText("测试") {
 		t.Fatalf("buttons: %q", tt.Texts())
@@ -376,7 +376,7 @@ func TestToolTestButton(t *testing.T) {
 	if len(*tested) != 1 || (*tested)[0] != devtools.GitSSH {
 		t.Errorf("tested %q", *tested)
 	}
-	if !tt.HasText("✓ ssh -T git@github.com 经 Bowel") {
+	if !tt.HasText("✓ ssh -T git@github.com 经 Fish") {
 		t.Errorf("no result in %q", tt.Texts())
 	}
 	// Once its state changes the result says nothing about it.
@@ -389,7 +389,7 @@ func TestToolTestButton(t *testing.T) {
 		t.Error("an old result shows")
 	}
 	if tt.HasText("测试") {
-		t.Error("测试 on a tool that doesn't go through Bowel")
+		t.Error("测试 on a tool that doesn't go through Fish")
 	}
 	noUntracked(t, tt)
 }
@@ -400,7 +400,7 @@ func TestToolsFoot(t *testing.T) {
 		{ID: devtools.Shell, State: devtools.On, Source: devtools.SourceOwn},
 		{ID: devtools.GitSSH, State: devtools.Off, Source: devtools.SourceNone},
 	})
-	for _, s := range []string{"没装的：Colima · Git · Go · pip · Homebrew", "在终端里撤销全部：", "bowel devtools off", "重新检测"} {
+	for _, s := range []string{"没装的：Colima · Git · Go · pip · Homebrew", "在终端里撤销全部：", "fish devtools off", "重新检测"} {
 		if !tt.HasText(s) {
 			t.Errorf("no %q in %q", s, tt.Texts())
 		}
@@ -408,7 +408,7 @@ func TestToolsFoot(t *testing.T) {
 	noUntracked(t, tt)
 }
 
-// The two lists on their shared columns, light and dark, for MOHO_SHOTS.
+// The two lists on their shared columns, light and dark, for FISH_SHOTS.
 func TestToolsAndSourcesShots(t *testing.T) {
 	needTools(t)
 	for _, dark := range []bool{false, true} {
@@ -424,7 +424,7 @@ func TestToolsAndSourcesShots(t *testing.T) {
 		tt.Scroll(ui.Point{X: 300, Y: 600}, 0, 2000)
 		tt.Advance(time.Second)
 		shot(t, tt, map[bool]string{false: "tools-sources", true: "tools-sources-dark"}[dark])
-		for _, s := range []string{"开发工具", "依赖源", "pip", "镜像 pypi.tuna.tsinghua.edu.cn", "使用中", "bowel devtools off"} {
+		for _, s := range []string{"开发工具", "依赖源", "pip", "镜像 pypi.tuna.tsinghua.edu.cn", "使用中", "fish devtools off"} {
 			if !tt.HasText(s) {
 				t.Errorf("no %q", s)
 			}

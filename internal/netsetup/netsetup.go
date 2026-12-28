@@ -9,7 +9,7 @@
 // (issue 189).
 //
 // On such a Mac the changes go through sudo, with a rule in /etc/sudoers.d
-// that lets this user run networksetup with the subcommands bowel changes
+// that lets this user run networksetup with the subcommands fish changes
 // settings with, and nothing else, without a password. Authorize installs
 // the rule under one administrator dialog, and only when the user asks for
 // it: a Mac without the option never needs it. The rule is a file of its
@@ -26,7 +26,7 @@ import (
 
 // ErrAdmin is networksetup refusing a change because the Mac asks for an
 // administrator password for system-wide settings, with no rule that lets
-// bowel make the change all the same.
+// fish make the change all the same.
 var ErrAdmin = errors.New("requires admin privileges: this Mac asks for an administrator password to change system-wide settings")
 
 // Refused says whether out, what networksetup printed, is that refusal.
@@ -60,7 +60,7 @@ var allowed = []string{
 
 // RulePath is where the rule for uid is installed.
 func RulePath(uid int) string {
-	return fmt.Sprintf("/private/etc/sudoers.d/bowel-netsetup-%d", uid)
+	return fmt.Sprintf("/private/etc/sudoers.d/fish-netsetup-%d", uid)
 }
 
 // Rule is the sudoers rule for uid. A user is named by "#uid", so that no
@@ -70,7 +70,7 @@ func Rule(uid int) string {
 	for i, a := range allowed {
 		cmds[i] = Bin + " " + a
 	}
-	return fmt.Sprintf("# Written by bowel: lets this user change the system proxy and the DNS\n"+
+	return fmt.Sprintf("# Written by fish: lets this user change the system proxy and the DNS\n"+
 		"# servers with networksetup without a password, on a Mac that asks for an\n"+
 		"# administrator password for system-wide settings. Delete the file to undo it.\n"+
 		"#%d ALL = (root) NOPASSWD: %s\n", uid, strings.Join(cmds, ", \\\n    "))

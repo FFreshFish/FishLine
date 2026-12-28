@@ -9,7 +9,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/i18n"
 )
 
 // tailnetRange is where Tailscale gives its nodes their addresses: it goes

@@ -17,7 +17,7 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/i18n"
 )
 
 type setupUI struct {
@@ -185,7 +185,7 @@ func setupTitle[K, T, L string | func() string](p *pal, kick K, title T, lede L)
 // ---- Step one: a source ----
 
 func (u *UI) setupAdd(p *pal) {
-	setupTitle(p, i18n.T("欢迎使用 Bowel", "Welcome to Bowel"),
+	setupTitle(p, i18n.T("欢迎使用 Fish", "Welcome to Fish"),
 		i18n.T("为开发者，一通到底", "For developers. All the way through."),
 		i18n.T("添加一个节点来源，就可以开始使用。", "Add a source of nodes to get started."))
 	u.setupCard(p)
@@ -199,8 +199,8 @@ func (u *UI) setupAdd(p *pal) {
 // done with the app: the App Store asks it of every VPN app (guideline 5.4).
 func (u *UI) setupPrivacy(p *pal) {
 	ui.Column().Key("privacy").Style(style.Gap(8), style.Margin(14, 2, 0, 2), style.Align(style.Start)).Children(func() {
-		ui.Text(i18n.T("Bowel 不收集你的数据，也不运营代理服务器。订阅和设置只留在这台设备上，流量发往你自己添加的节点。查询域名、测试节点时，会连接 DNS 服务器和 Cloudflare 等第三方服务。",
-			"Bowel collects no data about you and runs no proxy servers. Your subscriptions and settings stay on this device, and your traffic goes to the nodes you add. To look up names and test nodes, it connects to third parties such as DNS servers and Cloudflare.")).
+		ui.Text(i18n.T("Fish 不收集你的数据，也不运营代理服务器。订阅和设置只留在这台设备上，流量发往你自己添加的节点。查询域名、测试节点时，会连接 DNS 服务器和 Cloudflare 等第三方服务。",
+			"Fish collects no data about you and runs no proxy servers. Your subscriptions and settings stay on this device, and your traffic goes to the nodes you add. To look up names and test nodes, it connects to third parties such as DNS servers and Cloudflare.")).
 			Style(style.FontSize(textMeta), style.TextColor(p.ink2))
 		link(p, i18n.T("隐私政策", "Privacy policy"), func() { u.browse(privacyURL()) })
 	})
@@ -305,7 +305,7 @@ func (u *UI) setupReady(p *pal) {
 		ui.Text(func() string { return first().Error }).Style(style.FontSize(textMeta), style.TextColor(p.signal), style.MaxLines(2), style.Margin(10, 0, 0, 0))
 	})
 	// A complete config is asked about here too: someone who added one for
-	// its routing would otherwise leave this page on bowel's. Made anew as
+	// its routing would otherwise leave this page on fish's. Made anew as
 	// what the line says changes: the source and its routing.
 	type routingLine struct {
 		id string
@@ -322,20 +322,20 @@ func (u *UI) setupReady(p *pal) {
 	u.setupOnBtn(p)
 }
 
-// setupOnLede is what turning Bowel on does.
+// setupOnLede is what turning Fish on does.
 func (u *UI) setupOnLede() string {
 	if v := appleTVView(u.snap.Get()); appleTV && !v.Owned {
-		return i18n.T("开启后，所有应用都会通过 Bowel 上网。在 Apple TV 上开启需要单独购买，一次付费。", "Once on, all apps go online through Bowel. On an Apple TV this is a separate purchase, paid once.")
+		return i18n.T("开启后，所有应用都会通过 Fish 上网。在 Apple TV 上开启需要单独购买，一次付费。", "Once on, all apps go online through Fish. On an Apple TV this is a separate purchase, paid once.")
 	}
 	if onMobile {
-		return i18n.T("开启后，所有应用都会通过 Bowel 上网。首次需要在系统弹窗里允许。", "Once on, all apps go online through Bowel. Allow it in the system dialog the first time.")
+		return i18n.T("开启后，所有应用都会通过 Fish 上网。首次需要在系统弹窗里允许。", "Once on, all apps go online through Fish. Allow it in the system dialog the first time.")
 	}
-	return i18n.T("开启后，浏览器和大多数应用会通过 Bowel 上网。", "Once on, browsers and most apps go online through Bowel.")
+	return i18n.T("开启后，浏览器和大多数应用会通过 Fish 上网。", "Once on, browsers and most apps go online through Fish.")
 }
 
-// setupOnBtn turns Bowel on: the system proxy, or a phone's VPN.
+// setupOnBtn turns Fish on: the system proxy, or a phone's VPN.
 func (u *UI) setupOnBtn(p *pal) {
-	label := i18n.T("开启 Bowel", "Turn on Bowel")
+	label := i18n.T("开启 Fish", "Turn on Fish")
 	h := float32(ctlL)
 	if onMobile {
 		h = ctlTouch

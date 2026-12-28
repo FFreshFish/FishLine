@@ -9,9 +9,9 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/settings"
-	"github.com/oboo/moho/process"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/settings"
+	"github.com/fish/fish/process"
 )
 
 func reqFixture() []process.Exchange {
@@ -52,7 +52,7 @@ func processUI(t *testing.T) *UI {
 			{ID: "b", Name: "打开新功能", URL: "https://api.example.com/v1/flags", Do: process.DoMock, Type: "application/json", Body: `{"new":true}`},
 			{ID: "c", URL: "https://other.net/api/*", Do: process.DoMap, To: "https://staging.other.net/$1", Off: true},
 		}}
-		s.Processing = ProcessingView{Here: true, State: processRuns, Cert: CertView{Made: true, Trusted: true, Name: "Bowel HTTPS 2026-12-27", Fingerprint: strings.TrimSuffix(strings.Repeat("A1:", 32), ":"), Until: time.Date(2028, 12, 27, 0, 0, 0, 0, time.Local)}}
+		s.Processing = ProcessingView{Here: true, State: processRuns, Cert: CertView{Made: true, Trusted: true, Name: "Fish HTTPS 2026-12-27", Fingerprint: strings.TrimSuffix(strings.Repeat("A1:", 32), ":"), Until: time.Date(2028, 12, 27, 0, 0, 0, 0, time.Local)}}
 		s.Manager = WareView{Owned: true}
 	})
 	u.act.reqs.list.Set(reqFixture())
@@ -187,7 +187,7 @@ func TestRequestsTab(t *testing.T) {
 	u.act.reqs.open.Set(2)
 	tt.Advance(time.Second)
 	tt.Frame()
-	if miss := lacks(tt, "应用不接受 Bowel 的证书"); miss != "" {
+	if miss := lacks(tt, "应用不接受 Fish 的证书"); miss != "" {
 		t.Errorf("the failure isn't told: %q", tt.Texts())
 	}
 	// The filter, by a field and by words.

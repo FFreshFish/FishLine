@@ -17,12 +17,12 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/gateway"
-	"github.com/oboo/moho/internal/mihomo"
-	"github.com/oboo/moho/internal/procinfo"
-	"github.com/oboo/moho/internal/settings"
-	"github.com/oboo/moho/internal/sysproxy"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/gateway"
+	"github.com/fish/fish/internal/mihomo"
+	"github.com/fish/fish/internal/procinfo"
+	"github.com/fish/fish/internal/settings"
+	"github.com/fish/fish/internal/sysproxy"
 )
 
 // fakeHandover replaces the guard's process and its question, and counts

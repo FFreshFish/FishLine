@@ -3,7 +3,7 @@ package geo
 import (
 	"testing"
 
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/i18n"
 )
 
 func TestEnglishNames(t *testing.T) {

@@ -7,18 +7,18 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/geodata"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/geodata"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
 )
 
 // On Android this app replaces the Flutter one as an update: the same
 // package, so the same private folder, where the Flutter app kept everything
 // in files/core (its Go bridge's folder, mobile/bridge) and a few choices of
-// its own in shared_prefs/bowel.xml and no_backup. This app keeps its data in
-// files/bowel (mygo's PathUserData, with HOME at files), and its core's in
-// files/bowel/core. The first run moves the one into the other.
+// its own in shared_prefs/fish.xml and no_backup. This app keeps its data in
+// files/fish (mygo's PathUserData, with HOME at files), and its core's in
+// files/fish/core. The first run moves the one into the other.
 //
 // The bridge and this app keep their data with the same packages (settings,
 // provider, ruleset, monitor, locate, asn), so the files move as they are.
@@ -60,21 +60,21 @@ func migrateFlutter(data string) {
 }
 
 // On iOS this app replaced the Flutter one as an update too, while its ID was
-// com.oboo.bowel (com.willingforce.bowel is a new app to iOS, with nothing to
+// com.fish.app (com.fish.app is a new app to iOS, with nothing to
 // bring over): the same bundle and App Group, whose folder was the Flutter
 // app's bridge's and is this app's data folder (app_ios.go), so the settings,
 // statistics and places are read where they are, and storeDir moves the
 // providers and rule sets. Three things are not where this app looks:
 //   - the core's own files. The Flutter app's tunnel had its core's home at
 //     the group's root; this app's has it in core/, as everywhere.
-//   - the choices the Flutter app kept in UserDefaults (bowel.prefs: the
+//   - the choices the Flutter app kept in UserDefaults (fish.prefs: the
 //     look, 断线后自动接管), which are the settings' here.
 //   - the gallery's skins, in the app's own Application Support, not the
 //     group's.
 
 // flutterIOS is what only iOS's own code knows of the Flutter app's
 // (app_ios.go sets it): the app's own Application Support, and its
-// UserDefaults' bowel.prefs, read and then forgotten.
+// UserDefaults' fish.prefs, read and then forgotten.
 var flutterIOS struct {
 	appSupport string
 	prefs      func() map[string]string

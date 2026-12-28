@@ -10,7 +10,7 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/i18n"
 )
 
 func managerView(s Snapshot) WareView { return s.Manager }
@@ -196,7 +196,7 @@ func (u *UI) tvBuyDialog(p *pal) {
 				ui.Text(s).Style(style.FontSize(tvBody), style.LineHeight(leadText), style.TextColor(col))
 			}
 			line(i18n.T("在 Apple TV 上开启 VPN 需要单独购买。一次付费，没有订阅。", "On an Apple TV, the VPN is a separate purchase. You pay once; there is no subscription."), p.ink)
-			line(i18n.T("也可以在 iPhone 或 iPad 上买，在 Bowel 的「设置 › 关于」里。用同一个 Apple 账户买过的，在这里恢复就行。", "You can buy it on an iPhone or iPad too, in Bowel's Settings › About. If the same Apple Account has bought it, restore it here."), p.ink2)
+			line(i18n.T("也可以在 iPhone 或 iPad 上买，在 Fish 的「设置 › 关于」里。用同一个 Apple 账户买过的，在这里恢复就行。", "You can buy it on an iPhone or iPad too, in Fish's Settings › About. If the same Apple Account has bought it, restore it here."), p.ink2)
 			ui.Show(func() bool { return say() != "" }, func() {
 				ui.Text(say).Style(style.FontSize(tvSmall), style.LineHeight(leadText), style.TextColor(p.signal))
 			})

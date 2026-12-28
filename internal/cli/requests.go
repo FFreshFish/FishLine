@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/i18n"
 )
 
 // requestsCommand is 请求处理: the requests of the sites that are handled.
@@ -21,11 +21,11 @@ func requestsCommand() *Command {
 					{Name: "filter", Kind: "string", Help: words{"只看方法、网址或状态码包含它的请求", "Only requests whose method, address or status contains this"}},
 					{Name: "limit", Short: "n", Kind: "int", Help: words{"最多显示多少条（默认 30）", "At most this many (default 30)"}},
 				},
-				Examples: []string{"bowel requests", "bowel requests list --filter api.example.com", "bowel requests list --json"}, Run: runRequests},
+				Examples: []string{"fish requests", "fish requests list --filter api.example.com", "fish requests list --json"}, Run: runRequests},
 			{Name: "show", Args: "<id>", Min: 1, Max: 1, Short: words{"显示一个请求的 Header 和内容", "Show a request's headers and bodies"},
-				Examples: []string{"bowel requests show 42", "bowel requests show 42 --json | jq -r .respBody"}, Run: runRequestShow},
-			{Name: "on", Short: words{"打开请求处理", "Turn request handling on"}, Examples: []string{"bowel requests on"}, Run: func(c *Ctx) error { return runRequestsOn(c, true) }},
-			{Name: "off", Short: words{"关闭请求处理", "Turn request handling off"}, Examples: []string{"bowel requests off"}, Run: func(c *Ctx) error { return runRequestsOn(c, false) }},
+				Examples: []string{"fish requests show 42", "fish requests show 42 --json | jq -r .respBody"}, Run: runRequestShow},
+			{Name: "on", Short: words{"打开请求处理", "Turn request handling on"}, Examples: []string{"fish requests on"}, Run: func(c *Ctx) error { return runRequestsOn(c, true) }},
+			{Name: "off", Short: words{"关闭请求处理", "Turn request handling off"}, Examples: []string{"fish requests off"}, Run: func(c *Ctx) error { return runRequestsOn(c, false) }},
 		}}
 }
 
@@ -111,7 +111,7 @@ func runRequests(c *Ctx) error {
 func runRequestShow(c *Ctx) error {
 	id, err := strconv.ParseInt(c.args[0], 10, 64)
 	if err != nil {
-		return fmt.Errorf(i18n.T("%s 不是请求的编号，`bowel requests` 会列出编号", "%s is no request's id; `bowel requests` lists them"), c.args[0])
+		return fmt.Errorf(i18n.T("%s 不是请求的编号，`fish requests` 会列出编号", "%s is no request's id; `fish requests` lists them"), c.args[0])
 	}
 	var out struct {
 		Request  request `json:"request"`
@@ -175,13 +175,13 @@ func runRequestsOn(c *Ctx, on bool) error {
 // and how to pick a site.
 func (c *Ctx) processingNote(p processing) {
 	if p.State == "off" {
-		fmt.Fprintln(c.out, i18n.T("请求处理没有开：执行 `bowel requests on`。", "Request handling is off: run `bowel requests on`."))
+		fmt.Fprintln(c.out, i18n.T("请求处理没有开：执行 `fish requests on`。", "Request handling is off: run `fish requests on`."))
 		return
 	}
 	if p.Detail != "" {
 		fmt.Fprintln(c.out, p.Detail)
 	}
 	if len(p.Sites) == 0 {
-		fmt.Fprintln(c.out, i18n.T("选网站：`bowel settings set processing '{\"sites\":[\"example.com\"]}'`，或在设置里选。", "Pick sites: `bowel settings set processing '{\"sites\":[\"example.com\"]}'`, or in the settings."))
+		fmt.Fprintln(c.out, i18n.T("选网站：`fish settings set processing '{\"sites\":[\"example.com\"]}'`，或在设置里选。", "Pick sites: `fish settings set processing '{\"sites\":[\"example.com\"]}'`, or in the settings."))
 	}
 }

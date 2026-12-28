@@ -6,7 +6,7 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/devtools"
+	"github.com/fish/fish/internal/devtools"
 )
 
 // TestPhoneTabsKeepAliveAndViewingIsolation verifies that visited phone tabs

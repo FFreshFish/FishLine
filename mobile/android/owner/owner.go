@@ -39,7 +39,7 @@ import (
 )
 
 // SocketEnv names the variable the launcher sets to the socket's path.
-const SocketEnv = "BOWEL_OWNER_SOCKET"
+const SocketEnv = "FISH_OWNER_SOCKET"
 
 // Timeout bounds a lookup. The connection waits for it, so a slow answer is
 // given up and the connection matched as if no app had opened it.

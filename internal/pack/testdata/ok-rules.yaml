@@ -1,8 +1,8 @@
 # Every way of writing a site, and rule sets.
 id: every-rule
 names: {en: Every rule}
-author: Bowel
-homepage: https://bowel.dev/packs/every-rule
+author: Fish
+homepage: https://fish.dev/packs/every-rule
 domains:
   - example.com
   - full:api.example.com

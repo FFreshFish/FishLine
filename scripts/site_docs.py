@@ -25,7 +25,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 APP = ROOT / "docs-site"
-SITE = "https://bowel.dev"
+SITE = "https://fish.dev"
 
 # What the export has that the site does not take: Next's own 404 page (the
 # site has none), and the sitemap rows, which go into sitemap.xml.

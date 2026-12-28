@@ -9,10 +9,10 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
-	"github.com/oboo/moho/internal/sysproxy"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
+	"github.com/fish/fish/internal/sysproxy"
 )
 
 // exitTo is an HTTP proxy for a node to point at whose every connection

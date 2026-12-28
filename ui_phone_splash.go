@@ -66,29 +66,7 @@ func (u *UI) phoneSplash(p *pal) {
 	})
 }
 
-// logoDrawing is logoMark with only the first part of its line, frac of
-// it, drawn; it follows frac.
+// logoDrawing reveals the pixel-art Fish logo smoothly following frac (0..1).
 func logoDrawing(col style.Color, h float32, frac func() float32) ui.Element {
-	const x0, y0, span = 15 - logoWidth/2, 18 - logoWidth/2, 182 - 18 + logoWidth
-	s := h / span
-	w := (185 - 15 + logoWidth) * s
-	e := ui.Box().Style(style.Width(w), style.Height(h), style.NoShrink(true))
-	ui.Watch(frac, func(float32, float32) { e.Repaint() })
-	return e.Draw(func(pt *ui.Painter, r ui.Rect) {
-		n := int(float32(len(logoPoints)/2) * ui.Untrack(frac))
-		if n < 2 {
-			return
-		}
-		var line ui.Path
-		for i := 0; i < n; i++ {
-			x, y := r.X+(float32(logoPoints[2*i])-x0)*s, r.Y+(float32(logoPoints[2*i+1])-y0)*s
-			if i == 0 {
-				line.MoveTo(x, y)
-			} else {
-				line.LineTo(x, y)
-			}
-		}
-		line.Cap(ui.RoundCap).Join(ui.RoundJoin)
-		pt.StrokePath(&line, logoWidth*s, col)
-	})
+	return logoMark(col, h).Style(ui.LiveOpacity(frac))
 }

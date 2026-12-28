@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/skingallery"
+	"github.com/fish/fish/internal/skingallery"
 )
 
 // fakeHub is the part of GitHub that Submit uses, behind a fake gh. A tree
@@ -49,10 +49,10 @@ type fakeHub struct {
 
 func newHub(t *testing.T) *fakeHub {
 	h := &fakeHub{
-		t: t, login: "ann", forkName: "ann/bowel-fork",
+		t: t, login: "ann", forkName: "ann/fish-fork",
 		refs: map[string]string{Repo + " main": "c-main"},
 		commits: map[string]map[string]string{
-			"c-main": {"README.md": "bowel", "skins/paper/skin.json": "{}"},
+			"c-main": {"README.md": "fish", "skins/paper/skin.json": "{}"},
 		},
 		parents: map[string]string{},
 		blobs:   map[string]string{},
@@ -409,14 +409,14 @@ func TestNewSkinFromAFork(t *testing.T) {
 	if want := []string{"skins/matcha/images/leaf.svg", "skins/matcha/skin.json"}; !slices.Equal(paths, want) {
 		t.Errorf("tree entries %q, want %q", paths, want)
 	}
-	got := h.commits[h.refs["ann/bowel-fork skin/matcha"]]
-	if got["README.md"] != "bowel" || got["skins/matcha/images/leaf.svg"] != svg {
+	got := h.commits[h.refs["ann/fish-fork skin/matcha"]]
+	if got["README.md"] != "fish" || got["skins/matcha/images/leaf.svg"] != svg {
 		t.Errorf("committed %v", got)
 	}
 	if h.pr["head"] != "ann:skin/matcha" || h.pr["base"] != "main" || h.pr["title"] != "Add the Matcha skin to the gallery" || h.message != h.pr["title"] {
 		t.Errorf("pull request %v, message %q", h.pr, h.message)
 	}
-	if b := h.pr["body"].(string); !strings.Contains(b, "`Matcha green, closes #1 for @bob`") || !strings.Contains(b, "Bowel 0.5.9") {
+	if b := h.pr["body"].(string); !strings.Contains(b, "`Matcha green, closes #1 for @bob`") || !strings.Contains(b, "Fish 0.5.9") {
 		t.Errorf("body %s", b)
 	}
 	for _, w := range h.writes {
@@ -512,7 +512,7 @@ func TestSomebodyElsesID(t *testing.T) {
 func TestOpenPullRequestIsUpdated(t *testing.T) {
 	h := newHub(t)
 	h.refs[h.forkName+" main"] = "c-main"
-	h.addPull(1, "bob", "bob/bowel", "skin/matcha", "skins/matcha/skin.json")
+	h.addPull(1, "bob", "bob/fish", "skin/matcha", "skins/matcha/skin.json")
 	h.addPull(2, "ann", h.forkName, "skin/matcha-2", "skins/matcha-2/skin.json") // another skin's
 	want := h.addPull(3, "Ann", h.forkName, "skin/matcha", "skins/matcha/skin.json")
 	o, shown := options(t, h, "1.0.0", "Ann")
@@ -526,7 +526,7 @@ func TestOpenPullRequestIsUpdated(t *testing.T) {
 	if h.commits[h.refs[h.forkName+" skin/matcha"]]["skins/matcha/skin.json"] == "" {
 		t.Error("the branch was not updated")
 	}
-	if h.refs[h.forkName+" skin/matcha-2"] != "c-main" || h.refs["bob/bowel skin/matcha"] != "c-main" {
+	if h.refs[h.forkName+" skin/matcha-2"] != "c-main" || h.refs["bob/fish skin/matcha"] != "c-main" {
 		t.Error("another branch was changed")
 	}
 }

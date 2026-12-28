@@ -6,8 +6,8 @@ import (
 
 	"golang.org/x/sys/windows"
 
-	"github.com/oboo/moho/internal/netif"
-	"github.com/oboo/moho/internal/nowindow"
+	"github.com/fish/fish/internal/netif"
+	"github.com/fish/fish/internal/nowindow"
 )
 
 // Gateway mode on Windows. Windows forwards per adapter: the LAN's, for

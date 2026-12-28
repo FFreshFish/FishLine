@@ -6,11 +6,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/gateway"
-	"github.com/oboo/moho/internal/monitor"
-	"github.com/oboo/moho/internal/settings"
-	"github.com/oboo/moho/internal/tun"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/gateway"
+	"github.com/fish/fish/internal/monitor"
+	"github.com/fish/fish/internal/settings"
+	"github.com/fish/fish/internal/tun"
 )
 
 // gwFake is a system whose forwarding is a variable. With t set, any

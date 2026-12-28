@@ -18,7 +18,7 @@ import (
 // Download sources. A package registry is already a service of a route
 // group, so the route its traffic takes is the group it is in. What a
 // service cannot say is "download from a mirror instead": that is the
-// tool's own setting, one line of its config. bowel reads it, changes that
+// tool's own setting, one line of its config. fish reads it, changes that
 // one line when asked, and measures whether what is in use answers, so
 // that one that does not can be put right in one press.
 //
@@ -47,7 +47,7 @@ type Source struct {
 	Mirror string `json:"mirror,omitempty"`
 	// File is where Mirror was found.
 	File string `json:"file,omitempty"`
-	// Mirrors are the ones bowel offers.
+	// Mirrors are the ones fish offers.
 	Mirrors []string `json:"mirrors"`
 	// Probes are what was measured last, nil before the first time.
 	Probes []Probe `json:"probes,omitempty"`
@@ -182,7 +182,7 @@ func unless(v, official string) string {
 
 // ---- Cargo's tables ----
 
-const cargoName = "bowel-mirror"
+const cargoName = "fish-mirror"
 
 // table is the lines of [source.<name>]: the header at from, its body up
 // to to, without the blank lines before the next table.
@@ -430,7 +430,7 @@ func SetMirror(o Options, id, mirror string) error {
 	if !ok {
 		return fmt.Errorf("unknown source %q", id)
 	}
-	// Only addresses bowel wrote itself go into a config file.
+	// Only addresses fish wrote itself go into a config file.
 	if mirror != "" && !slices.Contains(s.mirrors, mirror) {
 		return fmt.Errorf("%s: %q is not one of its mirrors", s.tool, mirror)
 	}
@@ -473,14 +473,14 @@ func SetMirror(o Options, id, mirror string) error {
 // ---- Measuring ----
 
 // Prober measures sources. Mirrors are asked directly; the official
-// address through bowel, so that it takes the route its service has.
-// Proxied is nil when bowel is not carrying traffic: the official source
+// address through fish, so that it takes the route its service has.
+// Proxied is nil when fish is not carrying traffic: the official source
 // is then not measured, and so not called down.
 type Prober struct {
 	Direct, Proxied *http.Client
 }
 
-// NewProber is a Prober for bowel's mixed port; 0 is no proxy.
+// NewProber is a Prober for fish's mixed port; 0 is no proxy.
 func NewProber(port int) Prober {
 	client := func(proxy func(*http.Request) (*url.URL, error)) *http.Client {
 		return &http.Client{Timeout: 6 * time.Second, Transport: &http.Transport{Proxy: proxy, DisableKeepAlives: true}}

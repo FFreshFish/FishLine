@@ -12,14 +12,14 @@ func TestSkinLinkID(t *testing.T) {
 		id  string
 		ok  bool
 	}{
-		{"bowel://skin/christmas", "christmas", true},
-		{"bowel://skin/christmas/", "christmas", true},
-		{"BOWEL://Skin/Aurora", "aurora", true},
-		{"bowel:skin/sakura", "sakura", true},
-		{"bowel://skin", "", true},
-		{"bowel://skin/a/b", "", true},
-		{"bowel://add-provider?url=https%3A%2F%2Fa.example%2Fs", "", false},
-		{"https://bowel.dev/skin/christmas", "", false},
+		{"fish://skin/christmas", "christmas", true},
+		{"fish://skin/christmas/", "christmas", true},
+		{"FISH://Skin/Aurora", "aurora", true},
+		{"fish:skin/sakura", "sakura", true},
+		{"fish://skin", "", true},
+		{"fish://skin/a/b", "", true},
+		{"fish://add-provider?url=https%3A%2F%2Fa.example%2Fs", "", false},
+		{"https://fish.dev/skin/christmas", "", false},
 	} {
 		id, ok := skinLinkID(c.raw)
 		if id != c.id || ok != c.ok {
@@ -28,7 +28,7 @@ func TestSkinLinkID(t *testing.T) {
 	}
 }
 
-// A bowel://skin/<id> link opens the settings on the gallery with that skin
+// A fish://skin/<id> link opens the settings on the gallery with that skin
 // first. Nothing downloads until it is pressed.
 func TestSkinLinkOpensGallery(t *testing.T) {
 	onlyPaper(t)

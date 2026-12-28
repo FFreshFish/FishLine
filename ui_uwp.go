@@ -4,13 +4,13 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/uwploop"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/uwploop"
 )
 
 // uwpRow is the System proxy option that lets Windows' packaged apps
 // reach it (issue #320): how many may, and the buttons that allow them
-// all or undo what bowel allowed. The count is read when the page is
+// all or undo what fish allowed. The count is read when the page is
 // first made and after each change, not as it is shown.
 func (u *UI) uwpRow(p *pal) {
 	if !uwploop.Supported {
@@ -27,7 +27,7 @@ func (u *UI) uwpRow(p *pal) {
 		})
 		optShow(func() bool { s := st(); return s != nil && s.Added > 0 }, func() {
 			u.uwpAction(p, "uwp-undo", i18n.T("撤销", "Undo"),
-				i18n.T("已撤销 Bowel 允许的 UWP 应用", "Undid the UWP apps Bowel allowed"), func() error { return u.app.uwpUndo() })
+				i18n.T("已撤销 Fish 允许的 UWP 应用", "Undid the UWP apps Fish allowed"), func() error { return u.app.uwpUndo() })
 		})
 	})
 }

@@ -3,10 +3,10 @@ package routes
 import (
 	"strings"
 
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/i18n"
 )
 
-// A builtin is a service Moho ships: a name, the route group it starts in
+// A builtin is a service Fish ships: a name, the route group it starts in
 // and its rules. Rules are written short: a domain means it and what is
 // under it, geo:x is a GeoSite list and geoip:X a GeoIP one.
 type builtin struct {
@@ -148,7 +148,7 @@ type Rule struct {
 	Text    string // as mihomo writes it, without its target
 	Kind    string // one of AllKinds, KindGeo or KindGeoIP
 	Value   string
-	Builtin bool // Moho's: it can be switched off, not deleted
+	Builtin bool // Fish's: it can be switched off, not deleted
 	Off     bool
 	Resolve bool // a rule of addresses that looks a name up (UserRule.Resolve)
 }
@@ -225,9 +225,9 @@ type Service struct {
 	Mine    bool // the group's 我添加的: where rules made from Log land
 	Off     bool
 	// Aside says a built-in's own rules leave their traffic to the config
-	// below bowel's routing (Plan.Below); the user's rules in it count.
+	// below fish's routing (Plan.Below); the user's rules in it count.
 	Aside   bool
-	Changed bool // a built-in that differs from what Moho ships
+	Changed bool // a built-in that differs from what Fish ships
 	Rules   []Rule
 	Source  string // a rule set's link or file; its rules aren't in Rules
 	// Pack is the id of the service pack it is, or of the group pack it is

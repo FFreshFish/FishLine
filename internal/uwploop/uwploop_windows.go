@@ -9,8 +9,8 @@ import (
 
 	"golang.org/x/sys/windows"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/nowindow"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/nowindow"
 )
 
 // Supported is whether there are packaged apps kept from the loopback:

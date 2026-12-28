@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/oboo/moho/internal/speed"
+	"github.com/fish/fish/internal/speed"
 )
 
 // recheckWait is how long a failure's second test may take before the

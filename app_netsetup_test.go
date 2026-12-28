@@ -7,11 +7,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/netsetup"
-	"github.com/oboo/moho/internal/sysproxy"
-	"github.com/oboo/moho/internal/tun"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/netsetup"
+	"github.com/fish/fish/internal/sysproxy"
+	"github.com/fish/fish/internal/tun"
 )
 
 // adminRefused is networksetup's refusal as sysproxy and sysdns wrap it.

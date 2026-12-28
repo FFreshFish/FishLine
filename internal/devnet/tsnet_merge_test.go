@@ -17,7 +17,7 @@ func TestWithTsnet(t *testing.T) {
 	if dev.Empty() {
 		t.Fatal("no developer overlay to merge with")
 	}
-	o := dev.WithTsnet(Tsnet{Hostname: "bowel-android", Domain: "tail.example.com", StateDir: "tailscale/ab12"})
+	o := dev.WithTsnet(Tsnet{Hostname: "fish-android", Domain: "tail.example.com", StateDir: "tailscale/ab12"})
 
 	if len(o.Outbounds) != 1 || o.Outbounds[0].Tsnet == nil || o.Outbounds[0].Iface != "" {
 		t.Fatalf("the app's outbound stays beside the node: %+v", o.Outbounds)
@@ -67,8 +67,8 @@ func TestWithTsnetKeepsTailnetNamesOutOfFakeIP(t *testing.T) {
 		t.Fatalf("the catalog no longer makes the exceptions this guards: %v", dev.FakeIPFilter)
 	}
 	for _, ts := range []Tsnet{
-		{Hostname: "bowel-android"},
-		{Hostname: "bowel-android", Domain: "tail.example.com"},
+		{Hostname: "fish-android"},
+		{Hostname: "fish-android", Domain: "tail.example.com"},
 	} {
 		o := dev.WithTsnet(ts)
 		for _, entry := range []string{"+.ts.net", "+.beta.tailscale.net"} {
@@ -120,7 +120,7 @@ func TestWithTsnetAlone(t *testing.T) {
 func TestWithTsnetRoutes(t *testing.T) {
 	dev := Compile(Options{Extra: []string{"10.8.0.0/16"}}, Env{})
 	routes := []netip.Prefix{netip.MustParsePrefix("192.168.50.0/24"), netip.MustParsePrefix("10.8.3.0/24"), netip.MustParsePrefix("172.16.0.0/12")}
-	o := dev.WithTsnet(Tsnet{Hostname: "bowel-android", AcceptRoutes: true, Routes: routes})
+	o := dev.WithTsnet(Tsnet{Hostname: "fish-android", AcceptRoutes: true, Routes: routes})
 	want := map[string]string{
 		"192.168.50.7": TailscaleOutbound,
 		"192.168.1.5":  Direct,

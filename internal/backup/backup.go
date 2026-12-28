@@ -24,7 +24,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/i18n"
 )
 
 // Format is the layout this version writes; a file of a later one is not
@@ -32,12 +32,12 @@ import (
 const Format = 1
 
 // Ext is the files' extension.
-const Ext = "bowel"
+const Ext = "fish"
 
 // Manifest says where a file comes from.
 type Manifest struct {
 	Format    int       `json:"format"`
-	Version   string    `json:"version"` // of the bowel that wrote it
+	Version   string    `json:"version"` // of the fish that wrote it
 	OS        string    `json:"os"`
 	CreatedAt time.Time `json:"createdAt"`
 }
@@ -74,9 +74,9 @@ var (
 	// was changed since it was written.
 	ErrWrongPassword = &failure{"密码不对，或者文件已损坏", "Wrong password, or the file is damaged"}
 	// ErrNotBackup: the file is not one of these.
-	ErrNotBackup = &failure{"这不是 Bowel 导出的配置文件", "This is not a configuration exported by Bowel"}
-	// ErrNewer: a later bowel wrote the file.
-	ErrNewer = &failure{"这个文件来自更新版本的 Bowel，请先更新", "This file comes from a newer Bowel; update first"}
+	ErrNotBackup = &failure{"这不是 Fish 导出的配置文件", "This is not a configuration exported by Fish"}
+	// ErrNewer: a later fish wrote the file.
+	ErrNewer = &failure{"这个文件来自更新版本的 Fish，请先更新", "This file comes from a newer Fish; update first"}
 	// ErrTooBig: the file, or something in it, is larger than any
 	// configuration.
 	ErrTooBig = &failure{"配置文件太大了", "That configuration file is too big"}
@@ -92,7 +92,7 @@ const (
 // with the magic as its additional data. The key is PBKDF2-SHA256 of the
 // password.
 const (
-	magic    = "BOWELBK1"
+	magic    = "FISHBK1"
 	saltLen  = 16
 	nonceLen = 12
 	kdfIter  = 600_000

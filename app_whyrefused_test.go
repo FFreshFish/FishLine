@@ -7,7 +7,7 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/core"
+	"github.com/fish/fish/internal/core"
 )
 
 // TestActivityRefusedWhy: a connection its group refused shows the group and

@@ -1,10 +1,10 @@
 package main
 
 // A stress test of the interface: every language, window sizes from the
-// minimum up, long texts and many items. MOHO_STRESS names a directory to
+// minimum up, long texts and many items. FISH_STRESS names a directory to
 // write each frame and a report to; without it the test is skipped.
 //
-//	MOHO_STRESS=/tmp/stress CGO_ENABLED=0 go test -run Stress -count=1 .
+//	FISH_STRESS=/tmp/stress CGO_ENABLED=0 go test -run Stress -count=1 .
 //
 // Each frame is checked for texts that overlap other texts, and for
 // single-line texts narrower than their words (cut by an ellipsis or a
@@ -23,8 +23,8 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/settings"
 )
 
 // stressFixture is fixture() with long names, extreme numbers and many items.
@@ -114,7 +114,7 @@ func stressFixture() Snapshot {
 	}
 	s.Takeover.Lan, s.Takeover.LanAddr = true, "192.168.100.200:7899"
 	s.Settings = settings.Defaults.Clone()
-	s.ConfigPath = "/Users/someone-with-a-long-name/Library/Application Support/bowel/core/config.yaml"
+	s.ConfigPath = "/Users/someone-with-a-long-name/Library/Application Support/fish/core/config.yaml"
 	s.ControllerTCP = "127.0.0.1:59999"
 	s.Version = "0.1.0-dev+20261108.abcdef0123"
 	s.Core.Version = "v1.19.33-alpha-smart-0123456789abcdef"
@@ -317,10 +317,10 @@ func (r *stressReport) snap(tt *ui.Tester, name string, w, h int) {
 }
 
 func shotTo(t *testing.T, tt *ui.Tester, dir, name string) {
-	old := os.Getenv("MOHO_SHOTS")
-	os.Setenv("MOHO_SHOTS", dir)
+	old := os.Getenv("FISH_SHOTS")
+	os.Setenv("FISH_SHOTS", dir)
 	shot(t, tt, name)
-	os.Setenv("MOHO_SHOTS", old)
+	os.Setenv("FISH_SHOTS", old)
 }
 
 // fail records an interaction that did not do what it should.
@@ -383,22 +383,22 @@ func TestActivityEveryLanguage(t *testing.T) {
 var mainSizes = [][2]int{{960, 660}, {1060, 760}, {1440, 660}, {960, 1100}, {1920, 1200}}
 
 func TestStress(t *testing.T) {
-	dir := os.Getenv("MOHO_STRESS")
+	dir := os.Getenv("FISH_STRESS")
 	if dir == "" {
-		t.Skip("MOHO_STRESS names the directory for the stress frames")
+		t.Skip("FISH_STRESS names the directory for the stress frames")
 	}
 	os.MkdirAll(dir, 0o755)
 	defer i18n.Set("zh")
 	r := &stressReport{t: t, dir: dir}
 	defer r.write()
-	only := os.Getenv("MOHO_STRESS_ONLY") // a scenario's prefix, to run just it
+	only := os.Getenv("FISH_STRESS_ONLY") // a scenario's prefix, to run just it
 	run := func(name string, f func()) {
 		if only == "" || strings.HasPrefix(name, only) {
 			f()
 		}
 	}
 	for _, lang := range i18n.Languages {
-		if l := os.Getenv("MOHO_STRESS_LANG"); l != "" && l != lang {
+		if l := os.Getenv("FISH_STRESS_LANG"); l != "" && l != lang {
 			continue
 		}
 		i18n.Set(lang)

@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/mihomo"
-	"github.com/oboo/moho/internal/monitor"
+	"github.com/fish/fish/internal/mihomo"
+	"github.com/fish/fish/internal/monitor"
 )
 
 // waiting is a core Spawn started that does nothing but wait to be stopped.

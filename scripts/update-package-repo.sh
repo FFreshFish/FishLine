@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Adds the .deb and .rpm files of INCOMING to the APT and DNF repositories in
-# SITE, the tree that GitHub Pages serves from 21stware/packages, and signs
+# SITE, the tree that GitHub Pages serves from fish/packages, and signs
 # them. The newest KEEP_VERSIONS versions stay: a GitHub Pages site should stay
 # under 1 GB and each version is about 190 MB. Needs PACKAGES_GPG_PRIVATE_KEY,
 # gpg, apt-ftparchive and createrepo_c.
@@ -20,11 +20,11 @@ prune() {
 	find "$1" -maxdepth 1 -type f -name "$2" | sort -V | head -n "-$KEEP_VERSIONS" | xargs -r rm -f
 }
 
-POOL="$SITE/apt/pool/main/b/bowel"
+POOL="$SITE/apt/pool/main/b/fish"
 mkdir -p "$POOL"
 cp "$INCOMING"/*.deb "$POOL/"
 for arch in amd64 arm64; do
-	prune "$POOL" "bowel_*_$arch.deb"
+	prune "$POOL" "fish_*_$arch.deb"
 done
 
 for rpm in "$INCOMING"/*.rpm; do
@@ -34,7 +34,7 @@ for rpm in "$INCOMING"/*.rpm; do
 	cp "$rpm" "$SITE/rpm/$arch/"
 done
 for arch in x86_64 aarch64; do
-	prune "$SITE/rpm/$arch" "bowel-*.$arch.rpm"
+	prune "$SITE/rpm/$arch" "fish-*.$arch.rpm"
 	createrepo_c --quiet --update "$SITE/rpm/$arch"
 	"${SIGN[@]}" --armor --detach-sign --output "$SITE/rpm/$arch/repodata/repomd.xml.asc" "$SITE/rpm/$arch/repodata/repomd.xml"
 done
@@ -49,8 +49,8 @@ done
 rm -f "$DIST/Release" "$DIST/InRelease" "$DIST/Release.gpg"
 RELEASE="$(mktemp)"
 apt-ftparchive \
-	-o APT::FTPArchive::Release::Origin=bowel \
-	-o APT::FTPArchive::Release::Label=bowel \
+	-o APT::FTPArchive::Release::Origin=fish \
+	-o APT::FTPArchive::Release::Label=fish \
 	-o APT::FTPArchive::Release::Suite=stable \
 	-o APT::FTPArchive::Release::Codename=stable \
 	-o APT::FTPArchive::Release::Architectures="amd64 arm64" \
@@ -62,8 +62,8 @@ chmod 644 "$DIST/Release"
 "${SIGN[@]}" --armor --detach-sign --output "$DIST/Release.gpg" "$DIST/Release"
 
 cd "$SITE"
-gpg --batch --yes --armor --export "$SIGNING_KEY" >bowel.asc
-gpg --batch --yes --export "$SIGNING_KEY" >bowel.gpg
+gpg --batch --yes --armor --export "$SIGNING_KEY" >fish.asc
+gpg --batch --yes --export "$SIGNING_KEY" >fish.gpg
 cp "$SCRIPTS/install-linux.sh" install.sh
 # Jekyll has no business with this tree.
 touch .nojekyll

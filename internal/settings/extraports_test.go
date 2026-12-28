@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/oboo/moho/internal/core"
+	"github.com/fish/fish/internal/core"
 )
 
 // TestExtraPorts: an extra port is a listener like the others, on a port of

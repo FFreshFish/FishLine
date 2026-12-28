@@ -9,9 +9,9 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/pack"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/pack"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
 )
 
 // uiGroupPack is a group pack that shows each thing the confirmation says:

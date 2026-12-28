@@ -1,7 +1,7 @@
 //go:build !android
 
-// Package dnssd advertises this Bowel on the local network and finds the
-// others, by multicast DNS (the _bowel._tcp service of internal/nearby).
+// Package dnssd advertises this Fish on the local network and finds the
+// others, by multicast DNS (the _fish._tcp service of internal/nearby).
 //
 // It is for the desktop: on Android Go can't list the interfaces (netlink is
 // refused from Android 11), so the phone uses the system's NsdManager, and
@@ -18,7 +18,7 @@ import (
 
 	"github.com/hashicorp/mdns"
 
-	"github.com/oboo/moho/internal/nearby"
+	"github.com/fish/fish/internal/nearby"
 )
 
 var quiet = log.New(io.Discard, "", 0)
@@ -47,7 +47,7 @@ func FromTXT(fields []string) nearby.Device {
 	return d
 }
 
-// Advertiser keeps this Bowel advertised until Stop.
+// Advertiser keeps this Fish advertised until Stop.
 type Advertiser struct {
 	mu  sync.Mutex
 	srv *mdns.Server
@@ -66,7 +66,7 @@ func (a *Advertiser) Advertise(d nearby.Device, port int) error {
 	if len(ips) == 0 {
 		return nil // no network yet; the app advertises again when one comes
 	}
-	host := "bowel-" + d.ID + ".local."
+	host := "fish-" + d.ID + ".local."
 	svc, err := mdns.NewMDNSService(d.ID, nearby.Service, "local.", host, port, ips, TXT(d))
 	if err != nil {
 		return err

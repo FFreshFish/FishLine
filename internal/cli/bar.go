@@ -6,12 +6,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/i18n"
 )
 
-// bowel bar: a line for a status bar (waybar, polybar, i3blocks and the
+// fish bar: a line for a status bar (waybar, polybar, i3blocks and the
 // like) every second, with the speeds now, and what is behind them in the
-// tooltip. It goes on until the bar stops reading, and waits through bowel
+// tooltip. It goes on until the bar stops reading, and waits through fish
 // not running or restarting, so the bar's module is started once.
 //
 // waybar reads a JSON object a line (a custom module with "return-type":
@@ -57,7 +57,7 @@ func runBar(c *Ctx) error {
 }
 
 // barClass is the takeover in a word: on, off, paused, or stopped when
-// bowel isn't running.
+// fish isn't running.
 func barClass(st status, running bool) string {
 	tk := st.Takeover
 	switch {
@@ -80,7 +80,7 @@ func barSpeeds(st status) string {
 // mode and the takeover, each route's node, and today's traffic.
 func barTooltip(st status) []string {
 	_, word, _ := stateCell(st)
-	head := "Bowel · " + word
+	head := "Fish · " + word
 	if st.Issue != nil && st.Issue.Text != "" {
 		head += ": " + st.Issue.Text
 	}
@@ -107,7 +107,7 @@ func barTooltip(st status) []string {
 // barLine is one line for the bar, in its format.
 func barLine(st status, running bool, format string) string {
 	class := barClass(st, running)
-	text, tooltip := "Bowel", []string{i18n.T("Bowel 没在运行", "Bowel isn't running")}
+	text, tooltip := "Fish", []string{i18n.T("Fish 没在运行", "Fish isn't running")}
 	if running {
 		text, tooltip = barSpeeds(st), barTooltip(st)
 	}

@@ -1,8 +1,8 @@
 package cli
 
-// bowel skin: half of it is the loop of whoever writes a skin pack, which
-// runs in this process with no Bowel running (check, render, new, guide,
-// export: Env.Local), and half works on the running Bowel (list, use, back,
+// fish skin: half of it is the loop of whoever writes a skin pack, which
+// runs in this process with no Fish running (check, render, new, guide,
+// export: Env.Local), and half works on the running Fish (list, use, back,
 // remove). submit does its work here and asks the user first.
 
 import (
@@ -13,10 +13,10 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/i18n"
 )
 
-// SkinSubmission is what `bowel skin submit` is about to publish, for the
+// SkinSubmission is what `fish skin submit` is about to publish, for the
 // user to agree to.
 type SkinSubmission struct {
 	Name     string
@@ -55,7 +55,7 @@ func runSkin(c *Ctx) error {
 	}
 	one := func() (string, error) {
 		if len(args) != 2 || strings.HasPrefix(args[1], "-") {
-			return "", usagef(c.path, i18n.T("用法：%s", "Usage: %s"), "bowel skin "+args[0]+" <id>")
+			return "", usagef(c.path, i18n.T("用法：%s", "Usage: %s"), "fish skin "+args[0]+" <id>")
 		}
 		return args[1], nil
 	}
@@ -145,9 +145,9 @@ func skinList(c *Ctx) error {
 	return nil
 }
 
-// skinUse puts on a skin Bowel has, by id, or one in a folder. A name with
+// skinUse puts on a skin Fish has, by id, or one in a folder. A name with
 // a separator is a folder; a bare one is a folder only when it holds a
-// skin.json, as after `bowel skin new frost`.
+// skin.json, as after `fish skin new frost`.
 func skinUse(c *Ctx, what string) error {
 	args := map[string]any{"id": what}
 	_, err := os.Stat(filepath.Join(what, "skin.json"))
@@ -183,7 +183,7 @@ func skinUse(c *Ctx, what string) error {
 
 // confirmSkin has the user agree to s being published: at their terminal,
 // when it is a person's and no agent runs the command, or else in a dialog
-// of the running Bowel. The policy for agents has no say in it: what is
+// of the running Fish. The policy for agents has no say in it: what is
 // published can't be taken back.
 func (c *Ctx) confirmSkin(s SkinSubmission) error {
 	if Agent(c.env.Getenv) == "" {
@@ -202,7 +202,7 @@ func (c *Ctx) confirmSkin(s SkinSubmission) error {
 			return nil
 		}
 	}
-	fmt.Fprintln(c.errw, i18n.T("正在 Bowel 里询问用户…", "Asking the user in Bowel…"))
+	fmt.Fprintln(c.errw, i18n.T("正在 Fish 里询问用户…", "Asking the user in Fish…"))
 	raw, err := c.call("confirm_skin_submit", map[string]any{"name": s.Name, "detail": s.Detail, "previews": append([]string{}, s.Previews...)})
 	if err != nil {
 		return err

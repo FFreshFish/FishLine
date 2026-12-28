@@ -5,7 +5,7 @@ package main
 // pack's service is built as a built-in is (routes.Packs): its apps and
 // sites reach the core as the routing's lines, with the user's rules, and
 // its rule sets are rule sets like any other, in the rule-set store, which
-// the core reads and Bowel updates daily. A group pack is several such
+// the core reads and Fish updates daily. A group pack is several such
 // services and the group they came with. Nothing here is a
 // second way into the core.
 
@@ -22,36 +22,13 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/pack"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/pack"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
 )
 
-// PackView is what is known of an installed pack, for its service's page,
-// or its group's.
-type PackView struct {
-	// Name is a group pack's, its group's; "" for a service pack.
-	Name      string    `json:"name,omitempty"`
-	Source    string    `json:"source"`
-	UpdatedAt time.Time `json:"updatedAt"`
-	Error     string    `json:"error,omitempty"`
-	// Pending are the apps, on every platform, an update added that the
-	// user hasn't agreed to; the service's Pending are this platform's.
-	Pending []string `json:"pending,omitempty"`
-	// Waiting are the services an update added to a group pack, not in use
-	// until the user agrees (agreePackServices).
-	Waiting []PackWaiting `json:"waiting,omitempty"`
-}
 
-// PackWaiting is a service of a group pack waiting for the user's yes.
-type PackWaiting struct {
-	ID    string   `json:"id"` // in the pack
-	Name  string   `json:"name"`
-	Sites int      `json:"sites"`
-	Sets  int      `json:"sets,omitempty"`
-	Apps  []string `json:"apps,omitempty"` // on this platform
-}
 
 // usePacks has the routing read the installed packs.
 func (a *App) usePacks() {

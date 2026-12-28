@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://bowel.dev/packs/schema.json
+# yaml-language-server: $schema=https://fish.dev/packs/schema.json
 format: 1
 id: tv-japan
 version: 1.0.0
@@ -9,7 +9,7 @@ notes:
   en: Video and radio that only play in Japan, on the fastest node there
   ja: 日本国内限定の動画とラジオ。日本のノードから自動で選びます
   zh-Hant: 只在日本能看的影視和廣播，自動選日本的節點
-author: Bowel
+author: Fish
 tags: [video, japan]
 group:
   names: {zh: 日本影视, en: TV in Japan, ja: 日本の動画配信, zh-Hant: 日本影視}

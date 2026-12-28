@@ -10,7 +10,7 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/settings"
 )
 
 // TestBordersTwisted: with twisted borders the board draws its lines,

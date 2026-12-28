@@ -13,7 +13,8 @@ import (
 
 	"golang.org/x/sys/windows"
 
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/brand"
+	"github.com/fish/fish/internal/i18n"
 )
 
 // On Windows a TUN adapter (Wintun's, which the core carries) can only be
@@ -55,7 +56,7 @@ func tunDir() string {
 	if root == "" {
 		root = `C:\ProgramData`
 	}
-	return filepath.Join(root, "bowel", "tun", userSID())
+	return filepath.Join(root, "fish", "tun", userSID())
 }
 
 // userSID is the user's security identifier, as S-1-5-21-…: a name no
@@ -81,7 +82,7 @@ func Installed(path string) bool {
 
 // stageDir is where the copies wait for the authorization: the user
 // cannot write beside dst.
-func stageDir(string) string { return filepath.Join(os.TempDir(), "bowel-tun") }
+func stageDir(string) string { return filepath.Join(os.TempDir(), brand.TunStageDirName) }
 
 func checkDir(string) error { return nil }
 

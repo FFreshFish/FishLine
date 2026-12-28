@@ -12,8 +12,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/oboo/moho/internal/devnet"
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/devnet"
+	"github.com/fish/fish/internal/i18n"
 )
 
 // ExtraPort is a mixed port whose traffic all leaves by one route group,
@@ -202,7 +202,7 @@ var DefaultNameservers = []string{"https://doh.pub/dns-query", "https://dns.alid
 // are written by address, so the node needs no name of theirs looked up first.
 var LockedNameservers = []string{"https://1.1.1.1/dns-query", "https://8.8.8.8/dns-query"}
 
-// NameserverHosts are the addresses of the DNS servers Moho knows by name,
+// NameserverHosts are the addresses of the DNS servers Fish knows by name,
 // as their operators publish them. The core has to look a server's own name
 // up before it can ask it anything, and does so over plain port 53; where
 // that question is blocked, or led back into the tunnel and answered with a
@@ -233,7 +233,7 @@ func nameserverHost(server string) string {
 	return host
 }
 
-// DefaultOptions are Moho's choices.
+// DefaultOptions are Fish's choices.
 var DefaultOptions = Options{
 	LanAllowedIPs: []string{"0.0.0.0/0", "::/0"},
 

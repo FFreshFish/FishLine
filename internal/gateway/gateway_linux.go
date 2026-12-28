@@ -14,9 +14,9 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/netif"
-	"github.com/oboo/moho/internal/tun"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/netif"
+	"github.com/fish/fish/internal/tun"
 )
 
 // OS is Linux.
@@ -26,7 +26,7 @@ import (
 // nothing else, without a password. Prepare installs the rule (checked
 // with visudo first) under one pkexec, together with TUN's installation
 // when that is not done yet. The rule is a file of its own: deleting it
-// undoes it. Run as root, bowel writes the kernel's switch itself.
+// undoes it. Run as root, fish writes the kernel's switch itself.
 func OS() System { return &linux{uid: os.Getuid()} }
 
 // Supported says whether this system can be made a gateway.
@@ -53,7 +53,7 @@ func (l *linux) Forwarding() (bool, error) {
 	return strings.TrimSpace(string(b)) != "0", nil
 }
 
-func (l *linux) rulePath() string { return fmt.Sprintf("/etc/sudoers.d/bowel-gateway-%d", l.uid) }
+func (l *linux) rulePath() string { return fmt.Sprintf("/etc/sudoers.d/fish-gateway-%d", l.uid) }
 
 func (l *linux) Ready() bool { return l.uid == 0 || ruleInstalled(l.rulePath()) }
 
@@ -92,7 +92,7 @@ func forwardCmd(sysctl string, on bool) []string {
 // rule is the sudoers rule for uid. A user is named by "#uid", so that no
 // name needs escaping.
 func rule(uid int, sysctl string) string {
-	return fmt.Sprintf("# Written by bowel for its gateway mode: lets this user turn IPv4\n"+
+	return fmt.Sprintf("# Written by fish for its gateway mode: lets this user turn IPv4\n"+
 		"# forwarding on and off without a password. Delete the file to undo it.\n"+
 		"#%d ALL = (root) NOPASSWD: %s, %s\n", uid, strings.Join(forwardCmd(sysctl, false), " "), strings.Join(forwardCmd(sysctl, true), " "))
 }
@@ -131,8 +131,8 @@ func (l *linux) SetForwarding(on bool) error {
 // or on the host for host networking.
 func forwardWriteError(err error) error {
 	if errors.Is(err, syscall.EROFS) || errors.Is(err, os.ErrPermission) {
-		return errors.New(i18n.T("/proc/sys 是只读的，Bowel 没法打开 IP 转发（容器里常见）。请用 --sysctl net.ipv4.ip_forward=1 启动容器；用 --network host 时，在宿主机上打开 IP 转发",
-			"/proc/sys is read-only, so Bowel can't turn IP forwarding on (usual in a container). Start the container with --sysctl net.ipv4.ip_forward=1; with --network host, turn IP forwarding on on the host"))
+		return errors.New(i18n.T("/proc/sys 是只读的，Fish 没法打开 IP 转发（容器里常见）。请用 --sysctl net.ipv4.ip_forward=1 启动容器；用 --network host 时，在宿主机上打开 IP 转发",
+			"/proc/sys is read-only, so Fish can't turn IP forwarding on (usual in a container). Start the container with --sysctl net.ipv4.ip_forward=1; with --network host, turn IP forwarding on on the host"))
 	}
 	return fmt.Errorf(i18n.T("无法更改 IP 转发：%s", "Couldn't change IP forwarding: %s"), err)
 }
@@ -169,7 +169,7 @@ func (l *linux) Prepare(prompt string, before ...tun.Step) error {
 }
 
 // KeepAwake holds a systemd inhibitor against sleep and idle for as long
-// as bowel runs: the lock is the command's, which waits on bowel's
+// as fish runs: the lock is the command's, which waits on fish's
 // process and ends with it. Where there is no systemd-inhibit nothing is
 // held, and the gateway works until the machine sleeps.
 func (l *linux) KeepAwake() (func(), error) {
@@ -190,7 +190,7 @@ func (l *linux) KeepAwake() (func(), error) {
 }
 
 func inhibitArgs(pid int) []string {
-	return []string{"--what=sleep:idle", "--who=bowel", "--why=Gateway mode: other devices reach the network through this computer",
+	return []string{"--what=sleep:idle", "--who=fish", "--why=Gateway mode: other devices reach the network through this computer",
 		"--mode=block", "tail", "--pid=" + strconv.Itoa(pid), "-f", "/dev/null"}
 }
 
@@ -203,7 +203,7 @@ func onLAN(name string) bool { return netif.Physical(name) }
 
 func (l *linux) Network() Network {
 	n := Network{}
-	// The default route's interface off any tunnel: TUN (bowel's own, or
+	// The default route's interface off any tunnel: TUN (fish's own, or
 	// another VPN's) takes the traffic, and is not on the LAN.
 	if iface, router := netif.DefaultRoute(); iface != "" {
 		if ifc, err := net.InterfaceByName(iface); err == nil {

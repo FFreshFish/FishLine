@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://bowel.dev/packs/schema.json
+# yaml-language-server: $schema=https://fish.dev/packs/schema.json
 format: 1
 id: dropbox
 version: 1.0.0
@@ -8,7 +8,7 @@ notes:
   en: Dropbox on the web and in its apps
   ja: Dropbox の Web 版とアプリ
   zh-Hant: Dropbox 的網站和應用程式
-author: Bowel
+author: Fish
 tags: [work, files]
 domains: [dropbox.com, dropboxapi.com, dropboxstatic.com, dropboxusercontent.com, dropbox-dns.com, getdropbox.com, db.tt, docsend.com]
 apps:

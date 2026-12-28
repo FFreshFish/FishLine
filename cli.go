@@ -1,6 +1,6 @@
 package main
 
-// The commands' wiring: internal/cli parses, talks to the running bowel
+// The commands' wiring: internal/cli parses, talks to the running fish
 // and prints; what must run in this process (the daemon, the MCP bridge,
 // undoing the developer tools) is handed to it from here.
 
@@ -10,8 +10,8 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/oboo/moho/internal/cli"
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/cli"
+	"github.com/fish/fish/internal/i18n"
 )
 
 func runCLI(args []string) int {
@@ -19,19 +19,19 @@ func runCLI(args []string) int {
 	args, dir := cli.DataDir(args)
 	if dir != "" {
 		if err := useDataDir(dir); err != nil {
-			fmt.Fprintln(os.Stderr, "bowel:", err)
+			fmt.Fprintln(os.Stderr, "fish:", err)
 			return 1
 		}
 	}
 	data, err := mygo.App.Path(mygo.PathUserData)
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "bowel:", err)
+		fmt.Fprintln(os.Stderr, "fish:", err)
 		return 1
 	}
 	i18n.Set(cliLanguage(data))
 	if len(args) == 1 && args[0] == guardCommand { // not a command of the user's: app_handover.go
 		if err := runHandoverGuard(); err != nil {
-			fmt.Fprintln(os.Stderr, "bowel:", err)
+			fmt.Fprintln(os.Stderr, "fish:", err)
 			return 1
 		}
 		return 0

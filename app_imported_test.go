@@ -18,13 +18,13 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/devnet"
-	"github.com/oboo/moho/internal/mcp"
-	"github.com/oboo/moho/internal/mihomo"
-	"github.com/oboo/moho/internal/provider"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/devnet"
+	"github.com/fish/fish/internal/mcp"
+	"github.com/fish/fish/internal/mihomo"
+	"github.com/fish/fish/internal/provider"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
 )
 
 // issue33Sub is the example of issue #33, with nodes that really connect
@@ -227,7 +227,7 @@ func TestImportedRoutingEndToEnd(t *testing.T) {
 		t.Error("enabled: the routing didn't come back")
 	}
 
-	// Back to bowel's, with the user's rules where they were.
+	// Back to fish's, with the user's rules where they were.
 	if err := a.setImportedRouting(""); err != nil {
 		t.Fatal(err)
 	}
@@ -253,7 +253,7 @@ func TestImportedRoutingEndToEnd(t *testing.T) {
 // TestImportedSubscriptionNodes: the nodes of the config's own
 // proxy-providers are its source's in the node list too, not only in its
 // count (#615). They keep the core's names, which carry no source, and are
-// no segment of a composite node: bowel's copy of the source lacks them.
+// no segment of a composite node: fish's copy of the source lacks them.
 func TestImportedSubscriptionNodes(t *testing.T) {
 	a, _ := routingApp(t, nil)
 	plain := a.providers.List()[0].ID
@@ -506,7 +506,7 @@ hosts: {nas.home: 192.168.1.9}
 	if im := a.snapshot().Imported; !slices.Equal(im.DNSFill, []string{"nameserver"}) {
 		t.Errorf("after the update, to copy = %v", im.DNSFill)
 	}
-	// Back on bowel's routing there is no config to copy from.
+	// Back on fish's routing there is no config to copy from.
 	if err := a.setImportedRouting(""); err != nil {
 		t.Fatal(err)
 	}
@@ -599,7 +599,7 @@ rules:
 `
 
 // TestImportedLocalFileProvider is issue #75: a config's `type: file`
-// provider is the local file Provider of the same name, whose copy bowel
+// provider is the local file Provider of the same name, whose copy fish
 // keeps; the path in the config is never read.
 func TestImportedLocalFileProvider(t *testing.T) {
 	a, _ := routingApp(t, nil)
@@ -684,7 +684,7 @@ func TestImportedLocalFileProvider(t *testing.T) {
 		t.Errorf("vetUpdate = %v", err)
 	}
 
-	// Under another name the file is no longer the config's: bowel's own
+	// Under another name the file is no longer the config's: fish's own
 	// routing takes over, with the reason, until the name is back.
 	if err := a.renameProvider(local.ID, "elsewhere"); err != nil {
 		t.Fatal(err)
@@ -749,7 +749,7 @@ func connectProxy(t *testing.T) string {
 
 // TestImportedDialerProxy: the name a node dials through is at the top level
 // of the running config only while its config's routing is in use. Under
-// bowel's own the node is still listed, and cannot connect: it says through
+// fish's own the node is still listed, and cannot connect: it says through
 // what, and stops saying so once that is there.
 func TestImportedDialerProxy(t *testing.T) {
 	a, id, serve := importedApp(t)
@@ -780,7 +780,7 @@ func TestImportedDialerProxy(t *testing.T) {
 	}
 
 	if got := missing(); len(got) != 1 || got["Home"] != "Entry" {
-		t.Fatalf("under Bowel's routing: %v", got)
+		t.Fatalf("under Fish's routing: %v", got)
 	}
 	// The core says the same when asked to use the node.
 	if listed() == nil {
@@ -807,7 +807,7 @@ func TestImportedDialerProxy(t *testing.T) {
 		t.Fatal(err)
 	}
 	if got := missing(); got["Home"] != "Entry" {
-		t.Errorf("back under Bowel's routing: %v", got)
+		t.Errorf("back under Fish's routing: %v", got)
 	}
 }
 

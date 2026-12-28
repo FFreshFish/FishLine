@@ -11,13 +11,13 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/mcp"
-	"github.com/oboo/moho/internal/settings"
-	"github.com/oboo/moho/internal/sysproxy"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/mcp"
+	"github.com/fish/fish/internal/settings"
+	"github.com/fish/fish/internal/sysproxy"
 )
 
-// TestProxyBackup: enabling keeps what the system had, without Moho's own
+// TestProxyBackup: enabling keeps what the system had, without Fish's own
 // leftovers; disabling puts that back and leaves no file behind. All of it
 // through fakes: the machine's proxy is never touched.
 func TestProxyBackup(t *testing.T) {
@@ -57,7 +57,7 @@ func TestProxyBackup(t *testing.T) {
 	}
 	want := sysproxy.Saved{Services: []sysproxy.Service{
 		before.Services[0],
-		{Name: "Ethernet", Bypass: sysproxy.DefaultBypass}, // Moho's leftover is cleared, with its bypass list
+		{Name: "Ethernet", Bypass: sysproxy.DefaultBypass}, // Fish's leftover is cleared, with its bypass list
 	}}
 	if len(restored) != 1 || !reflect.DeepEqual(restored[0], want) {
 		t.Fatalf("restored %+v\nwant %+v", restored, want)
@@ -118,7 +118,7 @@ func retakeApp(t *testing.T) *App {
 }
 
 // TestRetakeKeepsFirstCopy: what another program left is not what the user
-// had before bowel. With no copy yet, retaking keeps one as enabling does.
+// had before fish. With no copy yet, retaking keeps one as enabling does.
 func TestRetakeKeepsFirstCopy(t *testing.T) {
 	a := retakeApp(t)
 	first := lanProxy("proxy.corp", 8080, true)
@@ -175,7 +175,7 @@ func TestRestoreTurnsOffDead(t *testing.T) {
 	}
 }
 
-// TestEnableFailureIsOurs: when bowel could not take the system proxy, the
+// TestEnableFailureIsOurs: when fish could not take the system proxy, the
 // status says so with the reason, and does not blame another program.
 func TestEnableFailureIsOurs(t *testing.T) {
 	a := retakeApp(t)
@@ -258,7 +258,7 @@ func refusedWrite(t *testing.T, system sysproxy.Saved) (a *App, enabled *int) {
 }
 
 // TestRetryWriteSucceeds: the next round puts it right and clears the error,
-// and the copy on disk stays the one from before bowel, even though the
+// and the copy on disk stays the one from before fish, even though the
 // failed write left half of itself on the system.
 func TestRetryWriteSucceeds(t *testing.T) {
 	before := lanProxy("proxy.corp", 8080, true)
@@ -357,7 +357,7 @@ func TestRetryWriteStartsOver(t *testing.T) {
 	}
 }
 
-// TestRetryWriteLeavesOthersAlone: bowel takes the proxy back only from its
+// TestRetryWriteLeavesOthersAlone: fish takes the proxy back only from its
 // own failure, never from another program.
 func TestRetryWriteLeavesOthersAlone(t *testing.T) {
 	theirs := lanProxy("127.0.0.1", 7890, true)
@@ -373,7 +373,7 @@ func TestRetryWriteLeavesOthersAlone(t *testing.T) {
 	})
 	t.Run("failure cleared since", func(t *testing.T) {
 		a, enabled := refusedWrite(t, lanProxy("proxy.corp", 8080, true))
-		a.proxyErr = "" // the proxy was bowel's at some point after
+		a.proxyErr = "" // the proxy was fish's at some point after
 		osProxy.snapshot = func() (sysproxy.Saved, error) { return theirs, nil }
 		for range 40 {
 			a.syncBypass()

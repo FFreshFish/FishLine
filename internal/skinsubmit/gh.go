@@ -10,7 +10,7 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/oboo/moho/internal/nowindow"
+	"github.com/fish/fish/internal/nowindow"
 )
 
 // runGH runs the real gh. Its error carries what gh wrote to stderr, which

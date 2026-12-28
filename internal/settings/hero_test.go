@@ -4,7 +4,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/routes"
 )
 
 // TestHeroRouteSaved: the route the home's first card shows is kept in the

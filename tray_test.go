@@ -11,8 +11,8 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/settings"
 )
 
 func TestFmtRateShort(t *testing.T) {
@@ -65,13 +65,13 @@ func TestTrayText(t *testing.T) {
 		show       bool
 		title, tip string
 	}{
-		{"darwin", false, "", "Bowel"},
-		{"windows", false, "", "Bowel"},
-		{"linux", false, "", "Bowel"},
-		{"darwin", true, "↓1.3M ↑ 60K", "Bowel"},
-		{"linux", true, "↓1.3M ↑ 60K", "Bowel"},
+		{"darwin", false, "", "Fish"},
+		{"windows", false, "", "Fish"},
+		{"linux", false, "", "Fish"},
+		{"darwin", true, "↓1.3M ↑ 60K", "Fish"},
+		{"linux", true, "↓1.3M ↑ 60K", "Fish"},
 		// No text beside a tray icon on Windows: the tooltip tells.
-		{"windows", true, "", "Bowel · ↓ 1.30 MB/s  ↑ 60.0 KB/s"},
+		{"windows", true, "", "Fish · ↓ 1.30 MB/s  ↑ 60.0 KB/s"},
 	} {
 		title, tip := trayText(c.goos, c.show, tick)
 		if title != c.title || tip != c.tip {

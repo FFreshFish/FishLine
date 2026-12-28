@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<title>Moho · 路由组原型</title>
+<title>Fish · 路由组原型</title>
 <style>
 :root {
   color-scheme: light;
@@ -1048,9 +1048,9 @@ const EVENTS = [["Arc → googlevideo.com", "流媒体 · 新加坡 01"], ["Clau
 
 // Devices that use the gateway, for 日志 > 设备. via: how it got here,
 // "hand" (the gateway typed in on the device) or "lan" (an address from
-// bowel). log: when it came and went, newest first.
+// fish). log: when it came and went, newest first.
 const GW_DEVICES = [
-  { id: "tv", name: "客厅电视", ip: "192.168.1.31", via: "lan", up: true, now: "3 个连接 · Netflix", today: "6.1 GB", log: [["今天 19:42", "on", "上线 · 从 bowel 领到 192.168.1.31"], ["今天 01:10", "off", "离线 · 租约到期没有续"], ["昨天 18:03", "on", "上线"]] },
+  { id: "tv", name: "客厅电视", ip: "192.168.1.31", via: "lan", up: true, now: "3 个连接 · Netflix", today: "6.1 GB", log: [["今天 19:42", "on", "上线 · 从 fish 领到 192.168.1.31"], ["今天 01:10", "off", "离线 · 租约到期没有续"], ["昨天 18:03", "on", "上线"]] },
   { id: "ns", name: "Switch", ip: "192.168.1.32", via: "lan", up: true, now: "1 个连接 · nintendo.net", today: "820 MB", log: [["今天 20:15", "on", "上线"], ["今天 12:31", "off", "离线"]] },
   { id: "ph", name: "阿包的 iPhone", ip: "192.168.1.40", via: "hand", up: true, now: "7 个连接 · ChatGPT", today: "1.3 GB", log: [["今天 08:02", "on", "上线 · 第一次经过这里"]] },
   { id: "mi", name: "卧室小米电视", ip: "192.168.1.33", via: "lan", up: false, now: "离线 2 小时", today: "3.4 GB", log: [["今天 20:40", "off", "离线 · 5 分钟没有流量"], ["今天 17:22", "on", "上线"]] },
@@ -1068,7 +1068,7 @@ const S = {
   set: { open: false, sec: "general", group: "default", pol: false, polIn: false, reveal: false, svc: null, armed: null, err: "", draft: null, sdraft: null, serr: "", focus: null, text: "", kind: "", rerr: "", conflict: null, test: "api.anthropic.com", delTo: "default" },
   sim: { down: null, la: null, jp: false }, notice: null,
   // Three steps up: off → on (manual: devices are pointed here one by one)
-  // → auto (bowel hands out the addresses, so every device comes here).
+  // → auto (fish hands out the addresses, so every device comes here).
   // router: whether the router's DHCP is on (the demo's switch); dhcp: what
   // the last check found.
   gw: { on: false, router: true, dhcp: "other", auto: false, ask: false },
@@ -1175,7 +1175,7 @@ function brokenSay(r) {
 // bar: no bar across the window, the person opens it when they want to.
 function issuesOf() {
   const out = [];
-  if (S.state === "error") out.push({ lv: "bad", label: "异常", text: "系统代理被其他程序改掉了，网页流量现在没有经过 Moho。", acts: `<button class="act" data-fix>${busy("fix") ? '<span class="shimmer">正在重新接管…</span>' : "重新接管"}</button>` });
+  if (S.state === "error") out.push({ lv: "bad", label: "异常", text: "系统代理被其他程序改掉了，网页流量现在没有经过 Fish。", acts: `<button class="act" data-fix>${busy("fix") ? '<span class="shimmer">正在重新接管…</span>' : "重新接管"}</button>` });
   for (const r of ROUTES.filter((x) => x.broken)) {
     const fix = r.why === "fixed" ? "换节点" : r.why === "order" ? "调整顺序" : "改范围";
     out.push({ lv: "bad", label: "异常", text: brokenSay(r), acts: `<button class="act" data-g-route="${r.id}">${fix}</button><button class="act" data-unbreak="${r.id}">改用全部节点自动</button>` });
@@ -1420,7 +1420,7 @@ const VIEWS = {
     const switching = busy("node:default");
     const locating = ex && ex.src === "unknown";
     let headline, deck;
-    if (off) { headline = "未接管"; deck = `Moho 现在没有接管任何流量，所有应用都<b>直接连接</b>互联网。点「接管」选择一种方式。`; }
+    if (off) { headline = "未接管"; deck = `Fish 现在没有接管任何流量，所有应用都<b>直接连接</b>互联网。点「接管」选择一种方式。`; }
     else if (S.mode === "direct") { headline = "直接连接"; deck = `直连模式：所有流量<b>不经过任何节点</b>，规则暂停。适合排查网络问题。`; }
     else if (r0.broken) { headline = brokenWord(r0); deck = brokenSay(r0); }
     else {
@@ -1429,9 +1429,9 @@ const VIEWS = {
     }
     if (off) return {
       normal: `<div class="pad hero-pad off-hero">
-        <div class="kicker">MOHO</div>
+        <div class="kicker">FISH</div>
         <h1 class="headline" data-m="exit-default">未接管</h1>
-        <div class="deck">所有应用都直接连接互联网，流量不经过 Moho。</div>
+        <div class="deck">所有应用都直接连接互联网，流量不经过 Fish。</div>
         <div class="choose">
           <button class="choice ${busy("entry:sys") ? "busy" : ""}" data-entry="sys"><b class="${busy("entry:sys") ? "shimmer" : ""}">系统代理</b><span>${busy("entry:sys") ? "正在接管…" : "浏览器和大多数应用 · 推荐"}</span></button>
           <button class="choice ${busy("entry:tun") ? "busy" : ""}" data-entry="tun"><b class="${busy("entry:tun") ? "shimmer" : ""}">TUN</b><span>${busy("entry:tun") ? (S.tunInstalled ? "正在接管…" : "正在安装服务…") : "所有应用 · 首次需安装服务"}</span></button>
@@ -1506,7 +1506,7 @@ const VIEWS = {
         <div class="dsec"><h4><span data-m="tk-sys">系统代理</span><small>浏览器和大多数应用</small></h4>
           <div class="kv"><span>状态</span><span>${busy("entry:sys") ? '<span class="shimmer">正在应用…</span>' : sysOn ? (S.state === "error" ? '<b style="color:var(--signal)">被其他程序改掉了</b>（现在指向 127.0.0.1:1087）' : '<b style="color:var(--good)">生效中</b> · Wi-Fi、以太网') : "未使用"}</span>
             <span>地址</span><span class="num">HTTP / HTTPS / SOCKS → 127.0.0.1:7899</span>
-            <span>自检</span><span>每 5 秒确认系统代理仍指向 Moho</span>
+            <span>自检</span><span>每 5 秒确认系统代理仍指向 Fish</span>
             <span>不走代理</span><span>localhost, 127.0.0.1, *.local, 192.168.0.0/16 <u>编辑</u></span></div>
           <button class="toggle ${sysOn ? "on" : ""} ${busy("entry:sys") ? "busy" : ""}" data-entry="sys"></button></div>
         <div class="dsec"><h4><span data-m="tk-tun">TUN</span><small>所有应用，包括不认系统代理的</small></h4>
@@ -1741,7 +1741,7 @@ function entryWord(id, word) {
 
 let tickerItems = [];
 function tickerHTML(n) {
-  if (!takeoverOn()) return `<div class="tk"><span></span><span class="muted">没有经过 Moho 的流量</span></div>`;
+  if (!takeoverOn()) return `<div class="tk"><span></span><span class="muted">没有经过 Fish 的流量</span></div>`;
   return tickerItems.slice(0, n).map(([t, a, b, bad], i) => `<div class="tk ${i === 0 ? "new" : ""} ${bad ? "bad" : ""}"><span class="num">${t}</span><span>${a} <span style="color:var(--mute)">· ${b}</span></span></div>`).join("");
 }
 function pushTicker() {
@@ -1973,8 +1973,8 @@ function logView() {
 // switching each between 代理 and 直连. "real" is what was read on this Mac.
 // ==================================================================
 const DEV_PROXY = "192.168.5.2:7899";
-// Everything bowel writes sits between these two comments; undoing deletes the whole block.
-const DEV_OPEN = "# >>> bowel 管理 · 请勿在此区域内添加内容，撤销时会整段删除", DEV_CLOSE = "# <<< bowel";
+// Everything fish writes sits between these two comments; undoing deletes the whole block.
+const DEV_OPEN = "# >>> fish 管理 · 请勿在此区域内添加内容，撤销时会整段删除", DEV_CLOSE = "# <<< fish";
 const DEVTOOLS = [
   { id: "dockerd", name: "Docker 拉镜像", sub: "Colima · dockerd", st: "off", src: "none",
     why: "dockerd 没有配置代理", note: "VM 的 /etc/resolv.conf 是断链，现在 docker pull 会失败", afterNote: "VM 的 DNS 仍然是断的，只是拉镜像不再依赖它",
@@ -2002,13 +2002,13 @@ const DEVTOOLS = [
 const DEV_NOT_INSTALLED = "npm、pnpm、Maven、Gradle、Cargo、uv、Flutter、kubectl、Docker Desktop、OrbStack、Podman";
 // The states this Mac is not in right now, to see how each one reads.
 const DEV_SAMPLE = {
-  dockerd: { st: "on", src: "bowel", at: "3 天前", port: 7899, why: "dockerd 的代理指向 bowel 当前端口", note: "", test: { ok: true } },
-  containers: { st: "stale", src: "bowel", at: "2 周前", port: 7890, why: "指向 7890，bowel 现在用 7899，工具连不上代理" },
-  shell: { st: "other", src: "own", why: "HTTP_PROXY 指向 127.0.0.1:1087，不是 bowel 的端口" },
+  dockerd: { st: "on", src: "fish", at: "3 天前", port: 7899, why: "dockerd 的代理指向 fish 当前端口", note: "", test: { ok: true } },
+  containers: { st: "stale", src: "fish", at: "2 周前", port: 7890, why: "指向 7890，fish 现在用 7899，工具连不上代理" },
+  shell: { st: "other", src: "own", why: "HTTP_PROXY 指向 127.0.0.1:1087，不是 fish 的端口" },
   langs: { st: "unknown", why: "读不到有效配置，展开后实测确认" },
-  ssh: { st: "on", src: "bowel", at: "5 天前", port: 7899, why: "bowel 运行时走代理，不在时直连" },
+  ssh: { st: "on", src: "fish", at: "5 天前", port: 7899, why: "fish 运行时走代理，不在时直连" },
 };
-const DEV_WORD = { on: "走 bowel", off: "不走", other: "走别的代理", stale: "地址过期", unknown: "未知" };
+const DEV_WORD = { on: "走 fish", off: "不走", other: "走别的代理", stale: "地址过期", unknown: "未知" };
 // ==================================================================
 // Download sources. A package registry is already a service of a route
 // group (npm, PyPI, Go, Rust, Homebrew), so the route it takes is the group
@@ -2044,16 +2044,16 @@ function srcBlock(s) {
   const r = route(s.group), m = s.mirror, X = S.src, more = X.more === s.id, ask = X.ask && X.ask.sid === s.id ? X.ask : null;
   let body;
   if (busy("src:" + s.id)) body = `<span class="shimmer">正在写入并实测…</span>`;
-  else if (m && m.own) body = `<div class="opt-d">${M.tool} 现在用的是你自己配在 <code>${esc(M.file)}</code> 里的 <code>${esc(m.host)}</code>，bowel 不改它。</div>`;
+  else if (m && m.own) body = `<div class="opt-d">${M.tool} 现在用的是你自己配在 <code>${esc(M.file)}</code> 里的 <code>${esc(m.host)}</code>，fish 不改它。</div>`;
   else {
     const best = M.list.reduce((a, b) => (b[1] < a[1] ? b : a));
-    const say = m ? `${mirrorDown(s) ? `<span class="nope">${esc(m.host)} 连不上。</span>` : `用 <b>${esc(m.host)}</b>，不经过节点，bowel 不运行也能用。`}<button class="lk" data-src-more="${s.id}">换一个 ${more ? "▴" : "▾"}</button>`
+    const say = m ? `${mirrorDown(s) ? `<span class="nope">${esc(m.host)} 连不上。</span>` : `用 <b>${esc(m.host)}</b>，不经过节点，fish 不运行也能用。`}<button class="lk" data-src-more="${s.id}">换一个 ${more ? "▴" : "▾"}</button>`
       : `跟着「${esc(r.name)}」走，现在的出口是 ${r.direct ? "直接连接" : exitPlain(r)}。`;
     const list = !more ? "" : `<div class="pks">${M.list.map(([h, v], i) => `<button class="pk ${m && m.host === h ? "on" : ""}" data-src-pick="${s.id}|${i}"><i></i><code>${esc(h)}</code>${msSpan(v)}</button>`).join("")}
         <label class="pk"><i style="visibility:hidden"></i><input id="src-custom" data-sid="${s.id}" spellcheck="false" placeholder="自己的镜像地址，回车后实测" /></label></div>`;
     const lines = ask && (ask.undo ? [`- ${DEV_OPEN}`, ...M.line(m.host).map((l) => "- " + l), `- ${DEV_CLOSE}`] : [`+ ${DEV_OPEN}`, ...M.line(M.list[ask.i][0]).map((l) => "+ " + l), `+ ${DEV_CLOSE}`]);
     const box = !ask ? "" : `<div class="dv-ask" style="margin-left:0">
-        <div class="t">${ask.undo ? `从 ${esc(M.file)} 删掉 bowel 写的那一段` : `将写入 ${esc(M.file)}`}<small>只影响 ${M.tool}，下一次下载生效。${ask.undo ? "" : "撤销时整段删除。"}</small></div>
+        <div class="t">${ask.undo ? `从 ${esc(M.file)} 删掉 fish 写的那一段` : `将写入 ${esc(M.file)}`}<small>只影响 ${M.tool}，下一次下载生效。${ask.undo ? "" : "撤销时整段删除。"}</small></div>
         ${diffHTML(lines)}
         <div class="acts"><button class="pill sm" data-src-do>${ask.undo ? "换回官方源" : "写入"}</button><button class="btn" data-src-cancel>取消</button></div></div>`;
     body = `<div class="seg"><button class="${m ? "" : "on"}" data-src-official="${s.id}">官方源　${msSpan(officialMs(s))}</button><button class="${m ? "on" : ""}" data-src-more="${s.id}">镜像　${msSpan(m ? m.ms : best[1])}</button></div>
@@ -2092,7 +2092,7 @@ function devReset() {
   const sample = S.devView === "sample";
   S.dev.items = DEVTOOLS.map((b) => {
     const o = sample ? DEV_SAMPLE[b.id] : null;
-    return { ...b, ...o, applied: o?.src === "bowel" ? "proxy" : null, orig: o ? { st: b.st, src: b.src, why: b.why, note: b.note } : null };
+    return { ...b, ...o, applied: o?.src === "fish" ? "proxy" : null, orig: o ? { st: b.st, src: b.src, why: b.why, note: b.note } : null };
   });
   Object.assign(S.dev, { open: sample ? "containers" : null, ask: null, armed: false });
 }
@@ -2112,8 +2112,8 @@ function devDo(id, kind) {
   apply("dv:" + id, t.restartBtn ? 1800 : 1000, () => {
     if (kind === "undo") return devRestore(t);
     if (!t.orig) t.orig = { st: t.st, src: t.src, why: t.why, note: t.note };
-    if (kind === "direct") return Object.assign(t, { st: "off", src: "bowel", applied: "direct", at: "刚刚", port: null, test: null, why: "已单独关闭这个工具的代理，直接连接", note: "" });
-    Object.assign(t, { st: "on", src: "bowel", applied: "proxy", at: "刚刚", port: 7899, test: null, why: "已写入代理，指向 bowel 当前端口", note: t.afterNote || "" });
+    if (kind === "direct") return Object.assign(t, { st: "off", src: "fish", applied: "direct", at: "刚刚", port: null, test: null, why: "已单独关闭这个工具的代理，直接连接", note: "" });
+    Object.assign(t, { st: "on", src: "fish", applied: "proxy", at: "刚刚", port: 7899, test: null, why: "已写入代理，指向 fish 当前端口", note: t.afterNote || "" });
   });
 }
 function devTest(id) {
@@ -2146,7 +2146,7 @@ function devAsk(t) {
   const lines = update ? ["- 端口 7890", "+ 端口 7899"] : direct ? t.directDiff : t.diff;
   const go = update ? "更新地址" : (direct ? "改为直连" : "接入代理") + (t.restartBtn ? `并重启 ${t.restartBtn}` : "");
   return `<div class="dv-ask">
-      <div class="t">${title}<small class="${t.restartBtn ? "w" : ""}">${t.restart || ""}</small>${!direct && t.guard === "need" ? '<small class="w">bowel 不运行时，这个工具会连不上代理</small>' : !direct && t.guard === "auto" ? "<small>bowel 不运行时自动直连，不受影响</small>" : ""}</div>
+      <div class="t">${title}<small class="${t.restartBtn ? "w" : ""}">${t.restart || ""}</small>${!direct && t.guard === "need" ? '<small class="w">fish 不运行时，这个工具会连不上代理</small>' : !direct && t.guard === "auto" ? "<small>fish 不运行时自动直连，不受影响</small>" : ""}</div>
       ${diffHTML(lines)}
       <div class="muted" style="font-size:12px">${t.undoNote || "用注释圈定写入范围，撤销时整段删除"}</div>
       <div class="acts"><button class="pill sm" data-dv-do="${t.id}|${kind}">${go}</button><button class="btn" data-dv-cancel>取消</button></div>
@@ -2156,9 +2156,9 @@ function devDetail(t) {
   const testing = busy("dvt:" + t.id), r = route("dev")?.name || "开发";
   const result = testing ? `<span class="shimmer">正在让工具发一次请求…</span>`
     : !t.test ? `<span class="dv-result muted">还没有实测，状态来自配置</span>`
-    : t.test.ok ? `<span class="dv-result"><span class="loc probe">实测</span>bowel 收到了 ${t.probe} 的连接 · ${r}</span>`
-    : `<span class="dv-result"><span class="loc unknown">实测</span>bowel 没有收到 ${t.probe} 的连接</span>`;
-  const source = t.src === "bowel" ? `bowel 写入 · ${t.at}${t.port ? ` · 当时端口 ${t.port}` : ""}` : t.src === "own" ? "你自己配的，bowel 不改动" : t.src === "follow" ? "跟随终端环境，要切换请改终端环境" : "还没有接入";
+    : t.test.ok ? `<span class="dv-result"><span class="loc probe">实测</span>fish 收到了 ${t.probe} 的连接 · ${r}</span>`
+    : `<span class="dv-result"><span class="loc unknown">实测</span>fish 没有收到 ${t.probe} 的连接</span>`;
+  const source = t.src === "fish" ? `fish 写入 · ${t.at}${t.port ? ` · 当时端口 ${t.port}` : ""}` : t.src === "own" ? "你自己配的，fish 不改动" : t.src === "follow" ? "跟随终端环境，要切换请改终端环境" : "还没有接入";
   return `<div class="dv-det">
       <div class="kv">
         <span>检测方式</span><code>${esc(t.cmd)}</code>
@@ -2170,7 +2170,7 @@ function devDetail(t) {
       ${S.dev.ask ? devAsk(t) : ""}
     </div>`;
 }
-const DEV_GUARD = { need: ["unknown", "依赖 bowel 运行"], auto: ["name", "bowel 不在时自动直连"] };
+const DEV_GUARD = { need: ["unknown", "依赖 fish 运行"], auto: ["name", "fish 不在时自动直连"] };
 function devGuard(t) {
   if (!t.guard || !(t.applied === "proxy" || t.st === "off")) return "";
   const [cls, word] = DEV_GUARD[t.guard];
@@ -2192,29 +2192,29 @@ function devQuit() {
   if (!q) return "";
   const risk = devAtRisk(), can = risk.filter((t) => !t.restartBtn);
   const box = (body) => `<div class="dv-modal"><div class="box">${body}</div></div>`;
-  if (q === "none") return box(`<h4>退出 bowel（演示）</h4><p>没有依赖 bowel 运行的工具，不弹提醒，直接退出。切到“各种状态”可以看到提醒。</p><div class="acts"><button class="pill sm" data-dv-quit="close">知道了</button></div>`);
-  if (q === "done") return box(`<h4>bowel 已退出（演示）</h4>${risk.length ? `<p>这些工具现在连不上，重新打开 bowel 后恢复：</p>${risk.map((t) => `<div class="it"><b>${t.name}</b><span>${t.quitSay}</span></div>`).join("")}` : "<p>没有工具受影响。</p>"}<div class="acts"><button class="pill sm" data-dv-quit="close">重新打开</button></div>`);
+  if (q === "none") return box(`<h4>退出 fish（演示）</h4><p>没有依赖 fish 运行的工具，不弹提醒，直接退出。切到“各种状态”可以看到提醒。</p><div class="acts"><button class="pill sm" data-dv-quit="close">知道了</button></div>`);
+  if (q === "done") return box(`<h4>fish 已退出（演示）</h4>${risk.length ? `<p>这些工具现在连不上，重新打开 fish 后恢复：</p>${risk.map((t) => `<div class="it"><b>${t.name}</b><span>${t.quitSay}</span></div>`).join("")}` : "<p>没有工具受影响。</p>"}<div class="acts"><button class="pill sm" data-dv-quit="close">重新打开</button></div>`);
   return box(`<h4>退出后，${risk.length} 个工具会连不上</h4>
     ${risk.map((t) => `<div class="it"><b>${t.name}</b><span>${t.quitSay}${t.restartBtn ? `。撤销要重启 ${t.restartBtn}，不在退出时处理` : ""}</span></div>`).join("")}
     <div class="acts">${can.length ? `<button class="pill sm" data-dv-quit="undo">撤销 ${can.length} 项后退出</button>` : ""}<button class="${can.length ? "btn" : "pill sm"}" data-dv-quit="force">仍然退出</button><button class="btn" data-dv-quit="close">取消</button></div>`);
 }
 function devSection() {
-  const I = S.dev.items, miss = devMissing(), mine = I.filter((t) => t.src === "bowel");
+  const I = S.dev.items, miss = devMissing(), mine = I.filter((t) => t.src === "fish");
   const hasColima = mine.some((t) => t.restartBtn && t.applied);
   return `<div class="dsec dv-sum" data-dv-list>
       <h4>开发工具<small>本机检测 · 刚刚</small></h4>
       <div><span class="line ${miss.length ? "bad" : ""}">${miss.length ? `${miss.length} 个开发工具未接入流量` : "开发工具都已接入流量"}</span>
-        <span class="names">${miss.length ? miss.map((t) => t.name).join("、") : `${I.length} 项都走 bowel`}</span></div>
+        <span class="names">${miss.length ? miss.map((t) => t.name).join("、") : `${I.length} 项都走 fish`}</span></div>
       <span class="btn">${S.dev.list ? "收起 ▴" : "查看 ▾"}</span>
     </div>
     ${S.dev.list ? `<div class="dv-tools">
-      <div class="dv-bar"><span>代理：写入这个工具自己的配置，流量进 bowel，再按路由组分流。直连：不进 bowel。${S.entries.tun && takeoverOn() ? "TUN 开着时，直连的工具仍可能被 TUN 接管。" : ""}${devAtRisk().length ? ` 退出 bowel 后，${devAtRisk().length} 项会连不上。` : ""}</span>
+      <div class="dv-bar"><span>代理：写入这个工具自己的配置，流量进 fish，再按路由组分流。直连：不进 fish。${S.entries.tun && takeoverOn() ? "TUN 开着时，直连的工具仍可能被 TUN 接管。" : ""}${devAtRisk().length ? ` 退出 fish 后，${devAtRisk().length} 项会连不上。` : ""}</span>
         <div class="r">
           ${mine.length ? `<button class="btn danger ${S.dev.armed ? "armed" : ""}" data-dv-undoall>${busy("dvall") ? '<span class="shimmer">正在还原…</span>' : S.dev.armed ? (hasColima ? "再点一次，会重启 Colima" : "再点一次确认") : `全部撤销 ${mine.length}`}</button>` : ""}
           <button class="btn" data-dv-recheck>${busy("dvre") ? '<span class="shimmer">正在检测…</span>' : "重新检测"}</button>
         </div></div>
       ${I.map(devRow).join("")}
-      <div class="dv-none">这台 Mac 没装，不显示：${DEV_NOT_INSTALLED}<br>bowel 打不开时，在终端运行 <code style="font:11.5px var(--mono)">bowel devtools off</code> 撤销全部接入，也可以直接删掉配置文件里“bowel 管理”的那段。</div>
+      <div class="dv-none">这台 Mac 没装，不显示：${DEV_NOT_INSTALLED}<br>fish 打不开时，在终端运行 <code style="font:11.5px var(--mono)">fish devtools off</code> 撤销全部接入，也可以直接删掉配置文件里“fish 管理”的那段。</div>
     </div>` : ""}`;
 }
 devReset();
@@ -2643,7 +2643,7 @@ function pvShareSheet() {
     info = `只包含这一个节点。对方能用它连接，消耗的是${q.kind === "sub" ? `「${esc(q.name)}」的流量` : "这个节点的带宽"}。`;
   } else if (X.id === "local") {
     const n = pvLocals().length; title = "分享本地节点"; seed = 77;
-    text = `bowel://import?nodes=${btoa("local" + n).replace(/=/g, "")}••••••••`;
+    text = `fish://import?nodes=${btoa("local" + n).replace(/=/g, "")}••••••••`;
     info = `把 ${n} 个本地节点打成一段链接。`;
   } else {
     const p = prov(X.id); seed = hash(p.id);
@@ -2656,14 +2656,14 @@ function pvShareSheet() {
         info = `${seg}<div class="warnbox"><b>拿到订阅地址的人等于拿到你的账号：</b>共用流量和设备数，能看到到期时间，机场可能因多人使用封号。只发给自己的其他设备。</div>`;
       } else {
         const ok = pLive(p).filter((n) => nodeState(n, "gen") !== "bad").length;
-        text = `bowel://import?nodes=${btoa(p.id + ok).replace(/=/g, "")}••••••••`;
+        text = `fish://import?nodes=${btoa(p.id + ok).replace(/=/g, "")}••••••••`;
         info = `${seg}<div>把现在可用的 <b>${ok} 个节点</b>打成一段链接，不含订阅地址。对方看不到你的账号，也不会随机场更新；你续费前它们一直能用。</div>`;
       }
     } else { title = `导出「${esc(p.name)}」`; text = p.url; info = "本地文件不生成二维码，可以导出一份 YAML 发给对方。"; }
   }
   return `<div class="pv-modal" data-pv="share-x"><div class="pv-sheet" data-stop><h4>${title}<button class="x" data-pv="share-x">×</button></h4>
     <div class="pv-share">${qrSVG(seed)}<div class="info">${info}<code>${esc(text)}</code></div></div>
-    <div class="acts"><span class="opt-d">用另一台装了 bowel 的设备扫码，或在手机相机里打开</span><div class="r"><button class="btn" data-pv="copied">${S.prov.copied ? "已复制 ✓" : "复制链接"}</button><button class="btn">存为图片</button></div></div></div></div>`;
+    <div class="acts"><span class="opt-d">用另一台装了 fish 的设备扫码，或在手机相机里打开</span><div class="r"><button class="btn" data-pv="copied">${S.prov.copied ? "已复制 ✓" : "复制链接"}</button><button class="btn">存为图片</button></div></div></div></div>`;
 }
 
 // ---- Page ----
@@ -3503,10 +3503,10 @@ document.addEventListener("click", (e) => {
   if (d.dvTest) return devTest(d.dvTest);
   if (d.dvRecheck !== undefined) return apply("dvre", 1200, () => {});
   if (d.dvUndoall !== undefined) {
-    const restarts = S.dev.items.some((t) => t.src === "bowel" && t.restartBtn);
+    const restarts = S.dev.items.some((t) => t.src === "fish" && t.restartBtn);
     if (restarts && !S.dev.armed) { S.dev.armed = true; setTimeout(() => { S.dev.armed = false; render(); }, 3000); return render(); }
     S.dev.armed = false; S.dev.ask = null;
-    return apply("dvall", restarts ? 1800 : 1000, () => S.dev.items.forEach((t) => { if (t.src === "bowel") devRestore(t); }));
+    return apply("dvall", restarts ? 1800 : 1000, () => S.dev.items.forEach((t) => { if (t.src === "fish") devRestore(t); }));
   }
 });
 function onInput(e) {

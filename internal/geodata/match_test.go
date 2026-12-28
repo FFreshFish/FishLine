@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/routes"
 )
 
 // domain is a GeoSite list's domain of type kind, marked with attrs.

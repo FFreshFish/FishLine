@@ -2,5 +2,5 @@
 
 package main
 
-// reapOrphans has nothing to do: bowel runs in Linux containers only.
+// reapOrphans has nothing to do: fish runs in Linux containers only.
 func reapOrphans(<-chan struct{}) {}

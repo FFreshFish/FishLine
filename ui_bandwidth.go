@@ -6,9 +6,9 @@ import (
 
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/speed"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/speed"
 )
 
 // fmtMbps is a download rate as the node list shows it.
@@ -78,7 +78,7 @@ func (u *UI) bandwidthDialog(p *pal, rid string) {
 
 // bandwidthBody is what bandwidthDialog has for plan; done ends it.
 func (u *UI) bandwidthBody(p *pal, rid string, plan bandwidthPlan, done func()) {
-	r := u.snap.Peek().route(rid)
+	r := u.snap.Peek().Route(rid)
 	dialogTitle(p, fmt.Sprintf(i18n.T("测%s的下载速度", "Test downloads on %s"), r.Name))
 	if len(plan.Nodes) == 0 {
 		ui.Text(i18n.T("列表里的节点还没有测得通延迟的。先点「全部测速」，再来测下载。", "None of the nodes listed has answered a delay test yet. Click Test all first, then test downloads.")).Style(s.FontSize(textMeta), s.TextColor(p.mute))

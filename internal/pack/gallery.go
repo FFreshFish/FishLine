@@ -4,7 +4,7 @@ package pack
 // gallery is (docs/skin-format.md, "The gallery"): packs/<id>/pack.yaml in
 // the repository, checked on every pull request; on main, CI writes
 // index.json listing each with its file's hash, signs it with the release
-// key, and publishes it, the files and the schema under bowel.dev/packs/.
+// key, and publishes it, the files and the schema under fish.dev/packs/.
 // The app trusts only an index that key signed, and a file only when its
 // hash is the index's: a pack from the gallery is signed from end to end,
 // apart from the rule sets it links to, which the confirmation lists.
@@ -26,16 +26,17 @@ import (
 	"sync"
 	"time"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/skingallery"
+	"github.com/fish/fish/internal/brand"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/skingallery"
 )
 
 // IndexFormat is the version of index.json this package reads and writes.
 const IndexFormat = 1
 
 // DefaultIndexURL is where CI publishes the index.
-const DefaultIndexURL = "https://bowel.dev/packs/index.json"
+const DefaultIndexURL = brand.PackIndexURL
 
 // ReleaseKey is the key that signs the index: the release key, which
 // signs app updates and the skin gallery too.
@@ -154,7 +155,7 @@ func BuildIndex(root string, now time.Time) (*Build, error) {
 			fs = append(Findings{{Path: "id", Msg: fmt.Sprintf("%q, but the folder is %s: name the folder as the id", p.ID, d.Name())}}, fs...)
 		}
 		if _, taken := routes.ShippedAs(d.Name()); taken {
-			fs = append(Findings{{Path: "id", Msg: fmt.Sprintf("%q is a route group or service Bowel ships: choose another id", d.Name())}}, fs...)
+			fs = append(Findings{{Path: "id", Msg: fmt.Sprintf("%q is a route group or service Fish ships: choose another id", d.Name())}}, fs...)
 		}
 		if fs.Errors() > 0 {
 			bad = append(bad, fmt.Sprintf("%s:\n  %s", d.Name(), strings.ReplaceAll(fs.Err().Error(), "\n", "\n  ")))
@@ -222,8 +223,8 @@ var ErrSignature = errors.New("the pack index is not signed with the release key
 // ErrHash is a download that isn't what the signed index says.
 var ErrHash = errors.New("the download does not match the signed index")
 
-// ErrTooNew is a pack that needs a newer Bowel.
-var ErrTooNew = errors.New("needs a newer Bowel")
+// ErrTooNew is a pack that needs a newer Fish.
+var ErrTooNew = errors.New("needs a newer Fish")
 
 // Verify checks sig, the text of index.json.sig, against index.
 func Verify(pub ed25519.PublicKey, index []byte, sig string) error {
@@ -334,7 +335,7 @@ func (g *Catalog) Index(ctx context.Context, fresh bool) (*Index, error) {
 		return nil, fmt.Errorf("the pack index: %w", err)
 	}
 	if idx.Format > IndexFormat {
-		return nil, errors.New(i18n.T("服务包库的格式比这个版本的 Bowel 新，请更新 Bowel", "The gallery is newer than this version of Bowel reads: update Bowel"))
+		return nil, errors.New(i18n.T("服务包库的格式比这个版本的 Fish 新，请更新 Fish", "The gallery is newer than this version of Fish reads: update Fish"))
 	}
 	idx.Packs = slices.DeleteFunc(idx.Packs, func(e Entry) bool { return !idRe.MatchString(e.ID) })
 	g.mu.Lock()

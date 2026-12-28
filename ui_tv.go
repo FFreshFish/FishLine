@@ -24,9 +24,9 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/qr"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/qr"
+	"github.com/fish/fish/internal/settings"
 )
 
 // tvSmall and tvBody are the sizes of what a TV's receive panel says, in dp

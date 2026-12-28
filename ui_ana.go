@@ -10,7 +10,7 @@ import (
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/i18n"
 )
 
 // anaCell is 分析: the map of where traffic goes, with how much of it goes
@@ -190,7 +190,7 @@ func (u *UI) anaDetail(p *pal, w float32) {
 					Style(s.FontSize(textLabel), s.FontWeight(600), s.LetterSpacing(trackKicker), s.TextColor(p.mute), s.Shrink(1), s.MinWidth(0))
 				ui.Show(func() bool { return since() != "" }, func() {
 					ui.Text(since).Style(s.FontSize(textLabel), s.TextColor(p.mute), s.NoWrap(true), s.NoShrink(true)).
-						Tooltip(i18n.T("Bowel 启动后才开始按时间记录流量", "Bowel records traffic by time only since it started"))
+						Tooltip(i18n.T("Fish 启动后才开始按时间记录流量", "Fish records traffic by time only since it started"))
 				})
 			})
 			rng().Style(s.NoShrink(true))

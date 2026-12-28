@@ -17,9 +17,9 @@ import (
 // part names itself in the log before it begins and its commands print
 // there, so that the part that stopped the command can be told.
 func TestWinInstallStep(t *testing.T) {
-	dst := `C:\ProgramData\bowel\tun\S-1\mihomo.exe`
-	const log = `C:\Users\a b\Temp\bowel-tun\.mihomo-install.log`
-	st := winInstallStep(`C:\Users\a b\Temp\bowel-tun\.mihomo-1`, "c0", `C:\Users\a b\Temp\bowel-tun\.mihomo-2`, "1a", dst, "bowel-tun-S-1", log)
+	dst := `C:\ProgramData\fish\tun\S-1\mihomo.exe`
+	const log = `C:\Users\a b\Temp\fish-tun\.mihomo-install.log`
+	st := winInstallStep(`C:\Users\a b\Temp\fish-tun\.mihomo-1`, "c0", `C:\Users\a b\Temp\fish-tun\.mihomo-2`, "1a", dst, "fish-tun-S-1", log)
 	if len(st)%2 != 0 || st[len(st)-1] != log {
 		t.Fatalf("step doesn't end on a path, the log's: %q", st)
 	}
@@ -27,40 +27,40 @@ func TestWinInstallStep(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if st[1] != `C:\Users\a b\Temp\bowel-tun\.mihomo-1` {
+	if st[1] != `C:\Users\a b\Temp\fish-tun\.mihomo-1` {
 		t.Errorf("the copy is not the first path: %q", st[1])
 	}
-	if installLog([]Step{{"rem ", `C:\x`}, st}) != log || installLog([]Step{{"rmdir /s /q ", `C:\ProgramData\bowel\tun\S-1`}}) != "" {
+	if installLog([]Step{{"rem ", `C:\x`}, st}) != log || installLog([]Step{{"rmdir /s /q ", `C:\ProgramData\fish\tun\S-1`}}) != "" {
 		t.Error("the log is not found among the steps, or one is found where there is none")
 	}
-	const to = ` >> "C:\Users\a b\Temp\bowel-tun\.mihomo-install.log"`
-	want := `(if not exist "C:\Users\a b\Temp\bowel-tun\.mihomo-1" echo [staged]` + to[1:] + `)` +
-		` && (if not exist "C:\Users\a b\Temp\bowel-tun\.mihomo-1" exit /b 1)` +
+	const to = ` >> "C:\Users\a b\Temp\fish-tun\.mihomo-install.log"`
+	want := `(if not exist "C:\Users\a b\Temp\fish-tun\.mihomo-1" echo [staged]` + to[1:] + `)` +
+		` && (if not exist "C:\Users\a b\Temp\fish-tun\.mihomo-1" exit /b 1)` +
 		` && (echo [dir])` + to[1:] +
-		` && (if not exist "C:\ProgramData\bowel\tun\S-1" mkdir "C:\ProgramData\bowel\tun\S-1")` + to + ` 2>&1` +
-		` && icacls "C:\ProgramData\bowel" /setowner *S-1-5-32-544 /L` + to + ` 2>&1` +
-		` && icacls "C:\ProgramData\bowel" /reset /L` + to + ` 2>&1` +
-		` && icacls "C:\ProgramData\bowel\tun" /setowner *S-1-5-32-544 /L` + to + ` 2>&1` +
-		` && icacls "C:\ProgramData\bowel\tun" /reset /L` + to + ` 2>&1` +
-		` && icacls "C:\ProgramData\bowel\tun\S-1" /setowner *S-1-5-32-544 /L` + to + ` 2>&1` +
-		` && icacls "C:\ProgramData\bowel\tun\S-1" /setowner *S-1-5-32-544 /T /C /L` + to + ` 2>&1` +
-		` && icacls "C:\ProgramData\bowel\tun\S-1" /inheritance:r /grant:r *S-1-5-32-544:(OI)(CI)F *S-1-5-18:(OI)(CI)F *S-1-5-32-545:(OI)(CI)RX /L` + to + ` 2>&1` +
+		` && (if not exist "C:\ProgramData\fish\tun\S-1" mkdir "C:\ProgramData\fish\tun\S-1")` + to + ` 2>&1` +
+		` && icacls "C:\ProgramData\fish" /setowner *S-1-5-32-544 /L` + to + ` 2>&1` +
+		` && icacls "C:\ProgramData\fish" /reset /L` + to + ` 2>&1` +
+		` && icacls "C:\ProgramData\fish\tun" /setowner *S-1-5-32-544 /L` + to + ` 2>&1` +
+		` && icacls "C:\ProgramData\fish\tun" /reset /L` + to + ` 2>&1` +
+		` && icacls "C:\ProgramData\fish\tun\S-1" /setowner *S-1-5-32-544 /L` + to + ` 2>&1` +
+		` && icacls "C:\ProgramData\fish\tun\S-1" /setowner *S-1-5-32-544 /T /C /L` + to + ` 2>&1` +
+		` && icacls "C:\ProgramData\fish\tun\S-1" /inheritance:r /grant:r *S-1-5-32-544:(OI)(CI)F *S-1-5-18:(OI)(CI)F *S-1-5-32-545:(OI)(CI)RX /L` + to + ` 2>&1` +
 		` && (echo [launcher])` + to[1:] +
-		` && (schtasks /End /TN "bowel-tun-S-1" >nul 2>nul & schtasks /End /TN "bowel-tun-S-1-interactive" >nul 2>nul` +
-		` & schtasks /Delete /F /TN "bowel-tun-S-1" >nul 2>nul & schtasks /Delete /F /TN "bowel-tun-S-1-interactive" >nul 2>nul & ver >nul)` +
-		` && (del /f /q "C:\ProgramData\bowel\tun\S-1\bowel-tun.exe.old" 2>nul & ver >nul)` +
-		` && (if exist "C:\ProgramData\bowel\tun\S-1\bowel-tun.exe" move /y "C:\ProgramData\bowel\tun\S-1\bowel-tun.exe" "C:\ProgramData\bowel\tun\S-1\bowel-tun.exe.old")` + to + ` 2>&1` +
-		` && copy /y /b "C:\Users\a b\Temp\bowel-tun\.mihomo-2" "C:\ProgramData\bowel\tun\S-1\bowel-tun.exe"` + to + ` 2>&1` +
-		` && (certutil -hashfile "C:\ProgramData\bowel\tun\S-1\bowel-tun.exe" SHA256 | findstr /i 1a || (echo bowel-staged-copy-changed` + to[1:] + ` & del /f /q "C:\ProgramData\bowel\tun\S-1\bowel-tun.exe" & exit /b 1))` +
-		` && (del /f /q "C:\Users\a b\Temp\bowel-tun\.mihomo-2" 2>nul & start "" /wait "C:\ProgramData\bowel\tun\S-1\bowel-tun.exe" tun-core --kill "C:\ProgramData\bowel\tun\S-1\mihomo.exe" & ver >nul)` +
+		` && (schtasks /End /TN "fish-tun-S-1" >nul 2>nul & schtasks /End /TN "fish-tun-S-1-interactive" >nul 2>nul` +
+		` & schtasks /Delete /F /TN "fish-tun-S-1" >nul 2>nul & schtasks /Delete /F /TN "fish-tun-S-1-interactive" >nul 2>nul & ver >nul)` +
+		` && (del /f /q "C:\ProgramData\fish\tun\S-1\fish-tun.exe.old" 2>nul & ver >nul)` +
+		` && (if exist "C:\ProgramData\fish\tun\S-1\fish-tun.exe" move /y "C:\ProgramData\fish\tun\S-1\fish-tun.exe" "C:\ProgramData\fish\tun\S-1\fish-tun.exe.old")` + to + ` 2>&1` +
+		` && copy /y /b "C:\Users\a b\Temp\fish-tun\.mihomo-2" "C:\ProgramData\fish\tun\S-1\fish-tun.exe"` + to + ` 2>&1` +
+		` && (certutil -hashfile "C:\ProgramData\fish\tun\S-1\fish-tun.exe" SHA256 | findstr /i 1a || (echo fish-staged-copy-changed` + to[1:] + ` & del /f /q "C:\ProgramData\fish\tun\S-1\fish-tun.exe" & exit /b 1))` +
+		` && (del /f /q "C:\Users\a b\Temp\fish-tun\.mihomo-2" 2>nul & start "" /wait "C:\ProgramData\fish\tun\S-1\fish-tun.exe" tun-core --kill "C:\ProgramData\fish\tun\S-1\mihomo.exe" & ver >nul)` +
 		` && (echo [core])` + to[1:] +
-		` && (del /f /q "C:\ProgramData\bowel\tun\S-1\mihomo.exe.old" 2>nul & ver >nul)` +
-		` && (if exist "C:\ProgramData\bowel\tun\S-1\mihomo.exe" move /y "C:\ProgramData\bowel\tun\S-1\mihomo.exe" "C:\ProgramData\bowel\tun\S-1\mihomo.exe.old")` + to + ` 2>&1` +
-		` && copy /y /b "C:\Users\a b\Temp\bowel-tun\.mihomo-1" "C:\ProgramData\bowel\tun\S-1\mihomo.exe"` + to + ` 2>&1` +
-		` && (certutil -hashfile "C:\ProgramData\bowel\tun\S-1\mihomo.exe" SHA256 | findstr /i c0 || (echo bowel-staged-copy-changed` + to[1:] + ` & del /f /q "C:\ProgramData\bowel\tun\S-1\mihomo.exe" & exit /b 1))` +
-		` && (del /f /q "C:\Users\a b\Temp\bowel-tun\.mihomo-1" 2>nul & ver >nul)` +
+		` && (del /f /q "C:\ProgramData\fish\tun\S-1\mihomo.exe.old" 2>nul & ver >nul)` +
+		` && (if exist "C:\ProgramData\fish\tun\S-1\mihomo.exe" move /y "C:\ProgramData\fish\tun\S-1\mihomo.exe" "C:\ProgramData\fish\tun\S-1\mihomo.exe.old")` + to + ` 2>&1` +
+		` && copy /y /b "C:\Users\a b\Temp\fish-tun\.mihomo-1" "C:\ProgramData\fish\tun\S-1\mihomo.exe"` + to + ` 2>&1` +
+		` && (certutil -hashfile "C:\ProgramData\fish\tun\S-1\mihomo.exe" SHA256 | findstr /i c0 || (echo fish-staged-copy-changed` + to[1:] + ` & del /f /q "C:\ProgramData\fish\tun\S-1\mihomo.exe" & exit /b 1))` +
+		` && (del /f /q "C:\Users\a b\Temp\fish-tun\.mihomo-1" 2>nul & ver >nul)` +
 		` && (echo [mark])` + to[1:] +
-		` && (echo per-start-1)> "C:\ProgramData\bowel\tun\S-1\installed"` +
+		` && (echo per-start-1)> "C:\ProgramData\fish\tun\S-1\installed"` +
 		` && (echo [done])` + to[1:]
 	if got != want {
 		t.Fatalf("script:\n got %s\nwant %s", got, want)
@@ -74,7 +74,7 @@ func TestWinInstallStep(t *testing.T) {
 // Nothing is registered to run later: no task, no service, no Run key.
 func TestWinInstallStepRegistersNothing(t *testing.T) {
 	st := winInstallStep(`C:\T\.mihomo-1`, "c0", `C:\T\.mihomo-2`, "1a", `C:\P\b\tun\S\mihomo.exe`, "t", `C:\T\`+installLogName)
-	start := winStartStep(`C:\P\b\tun\S\bowel-tun.exe`, launcherArgs(appRef{1, 2, 3, 0}, `C:\P\b\tun\S\mihomo.exe`, `C:\core`), `C:\T\`+installLogName)
+	start := winStartStep(`C:\P\b\tun\S\fish-tun.exe`, launcherArgs(appRef{1, 2, 3, 0}, `C:\P\b\tun\S\mihomo.exe`, `C:\core`), `C:\T\`+installLogName)
 	sh, err := winScript([]Step{st, start})
 	if err != nil {
 		t.Fatal(err)
@@ -97,7 +97,7 @@ func TestWinInstallStepRegistersNothing(t *testing.T) {
 func TestWinInstallStepParts(t *testing.T) {
 	log := `C:\T\` + installLogName
 	st := winInstallStep(`C:\T\.mihomo-1`, "c0", `C:\T\.mihomo-2`, "1a", `C:\P\b\tun\S\mihomo.exe`, "t", log)
-	start := winStartStep(`C:\P\b\tun\S\bowel-tun.exe`, launcherArgs(appRef{1, 2, 3, 0}, `C:\P\b\tun\S\mihomo.exe`, `C:\core`), log)
+	start := winStartStep(`C:\P\b\tun\S\fish-tun.exe`, launcherArgs(appRef{1, 2, 3, 0}, `C:\P\b\tun\S\mihomo.exe`, `C:\core`), log)
 	sh, err := winScript([]Step{st, start})
 	if err != nil {
 		t.Fatal(err)
@@ -131,12 +131,12 @@ func TestWinInstallStepParts(t *testing.T) {
 		}
 	}
 	// cmd.exe takes 8191 characters; with paths as long as a profile's get.
-	long := `C:\Users\` + strings.Repeat("u", 40) + `\AppData\Local\Temp\bowel-tun\`
+	long := `C:\Users\` + strings.Repeat("u", 40) + `\AppData\Local\Temp\fish-tun\`
 	sid := "S-1-5-21-1234567890-1234567890-1234567890-500001"
-	dst := `C:\ProgramData\bowel\tun\` + sid + `\mihomo.exe`
+	dst := `C:\ProgramData\fish\tun\` + sid + `\mihomo.exe`
 	st = winInstallStep(long+".mihomo-1234567890", strings.Repeat("c", 64), long+".mihomo-2234567890", strings.Repeat("1", 64), dst, taskNameOf(sid), long+installLogName)
 	app := appRef{4294967295, 18446744073709551615, 18446744073709551615, 18446744073709551615}
-	start = winStartStep(launcherPath(dst), launcherArgs(app, dst, `C:\Users\`+strings.Repeat("u", 40)+`\AppData\Roaming\bowel\core`), long+installLogName)
+	start = winStartStep(launcherPath(dst), launcherArgs(app, dst, `C:\Users\`+strings.Repeat("u", 40)+`\AppData\Roaming\fish\core`), long+installLogName)
 	if sh, _ = winScript([]Step{winHome(`C:\Windows\system32`), st, start}); len(sh) > 7500 {
 		t.Errorf("the command is %d characters long", len(sh))
 	}
@@ -145,8 +145,8 @@ func TestWinInstallStepParts(t *testing.T) {
 // The start runs the launcher with the app's reference and the core's own
 // arguments, waits for it, and keeps what start says of it in the log.
 func TestWinStartStep(t *testing.T) {
-	bin := `C:\ProgramData\bowel\tun\S-1\mihomo.exe`
-	args := launcherArgs(appRef{pid: 42, created: 133, stop: 7}, bin, `C:\Users\张 & 三\AppData\Roaming\bowel\core`)
+	bin := `C:\ProgramData\fish\tun\S-1\mihomo.exe`
+	args := launcherArgs(appRef{pid: 42, created: 133, stop: 7}, bin, `C:\Users\张 & 三\AppData\Roaming\fish\core`)
 	st := winStartStep(launcherPath(bin), args, `C:\T\.mihomo-install.log`)
 	if len(st)%2 != 0 {
 		t.Fatalf("parts don't alternate: %q", st)
@@ -155,15 +155,15 @@ func TestWinStartStep(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := `(echo [start])>> "C:\T\.mihomo-install.log" && start "" /wait "C:\ProgramData\bowel\tun\S-1\bowel-tun.exe" tun-core --app 42:133:7` +
-		` "C:\ProgramData\bowel\tun\S-1\mihomo.exe" -d "C:\Users\张 & 三\AppData\Roaming\bowel\core" -f "C:\Users\张 & 三\AppData\Roaming\bowel\core\config.yaml"` +
+	want := `(echo [start])>> "C:\T\.mihomo-install.log" && start "" /wait "C:\ProgramData\fish\tun\S-1\fish-tun.exe" tun-core --app 42:133:7` +
+		` "C:\ProgramData\fish\tun\S-1\mihomo.exe" -d "C:\Users\张 & 三\AppData\Roaming\fish\core" -f "C:\Users\张 & 三\AppData\Roaming\fish\core\config.yaml"` +
 		` 2>> "C:\T\.mihomo-install.log"`
 	if got != want {
 		t.Fatalf("start:\n got %s\nwant %s", got, want)
 	}
 	// What the launcher reads is what it was given.
 	l, ok := launchArgs(args[1:])
-	if !ok || l.core != bin || l.app != (appRef{42, 133, 7, 0}) || strings.Join(l.args, " ") != `-d C:\Users\张 & 三\AppData\Roaming\bowel\core -f C:\Users\张 & 三\AppData\Roaming\bowel\core\config.yaml` {
+	if !ok || l.core != bin || l.app != (appRef{42, 133, 7, 0}) || strings.Join(l.args, " ") != `-d C:\Users\张 & 三\AppData\Roaming\fish\core -f C:\Users\张 & 三\AppData\Roaming\fish\core\config.yaml` {
 		t.Errorf("read back: %+v %v", l, ok)
 	}
 }
@@ -252,13 +252,13 @@ func TestMarkText(t *testing.T) {
 	if regexp.MustCompile(`^[0-9a-f]{16}$`).MatchString(markText) || strings.ContainsAny(markText, `"%&|<>^() `) {
 		t.Errorf("mark %q", markText)
 	}
-	if markPath(`C:\ProgramData\bowel\tun\S & 1\mihomo.exe`) != `C:\ProgramData\bowel\tun\S & 1\installed` {
+	if markPath(`C:\ProgramData\fish\tun\S & 1\mihomo.exe`) != `C:\ProgramData\fish\tun\S & 1\installed` {
 		t.Error("the mark is not beside the copy")
 	}
-	if launcherPath(`C:\ProgramData\bowel\tun\S-1\mihomo.exe`) != `C:\ProgramData\bowel\tun\S-1\bowel-tun.exe` {
+	if launcherPath(`C:\ProgramData\fish\tun\S-1\mihomo.exe`) != `C:\ProgramData\fish\tun\S-1\fish-tun.exe` {
 		t.Error("the launcher is not beside the core")
 	}
-	if fallbackName(taskNameOf("S-1")) != "bowel-tun-S-1-interactive" {
+	if fallbackName(taskNameOf("S-1")) != "fish-tun-S-1-interactive" {
 		t.Error("the second task's name")
 	}
 }
@@ -267,7 +267,7 @@ func TestMarkText(t *testing.T) {
 // core and its arguments, or a path to end the processes of, as the
 // installation asks; anything else starts nothing.
 func TestLaunchArgs(t *testing.T) {
-	bin := `C:\ProgramData\bowel\tun\S-1\mihomo.exe`
+	bin := `C:\ProgramData\fish\tun\S-1\mihomo.exe`
 	l, ok := launchArgs([]string{"--app", "1:2:3", bin, "-d", `C:\core`, "-f", `C:\core\config.yaml`})
 	if !ok || l.kill != "" || l.core != bin || l.app != (appRef{1, 2, 3, 0}) || strings.Join(l.args, " ") != `-d C:\core -f C:\core\config.yaml` {
 		t.Errorf("a core to start: %+v %v", l, ok)
@@ -304,12 +304,12 @@ func TestAppRef(t *testing.T) {
 
 // The launcher starts no core but the one in its own directory.
 func TestBesideLauncher(t *testing.T) {
-	self := `C:\ProgramData\bowel\tun\S-1\bowel-tun.exe`
+	self := `C:\ProgramData\fish\tun\S-1\fish-tun.exe`
 	for core, want := range map[string]bool{
-		`C:\ProgramData\bowel\tun\S-1\mihomo.exe`:            true,
-		`c:\programdata\BOWEL\tun\s-1\MIHOMO.EXE`:            true,
-		`C:\ProgramData\bowel\tun\S-1\sub\mihomo.exe`:        false,
-		`C:\Users\u\AppData\Local\Programs\bowel\mihomo.exe`: false,
+		`C:\ProgramData\fish\tun\S-1\mihomo.exe`:            true,
+		`c:\programdata\FISH\tun\s-1\MIHOMO.EXE`:            true,
+		`C:\ProgramData\fish\tun\S-1\sub\mihomo.exe`:        false,
+		`C:\Users\u\AppData\Local\Programs\fish\mihomo.exe`: false,
 		"": false,
 	} {
 		if besideLauncher(core, self) != want {
@@ -325,10 +325,10 @@ func TestBesideLauncher(t *testing.T) {
 // its path, whatever its case, and is still itself once a later
 // installation has moved it aside.
 func TestSameImage(t *testing.T) {
-	bin := `C:\ProgramData\bowel\tun\S-1\mihomo.exe`
+	bin := `C:\ProgramData\fish\tun\S-1\mihomo.exe`
 	for path, want := range map[string]bool{
 		bin: true,
-		`c:\programdata\BOWEL\tun\s-1\MIHOMO.EXE`: true,
+		`c:\programdata\FISH\tun\s-1\MIHOMO.EXE`: true,
 		bin + ".old": true,
 		`C:\Program Files\Clash Verge\mihomo.exe`: false,
 		"": false,
@@ -349,11 +349,11 @@ func TestCoreOf(t *testing.T) {
 	procs := []coreProc{
 		{pid: 4, parent: 0, exe: "System"},
 		{pid: 100, parent: 4, exe: "cmd.exe"},         // the elevated command
-		{pid: 200, parent: 100, exe: "bowel-tun.exe"}, // its launcher
+		{pid: 200, parent: 100, exe: "fish-tun.exe"}, // its launcher
 		{pid: 300, parent: 200, exe: "MIHOMO.EXE"},    // its core
 		{pid: 400, parent: 9, exe: "mihomo.exe"},      // Clash Verge's
 		{pid: 500, parent: 600, exe: "mihomo.exe"},    // a launcher alone's
-		{pid: 600, parent: 1, exe: "bowel-tun.exe"},
+		{pid: 600, parent: 1, exe: "fish-tun.exe"},
 	}
 	for _, c := range []struct {
 		root uint32
@@ -363,7 +363,7 @@ func TestCoreOf(t *testing.T) {
 			t.Errorf("under %d: %d, want %d", c.root, got, c.want)
 		}
 	}
-	if coreOf(procs, 100, "bowel-tun.exe") != 200 {
+	if coreOf(procs, 100, "fish-tun.exe") != 200 {
 		t.Error("a launcher under cmd.exe is a process named so under it")
 	}
 	if coreOf([]coreProc{{pid: 7, parent: 7, exe: "mihomo.exe"}}, 7, "mihomo.exe") != 0 {

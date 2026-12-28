@@ -10,11 +10,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/monitor"
-	"github.com/oboo/moho/internal/settings"
-	"github.com/oboo/moho/internal/tun"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/monitor"
+	"github.com/fish/fish/internal/settings"
+	"github.com/fish/fish/internal/tun"
 )
 
 func TestTunNeedsInstall(t *testing.T) {
@@ -372,7 +372,7 @@ func TestTunInstallIsNoted(t *testing.T) {
 		t.Errorf("dismissed: %v, logged %q", err, last())
 	}
 	osTun.install = func(string, string) error { return errors.New("stopped at the task: ERROR: Unspecified error") }
-	if err := a.installTun(); err == nil || last() != "bowel: tun: stopped at the task: ERROR: Unspecified error" {
+	if err := a.installTun(); err == nil || last() != "fish: tun: stopped at the task: ERROR: Unspecified error" {
 		t.Errorf("failed: %v, logged %q", err, last())
 	}
 	before := len(a.mon.Logs(0))
@@ -598,7 +598,7 @@ func TestTunWithoutDNSRuleIsANotice(t *testing.T) {
 }
 
 // TestTunDNSRuleNotAskedWhereRefused: where polkit's directory refused
-// the rule the installation says it needs none (tun.NeedsRule), and bowel
+// the rule the installation says it needs none (tun.NeedsRule), and fish
 // does not ask at every start.
 func TestTunDNSRuleNotAskedWhereRefused(t *testing.T) {
 	saved := osTun
@@ -645,7 +645,7 @@ func TestTunStackFirewallNote(t *testing.T) {
 
 // While Windows' prompt for TUN's elevated start waits, the TUN entry says
 // so, and stops saying so once it is answered; an app with no window
-// (bowel daemon) gives the prompt no owner.
+// (fish daemon) gives the prompt no owner.
 func TestTunPromptIsShown(t *testing.T) {
 	a, _, _ := mcpApp(t)
 	if a.snapshot().Takeover.Tun.Asking {

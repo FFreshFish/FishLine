@@ -12,14 +12,14 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/i18n"
 )
 
 // agentMarkers are environment variables agent harnesses set for the
 // commands they run, and who that is. A command run under one says so to
-// bowel, and its changes then follow the user's policy for agents.
+// fish, and its changes then follow the user's policy for agents.
 var agentMarkers = []struct{ env, name string }{
-	{"BOWEL_AGENT", ""}, // its value is the name
+	{"FISH_AGENT", ""}, // its value is the name
 	{"CLAUDECODE", "Claude Code"},
 	{"CLAUDE_CODE_ENTRYPOINT", "Claude Code"},
 	{"CODEX_SANDBOX", "Codex"},
@@ -44,7 +44,7 @@ func Agent(getenv func(string) string) string {
 	return ""
 }
 
-// client is a connection to the running bowel's command socket: MCP's
+// client is a connection to the running fish's command socket: MCP's
 // messages, a line each (internal/mcp).
 type client struct {
 	conn net.Conn
@@ -52,9 +52,9 @@ type client struct {
 	id   int
 }
 
-// errNotRunning is the failure to reach bowel, said with what to do.
+// errNotRunning is the failure to reach fish, said with what to do.
 // inCopy: the older socket is in a copy of AppData this terminal can't
-// reach (behindCopy), so bowel may be running.
+// reach (behindCopy), so fish may be running.
 type errNotRunning struct {
 	err    error
 	inCopy bool
@@ -62,10 +62,10 @@ type errNotRunning struct {
 
 func (e errNotRunning) Error() string {
 	if e.inCopy {
-		return i18n.T("这个终端连不上 Bowel。打包应用（如 Claude 桌面版）里的终端看到的是它自己的一份 AppData，而 Bowel 0.4.9 及以前把套接字放在那里。Bowel 若在运行，重启它就会换成这个版本；否则用 `bowel daemon` 启动，或打开应用。",
-			"This terminal can't reach Bowel. A terminal of a packaged app, such as Claude's desktop app, sees its own copy of AppData, and Bowel 0.4.9 and before keep their socket there. If Bowel is running, restart it to run this version; otherwise start it with `bowel daemon`, or open the app.")
+		return i18n.T("这个终端连不上 Fish。打包应用（如 Claude 桌面版）里的终端看到的是它自己的一份 AppData，而 Fish 0.4.9 及以前把套接字放在那里。Fish 若在运行，重启它就会换成这个版本；否则用 `fish daemon` 启动，或打开应用。",
+			"This terminal can't reach Fish. A terminal of a packaged app, such as Claude's desktop app, sees its own copy of AppData, and Fish 0.4.9 and before keep their socket there. If Fish is running, restart it to run this version; otherwise start it with `fish daemon`, or open the app.")
 	}
-	return i18n.T("Bowel 没在运行：用 `bowel daemon` 启动，或打开应用。", "Bowel isn't running: start it with `bowel daemon`, or open the app.")
+	return i18n.T("Fish 没在运行：用 `fish daemon` 启动，或打开应用。", "Fish isn't running: start it with `fish daemon`, or open the app.")
 }
 
 func (e errNotRunning) Unwrap() error { return e.err }
@@ -92,9 +92,9 @@ func dial(env Env) (*client, error) {
 		return nil, errNotRunning{err: err}
 	}
 	cl := &client{conn: conn, br: bufio.NewReaderSize(conn, 64<<10)}
-	name, agent := "Bowel CLI", Agent(env.Getenv)
+	name, agent := "Fish CLI", Agent(env.Getenv)
 	if agent != "" {
-		name = agent + " (Bowel CLI)"
+		name = agent + " (Fish CLI)"
 	}
 	person := env.Person
 	if person == nil {
@@ -127,7 +127,7 @@ func (cl *client) request(method string, params any) (json.RawMessage, error) {
 	for {
 		line, err := cl.br.ReadBytes('\n')
 		if err != nil {
-			return nil, errors.New(i18n.T("Bowel 断开了连接（它可能正在退出）。", "Bowel closed the connection (it may be quitting)."))
+			return nil, errors.New(i18n.T("Fish 断开了连接（它可能正在退出）。", "Fish closed the connection (it may be quitting)."))
 		}
 		var resp struct {
 			ID     int             `json:"id"`
@@ -155,7 +155,7 @@ func (cl *client) call(tool string, args any) (json.RawMessage, error) {
 	raw, err := cl.request("tools/call", map[string]any{"name": tool, "arguments": args})
 	if err != nil {
 		if strings.HasPrefix(err.Error(), "unknown tool") {
-			return nil, fmt.Errorf(i18n.T("运行中的 Bowel 版本较旧，不支持这条命令（%s）。请升级后重启它。", "The running Bowel is older and doesn't know this command (%s). Update and restart it."), tool)
+			return nil, fmt.Errorf(i18n.T("运行中的 Fish 版本较旧，不支持这条命令（%s）。请升级后重启它。", "The running Fish is older and doesn't know this command (%s). Update and restart it."), tool)
 		}
 		return nil, err
 	}
@@ -183,7 +183,7 @@ func (cl *client) call(tool string, args any) (json.RawMessage, error) {
 	return b, nil
 }
 
-// call runs a tool of the running bowel, connecting first.
+// call runs a tool of the running fish, connecting first.
 func (c *Ctx) call(tool string, args any) (json.RawMessage, error) {
 	if c.cl == nil {
 		cl, err := dial(c.env)

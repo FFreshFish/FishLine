@@ -13,11 +13,11 @@ import (
 // skips until then (one with a dot).
 func TestInstallSteps(t *testing.T) {
 	dst := RulePath(501)
-	if dst != "/private/etc/sudoers.d/bowel-netsetup-501" {
+	if dst != "/private/etc/sudoers.d/fish-netsetup-501" {
 		t.Fatalf("RulePath = %q", dst)
 	}
 	steps := installSteps("the rule\n", dst)
-	stage := "/private/etc/sudoers.d/.bowel-netsetup-501.new"
+	stage := "/private/etc/sudoers.d/.fish-netsetup-501.new"
 	if len(steps) != 3 {
 		t.Fatalf("steps %v", steps)
 	}

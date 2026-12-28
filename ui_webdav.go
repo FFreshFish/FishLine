@@ -11,9 +11,9 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/configmerge"
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/configmerge"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/settings"
 )
 
 // webdavTextInput is a plain single-line field bound to f.
@@ -78,7 +78,7 @@ func (u *UI) webdavRows(p *pal) {
 		webdavPassInput(p, "webdav-pass", i18n.T("密码", "Password"), "••••", passF))
 	optRow(p, i18n.T("远端目录", "Remote folder"),
 		i18n.T("WebDAV 上的子目录，留空用根目录", "Folder on the server; empty for the root"),
-		webdavTextInput(p, "webdav-dir", i18n.T("远端目录", "Remote folder"), "bowel", dirF))
+		webdavTextInput(p, "webdav-dir", i18n.T("远端目录", "Remote folder"), "fish", dirF))
 	optRow(p, i18n.T("备份文件密码", "Backup file password"),
 		i18n.T("可选。填了，上传的备份就用它加密；留空则保留已保存的", "Optional. With one, the uploaded backup is encrypted; empty keeps the saved one"),
 		webdavPassInput(p, "webdav-bp", i18n.T("备份文件密码", "Backup file password"), i18n.T("不加密", "No encryption"), bpF))
@@ -148,7 +148,7 @@ func (u *UI) webdavRows(p *pal) {
 			})
 		})
 	optRow(p, i18n.T("备份到 WebDAV", "Back up to WebDAV"),
-		i18n.T("把当前配置上传到 WebDAV（latest.bowel + 一份带时间的副本）", "Upload the configuration (latest.bowel and a timestamped copy)"),
+		i18n.T("把当前配置上传到 WebDAV（latest.fish + 一份带时间的副本）", "Upload the configuration (latest.fish and a timestamped copy)"),
 		func() {
 			u.backupAction(p, "webdav-backup", i18n.T("备份", "Back up"), func(v map[string]string) (string, error) {
 				if u.app == nil {
@@ -158,8 +158,8 @@ func (u *UI) webdavRows(p *pal) {
 			})
 		})
 	optRow(p, i18n.T("从 WebDAV 恢复（兼容）", "Restore from WebDAV (merge)"),
-		i18n.T("下载 latest.bowel，只补本机没有的 Provider；不覆盖、不删除本机已有的，设置和规则集都不动",
-			"Download latest.bowel and add only the Providers this machine lacks; nothing here is replaced or deleted, and the settings and rule sets stay"),
+		i18n.T("下载 latest.fish，只补本机没有的 Provider；不覆盖、不删除本机已有的，设置和规则集都不动",
+			"Download latest.fish and add only the Providers this machine lacks; nothing here is replaced or deleted, and the settings and rule sets stay"),
 		func() {
 			u.backupAction(p, "webdav-restore-merge", i18n.T("恢复", "Restore"), func(v map[string]string) (string, error) {
 				if u.app == nil {
@@ -169,8 +169,8 @@ func (u *UI) webdavRows(p *pal) {
 			})
 		})
 	optRow(p, i18n.T("从 WebDAV 恢复（覆盖）", "Restore from WebDAV (overwrite)"),
-		i18n.T("下载 latest.bowel，用备份替换本机的 Provider、规则集和设置；本机设置保留，导入后可撤销",
-			"Download latest.bowel and replace this machine's Providers, rule sets and settings with it; this machine's own settings stay, and the import can be undone"),
+		i18n.T("下载 latest.fish，用备份替换本机的 Provider、规则集和设置；本机设置保留，导入后可撤销",
+			"Download latest.fish and replace this machine's Providers, rule sets and settings with it; this machine's own settings stay, and the import can be undone"),
 		func() {
 			u.backupAction(p, "webdav-restore", i18n.T("恢复", "Restore"), func(v map[string]string) (string, error) {
 				if u.app == nil {

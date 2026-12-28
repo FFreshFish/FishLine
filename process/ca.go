@@ -24,7 +24,7 @@ import (
 	"time"
 )
 
-// CA is the authority this machine's Bowel signs decrypted sites'
+// CA is the authority this machine's Fish signs decrypted sites'
 // certificates with. Its key is made here and never leaves: whoever has it
 // can pass for any site to a device that trusts the certificate.
 type CA struct {
@@ -58,7 +58,7 @@ func NewCA(name string) (*CA, error) {
 	now := time.Now()
 	tmpl := &x509.Certificate{
 		SerialNumber:          serial(),
-		Subject:               pkix.Name{CommonName: name, Organization: []string{"Bowel"}},
+		Subject:               pkix.Name{CommonName: name, Organization: []string{"Fish"}},
 		NotBefore:             now.Add(-24 * time.Hour),
 		NotAfter:              now.AddDate(caYears, 0, 0),
 		KeyUsage:              x509.KeyUsageCertSign | x509.KeyUsageCRLSign,

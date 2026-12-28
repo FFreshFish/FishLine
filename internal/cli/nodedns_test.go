@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/i18n"
 )
 
 // TestDelayCellDNS: a failure whose node's name did not resolve says so;
@@ -37,9 +37,9 @@ func TestDelayCellDNS(t *testing.T) {
 	}
 }
 
-// TestNodesNamesUnresolved: `bowel nodes` shows a node whose name did not
+// TestNodesNamesUnresolved: `fish nodes` shows a node whose name did not
 // resolve as such, and points a provider whose failures are mostly that at
-// the DNS setting for node names; `bowel providers` does too.
+// the DNS setting for node names; `fish providers` does too.
 func TestNodesNamesUnresolved(t *testing.T) {
 	socket, _ := fake(t, map[string]func(map[string]any) (any, error){
 		"list_nodes": func(map[string]any) (any, error) {

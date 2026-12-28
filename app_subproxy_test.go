@@ -14,9 +14,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
 )
 
 // restTrip is the way without the core: it counts what comes to it.

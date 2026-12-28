@@ -1,6 +1,6 @@
 # Route groups and nodes
 
-Bowel sorts traffic by purpose into route groups, and each group has its own node: AI services can go out through one exit and streaming through another, while sites in mainland China go direct.
+Fish sorts traffic by purpose into route groups, and each group has its own node: AI services can go out through one exit and streaming through another, while sites in mainland China go direct.
 
 <img src="../../site/shots/routes-en.webp" width="880" alt="Route groups">
 
@@ -15,7 +15,7 @@ Bowel sorts traffic by purpose into route groups, and each group has its own nod
 | Block | Connections matching its rules are refused |
 | Other | Traffic no rule matched |
 
-Groups are matched in order, top to bottom, and only Other stays last. Drag a group's handle in the route group list to move it (on a phone, Reorder at the bottom of the list, then the up and down arrows; [without the window](#without-the-window), `bowel route move`): with Block at the top, for instance, its rules win over equally specific rules in other groups. You can add groups of your own.
+Groups are matched in order, top to bottom, and only Other stays last. Drag a group's handle in the route group list to move it (on a phone, Reorder at the bottom of the list, then the up and down arrows; [without the window](#without-the-window), `fish route move`): with Block at the top, for instance, its rules win over equally specific rules in other groups. You can add groups of your own.
 
 On a phone, open a group, tap **Rename**, enter the new name and tap **Done** above the keyboard.
 
@@ -28,7 +28,7 @@ Mainland sites, in Direct, tells its domains by the `cn` list of the GeoSite dat
 Click a group on the home page and choose its exit. Its node strategy is one of:
 
 - **Fixed node**: the node you picked, and no other. If it stops working, the group can't connect until you pick another.
-- **Fastest**: Bowel tests the nodes and uses the one with the lowest delay on the group's main test site. You can narrow the candidates by region, source, and individual node. In the node picker, **Only these** keeps just the picked nodes and **All but these** excludes the picked nodes. Both modes apply the region and source filters. Existing picks still use **Only these**. **All** clears the node picks and resets the node filter to **Only these**.
+- **Fastest**: Fish tests the nodes and uses the one with the lowest delay on the group's main test site. You can narrow the candidates by region, source, and individual node. In the node picker, **Only these** keeps just the picked nodes and **All but these** excludes the picked nodes. Both modes apply the region and source filters. Existing picks still use **Only these**. **All** clears the node picks and resets the node filter to **Only these**.
 - **Fallback**: the nodes in the order you set, the first that works.
 
 Two more choices use none of the group's own nodes. Its node strategy is kept and comes back when you switch back:
@@ -47,7 +47,7 @@ A group that goes by a node has a Block QUIC switch under its strategy, off by d
 - Only UDP 443 counts; QUIC on another port is not among it.
 - While the group goes direct (or follows an Other that goes direct) it does nothing: the switch is hidden and the setting kept. Direct and Block have no such switch, and neither does a Provider config's own routing.
 - It goes with the exit lock: the lock refuses the UDP the node can't carry, this the group's QUIC.
-- From the command line: `bowel route quic <group> on`; agents use `blockQuic` of `set_route_strategy`.
+- From the command line: `fish route quic <group> on`; agents use `blockQuic` of `set_route_strategy`.
 
 ## Test sites
 
@@ -65,7 +65,7 @@ The APIs of OpenAI and Anthropic answer 403 to exits they don't serve, before th
 
 - Fastest goes by the main site alone, OpenAI by default. To choose by Claude, make Anthropic's site main.
 - Gemini has no signal that tells without a key, so it is only tested for an answer.
-- A 403 can also mean that one address is flagged, so Bowel says Denied, not why.
+- A 403 can also mean that one address is flagged, so Fish says Denied, not why.
 - A group on a fixed node is only told, not switched.
 
 ## Download test
@@ -74,25 +74,25 @@ A low delay says a node answers a small request quickly, not that it downloads f
 
 - A dialog first lists the nodes and the most traffic it may use. Mind it on a metered subscription; some providers don't allow speed tests.
 - Nothing is switched to: you choose.
-- Fastest can also choose by download speed: set By to Download speed, and every 6, 12 or 24 hours a round tests the five nodes in scope with the lowest delay (and the one in use), 20 MB at most each, and moves to the fastest download; the node in use stays if it came within a fifth of it. Downloads then reads Test round now: it runs the round at once and switches by its result, and the next round is counted from then. Rounds run with takeover off too, since apps pointed at Bowel's port go by the groups all the same.
+- Fastest can also choose by download speed: set By to Download speed, and every 6, 12 or 24 hours a round tests the five nodes in scope with the lowest delay (and the one in use), 20 MB at most each, and moves to the fastest download; the node in use stays if it came within a fifth of it. Downloads then reads Test round now: it runs the round at once and switches by its result, and the next round is counted from then. Rounds run with takeover off too, since apps pointed at Fish's port go by the groups all the same.
 - When three or more nodes come out within a fifth of each other, your own line is likely the limit.
 - The test file is Cloudflare's by default; change it under Settings › Testing › Download test file.
-- On a phone it is the same Test menu above the node list. The command line has no test you start yourself. Choosing by download speed can be set from the command line too: `bowel route strategy <group> --by download --every 12`.
+- On a phone it is the same Test menu above the node list. The command line has no test you start yourself. Choosing by download speed can be set from the command line too: `fish route strategy <group> --by download --every 12`.
 
 ## Without the window
 
-A Bowel with no window, under `bowel daemon` or in Docker, is set up the same way from the command line, the full-screen `bowel tui` or an agent: groups are made, ordered and named, and given a strategy, a range, a way of choosing and test sites.
+A Fish with no window, under `fish daemon` or in Docker, is set up the same way from the command line, the full-screen `fish tui` or an agent: groups are made, ordered and named, and given a strategy, a range, a way of choosing and test sites.
 
 ```bash
-bowel route new Work --at 1                       # a group of your own, tried first
-bowel rules add corp.example Work                 # what it takes
-bowel route order Work "🇯🇵 Tokyo 02" "🇸🇬 Singapore 01"   # Fallback, first preferred
-bowel route scope Work --regions JP,SG            # Fastest's range, for when it's on Fastest
-bowel route sites Work https://intranet.corp.example   # its main test site
-bowel route show Work                             # all of it
+fish route new Work --at 1                       # a group of your own, tried first
+fish rules add corp.example Work                 # what it takes
+fish route order Work "🇯🇵 Tokyo 02" "🇸🇬 Singapore 01"   # Fallback, first preferred
+fish route scope Work --regions JP,SG            # Fastest's range, for when it's on Fastest
+fish route sites Work https://intranet.corp.example   # its main test site
+fish route show Work                             # all of it
 ```
 
-Every command is in [the command line page](../cli.md#route-groups). While a Provider's own config routes the traffic, its groups are used and these commands refuse (`bowel route sites` still sets [one group's test URL](providers.md#a-test-url-for-one-group)); `bowel routing bowel` goes back to Bowel's own.
+Every command is in [the command line page](../cli.md#route-groups). While a Provider's own config routes the traffic, its groups are used and these commands refuse (`fish route sites` still sets [one group's test URL](providers.md#a-test-url-for-one-group)); `fish routing fish` goes back to Fish's own.
 
 ## Rules
 
@@ -102,13 +102,13 @@ Rules made with Send via… on the Log page go into that group's Added by me ser
 
 ### Testing an address
 
-Test an address, at the top of the Routes page: type a domain or an IP, and Bowel says which route group, service and rule it meets and where it leaves now; View goes to that rule. It looks inside GeoSite and GeoIP lists and rule sets too. In rule mode, if no rule matches, it shows the fallback; rules for apps, or for the IP a name resolves to, are only decided when the connection opens. On a phone, tap Test at the bottom of the Activity tab.
+Test an address, at the top of the Routes page: type a domain or an IP, and Fish says which route group, service and rule it meets and where it leaves now; View goes to that rule. It looks inside GeoSite and GeoIP lists and rule sets too. In rule mode, if no rule matches, it shows the fallback; rules for apps, or for the IP a name resolves to, are only decided when the connection opens. On a phone, tap Test at the bottom of the Activity tab.
 
 From the command line:
 
 ```bash
-bowel rules add openai.com ai     # send openai.com to the AI group
-bowel rules test api.openai.com   # which rule and group an address meets
+fish rules add openai.com ai     # send openai.com to the AI group
+fish rules test api.openai.com   # which rule and group an address meets
 ```
 
 In the Log, each connection shows its app, destination, rule, exit and speed, and can be sent to another group from there: see [Home, Log and the menu bar](activity.md#log).
@@ -126,7 +126,7 @@ Open a route group; on a service you can:
 
 ### Rule sets
 
-＋ Import rule set (on a phone, at the top of a group's services) brings in rules someone else maintains, whole, as one service: paste a link to a rule set, or Choose file… for a local `.yaml` or `.list` file. Bowel downloads and checks it first, and says how many rules it has and how many unsupported ones it skipped; one already imported is pointed out, with its group.
+＋ Import rule set (on a phone, at the top of a group's services) brings in rules someone else maintains, whole, as one service: paste a link to a rule set, or Choose file… for a local `.yaml` or `.list` file. Fish downloads and checks it first, and says how many rules it has and how many unsupported ones it skipped; one already imported is pointed out, with its group.
 
 - Matching traffic goes by the group it is in, tried where it stands like the group's other rules: groups above go first.
 - A rule set from a link updates daily, or with Update; a local file doesn't update by itself, and has Read again. When an update fails, the last rules stay in use.
@@ -136,7 +136,7 @@ Open a route group; on a service you can:
 
 A service pack is one service written down by someone else: its sites, its rule sets, the apps whose traffic is all of it, and what exit it needs. ＋ Import service pack (next to ＋ Import rule set) takes a link or a local `.yaml` / `.json` file; GitHub and gist page links work too. A service pack pasted into Import rule set, or dropped on the window, is recognised and offered as a pack.
 
-The same dialog lists the **pack gallery** first: packs reviewed in the [Bowel repository](https://github.com/21stware/bowel/tree/main/packs) and published at `bowel.dev/packs/`. Bowel checks the gallery's signature and the file's hash before showing the confirmation, so a pack from it is exactly what was reviewed. Anyone can add one with a pull request; `packs/README.md` says how.
+The same dialog lists the **pack gallery** first: packs reviewed in the [Fish repository](https://github.com/fish/fish/tree/main/packs) and published at `fish.dev/packs/`. Fish checks the gallery's signature and the file's hash before showing the confirmation, so a pack from it is exactly what was reviewed. Anyone can add one with a pull request; `packs/README.md` says how.
 
 Type in **Search packs** to narrow the list. It looks in names and descriptions in every language, tags and ids; the name of a built-in service, such as Netflix, finds the route group it comes in. Packs you haven't imported are listed first.
 
@@ -145,7 +145,7 @@ Nothing is added before you confirm. The panel shows where the pack comes from, 
 - After import it is a service like the built-in ones: turn rules off one by one, move it, turn it off. Its apps are tried first, before rule sets and site rules.
 - It updates daily, or with Update; a pack from the gallery updates when the gallery has a higher version. An update changes only the rules; the exit settings and your changes stay. Apps an update adds don't take effect until you agree on the service.
 - Delete service pack removes its file, rules and rule sets, and gives rules it took over back to the services they came from.
-- While routing comes from an imported config, packs are installed but paused, like the rest of Bowel's routing; with [Merge](providers.md#merge) they apply.
+- While routing comes from an imported config, packs are installed but paused, like the rest of Fish's routing; with [Merge](providers.md#merge) they apply.
 - Backups carry service packs.
 
 #### Group packs
@@ -155,7 +155,7 @@ A group pack is a route group and the services in it. It is imported from the sa
 - Its services can be moved to other groups and turned off, and their rules turned off one by one, but they can't be deleted one at a time.
 - An update changes only the rules and keeps your changes. A service an update adds shows at the top of the group's Rules, and an app it adds on its service; neither takes effect until you agree. A service the pack drops is removed; one you had moved to another group stays there as your own.
 - When you delete the group, "Also delete the group pack" is ticked: every service of the pack goes, rules it took over go back to the services they came from, and your own rules and services go to the group you choose. Unticked, the pack's services go there too, and keep updating.
-- Restore groups brings it back within 90 days. If the pack was deleted with it, Bowel reads the pack again and asks you to confirm, with the exit settings from before filled in.
+- Restore groups brings it back within 90 days. If the pack was deleted with it, Fish reads the pack again and asks you to confirm, with the exit settings from before filled in.
 
 ### Order, and rules that never match
 
@@ -173,8 +173,8 @@ A route group on Fastest has a Where row in its range: click All or some regions
 
 ### Routing by app
 
-An App rule hands all of one app's connections to a group, and pinning that group to a fixed node sends the app through one node. It works on macOS, Windows, Linux and Android 10 or later. On macOS, a rule for Safari misses its pages: they are loaded by the system's WebKit network process, and Bowel offers to use that process instead.
+An App rule hands all of one app's connections to a group, and pinning that group to a fixed node sends the app through one node. It works on macOS, Windows, Linux and Android 10 or later. On macOS, a rule for Safari misses its pages: they are loaded by the system's WebKit network process, and Fish offers to use that process instead.
 
-On Android, search by app name or package name. Bowel saves the package name, so the rule still matches if the app changes its display name.
+On Android, search by app name or package name. Fish saves the package name, so the rule still matches if the app changes its display name.
 
-On Android, Settings › Background & VPN › Apps that skip Bowel is something else: an app on that list stays outside the VPN and connects directly, where no rule reaches it. Bowel has no mode that proxies only the apps you select.
+On Android, Settings › Background & VPN › Apps that skip Fish is something else: an app on that list stays outside the VPN and connects directly, where no rule reaches it. Fish has no mode that proxies only the apps you select.

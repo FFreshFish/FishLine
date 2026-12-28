@@ -1,8 +1,8 @@
 package main
 
 // Opening from the pack gallery what is here already (routes.Stock,
-// docs/pack-format.md §6): a route group or service Bowel ships, or an
-// installed pack. As with a configuration from a nearby Bowel, it is merged
+// docs/pack-format.md §6): a route group or service Fish ships, or an
+// installed pack. As with a configuration from a nearby Fish, it is merged
 // in or takes the place of what is here, for that group or service alone.
 
 import (
@@ -12,12 +12,12 @@ import (
 	"os"
 	"slices"
 
-	"github.com/oboo/moho/internal/backup"
-	"github.com/oboo/moho/internal/configmerge"
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/pack"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/backup"
+	"github.com/fish/fish/internal/configmerge"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/pack"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
 )
 
 // packStock is what was opened, and how it differs from what is here.
@@ -25,7 +25,7 @@ type packStock struct {
 	routes.Stock
 	routes.Drift
 	Name string
-	Pack string // an installed pack's id; "" for what Bowel ships
+	Pack string // an installed pack's id; "" for what Fish ships
 	// New are the services the gallery's version of an installed group pack
 	// has and this one lacks, which merging adds: their ids in the pack and
 	// their names.

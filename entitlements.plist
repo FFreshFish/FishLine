@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<!-- The hardened runtime of a Developer ID build denies the camera
-	     without this; bowel scans QR codes with it. -->
+	     without this; fish scans QR codes with it. -->
 	<key>com.apple.security.device.camera</key>
 	<true/>
 </dict>

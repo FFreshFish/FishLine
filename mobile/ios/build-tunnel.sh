@@ -10,9 +10,9 @@
 # the app's and ".tunnel".
 #
 # What the two must be signed with is in the repository, as the Flutter app's
-# Xcode project had it: mobile/ios/Bowel.entitlements for the app and
+# Xcode project had it: mobile/ios/Fish.entitlements for the app and
 # mobile/ios/PacketTunnel/PacketTunnel.entitlements for the tunnel (Network
-# Extension packet-tunnel-provider, App Group group.com.willingforce.bowel). Signing
+# Extension packet-tunnel-provider, App Group group.com.fish.app). Signing
 # for the App Store claims these and no more of what the provisioning profiles
 # allow (build-app-store.sh); the tunnel built here carries its own in an
 # ad hoc signature, so that the unsigned .ipa says what it needs to whoever
@@ -51,7 +51,7 @@ mkdir -p "$out"
 
 # The App Group is written in four places, which must agree: the two
 # entitlements, and the Swift of the tunnel and of the app's VPN module.
-app_ent=mobile/ios/Bowel.entitlements
+app_ent=mobile/ios/Fish.entitlements
 tunnel_ent=mobile/ios/PacketTunnel/PacketTunnel.entitlements
 # (PlistBuddy: plutil's key paths split these keys at their dots.)
 ent() { /usr/libexec/PlistBuddy -c "Print :$2:0" "$1"; }
@@ -114,7 +114,7 @@ cat >"$appex/Info.plist" <<EOF
 <plist version="1.0">
 <dict>
 	<key>CFBundleDevelopmentRegion</key><string>en</string>
-	<key>CFBundleDisplayName</key><string>Bowel</string>
+	<key>CFBundleDisplayName</key><string>Fish</string>
 	<key>CFBundleExecutable</key><string>PacketTunnel</string>
 	<key>CFBundleIdentifier</key><string>$id</string>
 	<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>

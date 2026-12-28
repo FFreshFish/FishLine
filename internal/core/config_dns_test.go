@@ -4,7 +4,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/oboo/moho/internal/devnet"
+	"github.com/fish/fish/internal/devnet"
 )
 
 // Without TUN, without the built-in DNS switch and with no developer
@@ -51,7 +51,7 @@ func TestBuildConfigResolverWithTun(t *testing.T) {
 
 // The core looks a DNS server's own name up over plain port 53 before it can
 // ask it anything. Where that question is led back into the tunnel it is
-// answered with a fake address, and then nothing resolves: the servers Moho
+// answered with a fake address, and then nothing resolves: the servers Fish
 // knows the addresses of are written into hosts, which the core reads first.
 func TestBuildConfigKnowsItsNameservers(t *testing.T) {
 	in := devInput("rule", devnet.Overlay{})
@@ -213,7 +213,7 @@ func TestBuildConfigDirectNameservers(t *testing.T) {
 		t.Fatalf("split DNS: %v", dns)
 	}
 
-	// Under TUN "system" is bowel's placeholder, a public server: the
+	// Under TUN "system" is fish's placeholder, a public server: the
 	// network's own servers stand for it (#241).
 	local := devInput("rule", devnet.Overlay{SystemDNS: []string{"+.lan"}, LocalDNS: []string{"192.168.50.1"}})
 	local.Options.DirectNameservers = []string{"system", "10.0.0.53"}

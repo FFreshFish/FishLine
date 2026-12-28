@@ -39,7 +39,7 @@ var jaSkinGallery = map[string]string{
 	"读不到皮肤库：%s":           "ギャラリーを読み込めません：%s",
 	"这个文件夹里的皮肤没通过检查：%s":   "このフォルダのスキンはチェックを通りませんでした：%s",
 	"选择皮肤所在的文件夹":          "スキンのフォルダを選択",
-	"需要 Bowel %s":         "Bowel %s 以降が必要",
+	"需要 Fish %s":         "Fish %s 以降が必要",
 }
 
 var hantSkinGallery = map[string]string{
@@ -75,5 +75,5 @@ var hantSkinGallery = map[string]string{
 	"读不到皮肤库：%s":           "讀不到主題庫：%s",
 	"这个文件夹里的皮肤没通过检查：%s":   "這個資料夾裡的主題沒通過檢查：%s",
 	"选择皮肤所在的文件夹":          "選擇主題所在的資料夾",
-	"需要 Bowel %s":         "需要 Bowel %s",
+	"需要 Fish %s":         "需要 Fish %s",
 }

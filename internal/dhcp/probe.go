@@ -13,7 +13,7 @@ import (
 // Probe asks the LAN on iface who hands out addresses, as a device that
 // just joined would, and returns the servers that offered one within wait.
 // It takes no address: an offer that is not requested lapses by itself.
-// self, the address of bowel's own server if it runs, is left out.
+// self, the address of fish's own server if it runs, is left out.
 func Probe(ctx context.Context, iface string, self netip.Addr, wait time.Duration) ([]netip.Addr, error) {
 	ifc, err := net.InterfaceByName(iface)
 	if err != nil {

@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/devnet"
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/devnet"
+	"github.com/fish/fish/internal/routes"
 )
 
 // The wait for IPv6 addresses is longer only where a policy hides the IPv4

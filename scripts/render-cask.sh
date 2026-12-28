@@ -1,25 +1,25 @@
 #!/usr/bin/env bash
-# Prints the Homebrew cask of a release, for Casks/bowel.rb in
-# 21stware/homebrew-tap.
+# Prints the Homebrew cask of a release, for Casks/fish.rb in
+# fish/homebrew-tap.
 #
-#   scripts/render-cask.sh 0.2.0 <sha256 of the arm64 dmg> <sha256 of the amd64 dmg> >Casks/bowel.rb
+#   scripts/render-cask.sh 0.2.0 <sha256 of the arm64 dmg> <sha256 of the amd64 dmg> >Casks/fish.rb
 set -euo pipefail
 VERSION="$1"
 ARM64="$2"
 AMD64="$3"
 
 cat <<EOF
-cask "bowel" do
+cask "fish" do
   arch arm: "arm64", intel: "amd64"
 
   version "$VERSION"
   sha256 arm:   "$ARM64",
          intel: "$AMD64"
 
-  url "https://github.com/21stware/bowel/releases/download/v#{version}/bowel-#{version}-#{arch}.dmg"
-  name "bowel"
+  url "https://github.com/fish/fish/releases/download/v#{version}/fish-#{version}-#{arch}.dmg"
+  name "fish"
   desc "Desktop client for mihomo"
-  homepage "https://bowel.dev/"
+  homepage "https://fish.dev/"
 
   livecheck do
     url :url
@@ -29,11 +29,11 @@ cask "bowel" do
   auto_updates true
   depends_on macos: :monterey
 
-  app "bowel.app"
-  binary "#{appdir}/bowel.app/Contents/MacOS/bowel"
+  app "fish.app"
+  binary "#{appdir}/fish.app/Contents/MacOS/fish"
 
-  uninstall quit: "dev.moho.app"
+  uninstall quit: "dev.fish.app"
 
-  zap trash: "~/Library/Application Support/bowel"
+  zap trash: "~/Library/Application Support/fish"
 end
 EOF

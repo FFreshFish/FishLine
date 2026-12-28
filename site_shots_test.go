@@ -9,25 +9,25 @@ import (
 	"time"
 
 	"github.com/egoist/mygo/ui"
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
 )
 
 // TestSiteShots renders the screenshots the README and the website show, at
-// 2× for Retina screens, in each of the interface's languages, when BOWEL_SITE_SHOTS names
+// 2× for Retina screens, in each of the interface's languages, when FISH_SITE_SHOTS names
 // a directory:
 //
-//	BOWEL_SITE_SHOTS=site/shots CGO_ENABLED=0 go test -run SiteShots .
+//	FISH_SITE_SHOTS=site/shots CGO_ENABLED=0 go test -run SiteShots .
 //
-// BOWEL_SITE_SHOTS_LANG renders one language alone, and
-// BOWEL_SITE_SHOTS_SKINS=0 leaves the skins out.
+// FISH_SITE_SHOTS_LANG renders one language alone, and
+// FISH_SITE_SHOTS_SKINS=0 leaves the skins out.
 //
 // scripts/site-shots.sh runs it and compresses the PNGs.
 func TestSiteShots(t *testing.T) {
-	dir := os.Getenv("BOWEL_SITE_SHOTS")
+	dir := os.Getenv("FISH_SITE_SHOTS")
 	if dir == "" {
-		t.Skip("BOWEL_SITE_SHOTS not set")
+		t.Skip("FISH_SITE_SHOTS not set")
 	}
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		t.Fatal(err)
@@ -55,9 +55,9 @@ func TestSiteShots(t *testing.T) {
 	}
 	defer i18n.Set("zh")
 	defer func(f func() string) { mcpCommand = f }(mcpCommand)
-	mcpCommand = func() string { return "/Applications/bowel.app/Contents/MacOS/bowel" }
+	mcpCommand = func() string { return "/Applications/fish.app/Contents/MacOS/fish" }
 	for _, lang := range i18n.Languages {
-		if only := os.Getenv("BOWEL_SITE_SHOTS_LANG"); only != "" && only != lang {
+		if only := os.Getenv("FISH_SITE_SHOTS_LANG"); only != "" && only != lang {
 			continue
 		}
 		i18n.Set(lang)
@@ -115,7 +115,7 @@ func TestSiteShots(t *testing.T) {
 			}
 		}
 
-		if os.Getenv("BOWEL_SITE_SHOTS_SKINS") == "0" {
+		if os.Getenv("FISH_SITE_SHOTS_SKINS") == "0" {
 			continue
 		}
 		for _, k := range allSkins() {

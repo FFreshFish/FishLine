@@ -77,7 +77,7 @@ func (p Pack) Name(lang string) string {
 
 // Errors that the interface tells apart.
 var (
-	ErrTooNew  = errors.New("needs a newer Bowel")
+	ErrTooNew  = errors.New("needs a newer Fish")
 	ErrBuiltin = errors.New("a built-in skin can't be removed")
 	// ErrBuiltinCurrent is a gallery entry no newer than the built-in.
 	ErrBuiltinCurrent = errors.New("the app's own copy is as new")

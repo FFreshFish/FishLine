@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://bowel.dev/packs/schema.json
+# yaml-language-server: $schema=https://fish.dev/packs/schema.json
 format: 1
 id: zoom
 version: 1.0.0
@@ -8,7 +8,7 @@ notes:
   en: Zoom on the web and in its apps
   ja: Zoom の Web 版とアプリ
   zh-Hant: Zoom 的網站和應用程式
-author: Bowel
+author: Fish
 tags: [work, meetings]
 domains: [zoom.us, zoom.com]
 apps:

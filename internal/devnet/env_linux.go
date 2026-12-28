@@ -6,7 +6,7 @@ import (
 	"os/exec"
 	"time"
 
-	"github.com/oboo/moho/internal/netif"
+	"github.com/fish/fish/internal/netif"
 )
 
 // osDetect reads the routes of every table with iproute2, and the DNS

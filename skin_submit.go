@@ -1,6 +1,6 @@
 package main
 
-// bowel skin submit: publishes one of the user's own skins as a pull request
+// fish skin submit: publishes one of the user's own skins as a pull request
 // to the gallery's repository, with the user's own gh and no copy of the
 // source (internal/skinsubmit). Here it is found, checked and drawn; the
 // user sees the drawings and agrees before anything leaves the computer
@@ -18,11 +18,11 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/oboo/moho/internal/cli"
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/skingallery"
-	"github.com/oboo/moho/internal/skinsubmit"
-	skinfiles "github.com/oboo/moho/skins"
+	"github.com/fish/fish/internal/cli"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/skingallery"
+	"github.com/fish/fish/internal/skinsubmit"
+	skinfiles "github.com/fish/fish/skins"
 )
 
 func submitSkin(ctx context.Context, args []string, confirm func(cli.SkinSubmission) error) error {
@@ -33,7 +33,7 @@ func submitSkin(ctx context.Context, args []string, confirm func(cli.SkinSubmiss
 // is the real one.
 func submitSkinTo(ctx context.Context, args []string, confirm func(cli.SkinSubmission) error, out io.Writer, gh func(context.Context, []byte, ...string) ([]byte, error)) error {
 	if len(args) != 1 || strings.HasPrefix(args[0], "-") {
-		return errors.New("usage: bowel skin submit <id|dir>")
+		return errors.New("usage: fish skin submit <id|dir>")
 	}
 	from, err := ownSkinDir(args[0])
 	if err != nil {
@@ -41,7 +41,7 @@ func submitSkinTo(ctx context.Context, args []string, confirm func(cli.SkinSubmi
 	}
 	// What is drawn, agreed to and sent is one copy: the folder may be
 	// saved to in the meantime.
-	tmp, err := os.MkdirTemp("", "bowel-submit-")
+	tmp, err := os.MkdirTemp("", "fish-submit-")
 	if err != nil {
 		return err
 	}
@@ -73,7 +73,7 @@ func submitSkinTo(ctx context.Context, args []string, confirm func(cli.SkinSubmi
 		return errors.New(i18n.T("皮肤库还需要这些：", "The gallery needs more:") + "\n" + strings.Join(missing, "\n"))
 	}
 	// The drawings stay when this ends: the user may still be looking.
-	shots, err := os.MkdirTemp("", "bowel-previews-")
+	shots, err := os.MkdirTemp("", "fish-previews-")
 	if err != nil {
 		return err
 	}

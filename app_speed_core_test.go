@@ -16,12 +16,12 @@ import (
 
 	"github.com/miekg/dns"
 
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/nodedns"
-	"github.com/oboo/moho/internal/ping"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
-	"github.com/oboo/moho/internal/speed"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/nodedns"
+	"github.com/fish/fish/internal/ping"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
+	"github.com/fish/fish/internal/speed"
 )
 
 // testHits counts the test requests that reach a local server, by path, and
@@ -85,7 +85,7 @@ func (h *testHits) since(before map[string]int) (d, most map[string]int) {
 
 // speedApp is routingApp with every route tested against a local server:
 // the default route on /t/default, the others on /t/<id>, and no other
-// sites. A test is one request: with unified delay, bowel's default, the
+// sites. A test is one request: with unified delay, fish's default, the
 // core sends a second one on the same connection and times that.
 func speedApp(t *testing.T, prepare func(*settings.Settings)) (*App, map[string]NodeView, *testHits) {
 	h := &testHits{n: map[string]int{}, now: map[string]int{}, most: map[string]int{}}
@@ -292,7 +292,7 @@ func TestCoreViewingAsksAgainAfterTheCoreReloads(t *testing.T) {
 	}
 }
 
-// With nothing on screen and no traffic, bowel tests one thing: the node a
+// With nothing on screen and no traffic, fish tests one thing: the node a
 // route was fixed on, once per test interval. The routes on automatic are
 // the core's.
 func TestCoreIdleKeepsOnlyFixedNodesTested(t *testing.T) {
@@ -495,8 +495,8 @@ func TestCorePingAsksTheNodesOwnServers(t *testing.T) {
 	if _, err := ping.ICMP(ctx, "127.0.0.1", "", time.Second); err != nil {
 		t.Skip("ping can't send here:", err)
 	}
-	system, _ := nameServer(t, map[string]string{"system.bowel.test. A": "127.0.0.1"})
-	own, _ := nameServer(t, map[string]string{"own.bowel.test. A": "127.0.0.1"})
+	system, _ := nameServer(t, map[string]string{"system.fish.test. A": "127.0.0.1"})
+	own, _ := nameServer(t, map[string]string{"own.fish.test. A": "127.0.0.1"})
 	systemDNS(t, system)
 	a, _ := routingApp(t, func(s *settings.Settings) { s.DevOff = true })
 	closed, err := core.FreePort()
@@ -506,7 +506,7 @@ func TestCorePingAsksTheNodesOwnServers(t *testing.T) {
 	sub := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		_, _ = io.WriteString(w, "proxies:\n")
 		for _, name := range []string{"system", "own"} {
-			_, _ = io.WriteString(w, "  - {name: "+name+", type: http, server: "+name+".bowel.test, port: "+strconv.Itoa(closed)+"}\n")
+			_, _ = io.WriteString(w, "  - {name: "+name+", type: http, server: "+name+".fish.test, port: "+strconv.Itoa(closed)+"}\n")
 		}
 	}))
 	t.Cleanup(sub.Close)
@@ -541,7 +541,7 @@ func TestCorePingAsksTheNodesOwnServers(t *testing.T) {
 		servers, policy []string
 	}{
 		{"servers", []string{own}, nil},
-		{"policy", nil, []string{"+.bowel.test=" + own}},
+		{"policy", nil, []string{"+.fish.test=" + own}},
 	} {
 		if err := a.updateSettings(func(s *settings.Settings) {
 			s.ProxyNameservers, s.ProxyNameserverPolicy = c.servers, c.policy

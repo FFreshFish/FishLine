@@ -20,7 +20,7 @@ import (
 )
 
 // DefaultBypass is what a service gets back when Forget clears one that
-// was all Moho's: Windows starts with none.
+// was all Fish's: Windows starts with none.
 var DefaultBypass []string
 
 var (
@@ -97,7 +97,7 @@ func write(opts []perConnOption, keep ...[]uint16) error {
 
 func strOption(option uint32, s string) (perConnOption, []uint16) {
 	u, err := windows.UTF16FromString(s)
-	if err != nil { // a NUL in s; none of Moho's strings has one
+	if err != nil { // a NUL in s; none of Fish's strings has one
 		u = []uint16{0}
 	}
 	// The address goes in as the integer the field is: a store through
@@ -137,7 +137,7 @@ func apply(ws winSettings, set winSet) error {
 // openSession opens a WinINet session that takes the system's settings,
 // for read to ask on when Windows refuses to answer without one.
 func openSession() (uintptr, func(), error) {
-	agent, _ := windows.UTF16PtrFromString("bowel")
+	agent, _ := windows.UTF16PtrFromString("fish")
 	const preconfig = 0 // INTERNET_OPEN_TYPE_PRECONFIG
 	h, _, err := procOpen.Call(uintptr(unsafe.Pointer(agent)), preconfig, 0, 0, 0)
 	runtime.KeepAlive(agent)

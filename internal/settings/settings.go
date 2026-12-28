@@ -16,9 +16,9 @@ import (
 	"sync"
 	"unicode"
 
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/routes"
 )
 
 type Settings struct {
@@ -61,12 +61,12 @@ type Settings struct {
 	// Windows TUN's core stops queries to the others with the firewall
 	// (strict-route): settings saved before this existed take them over too.
 	TunKeepDNS bool `json:"tunKeepSystemDns"`
-	// GatewayAuto: with the gateway on, bowel hands out the LAN's addresses
+	// GatewayAuto: with the gateway on, fish hands out the LAN's addresses
 	// itself (DHCP), so that every device uses it without being set up.
 	// Without it devices are pointed at the gateway by hand.
 	GatewayAuto bool `json:"gatewayAuto,omitempty"`
 	// GatewayAutoLAN is the LAN automatic was turned on for (its network,
-	// router and the router's hardware address): bowel hands out addresses
+	// router and the router's hardware address): fish hands out addresses
 	// nowhere else, so a laptop taken to another network offers itself to
 	// nobody there.
 	GatewayAutoLAN string `json:"gatewayAutoLan,omitempty"`
@@ -98,7 +98,7 @@ type Settings struct {
 	Routing routes.Plan `json:"routing,omitzero"`
 	// ImportedRouting is the provider whose own groups and rules are used
 	// in place of Routing and Rules, which are kept for coming back; "" for
-	// Moho's own routing.
+	// Fish's own routing.
 	ImportedRouting string `json:"importedRouting,omitempty"`
 	// ImportedTestURLs are what groups of a provider's own routing are
 	// tested against where the user chose it: provider id → the group's
@@ -112,7 +112,7 @@ type Settings struct {
 	// It only says what is shown: no group's range depends on it.
 	CommonRegions []string `json:"commonRegions,omitempty"`
 
-	// StartHidden: opened at login, Moho stays in the menu bar.
+	// StartHidden: opened at login, Fish stays in the menu bar.
 	StartHidden bool `json:"startHidden"`
 	// Lightweight (轻量模式): closing the main window lets the whole
 	// interface go, not only hides it, and opening it makes it anew
@@ -146,15 +146,15 @@ type Settings struct {
 	SubscriptionViaProxy bool `json:"subscriptionViaProxy"`
 
 	// Tailnet is a tailnet the core joins itself, where the Tailscale app
-	// can't run beside bowel: Android lets one app at a time be the VPN.
+	// can't run beside fish: Android lets one app at a time be the VPN.
 	Tailnet Tailnet `json:"tailnet,omitzero"`
 
-	// Nearby is this machine as the other Bowels on its network see it
+	// Nearby is this machine as the other Fishs on its network see it
 	// (internal/nearby): its own, never exported.
 	Nearby Nearby `json:"nearby,omitzero"`
 
 	// Android. VPNExcluded is the packages whose traffic stays out of the
-	// VPN (不走 Bowel 的 App). HideFromRecents keeps the app out of the
+	// VPN (不走 Fish 的 App). HideFromRecents keeps the app out of the
 	// recent apps. NoBootStart leaves the VPN off after a restart, where it
 	// otherwise comes back if it was on. NoNotifySpeed keeps the rates out
 	// of the VPN's notification, which has always shown them: TraySpeed's
@@ -169,7 +169,7 @@ type Settings struct {
 	// VPN is turned on.
 	VPNOnDemand bool `json:"vpnOnDemand,omitempty"`
 
-	// Processing is which sites' requests Bowel reads and what it changes in
+	// Processing is which sites' requests Fish reads and what it changes in
 	// them (请求处理), and ProcessingOn whether it does.
 	Processing   Processing `json:"processing,omitzero"`
 	ProcessingOn bool       `json:"processingOn,omitempty"`
@@ -178,7 +178,7 @@ type Settings struct {
 	core.Options
 }
 
-// Nearby is how this Bowel shows itself to the others nearby.
+// Nearby is how this Fish shows itself to the others nearby.
 type Nearby struct {
 	// ID tells this install apart, random and kept; made on first start.
 	ID string `json:"id,omitempty"`
@@ -454,7 +454,7 @@ func Decode(b []byte) (Settings, error) {
 }
 
 // takeMachine makes s's settings of the machine those of from: what
-// depends on the computer bowel runs on, or decides who reaches it, and so
+// depends on the computer fish runs on, or decides who reaches it, and so
 // has no business in a configuration carried to another. They are the
 // takeover and the gateway, the ports and the LAN's access, the interface
 // and the TUN device's name, the developer networks, the dashboards'
@@ -625,8 +625,8 @@ func writeAtomic(path string, b []byte) error {
 	return os.Rename(tmp, path)
 }
 
-// ResetCore puts the core's options back to Moho's defaults. What decides
-// who reaches Moho stays: the takeover, the mode, the ports, the LAN's
+// ResetCore puts the core's options back to Fish's defaults. What decides
+// who reaches Fish stays: the takeover, the mode, the ports, the LAN's
 // access and the dashboards' controller; so does the language.
 func (s *Settings) ResetCore() {
 	d := Defaults.Clone()

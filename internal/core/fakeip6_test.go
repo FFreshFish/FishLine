@@ -4,7 +4,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/routes"
 )
 
 // TestFakeIPRangeV6: the IPv6 range goes to the core under mihomo's own

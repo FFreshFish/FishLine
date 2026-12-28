@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/routes"
 )
 
 // TestNarrowedLanKeepsThisComputerRealCore: with allowLan on and only the

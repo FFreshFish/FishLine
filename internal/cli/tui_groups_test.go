@@ -5,10 +5,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/i18n"
 )
 
-// groupScreen is a tui on a fake bowel with an AI group above the default
+// groupScreen is a tui on a fake fish with an AI group above the default
 // route and direct, in English, 100 by 30. edits change AI's group, its
 // row on the overview and the nodes there are, before anything reads them.
 func groupScreen(t *testing.T, edits ...func(group, row map[string]any, nodes *[]any)) (*tui, *[]string) {
@@ -61,7 +61,7 @@ func groupScreen(t *testing.T, edits ...func(group, row map[string]any, nodes *[
 			}
 			return map[string]any{"changed": true}, nil
 		},
-		"move_route_group": func(a map[string]any) (any, error) { // as bowel would
+		"move_route_group": func(a map[string]any) (any, error) { // as fish would
 			rs := status["routes"].([]any)
 			for i, r := range rs {
 				if r.(map[string]any)["id"] == a["route"] {

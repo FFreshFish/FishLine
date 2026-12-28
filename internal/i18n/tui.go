@@ -1,14 +1,14 @@
 package i18n
 
-// The strings of the terminal interface (`bowel tui`, internal/cli), kept
+// The strings of the terminal interface (`fish tui`, internal/cli), kept
 // apart from the main tables so that work on other parts merges cleanly.
 
 func init() { add(jaTUI, hantTUI) }
 
 var jaTUI = map[string]string{
-	"附近的其他 Bowel 看到的这台机器的名字":     "同じネットワークの他の Bowel に見えるこのマシンの名前",
+	"附近的其他 Fish 看到的这台机器的名字":     "同じネットワークの他の Fish に見えるこのマシンの名前",
 	"Android 上这些 App 的流量不进 VPN":  "Android でこれらの App の通信は VPN に入りません",
-	"Android 上不在最近任务列表里显示 Bowel": "Android で最近のタスク一覧に Bowel を表示しません",
+	"Android 上不在最近任务列表里显示 Fish": "Android で最近のタスク一覧に Fish を表示しません",
 	"开机不自动连接":                    "起動時に自動接続しない",
 	"Android 重启后不自动打开 VPN":       "Android の再起動後に VPN を自動でオンにしません",
 	"下一页":                        "次のページ",
@@ -16,7 +16,7 @@ var jaTUI = map[string]string{
 	"到头尾":                        "先頭・末尾へ",
 	"刷新":                         "更新",
 	"翻页":                         "ページ送り",
-	"退出，Bowel 继续运行":              "終了（Bowel は動き続けます）",
+	"退出，Fish 继续运行":              "終了（Fish は動き続けます）",
 	"选节点":                        "ノード選択",
 	"代理模式":                       "プロキシモード",
 	"会改变网络的操作会先问 Y/n，回车即确认。按任意键返回。": "ネットワークを変える操作は先に Y/n を確認します（Enter で実行）。任意のキーで戻ります。",
@@ -49,8 +49,8 @@ var jaTUI = map[string]string{
 	"接管全部流量，包括不理会系统代理的应用；首次需要管理员授权":           "システムプロキシを無視するアプリも含め、すべてのトラフィックを引き継ぎます。初回は管理者の承認が必要です",
 	"让局域网其他设备经这台电脑上网":                         "LAN 上の他のデバイスがこのコンピュータ経由で通信します",
 	"还没有订阅，流量都在直连。按 a 添加订阅地址。":                "サブスクリプションがまだなく、トラフィックは直接接続されています。a で追加できます。",
-	"遵循系统代理的应用走 Bowel":                        "システムプロキシに従うアプリが Bowel を通ります",
-	"bowel tui 要在终端里运行；脚本里请用带 --json 的命令":     "bowel tui はターミナルで実行してください。スクリプトでは --json 付きのコマンドを使ってください",
+	"遵循系统代理的应用走 Fish":                        "システムプロキシに従うアプリが Fish を通ります",
+	"fish tui 要在终端里运行；脚本里请用带 --json 的命令":     "fish tui はターミナルで実行してください。スクリプトでは --json 付きのコマンドを使ってください",
 	"为「%s」选择节点":                               "「%s」のノードを選択",
 	"为「%s」选择固定节点":                             "「%s」の固定ノードを選択",
 	"固定用这个节点":                                 "このノードに固定",
@@ -140,9 +140,9 @@ var jaTUI = map[string]string{
 }
 
 var hantTUI = map[string]string{
-	"附近的其他 Bowel 看到的这台机器的名字":     "附近的其他 Bowel 看到的這台機器的名稱",
+	"附近的其他 Fish 看到的这台机器的名字":     "附近的其他 Fish 看到的這台機器的名稱",
 	"Android 上这些 App 的流量不进 VPN":  "Android 上這些 App 的流量不進 VPN",
-	"Android 上不在最近任务列表里显示 Bowel": "Android 上不在最近任務列表裡顯示 Bowel",
+	"Android 上不在最近任务列表里显示 Fish": "Android 上不在最近任務列表裡顯示 Fish",
 	"开机不自动连接":                    "開機不自動連線",
 	"Android 重启后不自动打开 VPN":       "Android 重新開機後不自動開啟 VPN",
 	"下一页":                        "下一頁",
@@ -150,7 +150,7 @@ var hantTUI = map[string]string{
 	"到头尾":                        "到頭尾",
 	"刷新":                         "重新整理",
 	"翻页":                         "翻頁",
-	"退出，Bowel 继续运行":              "結束，Bowel 繼續執行",
+	"退出，Fish 继续运行":              "結束，Fish 繼續執行",
 	"选节点":                        "選節點",
 	"代理模式":                       "代理模式",
 	"会改变网络的操作会先问 Y/n，回车即确认。按任意键返回。": "會改變網路的操作會先問 Y/n，按 Enter 即確認。按任意鍵返回。",
@@ -183,8 +183,8 @@ var hantTUI = map[string]string{
 	"接管全部流量，包括不理会系统代理的应用；首次需要管理员授权":           "接管全部流量，包括不理會系統代理的 App；首次需要管理員授權",
 	"让局域网其他设备经这台电脑上网":                         "讓區域網路其他裝置經這台電腦上網",
 	"还没有订阅，流量都在直连。按 a 添加订阅地址。":                "還沒有訂閱，流量都在直連。按 a 新增訂閱網址。",
-	"遵循系统代理的应用走 Bowel":                        "遵循系統代理的 App 走 Bowel",
-	"bowel tui 要在终端里运行；脚本里请用带 --json 的命令":     "bowel tui 要在終端機裡執行；指令碼裡請用帶 --json 的指令",
+	"遵循系统代理的应用走 Fish":                        "遵循系統代理的 App 走 Fish",
+	"fish tui 要在终端里运行；脚本里请用带 --json 的命令":     "fish tui 要在終端機裡執行；指令碼裡請用帶 --json 的指令",
 	"为「%s」选择节点":                               "為「%s」選擇節點",
 	"为「%s」选择固定节点":                             "為「%s」選擇固定節點",
 	"固定用这个节点":                                 "固定使用這個節點",

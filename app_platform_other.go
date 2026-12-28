@@ -2,7 +2,7 @@
 
 package main
 
-import "github.com/oboo/moho/internal/settings"
+import "github.com/fish/fish/internal/settings"
 
 // onAndroid is whether the app runs on Android (app_android.go).
 const onAndroid = false

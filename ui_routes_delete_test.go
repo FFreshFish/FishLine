@@ -9,8 +9,8 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
 )
 
 const (
@@ -199,11 +199,11 @@ func TestRuleActionsBesideName(t *testing.T) {
 }
 
 // TestRuleDeleteShots renders the service page, a rule's 删除 and 删除服务
-// at a desktop's and a phone's width, light and dark, into MOHO_SHOTS: the
+// at a desktop's and a phone's width, light and dark, into FISH_SHOTS: the
 // same steps on main show what changed.
 func TestRuleDeleteShots(t *testing.T) {
-	if os.Getenv("MOHO_SHOTS") == "" {
-		t.Skip("MOHO_SHOTS not set")
+	if os.Getenv("FISH_SHOTS") == "" {
+		t.Skip("FISH_SHOTS not set")
 	}
 	for _, dark := range []bool{false, true} {
 		for _, size := range []struct {

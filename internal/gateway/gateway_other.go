@@ -6,12 +6,12 @@ import (
 	"errors"
 	"time"
 
-	"github.com/oboo/moho/internal/tun"
+	"github.com/fish/fish/internal/tun"
 )
 
 var errUnsupported = errors.New("not supported")
 
-// OS is this system's: one bowel has no gateway for only reads the
+// OS is this system's: one fish has no gateway for only reads the
 // network.
 func OS() System { return other{} }
 

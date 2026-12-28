@@ -21,7 +21,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/devnet"
+	"github.com/fish/fish/internal/devnet"
 )
 
 // bundledMihomo is the core this checkout ships, for the tests that need

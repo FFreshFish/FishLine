@@ -5,8 +5,8 @@ import (
 
 	"github.com/egoist/mygo/style"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/routes"
 )
 
 // widgetState is what iOS's widgets and Control Center's switch

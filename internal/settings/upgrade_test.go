@@ -6,7 +6,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/routes"
 )
 
 // A file as a version with route groups saved it: the user's groups, their

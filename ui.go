@@ -24,12 +24,12 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/geo"
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/provider"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
-	"github.com/oboo/moho/internal/skinpack"
+	"github.com/fish/fish/internal/geo"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/provider"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
+	"github.com/fish/fish/internal/skinpack"
 )
 
 type UI struct {
@@ -77,10 +77,10 @@ type UI struct {
 	shell string             // last shell drawn in window: main, rail, phone, tv, setup
 	// drop is a backup dropped on the window, waiting for its password.
 	drop dropState
-	// link is a bowel:// link waiting to be confirmed (ui_link.go).
+	// link is a fish:// link waiting to be confirmed (ui_link.go).
 	link linkAsk
 	pack packAsk // a service pack asked about (ui_pack_import.go)
-	// nearLink is a Bowel's code the camera opened Bowel with, waiting
+	// nearLink is a Fish's code the camera opened Fish with, waiting
 	// to be confirmed (ui_link_nearby.go).
 	nearLink nearbyLinkAsk
 	toasts   *ui.Signal[[]string]
@@ -978,7 +978,7 @@ func (u *UI) mainPages(p *pal, rail bool) {
 	})
 }
 
-// hideWindow puts the main window away: bowel stays in the tray.
+// hideWindow puts the main window away: fish stays in the tray.
 func (u *UI) hideWindow() {
 	u.closes++
 	if u.win != nil {
@@ -1202,16 +1202,16 @@ func (u *UI) openSite(action string) bool {
 	return true
 }
 
-// projectURL is bowel's repository: its source, issues and releases.
-const projectURL = "https://github.com/21stware/bowel"
+// projectURL is fish's repository: its source, issues and releases.
+const projectURL = "https://github.com/fish/fish"
 
-// docsURL is the user guide at bowel.dev: the Chinese one for either
+// docsURL is the user guide at fish.dev: the Chinese one for either
 // Chinese, the English one otherwise.
 func docsURL() string {
 	if strings.HasPrefix(i18n.Lang(), "zh") {
-		return "https://bowel.dev/docs/"
+		return "https://fish.dev/docs/"
 	}
-	return "https://bowel.dev/en/docs/"
+	return "https://fish.dev/en/docs/"
 }
 
 // privacyURL is the privacy policy's page, docs/guide/privacy.md.
@@ -1220,7 +1220,7 @@ func privacyURL() string { return docsURL() + "privacy/" }
 // openWeb is openURL, which tests swap out so as not to open a browser.
 var openWeb = openURL
 
-// browse opens one of bowel's own websites in the default browser; on an
+// browse opens one of fish's own websites in the default browser; on an
 // Apple TV, which has none, it shows the address for a phone (tvLinkDialog).
 func (u *UI) browse(url string) {
 	if appleTV {
@@ -1634,17 +1634,7 @@ func (u *UI) node(name string) (NodeView, bool) {
 	return NodeView{}, false
 }
 
-func (u *UI) route(id string) RouteView { return u.snap.Get().route(id) }
-
-// route is group id as s shows it, or the zero RouteView.
-func (s Snapshot) route(id string) RouteView {
-	for _, r := range s.Routes {
-		if r.ID == id {
-			return r
-		}
-	}
-	return RouteView{}
-}
+func (u *UI) route(id string) RouteView { return u.snap.Get().Route(id) }
 
 func (u *UI) providerName(id string) string {
 	for _, pv := range u.snap.Get().Providers {
@@ -1655,9 +1645,9 @@ func (u *UI) providerName(id string) string {
 	return ""
 }
 
-// trafficSeen says whether bowel has traffic to show: a connection now, a
+// trafficSeen says whether fish has traffic to show: a connection now, a
 // recent event, a connection the Log page still lists, or bytes in the
-// history the graph draws. It does not ask whether bowel has taken over:
+// history the graph draws. It does not ask whether fish has taken over:
 // an application pointed at the mixed port passes traffic either way.
 func (u *UI) trafficSeen() bool {
 	return u.tick.Get().Active > 0 || len(u.tick.Get().Events) > 0 || len(u.act.conns.Get()) > 0 || u.home.moved()

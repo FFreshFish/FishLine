@@ -1,10 +1,10 @@
 package main
 
 // MCP over HTTP, for agents on other machines or in other containers (the
-// Docker image turns it on): BOWEL_MCP_HTTP is the address to listen on,
-// and every request brings a bearer token, BOWEL_MCP_TOKEN or the one kept
+// Docker image turns it on): FISH_MCP_HTTP is the address to listen on,
+// and every request brings a bearer token, FISH_MCP_TOKEN or the one kept
 // in the data folder. The tools and the user's policy are the same as on
-// the socket. The app, `bowel daemon` and the image all serve it when the
+// the socket. The app, `fish daemon` and the image all serve it when the
 // variable is set; with TLS (app_mcp_tls.go) it is HTTPS.
 
 import (
@@ -25,22 +25,22 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/mcp"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/mcp"
 )
 
 const (
-	mcpHTTPEnv  = "BOWEL_MCP_HTTP"
-	mcpTokenEnv = "BOWEL_MCP_TOKEN"
+	mcpHTTPEnv  = "FISH_MCP_HTTP"
+	mcpTokenEnv = "FISH_MCP_TOKEN"
 	// mcpHTTPPort is the port the snippets name when the address has none.
 	mcpHTTPPort = "7900"
 )
 
-// mcpTokenFile keeps the endpoint's token when BOWEL_MCP_TOKEN is not set.
+// mcpTokenFile keeps the endpoint's token when FISH_MCP_TOKEN is not set.
 func mcpTokenFile(dataDir string) string { return filepath.Join(dataDir, "mcp-token") }
 
-// mcpRunFile is the endpoint as the running bowel serves it, so that
-// `bowel mcp token` can tell a client about it from a shell that lacks the
+// mcpRunFile is the endpoint as the running fish serves it, so that
+// `fish mcp token` can tell a client about it from a shell that lacks the
 // service's environment. It goes when the endpoint does.
 func mcpRunFile(dataDir string) string { return filepath.Join(dataDir, "mcp-http.json") }
 
@@ -54,7 +54,7 @@ type mcpRun struct {
 	Fingerprint string `json:"fingerprint,omitempty"`
 }
 
-// mcpHTTPAddr is the address BOWEL_MCP_HTTP asks for, "" when it is off. A
+// mcpHTTPAddr is the address FISH_MCP_HTTP asks for, "" when it is off. A
 // bare port listens on every interface.
 func mcpHTTPAddr(getenv func(string) string) string {
 	v := strings.TrimSpace(getenv(mcpHTTPEnv))
@@ -65,7 +65,7 @@ func mcpHTTPAddr(getenv func(string) string) string {
 }
 
 // mcpHTTPToken is the token the endpoint takes and where it comes from:
-// BOWEL_MCP_TOKEN, or the file, made the first time when create is true.
+// FISH_MCP_TOKEN, or the file, made the first time when create is true.
 func mcpHTTPToken(dataDir string, getenv func(string) string, create bool) (token, from string, err error) {
 	if t := strings.TrimSpace(getenv(mcpTokenEnv)); t != "" {
 		if len(t) < 16 {
@@ -113,7 +113,7 @@ const remoteKey = "remote"
 func isRemote(s *mcp.Session) bool { return s != nil && s.Get(remoteKey) == true }
 
 // serveMCPHTTP serves the tools over HTTP until ctx is done, when
-// BOWEL_MCP_HTTP asks for it.
+// FISH_MCP_HTTP asks for it.
 func (a *App) serveMCPHTTP(ctx context.Context) {
 	// What a run that crashed left says nothing of this one.
 	_ = os.Remove(mcpRunFile(a.dataDir))
@@ -201,10 +201,10 @@ type mcpEndpoint struct {
 	tls    *mcpTLS
 }
 
-// mcpEndpointNow is the endpoint the running bowel serves, or else the one
+// mcpEndpointNow is the endpoint the running fish serves, or else the one
 // this command's environment would have it serve ("" listen when that is
 // none). A certificate it needs is made, as the token is, so that it is
-// the one bowel will serve.
+// the one fish will serve.
 func mcpEndpointNow(dataDir string, getenv func(string) string) (mcpEndpoint, error) {
 	if run, ok := readMCPRun(dataDir); ok {
 		ep := mcpEndpoint{listen: run.Listen}
@@ -245,7 +245,7 @@ func certBlocks(b []byte) []byte {
 	}
 }
 
-// runMCP is `bowel mcp`: the stdio bridge, or with "token", how an agent
+// runMCP is `fish mcp`: the stdio bridge, or with "token", how an agent
 // elsewhere reaches the HTTP endpoint, or with "cert", the certificate it
 // serves.
 func runMCP(args []string) error {
@@ -253,7 +253,7 @@ func runMCP(args []string) error {
 		return runMCPBridge()
 	}
 	if args[0] != "token" && args[0] != "cert" {
-		return fmt.Errorf(i18n.T("未知的 mcp 子命令 %s；可以用 bowel mcp、bowel mcp token 或 bowel mcp cert", "Unknown mcp subcommand %s; use bowel mcp, bowel mcp token or bowel mcp cert"), args[0])
+		return fmt.Errorf(i18n.T("未知的 mcp 子命令 %s；可以用 fish mcp、fish mcp token 或 fish mcp cert", "Unknown mcp subcommand %s; use fish mcp, fish mcp token or fish mcp cert"), args[0])
 	}
 	data, err := mygo.App.Path(mygo.PathUserData)
 	if err != nil {
@@ -269,7 +269,7 @@ func runMCP(args []string) error {
 	return printMCPToken(os.Stdout, os.Stderr, data, os.Getenv, opts)
 }
 
-// mcpTokenOpts are `bowel mcp token`'s flags: -q prints the token alone,
+// mcpTokenOpts are `fish mcp token`'s flags: -q prints the token alone,
 // --name names the server in the snippets.
 type mcpTokenOpts struct {
 	quiet bool
@@ -279,7 +279,7 @@ type mcpTokenOpts struct {
 var mcpNameRe = regexp.MustCompile(`^[A-Za-z0-9_-]{1,64}$`)
 
 func mcpTokenArgs(args []string) (mcpTokenOpts, error) {
-	o := mcpTokenOpts{name: "bowel"}
+	o := mcpTokenOpts{name: "fish"}
 	for i := 0; i < len(args); i++ {
 		switch a := args[i]; {
 		case a == "-q" || a == "--quiet":
@@ -290,7 +290,7 @@ func mcpTokenArgs(args []string) (mcpTokenOpts, error) {
 		case strings.HasPrefix(a, "--name="):
 			o.name = strings.TrimPrefix(a, "--name=")
 		default:
-			return o, fmt.Errorf(i18n.T("bowel mcp token 不认识 %s；可以用 -q 和 --name <名字>", "bowel mcp token doesn't take %s; it takes -q and --name <name>"), a)
+			return o, fmt.Errorf(i18n.T("fish mcp token 不认识 %s；可以用 -q 和 --name <名字>", "fish mcp token doesn't take %s; it takes -q and --name <name>"), a)
 		}
 	}
 	if !mcpNameRe.MatchString(o.name) {
@@ -306,7 +306,7 @@ func printMCPToken(out, errOut io.Writer, dataDir string, getenv func(string) st
 	ep, epErr := mcpEndpointNow(dataDir, getenv)
 	token, from, err := mcpHTTPToken(dataDir, getenv, ep.listen != "")
 	if ep.listen == "" {
-		fmt.Fprintf(errOut, i18n.T("MCP 的 HTTP 服务没有开启：启动 Bowel 时设置 %s=:%s 来开启。\n", "MCP over HTTP is off: start Bowel with %s=:%s to turn it on.\n"), mcpHTTPEnv, mcpHTTPPort)
+		fmt.Fprintf(errOut, i18n.T("MCP 的 HTTP 服务没有开启：启动 Fish 时设置 %s=:%s 来开启。\n", "MCP over HTTP is off: start Fish with %s=:%s to turn it on.\n"), mcpHTTPEnv, mcpHTTPPort)
 		if err != nil {
 			return errors.New(i18n.T("还没有令牌", "There is no token yet"))
 		}
@@ -343,8 +343,8 @@ func printMCPToken(out, errOut io.Writer, dataDir string, getenv func(string) st
 			port = mcpHTTPPort
 		}
 		fmt.Fprintf(out, i18n.T(
-			"客户端要信任这张证书：在这台机器上执行 bowel mcp cert > %[1]s.pem，把文件拷到 agent 所在的机器，Claude Code 用 NODE_EXTRA_CA_CERTS=%[1]s.pem 启动（有几台 Bowel 就把几个证书拼进同一个文件）。第一次连接前核对指纹：\n  openssl s_client -connect <地址>:%[2]s </dev/null 2>/dev/null | openssl x509 -noout -fingerprint -sha256\n",
-			"Clients must trust this certificate: run bowel mcp cert > %[1]s.pem on this machine, copy the file to the agent's, and start Claude Code with NODE_EXTRA_CA_CERTS=%[1]s.pem (with several bowels, put all their certificates in that one file). Check the fingerprint before the first connection:\n  openssl s_client -connect <address>:%[2]s </dev/null 2>/dev/null | openssl x509 -noout -fingerprint -sha256\n"), o.name, port)
+			"客户端要信任这张证书：在这台机器上执行 fish mcp cert > %[1]s.pem，把文件拷到 agent 所在的机器，Claude Code 用 NODE_EXTRA_CA_CERTS=%[1]s.pem 启动（有几台 Fish 就把几个证书拼进同一个文件）。第一次连接前核对指纹：\n  openssl s_client -connect <地址>:%[2]s </dev/null 2>/dev/null | openssl x509 -noout -fingerprint -sha256\n",
+			"Clients must trust this certificate: run fish mcp cert > %[1]s.pem on this machine, copy the file to the agent's, and start Claude Code with NODE_EXTRA_CA_CERTS=%[1]s.pem (with several fishs, put all their certificates in that one file). Check the fingerprint before the first connection:\n  openssl s_client -connect <address>:%[2]s </dev/null 2>/dev/null | openssl x509 -noout -fingerprint -sha256\n"), o.name, port)
 		fmt.Fprintf(out, i18n.T("从别的机器连接时，把 localhost 换成证书里有的名字或地址（%s 可以加）。令牌来自 %s。\n", "From another machine, put a name or address the certificate is made for in place of localhost (%s adds some). The token is from %s.\n"), mcpTLSHostsEnv, from)
 		return nil
 	}
@@ -360,7 +360,7 @@ func printMCPCert(out io.Writer, dataDir string, getenv func(string) string) err
 		return err
 	}
 	if ep.tls == nil {
-		return fmt.Errorf(i18n.T("MCP 的 HTTP 服务没有用 TLS：启动 Bowel 时设置 %s=:%s 和 %s=on", "MCP over HTTP has no TLS: start Bowel with %s=:%s and %s=on"), mcpHTTPEnv, mcpHTTPPort, mcpTLSEnv)
+		return fmt.Errorf(i18n.T("MCP 的 HTTP 服务没有用 TLS：启动 Fish 时设置 %s=:%s 和 %s=on", "MCP over HTTP has no TLS: start Fish with %s=:%s and %s=on"), mcpHTTPEnv, mcpHTTPPort, mcpTLSEnv)
 	}
 	_, err = out.Write(ep.tls.cert)
 	return err

@@ -5,8 +5,8 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/oboo/moho/internal/provider"
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/provider"
+	"github.com/fish/fish/internal/routes"
 )
 
 // Each Provider tells the core to leave out the entries that only say how

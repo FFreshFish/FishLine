@@ -45,14 +45,14 @@ func TestCoreGoneAtOnceIsNotExplainedByTheOneBefore(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			m.takeLine(`time="2026-12-25T09:07:16+08:00" level=info msg="[TCP] 127.0.0.1:49492 --> www.cloudflare.com:443 using MOHO-PROBE[DIRECT]"`)
+			m.takeLine(`time="2026-12-25T09:07:16+08:00" level=info msg="[TCP] 127.0.0.1:49492 --> www.cloudflare.com:443 using FISH-PROBE[DIRECT]"`)
 			m.takeLine(`time="2026-12-25T09:07:17+08:00" level=warning msg="Mihomo shutting down"`)
 			m.Spawn = func(string) (Process, error) { return tc.p, nil }
 			if err := m.start(); err == nil {
 				t.Fatal("started")
 			}
 			got := m.Status().Error
-			if strings.Contains(got, "shutting down") || strings.Contains(got, "MOHO-PROBE") {
+			if strings.Contains(got, "shutting down") || strings.Contains(got, "FISH-PROBE") {
 				t.Errorf("explained by the core before: %q", got)
 			}
 			if !strings.HasSuffix(got, tc.want) {

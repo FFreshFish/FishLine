@@ -5,10 +5,10 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/devnet"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/devnet"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
 	"gopkg.in/yaml.v3"
 )
 
@@ -155,13 +155,13 @@ func TestLockListenersOtherListeners(t *testing.T) {
 	ls := func() []any {
 		return []any{
 			map[string]any{"name": probeListener, "listen": "127.0.0.1", "port": 1},
-			map[string]any{"name": "bowel-port-7900", "listen": "127.0.0.1", "port": 7900},
+			map[string]any{"name": "fish-port-7900", "listen": "127.0.0.1", "port": 7900},
 			map[string]any{"name": "own", "listen": "127.0.0.1", "port": 7901, "users": []any{map[string]any{"username": "a", "password": "b"}}},
 		}
 	}
 	cfg := map[string]any{"listeners": ls(), "tunnels": []any{"tcp,127.0.0.1:6553,1.1.1.1:53,DIRECT"}, "external-controller": "0.0.0.0:9090", "secret": ""}
 	_ = lockListeners(cfg, droidLock{Pass: "p"})
-	if listenerNamed(cfg, "bowel-port-7900") != nil {
+	if listenerNamed(cfg, "fish-port-7900") != nil {
 		t.Error("an extra port with no login stays")
 	}
 	if listenerNamed(cfg, "own") == nil || listenerNamed(cfg, selfListener) != nil {
@@ -173,7 +173,7 @@ func TestLockListenersOtherListeners(t *testing.T) {
 
 	cfg = map[string]any{"listeners": ls(), "allow-lan": true, "authentication": []string{"me:pw"}, "external-controller": "127.0.0.1:9090", "secret": "s"}
 	_ = lockListeners(cfg, droidLock{Pass: "p"})
-	if u, p := userOf(t, listenerNamed(cfg, "bowel-port-7900")); u != "me" || p != "pw" {
+	if u, p := userOf(t, listenerNamed(cfg, "fish-port-7900")); u != "me" || p != "pw" {
 		t.Errorf("shared extra port login %s:%s", u, p)
 	}
 	if cfg["external-controller"] != "127.0.0.1:9090" {
@@ -210,9 +210,9 @@ func TestPrivateOnly(t *testing.T) {
 }
 
 func TestLanLoginOf(t *testing.T) {
-	s := settings.Settings{Authentication: []string{"nopass:", "bowel:abc:def", "x:y"}}
-	if u, p, ok := lanLoginOf(s); !ok || u != "bowel" || p != "abc:def" {
-		t.Fatalf("lanLoginOf = %q %q %v, want bowel abc:def", u, p, ok)
+	s := settings.Settings{Authentication: []string{"nopass:", "fish:abc:def", "x:y"}}
+	if u, p, ok := lanLoginOf(s); !ok || u != "fish" || p != "abc:def" {
+		t.Fatalf("lanLoginOf = %q %q %v, want fish abc:def", u, p, ok)
 	}
 	if _, _, ok := lanLoginOf(settings.Settings{Authentication: []string{":p", "u"}}); ok {
 		t.Fatal("a login without a user or a password is none")
@@ -307,8 +307,8 @@ func TestLockOfConfig(t *testing.T) {
 		}
 	}
 	for name, cfg := range map[string]string{
-		"empty": "", "unreadable": "{", "no login": "listeners: [{name: moho-probe, port: 1}, {name: bowel-self, port: 2}]",
-		"no self": "listeners: [{name: moho-probe, port: 1, users: [{username: bowel, password: x}]}]",
+		"empty": "", "unreadable": "{", "no login": "listeners: [{name: fish-probe, port: 1}, {name: fish-self, port: 2}]",
+		"no self": "listeners: [{name: fish-probe, port: 1, users: [{username: fish, password: x}]}]",
 	} {
 		if l, _, ok := lockOf([]byte(cfg)); ok || l != (droidLock{}) {
 			t.Errorf("%s: a lock: %+v", name, l)

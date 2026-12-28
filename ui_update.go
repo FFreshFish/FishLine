@@ -15,7 +15,7 @@ import (
 	"github.com/egoist/mygo/ui/markdown"
 	mdparser "github.com/egoist/mygo/ui/markdown/parser"
 
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/i18n"
 )
 
 // ---- What the update says ----
@@ -28,7 +28,7 @@ func updateInstallHint() string {
 }
 
 func updateRestartHint() string {
-	return i18n.T("重启时网络会中断几秒；不重启的话，下次打开 Bowel 时生效", "The network drops for a few seconds while Bowel restarts; otherwise the update takes effect the next time Bowel opens")
+	return i18n.T("重启时网络会中断几秒；不重启的话，下次打开 Fish 时生效", "The network drops for a few seconds while Fish restarts; otherwise the update takes effect the next time Fish opens")
 }
 
 // updateAction is a link beside the update's words.
@@ -518,12 +518,12 @@ func (u *UI) notesMarkdown(p *pal) *markdown.Options {
 	return o
 }
 
-// issueLink is where a reference to one of bowel's issues or pull
+// issueLink is where a reference to one of fish's issues or pull
 // requests goes, as #123: GitHub sends an issue's address on to the pull
 // request when it is one. Another repository's stays text.
 func issueLink(in mdparser.Inline) (string, bool) {
 	repo, n := in.Ref()
-	if in.Kind != mdparser.Reference || n <= 0 || repo != "" && !strings.EqualFold(repo, "21stware/bowel") {
+	if in.Kind != mdparser.Reference || n <= 0 || repo != "" && !strings.EqualFold(repo, "fish/fish") {
 		return "", false
 	}
 	return fmt.Sprintf("%s/issues/%d", projectURL, n), true

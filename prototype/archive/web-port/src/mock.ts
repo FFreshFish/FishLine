@@ -148,7 +148,7 @@ function derive(): void {
   if (!tk.on) s.state = "off";
   else if (tk.system.status === "hijacked") {
     s.state = "error";
-    s.issue = { level: "error", text: "系统代理被其他程序改掉了，网页流量现在没有经过 Moho。", action: "retake", label: "重新接管" };
+    s.issue = { level: "error", text: "系统代理被其他程序改掉了，网页流量现在没有经过 Fish。", action: "retake", label: "重新接管" };
   } else {
     const warn = s.providers.find((p) => p.warn);
     s.state = warn ? "degraded" : "ok";
@@ -362,7 +362,7 @@ export function createMock(): Api {
     emit();
   }, 7000);
 
-  const Moho: Api["Moho"] = {
+  const Fish: Api["Fish"] = {
     snapshot: async () => { derive(); return structuredClone(M.snap); },
     tick: async () => mkTick(),
   };
@@ -455,5 +455,5 @@ export function createMock(): Api {
     quota: () => { const b = M.snap.providers.find((p) => p.id === "b"); if (b?.usage) b.usage.download = 188 * 1024 ** 3; emit(); },
     failover: () => { const r = M.snap.routes.find((x) => x.id === "dev")!; r.node = "b/大阪 01"; emit(); },
   };
-  return { Moho, Control, Routes, Providers, Activity, events };
+  return { Fish, Control, Routes, Providers, Activity, events };
 }

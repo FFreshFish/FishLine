@@ -13,14 +13,14 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/mihomo"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/ruleset"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/mihomo"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/ruleset"
+	"github.com/fish/fish/internal/settings"
 )
 
 // hitHost resolves to this machine, by the core's own hosts.
-const hitHost = "hit.bowel-rule-test.net"
+const hitHost = "hit.fish-rule-test.net"
 
 func withHitHost(s *settings.Settings) {
 	s.Hosts = []string{hitHost + "=127.0.0.1"}

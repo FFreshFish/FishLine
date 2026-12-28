@@ -9,11 +9,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/devnet"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
-	"github.com/oboo/moho/internal/sysdns"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/devnet"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
+	"github.com/fish/fish/internal/sysdns"
 )
 
 // fakeDNS is a machine's network services, in osDNS's place.
@@ -302,7 +302,7 @@ func TestDNSIssue(t *testing.T) {
 			t.Errorf("issue = %+v", is)
 		}
 	})
-	t.Run("a system Bowel does not set", func(t *testing.T) {
+	t.Run("a system Fish does not set", func(t *testing.T) {
 		a := dnsApp(t, twoServices())
 		osDNS.supported = false
 		lanEnv(a)

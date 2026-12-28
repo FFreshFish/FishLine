@@ -21,7 +21,7 @@ var (
 )
 
 // builtin is a pack embedded in the app, read when it is first asked for:
-// most runs draw with one of them, and `bowel daemon` and the commands with
+// most runs draw with one of them, and `fish daemon` and the commands with
 // none.
 type builtin struct {
 	id   string

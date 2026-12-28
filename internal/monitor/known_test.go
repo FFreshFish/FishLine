@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/mihomo"
+	"github.com/fish/fish/internal/mihomo"
 )
 
 // A monitor whose poll skips what it knows of a connection ends up with

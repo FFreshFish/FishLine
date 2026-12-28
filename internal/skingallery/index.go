@@ -1,5 +1,5 @@
 // Package skingallery is the gallery of skin packs (docs/skin-format.md,
-// "The gallery"): the signed index CI publishes under bowel.dev/skins/, and
+// "The gallery"): the signed index CI publishes under fish.dev/skins/, and
 // the packs an app downloads from it, checks, unpacks into
 // <config>/skins/<id>/, lists, updates and removes.
 //
@@ -15,6 +15,8 @@ import (
 	"encoding/hex"
 	"errors"
 	"strings"
+
+	"github.com/fish/fish/internal/brand"
 )
 
 // IndexFormat is the version of index.json this package reads and writes.
@@ -26,7 +28,7 @@ const IndexFormat = 1
 const ReleaseKey = "swwtdEhMxc+h4Tt910EY87sEMQu3Oe3I+ZFScLiu4dE="
 
 // DefaultIndexURL is where CI publishes the index.
-const DefaultIndexURL = "https://bowel.dev/skins/index.json"
+const DefaultIndexURL = brand.SkinIndexURL
 
 // Index is index.json: every pack the gallery offers.
 type Index struct {

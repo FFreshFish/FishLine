@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://bowel.dev/packs/schema.json
+# yaml-language-server: $schema=https://fish.dev/packs/schema.json
 format: 1
 id: tv-us
 version: 1.0.0
@@ -9,7 +9,7 @@ notes:
   en: Video that only plays in the US, on the fastest node there; Netflix, Disney+, HBO and Prime Video are in the built-in Streaming
   ja: アメリカ限定の動画。アメリカのノードから自動で選びます。Netflix、Disney+、HBO、Prime Video は内蔵の「ストリーミング」にあります
   zh-Hant: 只在美國能看的影視，自動選美國的節點；Netflix、Disney+、HBO 和 Prime Video 在內建的「串流媒體」裡
-author: Bowel
+author: Fish
 tags: [video, us]
 group:
   names: {zh: 美国影视, en: TV in the US, ja: アメリカの動画配信, zh-Hant: 美國影視}

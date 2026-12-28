@@ -1,5 +1,5 @@
 // Package ruleset keeps the rule lists people import from a link or a file.
-// bowel downloads and checks them itself and hands the core a clean
+// fish downloads and checks them itself and hands the core a clean
 // `type: file` rule-provider, so that a list is seen before it counts, and
 // 测试一个地址 can look inside it, which the core offers no way to do.
 package ruleset
@@ -15,8 +15,8 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/routes"
 )
 
 // The behaviors of a mihomo rule-provider.

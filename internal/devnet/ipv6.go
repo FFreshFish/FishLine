@@ -64,7 +64,7 @@ type ipv6Iface struct {
 // IPv6Watcher decides whether the network has IPv6: a public address on the
 // interface traffic leaves by, and a connection from that interface reaching
 // the internet. The connection is what tells a default route from one that
-// leads nowhere, and being bound to the interface keeps bowel's own TUN from
+// leads nowhere, and being bound to the interface keeps fish's own TUN from
 // answering for it.
 type IPv6Watcher struct {
 	mu      sync.Mutex

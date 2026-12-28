@@ -15,7 +15,7 @@ import (
 
 	"golang.org/x/sys/windows"
 
-	"github.com/oboo/moho/internal/nowindow"
+	"github.com/fish/fish/internal/nowindow"
 )
 
 // ICMP times one echo to an IPv4 address with Windows' IP Helper API, in

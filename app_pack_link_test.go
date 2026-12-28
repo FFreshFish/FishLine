@@ -13,17 +13,17 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/pack"
-	"github.com/oboo/moho/internal/provider"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/pack"
+	"github.com/fish/fish/internal/provider"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
 )
 
 func galleryGroup(version, sites, services string) string {
 	return "format: 1\nid: play-hit\nversion: " + version + "\nnames: {en: Play}\ngroup: {names: {en: Games}}\nservices:\n  - {id: hit, names: {en: Hit}, domains: [play.example" + sites + "]}\n" + services
 }
 
-// A link to a gallery file, from bowel://add-pack or pasted, is the
+// A link to a gallery file, from fish://add-pack or pasted, is the
 // gallery's pack of that id in its current version, service and group packs
 // alike, and is found as installed afterwards.
 func TestGalleryLink(t *testing.T) {
@@ -34,7 +34,7 @@ func TestGalleryLink(t *testing.T) {
 	ctx := context.Background()
 	for id, version := range map[string]string{"hit": "1.1.0", "play-hit": "2.0.0"} {
 		old := site.srv.URL + "/packs/files/" + id + "-1.0.0.yaml" // no longer published
-		l, err := provider.ParseAddLink("bowel://add-pack?url=" + url.QueryEscape(old))
+		l, err := provider.ParseAddLink("fish://add-pack?url=" + url.QueryEscape(old))
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -98,7 +98,7 @@ func TestGalleryLinkRefused(t *testing.T) {
 	}
 	site.publish(t, map[string]string{"hit": strings.Replace(galleryHitPack("1.0.0", ""), "names:", "minApp: 99.0.0\nnames:", 1)})
 	packCatalogP.AppVersion = "1.0.0"
-	if err := refused("one for a newer Bowel", link); err != nil && !strings.Contains(err.Error(), "99.0.0") {
+	if err := refused("one for a newer Fish", link); err != nil && !strings.Contains(err.Error(), "99.0.0") {
 		t.Errorf("said %v", err)
 	}
 	packCatalogP.AppVersion = ""

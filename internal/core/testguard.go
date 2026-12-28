@@ -7,6 +7,8 @@ import (
 	"testing"
 
 	"gopkg.in/yaml.v3"
+
+	"github.com/fish/fish/internal/brand"
 )
 
 // inTest: this process is a test binary. A core a test starts must end
@@ -20,7 +22,7 @@ var inTest = testing.Testing()
 // with, when that is not the process that starts it: a test that has
 // another process start a core and exit, for this one to take over (a
 // handover), sets it for that process.
-const testOwnerEnv = "BOWEL_TEST_CORE_OWNER"
+const testOwnerEnv = brand.EnvTestCoreOwner
 
 // testOwner is the pid of the test process this process's cores end with.
 func testOwner() int {

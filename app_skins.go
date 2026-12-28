@@ -20,11 +20,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/nowindow"
-	"github.com/oboo/moho/internal/settings"
-	"github.com/oboo/moho/internal/skingallery"
-	"github.com/oboo/moho/internal/skinpack"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/nowindow"
+	"github.com/fish/fish/internal/settings"
+	"github.com/fish/fish/internal/skingallery"
+	"github.com/fish/fish/internal/skinpack"
 )
 
 // mySkinsDir is the user's own packs' folder, in the data folder.
@@ -66,7 +66,7 @@ func (a *App) skinDir(id string) (dir string, done func(), err error) {
 	if err != nil {
 		return "", done, err
 	}
-	tmp, err := os.MkdirTemp("", "bowel-skin-")
+	tmp, err := os.MkdirTemp("", "fish-skin-")
 	if err != nil {
 		return "", done, err
 	}
@@ -96,7 +96,7 @@ func writtenSkin(skin json.RawMessage) (dir string, done func(), err error) {
 	if b == nil {
 		return "", done, errors.New("skin: not JSON")
 	}
-	tmp, err := os.MkdirTemp("", "bowel-skin-")
+	tmp, err := os.MkdirTemp("", "fish-skin-")
 	if err != nil {
 		return "", done, err
 	}
@@ -210,7 +210,7 @@ func (a *App) skinsRedrawn() {
 	}
 }
 
-// drawSkin draws the pack in dir as `bowel skin render` does and returns the
+// drawSkin draws the pack in dir as `fish skin render` does and returns the
 // PNG. It runs that command: drawing the app in a pack takes the
 // interface's globals for itself (renderApp), which the app is using.
 // Tests replace it.
@@ -219,7 +219,7 @@ var drawSkin = func(ctx context.Context, dir, surface, appearance string) ([]byt
 	if err != nil {
 		return nil, err
 	}
-	tmp, err := os.MkdirTemp("", "bowel-draw-")
+	tmp, err := os.MkdirTemp("", "fish-draw-")
 	if err != nil {
 		return nil, err
 	}

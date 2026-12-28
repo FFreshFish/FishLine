@@ -7,9 +7,9 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/oboo/moho/internal/devnet"
-	"github.com/oboo/moho/internal/mcp"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/devnet"
+	"github.com/fish/fish/internal/mcp"
+	"github.com/fish/fish/internal/settings"
 )
 
 // onTailnet makes the test Android's, where the node is the app's.
@@ -82,7 +82,7 @@ func TestTailnetLines(t *testing.T) {
 	if tnet.take(`level=info msg="[TCP] 1.2.3.4 --> x"`) {
 		t.Error("a line not of the node was taken")
 	}
-	tnet.take(line("info", "tsnet starting with hostname \"bowel-android\""))
+	tnet.take(line("info", "tsnet starting with hostname \"fish-android\""))
 	if st := tnet.status(); st.State != "starting" {
 		t.Errorf("starting: %+v", st)
 	}

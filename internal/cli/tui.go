@@ -1,6 +1,6 @@
 package cli
 
-// `bowel tui`: the running bowel on a whole terminal. Pages for what the
+// `fish tui`: the running fish on a whole terminal. Pages for what the
 // commands show (the state and routes, connections, logs, rules,
 // providers), kept current, with keys for what the commands change. Like
 // them it is a client of the command socket and holds no logic of the
@@ -23,7 +23,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/i18n"
 )
 
 // The pages, in the order of their tabs.
@@ -136,7 +136,7 @@ type tui struct {
 	provs   []providerView
 	set     settingsView
 	setKeys []string // the settings the page lists, sorted
-	// err is why the last read failed: bowel is gone, most likely.
+	// err is why the last read failed: fish is gone, most likely.
 	err error
 
 	sel, off [numTabs]int
@@ -161,7 +161,7 @@ type tui struct {
 func runTUI(c *Ctx) error {
 	in, out := os.Stdin, os.Stdout
 	if !c.env.TTY || c.json || !IsTerminal(in) {
-		return &usageError{path: c.path, msg: i18n.T("bowel tui 要在终端里运行；脚本里请用带 --json 的命令", "bowel tui needs a terminal; in scripts, use the commands with --json")}
+		return &usageError{path: c.path, msg: i18n.T("fish tui 要在终端里运行；脚本里请用带 --json 的命令", "fish tui needs a terminal; in scripts, use the commands with --json")}
 	}
 	t := &tui{c: c}
 	if _, err := c.get("get_status", nil, &t.st); err != nil { // before the screen is taken
@@ -357,7 +357,7 @@ func (t *tui) toggles() []toggle {
 	return []toggle{
 		{i18n.T("接管", "Takeover"), tk.On, plain(tk.On), i18n.T("总开关：关闭后系统代理恢复原样", "The main switch"),
 			"set_takeover", func(on bool) map[string]any { return map[string]any{"enabled": on} }},
-		{i18n.T("系统代理", "System proxy"), tk.On && tk.System.Wanted, state(tk.System), i18n.T("遵循系统代理的应用走 Bowel", "For apps that follow the system proxy"),
+		{i18n.T("系统代理", "System proxy"), tk.On && tk.System.Wanted, state(tk.System), i18n.T("遵循系统代理的应用走 Fish", "For apps that follow the system proxy"),
 			"set_takeover", func(on bool) map[string]any { return map[string]any{"systemProxy": on} }},
 		{"TUN", tk.On && tk.Tun.Wanted, state(tk.Tun), i18n.T("接管全部流量，包括不理会系统代理的应用；首次需要管理员授权", "All traffic; asks for an administrator once"),
 			"set_takeover", func(on bool) map[string]any { return map[string]any{"tun": on} }},

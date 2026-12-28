@@ -6,9 +6,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/mcp"
-	"github.com/oboo/moho/process"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/mcp"
+	"github.com/fish/fish/process"
 )
 
 // seen is a process.Control with one request, whose secrets are all "hush".

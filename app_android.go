@@ -14,10 +14,10 @@ import (
 	"syscall"
 
 	"github.com/egoist/mygo"
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/droidvpn"
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/droidvpn"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/settings"
 )
 
 // On Android the core is the mihomo the app ships as libmihomo.so, run from
@@ -157,14 +157,14 @@ func spawnWithVPN(a *App, bin string) (core.Process, error) {
 		if err != nil {
 			log.Println("android: VPN permission:", err)
 		}
-		return nil, errors.New(i18n.T("没有允许 Bowel 建立 VPN", "The VPN permission was not given"))
+		return nil, errors.New(i18n.T("没有允许 Fish 建立 VPN", "The VPN permission was not given"))
 	}
 	args, dir, env := a.core.Args()
 	// The core asks which app opened a connection here (its owner module,
 	// in the mihomo mobile/android/build.sh builds), for app rules and the app a
 	// connection shows; the VPN service answers.
 	owners := filepath.Join(dir, "owner.sock")
-	env = append(env, "BOWEL_OWNER_SOCKET="+owners)
+	env = append(env, "FISH_OWNER_SOCKET="+owners)
 	// mihomo drops the TUN's IPv6 address at each load when the phone has
 	// no global IPv6 address of its own: moving between networks would
 	// make a reload another TUN, which closes fd 3, and that no config
@@ -172,7 +172,7 @@ func spawnWithVPN(a *App, bin string) (core.Process, error) {
 	// VPN routes no IPv6 to the device either way.
 	env = append(env, "SKIP_SYSTEM_IPV6_CHECK=true")
 	pid, err := v.Start(
-		droidvpn.Options{Session: "Bowel", MTU: 1500, OwnerSocket: owners, Excluded: a.settings.Get().VPNExcluded},
+		droidvpn.Options{Session: "Fish", MTU: 1500, OwnerSocket: owners, Excluded: a.settings.Get().VPNExcluded},
 		droidvpn.Core{Bin: bin, Args: args, Dir: dir, Env: env, Log: vpnCoreLog(a)},
 	)
 	if err != nil {

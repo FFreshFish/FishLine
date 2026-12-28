@@ -14,10 +14,10 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/provider"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/ruleset"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/provider"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/ruleset"
 )
 
 // ruleSetDraft is the 导入规则集 panel.

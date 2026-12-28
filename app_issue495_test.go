@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/routes"
 	"gopkg.in/yaml.v3"
 )
 

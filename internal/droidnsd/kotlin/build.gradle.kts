@@ -7,5 +7,5 @@ plugins {
 }
 
 android {
-    namespace = "com.github.oboo.moho.internal.droidnsd"
+    namespace = "com.github.fish.fish.internal.droidnsd"
 }

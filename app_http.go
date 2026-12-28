@@ -7,15 +7,15 @@ import (
 	"net"
 	"net/http"
 
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/i18n"
 )
 
 // directWhenProxyIsDown is the transport of the app's own downloads:
 // subscriptions and rule sets. They go through the system's proxy, as a
 // browser's do. When that proxy cannot be connected to at all, a browser
-// stops there. bowel goes on without it: the usual case is the port an
+// stops there. fish goes on without it: the usual case is the port an
 // earlier proxy app left in the system's settings with nothing listening
-// on it, and bowel cannot take that app's place before its subscription
+// on it, and fish cannot take that app's place before its subscription
 // has come down. A proxy that answers decides, whatever it answers.
 func directWhenProxyIsDown(proxied *http.Transport) http.RoundTripper {
 	direct := proxied.Clone()

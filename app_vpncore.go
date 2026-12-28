@@ -3,8 +3,8 @@ package main
 import (
 	"log"
 
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/settings"
 	"gopkg.in/yaml.v3"
 )
 

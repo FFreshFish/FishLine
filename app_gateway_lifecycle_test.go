@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/gateway"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/gateway"
+	"github.com/fish/fish/internal/settings"
 )
 
 // A running server must notice a different router even if its interface,

@@ -66,7 +66,7 @@ mv "$f.tmp" "$f"
 }
 
 // The whole round on GNOME: what was there is read, the proxy is pointed
-// and measured as bowel's, a change behind bowel's back shows, and
+// and measured as fish's, a change behind fish's back shows, and
 // Restore leaves the desktop exactly as it was.
 func TestGnomeRoundTrip(t *testing.T) {
 	store := fakeDesktop(t, false)
@@ -141,7 +141,7 @@ func TestGnomeRoundTrip(t *testing.T) {
 }
 
 // Check, asked every 2 s, starts gsettings again only when dconf's
-// database changed, bowel wrote the settings, or the reading is old (#407).
+// database changed, fish wrote the settings, or the reading is old (#407).
 func TestGnomeCheckKeepsReading(t *testing.T) {
 	store := fakeDesktop(t, false)
 	reads := func() int {
@@ -171,7 +171,7 @@ func TestGnomeCheckKeepsReading(t *testing.T) {
 		t.Fatalf("after Enable: %+v", s)
 	}
 	if reads() != n+1 {
-		t.Errorf("Check after bowel's own write kept the old reading")
+		t.Errorf("Check after fish's own write kept the old reading")
 	}
 	// Another program turns the proxy off.
 	if err := os.WriteFile(filepath.Join(store, "org.gnome.system.proxy mode"), []byte("'none'\n"), 0o644); err != nil {

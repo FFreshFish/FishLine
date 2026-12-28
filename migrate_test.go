@@ -8,7 +8,7 @@ import (
 
 func TestMigrateData(t *testing.T) {
 	root := t.TempDir()
-	old, dir := filepath.Join(root, "Moho Dev"), filepath.Join(root, "bowel Dev")
+	old, dir := filepath.Join(root, "Fish Dev"), filepath.Join(root, "fish Dev")
 	for _, f := range []string{"settings.json", "providers/a.yaml", "bin/mihomo"} {
 		p := filepath.Join(old, f)
 		if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {

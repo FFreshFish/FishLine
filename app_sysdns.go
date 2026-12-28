@@ -14,17 +14,17 @@ import (
 	"strings"
 	"time"
 
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/devnet"
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/settings"
-	"github.com/oboo/moho/internal/sysdns"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/devnet"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/settings"
+	"github.com/fish/fish/internal/sysdns"
 )
 
 // osDNS is what reads and sets the system's DNS servers. Tests replace it,
 // so that they can never change the machine's settings.
 var osDNS = struct {
-	// supported: the system's DNS servers are bowel's to set under TUN.
+	// supported: the system's DNS servers are fish's to set under TUN.
 	supported bool
 	// firewall: TUN's core keeps the system's queries from going around it
 	// with the firewall instead (strict-route), as it does on Windows.
@@ -36,7 +36,7 @@ var osDNS = struct {
 }{sysdns.Supported, runtime.GOOS == "windows", sysdns.Snapshot, sysdns.Write, sysdns.DHCP}
 
 // dnsBackup is every network service's DNS servers as they were before
-// bowel set them for TUN. It is kept on disk, so that a crash does not
+// fish set them for TUN. It is kept on disk, so that a crash does not
 // lose it: the next launch puts them back from it.
 func (a *App) dnsBackup() string { return filepath.Join(a.dataDir, "dns-before.json") }
 
@@ -55,7 +55,7 @@ func (a *App) tunOn(s settings.Settings) bool {
 }
 
 // dnsWanted says whether the system's DNS servers are to point into TUN:
-// where bowel can set them, while TUN is on with something to hijack, and
+// where fish can set them, while TUN is on with something to hijack, and
 // unless the user keeps them.
 func (a *App) dnsWanted(s settings.Settings) bool {
 	return osDNS.supported && !s.TunKeepDNS && len(s.DNSHijack) > 0 && a.tunOn(s)
@@ -66,7 +66,7 @@ func (a *App) dnsWanted(s settings.Settings) bool {
 // Windows asks the DNS servers of every adapter, in parallel: the TUN
 // adapter's, which dns-hijack answers, and the LAN adapter's, the router,
 // which a route of the LAN's own takes past TUN. Measured on Windows 11
-// with bowel 0.4.10 (discussion 343): the router's upstream saw names
+// with fish 0.4.10 (discussion 343): the router's upstream saw names
 // that only the TUN resolver should have, and with strict-route it saw
 // none, while the LAN, tailnet names and the web still worked. The core
 // adds the rules and they go with it, so there is nothing to put back.
@@ -195,7 +195,7 @@ func (a *App) restoreDNS(ctx context.Context) (bool, error) {
 	return len(steps) > 0, os.Remove(a.dnsBackup())
 }
 
-// quitSystemDNS puts the system's DNS servers back before bowel goes: TUN
+// quitSystemDNS puts the system's DNS servers back before fish goes: TUN
 // goes with it, and nothing would answer for the placeholder in its name.
 func (a *App) quitSystemDNS(ctx context.Context) {
 	if !osDNS.supported {
@@ -304,11 +304,11 @@ func (a *App) dnsIssue(s settings.Settings, cs core.Status) *Issue {
 	if held := a.dnsHeld.Load(); held != nil && at.After(*held) {
 		if server == "100.100.100.100" { // Tailscale's own, with Use Tailscale DNS on
 			return &Issue{Level: "warn", Text: text, Detail: fmt.Sprintf(i18n.T(
-				"Bowel 已经设置了各网络服务的 DNS，但系统仍在用 Tailscale DNS（%s）。请在 Tailscale 中关闭「Use Tailscale DNS」（或运行 tailscale set --accept-dns=false），关闭后 Bowel 会继续自动处理 MagicDNS 和 Split DNS。",
-				"Bowel has set every network service's DNS, yet the system still asks Tailscale DNS (%s). Turn off \"Use Tailscale DNS\" in Tailscale (or run tailscale set --accept-dns=false); Bowel will continue handling MagicDNS and Split DNS automatically.",
+				"Fish 已经设置了各网络服务的 DNS，但系统仍在用 Tailscale DNS（%s）。请在 Tailscale 中关闭「Use Tailscale DNS」（或运行 tailscale set --accept-dns=false），关闭后 Fish 会继续自动处理 MagicDNS 和 Split DNS。",
+				"Fish has set every network service's DNS, yet the system still asks Tailscale DNS (%s). Turn off \"Use Tailscale DNS\" in Tailscale (or run tailscale set --accept-dns=false); Fish will continue handling MagicDNS and Split DNS automatically.",
 			), server)}
 		}
-		return &Issue{Level: "warn", Text: text, Detail: fmt.Sprintf(i18n.T("Bowel 已经设置了各网络服务的 DNS，但系统仍在用 %s（可能来自 VPN 或描述文件）。", "Bowel has set every network service's DNS, yet the system still asks %s (a VPN or a profile may set it)."), server)}
+		return &Issue{Level: "warn", Text: text, Detail: fmt.Sprintf(i18n.T("Fish 已经设置了各网络服务的 DNS，但系统仍在用 %s（可能来自 VPN 或描述文件）。", "Fish has set every network service's DNS, yet the system still asks %s (a VPN or a profile may set it)."), server)}
 	}
 	return nil
 }

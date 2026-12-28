@@ -1,4 +1,4 @@
-// Package iosstore is what Bowel sells in itself on an iPhone, an iPad and an
+// Package iosstore is what Fish sells in itself on an iPhone, an iPad and an
 // Apple TV, through StoreKit 2: things bought once. It is a native module,
 // implemented in Swift (see AGENTS.md); elsewhere its constructor reports
 // errors.ErrUnsupported.

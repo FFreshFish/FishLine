@@ -3,8 +3,8 @@
 package main
 
 import (
-	"github.com/oboo/moho/internal/droidnsd"
-	"github.com/oboo/moho/internal/nearby"
+	"github.com/fish/fish/internal/droidnsd"
+	"github.com/fish/fish/internal/nearby"
 )
 
 // nearbyHostKind is what this Android device is to the others nearby: a TV

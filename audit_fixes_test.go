@@ -9,9 +9,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/oboo/moho/internal/mcp"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/mcp"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
 )
 
 func TestExplainHonoursDirectMode(t *testing.T) {

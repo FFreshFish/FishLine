@@ -19,7 +19,8 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/geo"
+	brandlogo "github.com/fish/fish/internal/brand/logo"
+	"github.com/fish/fish/internal/geo"
 )
 
 const (
@@ -114,58 +115,41 @@ func inSlabs(dots []setupDot) {
 	}
 }
 
-// logoGrains are the dots of the logo in its own units (logoPoints'),
-// strewn over it as evenly as they can be in no rows: each no nearer to
-// another than logoGrain, and no room left for one more.
+// logoGrains samples opaque pixels from the embedded Fish pixel-art logo into
+// evenly distributed dots inside a 200×200 coordinate box for the setup map.
 var logoGrains = sync.OnceValue(func() []setupDot {
-	const box, tries = 200, 30000
-	const half = float32(logoWidth) / 2
-	const cell = logoGrain / math.Sqrt2 // holds one at most
-	cells := int(math.Ceil(box / cell))
-	points := len(logoPoints)/2 - 1
-	rnd := rand.New(rand.NewPCG(7, 11)) // the same each time
+	src, err := brandlogo.Image()
+	if err != nil || src == nil {
+		return nil
+	}
+	const box, gridN = 200, 44
+	sb := src.Bounds()
+	sw, sh := sb.Dx(), sb.Dy()
+	if sw <= 0 || sh <= 0 {
+		return nil
+	}
+	rnd := rand.New(rand.NewPCG(7, 11))
 	var out []setupDot
-	grid := make([]int32, cells*cells) // the dot there, from 1
-	for range tries {
-		// Near a point of the line, so on it.
-		on := rnd.IntN(points + 1)
-		far, turn := half*float32(math.Sqrt(rnd.Float64())), rnd.Float64()*2*math.Pi
-		x, y := float32(logoPoints[2*on])+far*float32(math.Cos(turn)), float32(logoPoints[2*on+1])+far*float32(math.Sin(turn))
-		if x < 0 || y < 0 || x >= box || y >= box {
-			continue
-		}
-		cx, cy := int(x/cell), int(y/cell)
-		free := true
-		for gy := max(0, cy-2); free && gy <= min(cells-1, cy+2); gy++ {
-			for gx := max(0, cx-2); free && gx <= min(cells-1, cx+2); gx++ {
-				if i := grid[gy*cells+gx]; i > 0 {
-					dx, dy := out[i-1].x-x, out[i-1].y-y
-					free = dx*dx+dy*dy >= logoGrain*logoGrain
-				}
+	step := float32(box) / float32(gridN)
+	for gy := 0; gy < gridN; gy++ {
+		sy := sb.Min.Y + gy*sh/gridN
+		for gx := 0; gx < gridN; gx++ {
+			sx := sb.Min.X + gx*sw/gridN
+			_, _, _, a := src.At(sx, sy).RGBA()
+			if a < 0x8000 {
+				continue
 			}
+			x := (float32(gx) + 0.5 + (rnd.Float32()-0.5)*0.25) * step
+			y := (float32(gy) + 0.5 + (rnd.Float32()-0.5)*0.25) * step
+			along := (float32(gy)/float32(gridN))*0.7 + (float32(gx)/float32(gridN))*0.3
+			out = append(out, setupDot{
+				x:     x,
+				y:     y,
+				high:  float32(a) / 65535.0,
+				along: along,
+				size:  0.84 + 0.32*rnd.Float32(),
+			})
 		}
-		if !free {
-			continue
-		}
-		near, at := half*half, -1
-		for k := range points {
-			ax, ay := float32(logoPoints[2*k]), float32(logoPoints[2*k+1])
-			vx, vy := float32(logoPoints[2*k+2])-ax, float32(logoPoints[2*k+3])-ay
-			f := float32(0)
-			if l := vx*vx + vy*vy; l > 0 {
-				f = max(0, min(1, ((x-ax)*vx+(y-ay)*vy)/l))
-			}
-			dx, dy := x-ax-vx*f, y-ay-vy*f
-			if d := dx*dx + dy*dy; d < near {
-				near, at = d, k
-			}
-		}
-		if at < 0 {
-			continue
-		}
-		out = append(out, setupDot{x: x, y: y, high: float32(math.Sqrt(float64(1 - near/(half*half)))),
-			along: float32(at) / float32(points), size: .82 + .36*rnd.Float32()})
-		grid[cy*cells+cx] = int32(len(out))
 	}
 	return out
 })

@@ -16,11 +16,11 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/gateway"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
-	"github.com/oboo/moho/internal/sysproxy"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/gateway"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
+	"github.com/fish/fish/internal/sysproxy"
 )
 
 // TestAppFlows drives the app without a window: a real core, a
@@ -277,9 +277,9 @@ func TestApplyNote(t *testing.T) {
 		t    core.ApplyTiming
 		want string
 	}{
-		{nil, core.ApplyTiming{Reload: 4 * time.Millisecond}, "bowel: config applied in 12ms (build 1ms, check by the running core, reload 4ms, after 5ms)"},
-		{nil, core.ApplyTiming{Check: 83 * time.Millisecond, Start: 150 * time.Millisecond}, "bowel: config applied in 12ms (build 1ms, check 83ms, core start 150ms, after 5ms)"},
-		{errors.New("x"), core.ApplyTiming{Check: 83 * time.Millisecond, Reload: time.Millisecond}, "bowel: config not applied in 12ms (build 1ms, check 83ms, reload 1ms)"},
+		{nil, core.ApplyTiming{Reload: 4 * time.Millisecond}, "fish: config applied in 12ms (build 1ms, check by the running core, reload 4ms, after 5ms)"},
+		{nil, core.ApplyTiming{Check: 83 * time.Millisecond, Start: 150 * time.Millisecond}, "fish: config applied in 12ms (build 1ms, check 83ms, core start 150ms, after 5ms)"},
+		{errors.New("x"), core.ApplyTiming{Check: 83 * time.Millisecond, Reload: time.Millisecond}, "fish: config not applied in 12ms (build 1ms, check 83ms, reload 1ms)"},
 	} {
 		if got := applyNote(c.err, at(0), at(7), at(12), time.Millisecond, c.t); got != c.want {
 			t.Errorf("got  %q\nwant %q", got, c.want)

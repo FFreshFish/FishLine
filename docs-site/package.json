@@ -1,7 +1,7 @@
 {
-  "name": "bowel-docs-site",
+  "name": "fish-docs-site",
   "private": true,
-  "description": "The documentation part of bowel.dev, made from docs/ with Fumadocs. Built by scripts/build-site.py; see the note at its top.",
+  "description": "The documentation part of fish.dev, made from docs/ with Fumadocs. Built by scripts/build-site.py; see the note at its top.",
   "type": "module",
   "engines": {
     "node": "22.x"

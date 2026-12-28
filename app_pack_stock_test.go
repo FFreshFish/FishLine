@@ -5,9 +5,9 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/oboo/moho/internal/configmerge"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/configmerge"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
 )
 
 // Overwriting a shipped group reaches the core's config, and undoing the

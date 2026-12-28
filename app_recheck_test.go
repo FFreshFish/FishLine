@@ -5,10 +5,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/mihomo"
-	"github.com/oboo/moho/internal/settings"
-	"github.com/oboo/moho/internal/speed"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/mihomo"
+	"github.com/fish/fish/internal/settings"
+	"github.com/fish/fish/internal/speed"
 )
 
 // One failed test of a route's node tests it again before the light says

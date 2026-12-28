@@ -6,11 +6,11 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/configmerge"
-	"github.com/oboo/moho/internal/nearby"
+	"github.com/fish/fish/internal/configmerge"
+	"github.com/fish/fish/internal/nearby"
 )
 
-// TestTVNearbyAsk: an offer another Bowel sends to a TV is answered with
+// TestTVNearbyAsk: an offer another Fish sends to a TV is answered with
 // the remote: a stray OK takes nothing, Back declines, and the arrows reach
 // both ways to take it.
 func TestTVNearbyAsk(t *testing.T) {

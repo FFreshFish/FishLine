@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/mcp"
+	"github.com/fish/fish/internal/mcp"
 )
 
 // The loop reads the core at each turn while someone looks or something

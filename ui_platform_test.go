@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/oboo/moho/internal/devtools"
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/devtools"
+	"github.com/fish/fish/internal/i18n"
 )
 
 // Each system's lines name that system's own things, and no other's.

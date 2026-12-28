@@ -5,7 +5,7 @@ package nodedns
 import (
 	"testing"
 
-	"github.com/oboo/moho/internal/core"
+	"github.com/fish/fish/internal/core"
 )
 
 // With an interface to leave by, the question to a server elsewhere leaves

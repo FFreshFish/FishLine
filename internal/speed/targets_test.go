@@ -4,13 +4,13 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/mihomo"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/mihomo"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
 )
 
-// Only a route whose selector is on a node is kept tested by bowel: the
+// Only a route whose selector is on a node is kept tested by fish: the
 // automatic and the ordered groups are the core's to test.
 func TestFixed(t *testing.T) {
 	s := settings.Defaults.Clone()

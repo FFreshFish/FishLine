@@ -9,20 +9,20 @@ import (
 	"time"
 
 	"github.com/egoist/mygo/ui"
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/settings"
 )
 
 // TestPhoneListShots renders the phone's lists that the desktop shows as
 // tables (connections, the log, devices, sources, a source's nodes, a
 // group's nodes) at 390×844 in paper, paper dark and obsidian, when
-// BOWEL_PHONE_SHOTS names a directory:
+// FISH_PHONE_SHOTS names a directory:
 //
-//	BOWEL_PHONE_SHOTS=/tmp/phone go test -run PhoneListShots .
+//	FISH_PHONE_SHOTS=/tmp/phone go test -run PhoneListShots .
 func TestPhoneListShots(t *testing.T) {
-	dir := os.Getenv("BOWEL_PHONE_SHOTS")
+	dir := os.Getenv("FISH_PHONE_SHOTS")
 	if dir == "" {
-		t.Skip("BOWEL_PHONE_SHOTS not set")
+		t.Skip("FISH_PHONE_SHOTS not set")
 	}
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		t.Fatal(err)
@@ -89,7 +89,7 @@ func TestPhoneListShots(t *testing.T) {
 		skin string
 		dark bool
 	}{{"paper", false}, {"paper", true}, {"obsidian", true}}
-	only := os.Getenv("BOWEL_PHONE_SHOTS_SCENE")
+	only := os.Getenv("FISH_PHONE_SHOTS_SCENE")
 	for _, sc := range scenes {
 		if only != "" && !strings.Contains(only, sc.name) {
 			continue

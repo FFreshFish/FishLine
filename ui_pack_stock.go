@@ -1,8 +1,8 @@
 package main
 
-// The confirmation for what the pack gallery has and so does this Bowel
+// The confirmation for what the pack gallery has and so does this Fish
 // (app_pack_stock.go): how the two differ, and 合并 or 覆盖, as for a
-// configuration from a nearby Bowel (ui_nearby.go).
+// configuration from a nearby Fish (ui_nearby.go).
 
 import (
 	"fmt"
@@ -11,12 +11,12 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/configmerge"
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/configmerge"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/routes"
 )
 
-// askPackStock asks how to bring in st, a route group or service Bowel ships.
+// askPackStock asks how to bring in st, a route group or service Fish ships.
 func (u *UI) askPackStock(st routes.Stock) {
 	k := &u.pack
 	u.onUI(func() {
@@ -46,14 +46,14 @@ func (u *UI) packMeet(p *pal, st packStock) {
 		u.openRoutes(group, sid)
 	}
 	dialogTitle(p, st.Name)
-	what := i18n.T("这是 Bowel 自带的服务。", "This service comes with Bowel.")
+	what := i18n.T("这是 Fish 自带的服务。", "This service comes with Fish.")
 	switch {
 	case st.Pack != "" && st.Grouped:
 		what = i18n.T("这个分组包已经导入过了。", "This group pack is imported already.")
 	case st.Pack != "":
 		what = i18n.T("这个服务包已经导入过了。", "This service pack is imported already.")
 	case st.Grouped:
-		what = i18n.T("这是 Bowel 自带的路由组。", "This route group comes with Bowel.")
+		what = i18n.T("这是 Fish 自带的路由组。", "This route group comes with Fish.")
 	}
 	gap := i18n.T("", " ")
 	if st.same() {
@@ -130,7 +130,7 @@ func (u *UI) packMeet(p *pal, st packStock) {
 	}
 	note := i18n.T("节点和出口设置、你自己建的服务都不变。", "Nodes, exit settings and the services you made stay as they are.")
 	if u.importedNow() {
-		note += gap + i18n.T("现在用着导入配置自带的路由，改回 Bowel 路由后生效。", "Your imported config's own routing is in use: this takes effect once you go back to Bowel's routing.")
+		note += gap + i18n.T("现在用着导入配置自带的路由，改回 Fish 路由后生效。", "Your imported config's own routing is in use: this takes effect once you go back to Fish's routing.")
 	}
 	packNote(p, note, false)
 	ui.Show(func() bool { return k.failed.Get() != "" }, func() {

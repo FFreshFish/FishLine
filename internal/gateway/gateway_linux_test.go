@@ -41,7 +41,7 @@ func TestRule(t *testing.T) {
 // The rule is checked before it takes its name, and under a name sudo
 // skips until then (one with a dot).
 func TestPrepareSteps(t *testing.T) {
-	steps := prepareSteps("the rule\n", "/etc/sudoers.d/bowel-gateway-1000")
+	steps := prepareSteps("the rule\n", "/etc/sudoers.d/fish-gateway-1000")
 	if len(steps) != 3 {
 		t.Fatalf("steps: %q", steps)
 	}
@@ -55,7 +55,7 @@ func TestPrepareSteps(t *testing.T) {
 	if !strings.Contains(steps[1][0], "visudo -c") || steps[1][1] != stage {
 		t.Errorf("not checked where it is staged: %q", steps[1])
 	}
-	if !strings.Contains(steps[2][0], "mv -f") || steps[2][3] != "/etc/sudoers.d/bowel-gateway-1000" {
+	if !strings.Contains(steps[2][0], "mv -f") || steps[2][3] != "/etc/sudoers.d/fish-gateway-1000" {
 		t.Errorf("last step: %q", steps[2])
 	}
 	for _, st := range steps {
@@ -83,7 +83,7 @@ func TestInhibitArgs(t *testing.T) {
 	if !slices.Contains(a, "--what=sleep:idle") || !slices.Contains(a, "--mode=block") || !slices.Contains(a, "--pid=4321") {
 		t.Errorf("args %q", a)
 	}
-	// The lock ends with bowel: its holder waits on bowel's process.
+	// The lock ends with fish: its holder waits on fish's process.
 	if i := slices.Index(a, "tail"); i < 0 || a[len(a)-1] != "/dev/null" {
 		t.Errorf("no command to hold the lock: %q", a)
 	}

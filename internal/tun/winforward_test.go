@@ -43,8 +43,8 @@ func TestCoreDevice(t *testing.T) {
 	if got := coreDevice(cfg); got != winDefaultDevice {
 		t.Errorf("no device: %q", got)
 	}
-	os.WriteFile(cfg, []byte("tun:\n  enable: true\n  device: bowel-tun\n"), 0o600)
-	if got := coreDevice(cfg); got != "bowel-tun" {
+	os.WriteFile(cfg, []byte("tun:\n  enable: true\n  device: fish-tun\n"), 0o600)
+	if got := coreDevice(cfg); got != "fish-tun" {
 		t.Errorf("device: %q", got)
 	}
 	if got := configArg(launcherArgs(appRef{1, 2, 3, 4}, `C:\P\mihomo.exe`, `C:\core`)[4:]); got != `C:\core\config.yaml` {
@@ -53,12 +53,12 @@ func TestCoreDevice(t *testing.T) {
 }
 
 func TestFirewallRule(t *testing.T) {
-	core := `C:\ProgramData\bowel\tun\S-1-5-21-1-2-3-1001\mihomo.exe`
+	core := `C:\ProgramData\fish\tun\S-1-5-21-1-2-3-1001\mihomo.exe`
 	name := ruleName(core)
-	if name != "bowel-gateway-S-1-5-21-1-2-3-1001" || strings.ContainsAny(name, " \"") {
+	if name != "fish-gateway-S-1-5-21-1-2-3-1001" || strings.ContainsAny(name, " \"") {
 		t.Errorf("name %q", name)
 	}
-	if got := addRule(name, core); got != `advfirewall firewall add rule name=bowel-gateway-S-1-5-21-1-2-3-1001 dir=in action=allow enable=yes profile=any program="`+core+`"` {
+	if got := addRule(name, core); got != `advfirewall firewall add rule name=fish-gateway-S-1-5-21-1-2-3-1001 dir=in action=allow enable=yes profile=any program="`+core+`"` {
 		t.Errorf("add %s", got)
 	}
 }

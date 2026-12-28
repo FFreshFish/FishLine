@@ -1,9 +1,9 @@
 package main
 
-// bowel skin: the loop of whoever writes a skin pack (docs/skin-format.md),
+// fish skin: the loop of whoever writes a skin pack (docs/skin-format.md),
 // an agent or a person. check validates a pack, render draws it to a PNG
 // with the real engine on a CPU painter, without the app running, new starts
-// one from a pack Bowel has, guide says how to write one, and export copies
+// one from a pack Fish has, guide says how to write one, and export copies
 // one out. None of it needs the source code. The commands that work on the
 // running app (list, use, back, remove) are internal/cli's.
 
@@ -27,26 +27,26 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/settings"
-	"github.com/oboo/moho/internal/skinpack"
-	skinfiles "github.com/oboo/moho/skins"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/settings"
+	"github.com/fish/fish/internal/skinpack"
+	skinfiles "github.com/fish/fish/skins"
 )
 
-const skinUsage = `bowel skin check <dir>
-bowel skin render <dir> [--surface app|app-map|window|map|card|adorn] [--appearance light|dark]
+const skinUsage = `fish skin check <dir>
+fish skin render <dir> [--surface app|app-map|window|map|card|adorn] [--appearance light|dark]
                   [--size 1280x800] [--scale 2] [--time 3.2] [--phase 5] [--lang zh|zh-Hant|en|ja]
                   [--only <id>[,<id>]] -o out.png
-bowel skin new <id> [--from paper] [--dir .]
-bowel skin guide [schema]
-bowel skin export <id> [--dir .]
-bowel skin key <dir>
+fish skin new <id> [--from paper] [--dir .]
+fish skin guide [schema]
+fish skin export <id> [--dir .]
+fish skin key <dir>
 
-bowel skin list [--json]
-bowel skin use <id|dir> [--json]
-bowel skin back [--json]
-bowel skin remove <id> [--json]
-bowel skin submit <id|dir>`
+fish skin list [--json]
+fish skin use <id|dir> [--json]
+fish skin back [--json]
+fish skin remove <id> [--json]
+fish skin submit <id|dir>`
 
 func runSkinCLI(args []string) error { return skinCLI(args, os.Stdout) }
 
@@ -67,12 +67,12 @@ func skinCLI(args []string, out io.Writer) error {
 		return skinCheck(pos[0], out)
 	case "render":
 		if len(pos) != 1 {
-			return errors.New("usage: bowel skin render <dir> ... -o out.png")
+			return errors.New("usage: fish skin render <dir> ... -o out.png")
 		}
 		return skinRender(pos[0], flags, out)
 	case "key":
 		if len(pos) != 1 {
-			return errors.New("usage: bowel skin key <dir>")
+			return errors.New("usage: fish skin key <dir>")
 		}
 		d, err := skinpack.Digest(pos[0])
 		if err != nil {
@@ -91,15 +91,15 @@ func skinCLI(args []string, out io.Writer) error {
 			_, err := out.Write(skinfiles.Schema)
 			return err
 		}
-		return errors.New("usage: bowel skin guide [schema]")
+		return errors.New("usage: fish skin guide [schema]")
 	case "export":
 		if len(pos) != 1 {
-			return errors.New("usage: bowel skin export <id> [--dir .]")
+			return errors.New("usage: fish skin export <id> [--dir .]")
 		}
 		return skinExport(pos[0], flags, out)
 	case "new":
 		if len(pos) != 1 {
-			return errors.New("usage: bowel skin new <id> [--from paper] [--dir .]")
+			return errors.New("usage: fish skin new <id> [--from paper] [--dir .]")
 		}
 		return skinNew(pos[0], flags, out)
 	}
@@ -378,7 +378,7 @@ func flagNum(flags map[string]string, name string, def float64) (float64, error)
 
 var packID = regexp.MustCompile(`^[a-z][a-z0-9-]{1,31}$`)
 
-// keptSkin are the files of the pack id that Bowel has here (skinFiles).
+// keptSkin are the files of the pack id that Fish has here (skinFiles).
 func keptSkin(id string) (fs.FS, error) {
 	data, err := mygo.App.Path(mygo.PathUserData)
 	if err != nil {
@@ -404,7 +404,7 @@ func skinExport(id string, flags map[string]string, out io.Writer) error {
 	return nil
 }
 
-// skinNew starts a pack named id in dir/id from one Bowel has, built in,
+// skinNew starts a pack named id in dir/id from one Fish has, built in,
 // downloaded or the user's own: its files, with the id, names and version
 // its own.
 func skinNew(id string, flags map[string]string, out io.Writer) error {
@@ -441,7 +441,7 @@ func skinNew(id string, flags map[string]string, out io.Writer) error {
 	if err != nil {
 		return err
 	}
-	fmt.Fprintf(out, "%s: from %s; edit skin.json, then: bowel skin check %s, and bowel skin use %s\n", dest, from, dest, dest)
+	fmt.Fprintf(out, "%s: from %s; edit skin.json, then: fish skin check %s, and fish skin use %s\n", dest, from, dest, dest)
 	return nil
 }
 

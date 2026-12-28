@@ -11,9 +11,9 @@ import (
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/backup"
-	"github.com/oboo/moho/internal/configmerge"
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/backup"
+	"github.com/fish/fish/internal/configmerge"
+	"github.com/fish/fish/internal/i18n"
 )
 
 func (u *UI) backupRows(p *pal) {

@@ -8,7 +8,7 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/settings"
 )
 
 // The sections come in the groups' order, every one listed by a group,
@@ -105,7 +105,7 @@ func TestSettingsRestoreAsks(t *testing.T) {
 	noUntracked(t, tt)
 }
 
-// The phone's list reaches every section, 附近的 Bowel and 外观 too.
+// The phone's list reaches every section, 附近的 Fish and 外观 too.
 func TestPhoneSettingsListsEverySection(t *testing.T) {
 	u := fixtureUI()
 	u.page.Set("settings")

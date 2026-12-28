@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/monitor"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/monitor"
 )
 
 // The notification has the rates unless they are turned off; off, it is

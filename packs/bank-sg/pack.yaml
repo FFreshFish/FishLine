@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://bowel.dev/packs/schema.json
+# yaml-language-server: $schema=https://fish.dev/packs/schema.json
 format: 1
 id: bank-sg
 version: 1.0.0
@@ -9,7 +9,7 @@ notes:
   en: Banks in Singapore, on one fixed node there
   ja: シンガポールの銀行。シンガポールのノード 1 つに固定するのがおすすめです
   zh-Hant: 新加坡的銀行，建議固定用一個新加坡節點
-author: Bowel
+author: Fish
 tags: [finance]
 group:
   names: {zh: 新加坡的银行, en: Singapore banks, ja: シンガポールの銀行, zh-Hant: 新加坡的銀行}

@@ -2,7 +2,7 @@
 
 ## Name
 
-Bowel - Network Traffic Router
+Fish - Network Traffic Router
 
 ## Subtitle
 
@@ -18,15 +18,15 @@ proxy,vpn,rules,split,mihomo,shadowsocks,vmess,vless,trojan,hysteria,tuic,dns,no
 
 ## Description
 
-Bowel routes your iPhone's and iPad's traffic by rules you can read and change. Each kind of traffic leaves by a node of its own, or goes direct.
+Fish routes your iPhone's and iPad's traffic by rules you can read and change. Each kind of traffic leaves by a node of its own, or goes direct.
 
-Bowel is a client. It comes with no servers and sells no VPN service: you need a subscription or a node of your own.
+Fish is a client. It comes with no servers and sells no VPN service: you need a subscription or a node of your own.
 
 ROUTE GROUPS
 • Assistants, streaming, development and the rest are separate groups, each with its own node
-• Pick a node by hand, or let Bowel use the fastest one
+• Pick a node by hand, or let Fish use the fastest one
 • Add rules by domain, keyword, IP range, or GeoSite and GeoIP list, and test where an address goes
-• Lock a group's exit: while Bowel is on, its traffic is blocked rather than sent direct when no node works
+• Lock a group's exit: while Fish is on, its traffic is blocked rather than sent direct when no node works
 • Your local network stays direct
 
 SEE WHAT HAPPENS
@@ -48,36 +48,36 @@ MADE FOR THE SCREEN IT IS ON
 PRIVATE
 • No account, no analytics, no ads
 • Your subscriptions, rules and logs stay on your device
-• Back up to a file or to your own WebDAV server, or send your settings to another device running Bowel nearby
+• Back up to a file or to your own WebDAV server, or send your settings to another device running Fish nearby
 
-Bowel uses the system's VPN to route traffic on your device. The VPN extension is open source under GPL-3.0 and built on the mihomo core; its source is at github.com/21stware/bowel.
+Fish uses the system's VPN to route traffic on your device. The VPN extension is open source under GPL-3.0 and built on the mihomo core; its source is at github.com/fish/fish.
 
-Privacy policy: https://bowel.dev/en/docs/privacy/
-Help: https://bowel.dev/en/docs/support/
+Privacy policy: https://fish.dev/en/docs/privacy/
+Help: https://fish.dev/en/docs/support/
 
 ## Description, added for Apple TV
 
 Goes into the description above, before its last part, once the Apple TV version is on sale, not before.
 
 APPLE TV
-• Bowel runs on Apple TV too, driven by the Siri Remote
-• The VPN on Apple TV is a separate purchase, "Bowel for Apple TV": you pay once, on any of your devices
+• Fish runs on Apple TV too, driven by the Siri Remote
+• The VPN on Apple TV is a separate purchase, "Fish for Apple TV": you pay once, on any of your devices
 
 ## Description, on Apple TV
 
-Bowel routes your Apple TV's traffic by rules you can read and change. Each kind of traffic leaves by a node of its own, or goes direct.
+Fish routes your Apple TV's traffic by rules you can read and change. Each kind of traffic leaves by a node of its own, or goes direct.
 
-Bowel is a client. It comes with no servers and sells no VPN service: you need a subscription or a node of your own.
+Fish is a client. It comes with no servers and sells no VPN service: you need a subscription or a node of your own.
 
 THE VPN ON APPLE TV IS A SEPARATE PURCHASE
-• Turning the VPN on takes "Bowel for Apple TV", an in-app purchase you pay for once. Bowel for iPhone and iPad doesn't include it
-• Buy it on the Apple TV, or in Bowel on an iPhone or iPad with the same Apple Account
+• Turning the VPN on takes "Fish for Apple TV", an in-app purchase you pay for once. Fish for iPhone and iPad doesn't include it
+• Buy it on the Apple TV, or in Fish on an iPhone or iPad with the same Apple Account
 • Adding nodes and looking at every page needs no purchase
 
 ROUTE GROUPS
 • Assistants, streaming, development and the rest are separate groups, each with its own node
-• Pick a node by hand, or let Bowel use the fastest one
-• Lock a group's exit: while Bowel is on, its traffic is blocked rather than sent direct when no node works
+• Pick a node by hand, or let Fish use the fastest one
+• Lock a group's exit: while Fish is on, its traffic is blocked rather than sent direct when no node works
 • Your local network stays direct
 
 SEE WHAT HAPPENS
@@ -94,10 +94,10 @@ PRIVATE
 • No account, no analytics, no ads
 • Your subscriptions, rules and logs stay on your device
 
-Bowel uses the system's VPN to route traffic on your device. The VPN extension is open source under GPL-3.0 and built on the mihomo core; its source is at github.com/21stware/bowel.
+Fish uses the system's VPN to route traffic on your device. The VPN extension is open source under GPL-3.0 and built on the mihomo core; its source is at github.com/fish/fish.
 
-Privacy policy: https://bowel.dev/en/docs/privacy/
-Help: https://bowel.dev/en/docs/support/
+Privacy policy: https://fish.dev/en/docs/privacy/
+Help: https://fish.dev/en/docs/support/
 
 ## In-app purchases
 
@@ -105,5 +105,5 @@ Each has a name (30 characters at most) and a description (45 at most).
 
 | Product | Name | Description |
 |---|---|---|
-| com.willingforce.bowel.manager | Bowel: Central Network Manager | See and rewrite requests of sites you pick |
-| com.willingforce.bowel.tv | Bowel for Apple TV | Turns on the VPN on your Apple TV |
+| com.fish.app.manager | Fish: Central Network Manager | See and rewrite requests of sites you pick |
+| com.fish.app.tv | Fish for Apple TV | Turns on the VPN on your Apple TV |

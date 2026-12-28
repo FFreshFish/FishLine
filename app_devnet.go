@@ -14,12 +14,12 @@ import (
 	"sync"
 	"time"
 
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/devnet"
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/mihomo"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/devnet"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/mihomo"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
 )
 
 // devDetect reads the machine's networks. Tests replace it.
@@ -298,7 +298,7 @@ func (a *App) devSync() {
 }
 
 // syncBypass gives the system proxy the bypass list as it stands, if it
-// differs and the system proxy is still bowel's. A write of bowel's that the
+// differs and the system proxy is still fish's. A write of fish's that the
 // OS refused gets its next try here too, since nothing else comes round.
 func (a *App) syncBypass() {
 	a.proxyMu.Lock()
@@ -341,18 +341,8 @@ func closeRerouted(ctx context.Context, c *mihomo.Client, dev devnet.Overlay) {
 	}
 }
 
-// DevNet is what 开发者网络 shows of this machine.
-type DevNet struct {
-	Env devnet.Env `json:"env"`
-	// Warnings are for the user's eyes, in the interface's language.
-	Warnings []string `json:"warnings,omitempty"`
-	// Exports is a line for a shell, that points it at the proxy.
-	Exports string `json:"exports"`
-	// Unsets is the line that takes it off again.
-	Unsets string `json:"unsets"`
-}
 
-// devReport is the page's data. ownTun: bowel's TUN is one of the tunnels
+// devReport is the page's data. ownTun: fish's TUN is one of the tunnels
 // holding the default route.
 func (a *App) devReport(s settings.Settings, ownTun bool) DevNet {
 	a.dev.mu.Lock()
@@ -370,8 +360,8 @@ func (a *App) devReport(s settings.Settings, ownTun bool) DevNet {
 	}
 	if env.Tailscale.Iface != "" && s.Tun && env.Tailscale.AcceptDNS {
 		r.Warnings = append(r.Warnings, i18n.T(
-			"Tailscale 已开启接管系统 DNS（Use Tailscale DNS），会导致 TUN 下按域名的分流规则失效。请在 Tailscale 中关闭「Use Tailscale DNS」（或运行 tailscale set --accept-dns=false）；关闭后 Bowel 会继续自动接管 MagicDNS 和 Split DNS 分流",
-			"Tailscale is taking over system DNS (Use Tailscale DNS), which breaks domain-based routing under TUN. Turn off \"Use Tailscale DNS\" in Tailscale (or run tailscale set --accept-dns=false); Bowel will continue handling MagicDNS and Split DNS automatically",
+			"Tailscale 已开启接管系统 DNS（Use Tailscale DNS），会导致 TUN 下按域名的分流规则失效。请在 Tailscale 中关闭「Use Tailscale DNS」（或运行 tailscale set --accept-dns=false）；关闭后 Fish 会继续自动接管 MagicDNS 和 Split DNS 分流",
+			"Tailscale is taking over system DNS (Use Tailscale DNS), which breaks domain-based routing under TUN. Turn off \"Use Tailscale DNS\" in Tailscale (or run tailscale set --accept-dns=false); Fish will continue handling MagicDNS and Split DNS automatically",
 		))
 	}
 	foreign := slices.Clone(env.DefaultTunnels)

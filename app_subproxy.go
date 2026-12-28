@@ -10,8 +10,8 @@ import (
 	"time"
 
 	"github.com/egoist/mygo/netproxy"
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/i18n"
 )
 
 // systemProxyFor is the proxy the system's settings give a request; tests
@@ -93,7 +93,7 @@ func (t *viaCore) RoundTrip(req *http.Request) (*http.Response, error) {
 	log.Println("subscription: not through the core, going on without it:", err)
 	resp, rerr := t.rest.RoundTrip(req)
 	if rerr != nil {
-		return nil, fmt.Errorf(i18n.T("经 Bowel 的代理没有下载成功（%v），不经过它也失败: %w", "It didn't download through Bowel's proxy (%v), and without it failed too: %w"), err, rerr)
+		return nil, fmt.Errorf(i18n.T("经 Fish 的代理没有下载成功（%v），不经过它也失败: %w", "It didn't download through Fish's proxy (%v), and without it failed too: %w"), err, rerr)
 	}
 	return resp, nil
 }

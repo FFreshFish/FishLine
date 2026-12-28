@@ -13,7 +13,7 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/i18n"
 )
 
 // The activity page at a phone's width (onPhone): one column, rows of two
@@ -611,12 +611,12 @@ func (u *UI) actPhoneConns(p *pal) {
 			ui.Show(u.actNothing, func() {
 				head := func() string {
 					if u.trafficSeen() {
-						return i18n.T("现在没有经过 Bowel 的连接", "No connections through Bowel right now")
+						return i18n.T("现在没有经过 Fish 的连接", "No connections through Fish right now")
 					}
-					return i18n.T("流量现在不经过 Bowel", "Traffic isn’t going through Bowel")
+					return i18n.T("流量现在不经过 Fish", "Traffic isn’t going through Fish")
 				}
 				ui.Text(head).Style(style.FontSize(phoneTextHead), style.FontWeight(600), style.TextColor(p.ink2), style.TextAlign(style.Center))
-				ui.Text(i18n.T("开启接管后，经过 Bowel 的连接会显示在这里。", "Turn on Takeover, and connections through Bowel show up here.")).Style(style.FontSize(phoneTextMeta), style.TextColor(p.mute), style.TextAlign(style.Center), style.Padding(0, phoneX))
+				ui.Text(i18n.T("开启接管后，经过 Fish 的连接会显示在这里。", "Turn on Takeover, and connections through Fish show up here.")).Style(style.FontSize(phoneTextMeta), style.TextColor(p.mute), style.TextAlign(style.Center), style.Padding(0, phoneX))
 				btn(p, i18n.T("去主控开启 →", "Turn on in Control →")).Style(style.Margin(10, 0, 0, 0)).OnClick(func() { u.page.Set("home") })
 			}, func() {
 				ui.Text(i18n.T("没有符合条件的连接", "No matching connections")).Style(style.FontSize(phoneTextMeta), style.TextColor(p.mute))

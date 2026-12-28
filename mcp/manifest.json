@@ -1,21 +1,21 @@
 {
   "manifest_version": "0.3",
-  "name": "bowel",
-  "display_name": "bowel",
-  "version": "0.0.0",
-  "description": "Read and troubleshoot bowel, a mihomo (Clash Meta) proxy client; changes ask you first.",
-  "long_description": "bowel's MCP server lets an agent read its status, routes, nodes, rules, connections and the core's log, test where an address would go, and troubleshoot connections. It can also make a skin for the app: write it, draw it and put it on. Changes such as the mode, a route's node or a rule follow the policy in bowel's settings, which by default asks you first in a dialog.\n\nThis bundle runs the MCP server of the bowel app installed on this computer (`bowel mcp`), so bowel must be installed: https://github.com/21stware/bowel/releases/latest. On macOS it opens bowel when it isn't running; on Windows and Linux, start bowel first.",
+  "name": "fish",
+  "display_name": "Fish",
+  "version": "0.1.0",
+  "description": "Read and troubleshoot Fish (modified from 21stware/bowel), a mihomo (Clash Meta) proxy client; changes ask you first.",
+  "long_description": "fish's MCP server lets an agent read its status, routes, nodes, rules, connections and the core's log, test where an address would go, and troubleshoot connections. It can also make a skin for the app: write it, draw it and put it on. Changes such as the mode, a route's node or a rule follow the policy in fish's settings, which by default asks you first in a dialog.\n\nThis bundle runs the MCP server of the fish app installed on this computer (`fish mcp`), so fish must be installed: https://github.com/fish/fish/releases/latest. On macOS it opens fish when it isn't running; on Windows and Linux, start fish first.",
   "author": {
-    "name": "21stware",
-    "url": "https://github.com/21stware"
+    "name": "Fish",
+    "url": "https://github.com/fish/fish"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/21stware/bowel"
+    "url": "https://github.com/fish/fish"
   },
-  "homepage": "https://bowel.dev/en/",
-  "documentation": "https://github.com/21stware/bowel#readme",
-  "support": "https://github.com/21stware/bowel/issues",
+  "homepage": "https://fish.dev/en/",
+  "documentation": "https://github.com/fish/fish#readme",
+  "support": "https://github.com/fish/fish/issues",
   "icon": "icon.png",
   "server": {
     "type": "node",
@@ -24,15 +24,15 @@
       "command": "node",
       "args": ["${__dirname}/server/index.js"],
       "env": {
-        "BOWEL_PATH": "${user_config.bowel_path}"
+        "FISH_PATH": "${user_config.fish_path}"
       }
     }
   },
   "user_config": {
-    "bowel_path": {
+    "fish_path": {
       "type": "file",
-      "title": "bowel program",
-      "description": "Only if bowel is not in the usual place: /Applications/bowel.app/Contents/MacOS/bowel on macOS, %LOCALAPPDATA%\\Programs\\bowel\\bowel.exe on Windows, /opt/bowel/bowel on Linux.",
+      "title": "fish program",
+      "description": "Only if fish is not in the usual place: /Applications/fish.app/Contents/MacOS/fish on macOS, %LOCALAPPDATA%\\Programs\\fish\\fish.exe on Windows, /opt/fish/fish on Linux.",
       "required": false
     }
   },

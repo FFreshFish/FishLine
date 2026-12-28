@@ -22,9 +22,9 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/oboo/moho/internal/devnet"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/process"
+	"github.com/fish/fish/internal/devnet"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/process"
 )
 
 func TestProcessSite(t *testing.T) {
@@ -200,7 +200,7 @@ func TestProcessingRuns(t *testing.T) {
 	if err := os.WriteFile(nodes, []byte(fmt.Sprintf("proxies:\n- {name: ai, type: http, server: 127.0.0.1, port: %s}\n- {name: other, type: http, server: 127.0.0.1, port: %s}\n", aiPort, otherPort)), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	ca, err := process.NewCA("Bowel test")
+	ca, err := process.NewCA("Fish test")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -310,7 +310,7 @@ func TestProcessingRuns(t *testing.T) {
 	t.Run("rule", func(t *testing.T) {
 		c := run(t, in)
 		body, issuer := get(t, c, "https://api.example.com/x")
-		if body != "api.example.com yes" || issuer != "Bowel test" {
+		if body != "api.example.com yes" || issuer != "Fish test" {
 			t.Errorf("got %q signed by %q", body, issuer)
 		}
 		if a, o := ai.take(), other.take(); len(a) != 0 || !slices.Contains(o, "api.example.com:443") {
@@ -336,8 +336,8 @@ func TestProcessingRuns(t *testing.T) {
 		n := p.Total
 		if res, err := c.Get("https://example.org/"); err == nil {
 			// Its name isn't in the test's certificate for every Go
-			// version; what counts is that it wasn't Bowel that answered.
-			if res.TLS.PeerCertificates[0].Issuer.CommonName == "Bowel test" {
+			// version; what counts is that it wasn't Fish that answered.
+			if res.TLS.PeerCertificates[0].Issuer.CommonName == "Fish test" {
 				t.Error("a site that isn't the user's was decrypted")
 			}
 			res.Body.Close()
@@ -352,7 +352,7 @@ func TestProcessingRuns(t *testing.T) {
 		g.Mode = "global"
 		g.Routes = routes.Template()
 		c := run(t, g)
-		if body, issuer := get(t, c, "https://chat.example.com/"); body != "chat.example.com yes" || issuer != "Bowel test" {
+		if body, issuer := get(t, c, "https://chat.example.com/"); body != "chat.example.com yes" || issuer != "Fish test" {
 			t.Errorf("got %q signed by %q", body, issuer)
 		}
 	})

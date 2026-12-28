@@ -21,11 +21,11 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/mcp"
-	"github.com/oboo/moho/internal/skingallery"
-	"github.com/oboo/moho/internal/skinpack"
-	skinfiles "github.com/oboo/moho/skins"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/mcp"
+	"github.com/fish/fish/internal/skingallery"
+	"github.com/fish/fish/internal/skinpack"
+	skinfiles "github.com/fish/fish/skins"
 )
 
 // indentJSON is b indented, nil when it isn't JSON.
@@ -46,7 +46,7 @@ type skinView struct {
 	Version string `json:"version"`
 	Author  string `json:"author,omitempty"`
 	// Kind: builtin, gallery (downloaded), mine (made here) or folder
-	// (loaded from a folder until Bowel quits).
+	// (loaded from a folder until Fish quits).
 	Kind  string `json:"kind"`
 	InUse bool   `json:"inUse"`
 	Light bool   `json:"light"`
@@ -87,7 +87,7 @@ type givenSkin struct {
 	Skin json.RawMessage `json:"skin"`
 }
 
-// written says whether it is a pack to read, not one Bowel has.
+// written says whether it is a pack to read, not one Fish has.
 func (g givenSkin) written() bool { return g.Path != "" || len(g.Skin) > 0 }
 
 func (g givenSkin) one() error {
@@ -118,8 +118,8 @@ func (g givenSkin) dir(a *App) (dir string, done func(), err error) {
 }
 
 var skinInput = map[string]any{
-	"id":   str("A skin Bowel has, from list_skins."),
-	"path": str("The folder of a skin you wrote (it holds skin.json and its images), an absolute path on the computer Bowel runs on."),
+	"id":   str("A skin Fish has, from list_skins."),
+	"path": str("The folder of a skin you wrote (it holds skin.json and its images), an absolute path on the computer Fish runs on."),
 	"skin": map[string]any{"type": "object", "description": "A whole skin.json, when you can't write files there. No images then."},
 }
 
@@ -139,7 +139,7 @@ func (a *App) skinTools() []mcp.Tool {
 	return []mcp.Tool{
 		{
 			Name: "get_skin_guide", Title: "How to write a skin", ReadOnly: true,
-			Description: "How to write or change a Bowel skin: the format with worked examples, the limits and the common mistakes. Read it before writing one. part schema is the JSON Schema of skin.json, which describes every field.",
+			Description: "How to write or change a Fish skin: the format with worked examples, the limits and the common mistakes. Read it before writing one. part schema is the JSON Schema of skin.json, which describes every field.",
 			Input:       obj(map[string]any{"part": str("guide when left out.", "guide", "schema")}),
 			Run: func(ctx context.Context, s *mcp.Session, raw json.RawMessage) (any, error) {
 				var p struct{ Part string }
@@ -154,7 +154,7 @@ func (a *App) skinTools() []mcp.Tool {
 		},
 		{
 			Name: "list_skins", Title: "Skins", ReadOnly: true,
-			Description: "The skins Bowel has, with the one in use, and the one use_skin's previous would go back to. kind: builtin; gallery, downloaded; mine, made on this computer; folder, loaded from a folder until Bowel quits.",
+			Description: "The skins Fish has, with the one in use, and the one use_skin's previous would go back to. kind: builtin; gallery, downloaded; mine, made on this computer; folder, loaded from a folder until Fish quits.",
 			Run: func(ctx context.Context, s *mcp.Session, _ json.RawMessage) (any, error) {
 				out := map[string]any{"skins": a.skinViews(), "inUse": a.settings.Get().Skin}
 				if b, ok := a.skinBefore(); ok {
@@ -181,7 +181,7 @@ func (a *App) skinTools() []mcp.Tool {
 		},
 		{
 			Name: "preview_skin", Title: "Draw a skin", ReadOnly: true,
-			Description: "Checks a skin and draws Bowel's window in it, on sample data, as a PNG. Changes nothing. Look at both appearances before you put a skin on. Give one of id, path and skin.",
+			Description: "Checks a skin and draws Fish's window in it, on sample data, as a PNG. Changes nothing. Look at both appearances before you put a skin on. Give one of id, path and skin.",
 			Input: skinInputWith(map[string]any{
 				"appearance": str("Which to draw; both that the skin has when left out.", "light", "dark"),
 				"surface":    str("app is the window; app-map, with the map open; the others are the skin's surfaces alone. app when left out.", "app", "app-map", "window", "map", "card", "adorn"),
@@ -430,7 +430,7 @@ var askPublish = func(ctx context.Context, client, title, detail string) (bool, 
 // openPreview shows an image in the desktop's viewer. Tests replace it.
 var openPreview = func(path string) error { return mygo.Shell.OpenPath(path) }
 
-// confirmSubmitTool is how `bowel skin submit` asks the user, when it has no
+// confirmSubmitTool is how `fish skin submit` asks the user, when it has no
 // person's terminal to ask at: an agent runs it, most of the time. It is on
 // the command line's socket alone.
 func (a *App) confirmSubmitTool() mcp.Tool {
@@ -452,7 +452,7 @@ func (a *App) confirmSubmitTool() mcp.Tool {
 				return nil, a.approve(ctx, s, what, p.Name) // says why, and notes it
 			}
 			if a.headless {
-				return nil, errors.New(i18n.T("这里没有窗口可以询问：请用户在自己的终端里运行 `bowel skin submit`。", "There is no window to ask in here: the user can run `bowel skin submit` at a terminal of their own."))
+				return nil, errors.New(i18n.T("这里没有窗口可以询问：请用户在自己的终端里运行 `fish skin submit`。", "There is no window to ask in here: the user can run `fish skin submit` at a terminal of their own."))
 			}
 			for _, f := range p.Previews {
 				if filepath.IsAbs(f) && strings.EqualFold(filepath.Ext(f), ".png") {

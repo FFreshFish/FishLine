@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/oboo/moho/internal/mcp"
+	"github.com/fish/fish/internal/mcp"
 )
 
 // What the core says of its groups and nodes is read every 2 s while

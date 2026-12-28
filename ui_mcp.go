@@ -11,8 +11,8 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/settings"
 )
 
 // shellQuote quotes s for a shell when it needs it.
@@ -23,24 +23,24 @@ func shellQuote(s string) string {
 	return "'" + strings.ReplaceAll(s, "'", `'\''`) + "'"
 }
 
-// mcpClaudeCommand is the command that registers bowel with Claude Code.
+// mcpClaudeCommand is the command that registers fish with Claude Code.
 func mcpClaudeCommand(exe string) string {
-	return "claude mcp add --scope user bowel -- " + shellQuote(exe) + " mcp"
+	return "claude mcp add --scope user fish -- " + shellQuote(exe) + " mcp"
 }
 
-// mcpJSON is bowel's entry for clients configured with a JSON file
+// mcpJSON is fish's entry for clients configured with a JSON file
 // (Claude Desktop, Cursor, …).
 func mcpJSON(exe string) string {
 	type server struct {
 		Command string   `json:"command"`
 		Args    []string `json:"args"`
 	}
-	b, _ := json.MarshalIndent(map[string]any{"mcpServers": map[string]server{"bowel": {exe, []string{"mcp"}}}}, "", "  ")
+	b, _ := json.MarshalIndent(map[string]any{"mcpServers": map[string]server{"fish": {exe, []string{"mcp"}}}}, "", "  ")
 	return string(b)
 }
 
 func (u *UI) mcpSection(p *pal, _ settings.Settings) {
-	sectionNote(p, i18n.T("让 Claude Code 等 agent 通过 MCP 读取并修改 Bowel 的配置", "Let agents such as Claude Code read and change Bowel's configuration over MCP"))
+	sectionNote(p, i18n.T("让 Claude Code 等 agent 通过 MCP 读取并修改 Fish 的配置", "Let agents such as Claude Code read and change Fish's configuration over MCP"))
 	optGroup(p, "", func() {
 		optRow(p, i18n.T("agent 变更时", "When an agent makes a change"), i18n.T("读取总是允许；修改时先问你、直接允许，或一律拒绝", "Reading is always allowed; a change asks you first, goes through, or is refused"), func() {
 			names := []string{i18n.T("询问", "Ask"), i18n.T("始终允许", "Always allow"), i18n.T("不允许", "Don't allow")}
@@ -56,7 +56,7 @@ func (u *UI) mcpSection(p *pal, _ settings.Settings) {
 	optGroup(p, i18n.T("接入 agent", "Connect an agent"), func() {
 		exe := mcpCommand()
 		u.mcpSnippet(p, "mcpClaude", "Claude Code", i18n.T("在终端运行这条命令", "Run this command in a terminal"), mcpClaudeCommand(exe))
-		u.mcpSnippet(p, "mcpJSON", i18n.T("其他客户端", "Other clients"), i18n.T("加到客户端的 MCP 配置里（stdio）；Bowel 没开时会自己打开", "Add this to the client's MCP config (stdio); Bowel opens itself when it isn't running"), mcpJSON(exe))
+		u.mcpSnippet(p, "mcpJSON", i18n.T("其他客户端", "Other clients"), i18n.T("加到客户端的 MCP 配置里（stdio）；Fish 没开时会自己打开", "Add this to the client's MCP config (stdio); Fish opens itself when it isn't running"), mcpJSON(exe))
 		if searching() {
 			return
 		}
@@ -90,7 +90,7 @@ func (u *UI) mcpRows() [][2]string {
 		sock = mcpSocket(u.app.dataDir)
 	}
 	rows := [][2]string{{i18n.T("服务", "Server"), state}, {i18n.T("套接字", "Socket"), sock}}
-	// Only when BOWEL_MCP_HTTP turned it on: most never will.
+	// Only when FISH_MCP_HTTP turned it on: most never will.
 	if h := mcpHTTP.Load(); h != nil {
 		v := h.URL
 		if h.Error != "" {

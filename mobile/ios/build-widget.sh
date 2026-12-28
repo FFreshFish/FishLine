@@ -1,7 +1,7 @@
 #!/bin/bash
 # Builds the iOS app's widgets and its switch for Control Center
 # (mobile/ios/Widget), an app extension, into
-# build/widget/<kind>/BowelWidget.appex, which the release names in
+# build/widget/<kind>/FishWidget.appex, which the release names in
 # mygo.json's ios.extensions, beside the tunnel. Its identifier is the app's
 # and ".widget". Like the tunnel (build-tunnel.sh) it is signed with an App
 # Group and Network Extensions, which turning the VPN on and off takes, and
@@ -32,11 +32,11 @@ ent=$src/Widget.entitlements
 
 # The App Group is the app's, by which the widgets find what it leaves them.
 group() { /usr/libexec/PlistBuddy -c "Print :com.apple.security.application-groups:0" "$1"; }
-[ "$(group "$ent")" = "$(group mobile/ios/Bowel.entitlements)" ] || { echo "$ent: its App Group is not the app's" >&2; exit 1; }
+[ "$(group "$ent")" = "$(group mobile/ios/Fish.entitlements)" ] || { echo "$ent: its App Group is not the app's" >&2; exit 1; }
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-appex=build/widget/$kind/BowelWidget.appex
+appex=build/widget/$kind/FishWidget.appex
 rm -rf "$appex"
 mkdir -p "$appex"
 sdkroot=$(xcrun --sdk "$sdk" --show-sdk-path)
@@ -50,14 +50,14 @@ echo '["AppIntent","EntityQuery","AppEntity","TransientEntity","AppEnum","AppSho
 claims=()
 [ "$kind" = device ] || claims=(-Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker "$ent")
 xcrun --sdk "$sdk" swiftc -target "$triple" -sdk "$sdkroot" -O -wmo -swift-version 5 \
-  -module-name BowelWidget -parse-as-library -application-extension \
+  -module-name FishWidget -parse-as-library -application-extension \
   -emit-const-values-path "$tmp/widget.swiftconstvalues" -Xfrontend -const-gather-protocols-file -Xfrontend "$tmp/protocols.json" \
   -Xlinker -e -Xlinker _NSExtensionMain -Xlinker -dead_strip \
-  ${claims[@]+"${claims[@]}"} "${sources[@]}" -o "$appex/BowelWidget"
+  ${claims[@]+"${claims[@]}"} "${sources[@]}" -o "$appex/FishWidget"
 printf '%s\n' "${sources[@]}" >"$tmp/sources.txt"
 echo "$tmp/widget.swiftconstvalues" >"$tmp/constvalues.txt"
 xcrun appintentsmetadataprocessor --toolchain-dir "$(xcode-select -p)/Toolchains/XcodeDefault.xctoolchain" \
-  --module-name BowelWidget --sdk-root "$sdkroot" --xcode-version "$(xcodebuild -version | awk '/Build/{print $3}')" \
+  --module-name FishWidget --sdk-root "$sdkroot" --xcode-version "$(xcodebuild -version | awk '/Build/{print $3}')" \
   --platform-family iOS --deployment-target "$min" --target-triple "$triple" \
   --source-file-list "$tmp/sources.txt" --swift-const-vals-list "$tmp/constvalues.txt" \
   --output "$appex" --force >"$tmp/metadata.log" 2>&1 || { cat "$tmp/metadata.log" >&2; exit 1; }
@@ -90,11 +90,11 @@ cat >"$appex/Info.plist" <<EOF
 <plist version="1.0">
 <dict>
 	<key>CFBundleDevelopmentRegion</key><string>en</string>
-	<key>CFBundleDisplayName</key><string>Bowel</string>
-	<key>CFBundleExecutable</key><string>BowelWidget</string>
+	<key>CFBundleDisplayName</key><string>Fish</string>
+	<key>CFBundleExecutable</key><string>FishWidget</string>
 	<key>CFBundleIdentifier</key><string>$id</string>
 	<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
-	<key>CFBundleName</key><string>BowelWidget</string>
+	<key>CFBundleName</key><string>FishWidget</string>
 	<key>CFBundlePackageType</key><string>XPC!</string>
 	<key>CFBundleShortVersionString</key><string>$version</string>
 	<key>CFBundleVersion</key><string>$build</string>

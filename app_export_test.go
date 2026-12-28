@@ -14,9 +14,9 @@ import (
 	"github.com/egoist/mygo"
 	"github.com/egoist/mygo/apptest"
 
-	"github.com/oboo/moho/internal/backup"
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/qr"
+	"github.com/fish/fish/internal/backup"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/qr"
 )
 
 // aDocument is where Android's picker says a copy went.
@@ -88,7 +88,7 @@ func TestPhoneExportsConfig(t *testing.T) {
 		if err != nil || path != aDocument {
 			t.Fatalf("password %q: (%q, %v)", password, path, err)
 		}
-		if len(*got) != 1 || !strings.HasPrefix((*got)[0].name, "bowel-") || !strings.HasSuffix((*got)[0].name, "."+backup.Ext) {
+		if len(*got) != 1 || !strings.HasPrefix((*got)[0].name, "fish-") || !strings.HasSuffix((*got)[0].name, "."+backup.Ext) {
 			t.Fatalf("password %q: the picker got %+v", password, *got)
 		}
 		file := filepath.Join(t.TempDir(), "c."+backup.Ext)
@@ -176,7 +176,7 @@ func TestPhoneExportSays(t *testing.T) {
 		if msg, err := u.exportLogs(lines); err != nil || msg != want[1] {
 			t.Errorf("the log to %q: (%q, %v), want %q", to, msg, err, want[1])
 		}
-		if len(*got) != 2 || !strings.HasPrefix((*got)[1].name, "bowel-log-") || strings.Count(string((*got)[1].data), "\n") != 2 {
+		if len(*got) != 2 || !strings.HasPrefix((*got)[1].name, "fish-log-") || strings.Count(string((*got)[1].data), "\n") != 2 {
 			t.Errorf("to %q: the picker got %d files", to, len(*got))
 		}
 		noExports(t, a)
@@ -219,9 +219,9 @@ func TestExportedWords(t *testing.T) {
 			}
 		}
 	}
-	check("/tmp/a.bowel", map[string][3]string{
-		"zh": {"已导出到 a.bowel（未加密）", "已导出到 a.bowel（已加密）", "已导出 3 行到 a.bowel"},
-		"en": {"Exported to a.bowel (not encrypted)", "Exported to a.bowel (encrypted)", "Exported 3 lines to a.bowel"},
+	check("/tmp/a.fish", map[string][3]string{
+		"zh": {"已导出到 a.fish（未加密）", "已导出到 a.fish（已加密）", "已导出 3 行到 a.fish"},
+		"en": {"Exported to a.fish (not encrypted)", "Exported to a.fish (encrypted)", "Exported 3 lines to a.fish"},
 	})
 	asIOS(t)
 	check(aDocument, map[string][3]string{

@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/oboo/moho/internal/devnet"
+	"github.com/fish/fish/internal/devnet"
 )
 
 // The phone's own node of a tailnet is a tailscale proxy with its state in
@@ -143,17 +143,17 @@ func TestTsnetAcceptRoutes(t *testing.T) {
 }
 
 // The real core takes the node with its routes accepted and the rules of
-// the subnets, in every mode, with TUN or not. MOHO_TEST_MIHOMO names
+// the subnets, in every mode, with TUN or not. FISH_TEST_MIHOMO names
 // another core to check with, such as the one Android ships
 // (mobile/android/build.sh's MIHOMO_VERSION).
 func TestCoreAcceptsTsnetRoutes(t *testing.T) {
 	bin, geo := bundledMihomo(t)
-	if other := os.Getenv("MOHO_TEST_MIHOMO"); other != "" {
+	if other := os.Getenv("FISH_TEST_MIHOMO"); other != "" {
 		bin = other
 	}
 	dir := coreDir(t, geo)
 	dev := devnet.Compile(devnet.Options{}, devnet.Env{}).WithTsnet(devnet.Tsnet{
-		Hostname: "bowel-android", StateDir: "tailscale/ab12", AcceptRoutes: true,
+		Hostname: "fish-android", StateDir: "tailscale/ab12", AcceptRoutes: true,
 		Routes: []netip.Prefix{netip.MustParsePrefix("192.168.50.0/24"), netip.MustParsePrefix("10.20.0.0/16")},
 	})
 	for _, mode := range []string{"rule", "global", "direct"} {

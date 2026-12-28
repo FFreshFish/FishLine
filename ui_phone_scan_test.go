@@ -4,7 +4,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/oboo/moho/internal/droidscan"
+	"github.com/fish/fish/internal/droidscan"
 )
 
 type fakeScanner struct{}

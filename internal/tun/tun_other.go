@@ -12,7 +12,7 @@ var errUnsupported = errors.New("not supported")
 // Path is where the copy of the core that TUN runs on would be kept.
 func Path(data, name string) string { return filepath.Join(data, "bin", name) }
 
-// Installed is always false on systems bowel has no TUN for.
+// Installed is always false on systems fish has no TUN for.
 func Installed(path string) bool { return false }
 
 // Uninstall has nothing to remove.

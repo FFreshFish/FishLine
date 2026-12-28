@@ -4,14 +4,14 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
 )
 
-// A rule for an app on the list of apps that skip Bowel: refused when
+// A rule for an app on the list of apps that skip Fish: refused when
 // new, marked when its app was put on the list after it. Only an app's
 // rule, by its exact package; only where the list keeps apps out (Android).
-func TestAppSkipsBowel(t *testing.T) {
+func TestAppSkipsFish(t *testing.T) {
 	excluded := []string{"com.tencent.mm", "tv.danmaku.bili"}
 	for _, tc := range []struct {
 		r    routes.UserRule
@@ -24,14 +24,14 @@ func TestAppSkipsBowel(t *testing.T) {
 		{routes.UserRule{Kind: routes.KindKeyword, Value: "com.tencent.mm", Route: "ai"}, false},
 		{routes.UserRule{Kind: routes.KindSuffix, Value: "bilibili.com", Route: "ai"}, false},
 	} {
-		if got := appSkipsBowel(tc.r, excluded); got != tc.want {
+		if got := appSkipsFish(tc.r, excluded); got != tc.want {
 			t.Errorf("%+v: %v, want %v", tc.r, got, tc.want)
 		}
 	}
-	if appSkipsBowel(routes.UserRule{Kind: routes.KindApp, Value: "com.tencent.mm"}, nil) {
+	if appSkipsFish(routes.UserRule{Kind: routes.KindApp, Value: "com.tencent.mm"}, nil) {
 		t.Error("an empty list skips an app")
 	}
-	if err := skipsBowelErr("微信"); err == nil || !strings.Contains(err.Error(), "微信") || !strings.Contains(err.Error(), "不走 Bowel 的 App") {
+	if err := skipsFishErr("微信"); err == nil || !strings.Contains(err.Error(), "微信") || !strings.Contains(err.Error(), "不走 Fish 的 App") {
 		t.Errorf("refusal %v", err)
 	}
 
@@ -59,7 +59,7 @@ func TestAppSkipsBowel(t *testing.T) {
 // The app refuses such a rule however it comes (the rules page, Activity,
 // MCP, the phone's page for a TV), and takes it once the app is off the
 // list.
-func TestAddRuleRefusesAppThatSkipsBowel(t *testing.T) {
+func TestAddRuleRefusesAppThatSkipsFish(t *testing.T) {
 	if !routes.AppRules {
 		t.Skip("no app rules on this system")
 	}
@@ -69,8 +69,8 @@ func TestAddRuleRefusesAppThatSkipsBowel(t *testing.T) {
 	a, _ := routingApp(t, func(s *settings.Settings) { s.VPNExcluded = []string{"com.tencent.mm"} })
 	route := a.routes()[0].ID
 	r := routes.UserRule{Kind: routes.KindApp, Value: "com.tencent.mm", Route: route}
-	if _, err := a.addRule(r); err == nil || !strings.Contains(err.Error(), "不走 Bowel") {
-		t.Fatalf("added a rule for an app that skips Bowel: %v", err)
+	if _, err := a.addRule(r); err == nil || !strings.Contains(err.Error(), "不走 Fish") {
+		t.Fatalf("added a rule for an app that skips Fish: %v", err)
 	}
 	if appRules := func() int {
 		n := 0

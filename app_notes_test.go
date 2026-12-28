@@ -4,9 +4,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/monitor"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/monitor"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
 )
 
 // What changed in the settings is told whoever changed it, once per thing.

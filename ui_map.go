@@ -21,8 +21,8 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/geo"
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/geo"
+	"github.com/fish/fish/internal/i18n"
 )
 
 // youTrace, if set, sees where you are drawn on the map in each frame, and
@@ -638,7 +638,7 @@ func (u *UI) mapCell(p *pal, v string, box ui.Rect) {
 			m.around = m.you.Lon
 		}
 		for _, a := range m.arcs {
-			u.see(a.node.Name, s.route(a.route).Main.URL)
+			u.see(a.node.Name, s.Route(a.route).Main.URL)
 			if a.place != nil {
 				places = append(places, a.place)
 			}

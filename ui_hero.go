@@ -8,8 +8,8 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/routes"
 )
 
 // The hero is the board's first cell: where traffic leaves now (the exit
@@ -75,7 +75,7 @@ type heroNow struct {
 	mode                   string
 	nodes                  bool // there are nodes
 	imported               bool // the rules are an imported config's
-	byConfig               bool // a group of a config's, with no strategy of bowel's
+	byConfig               bool // a group of a config's, with no strategy of fish's
 	impName                string
 	impRules, ruleCount    int
 	direct, auto, locked   bool
@@ -104,7 +104,7 @@ func (u *UI) heroNow(p *pal, phone bool) heroNow {
 		hijacked: t.On && t.System.Wanted && t.System.Status == "hijacked", sysErr: t.On && t.System.Wanted && t.System.Status == "error", sysDetail: t.System.Detail, lock: t.Lock != nil}
 	var ex NodeView
 	n.headline, ex, n.ok, n.bad = u.heroHeadline(rid, phone)
-	n.byConfig = s.byConfig(rid)
+	n.byConfig = s.ByConfig(rid)
 	if s.Imported != nil {
 		n.imported, n.impName, n.impRules = true, s.Imported.Name, s.Imported.Rules
 	}
@@ -180,7 +180,7 @@ func (u *UI) heroHeadline(rid string, phone bool) (text string, ex NodeView, ok 
 	return text, ex, ok, bad
 }
 
-// heroStateLine is the line beside BOWEL: whether bowel takes over, and
+// heroStateLine is the line beside FISH: whether fish takes over, and
 // where the hero's group goes, which a press there changes.
 func (u *UI) heroStateLine(p *pal) ui.Element {
 	say := func(text string, col style.Color) {
@@ -344,7 +344,7 @@ type heroExitLook struct {
 	switching bool
 }
 
-// heroHead is what both the hero's views have on top: BOWEL and the state,
+// heroHead is what both the hero's views have on top: FISH and the state,
 // the exit with the switch, and the line under it. room is the head's
 // width.
 func (u *UI) heroHead(p *pal, expanded bool, room float32) {
@@ -420,7 +420,7 @@ func (u *UI) heroHead(p *pal, expanded bool, room float32) {
 			case n.switching:
 				shimmer(ui.Text(i18n.T("正在切换并测速…", "Switching and testing…")).Style(style.FontSize(textBody), style.TextColor(p.ink2)), true, p)
 			case n.bad:
-				line(i18n.T("网页流量没有经过 Bowel", "Web traffic isn't going through Bowel"), p.ink2)
+				line(i18n.T("网页流量没有经过 Fish", "Web traffic isn't going through Fish"), p.ink2)
 			case !n.on:
 			case n.ok:
 				ex := u.heroEx(n)
@@ -569,7 +569,7 @@ func (u *UI) heroNodeButtons(p *pal, rid string) {
 			locked bool
 		}
 		ui.DynamicOn(func() strategy {
-			if u.snap.Get().byConfig(rid) || !routes.ChoosesExit(rid) {
+			if u.snap.Get().ByConfig(rid) || !routes.ChoosesExit(rid) {
 				return strategy{} // the config's own kind is its strategy
 			}
 			return strategy{true, u.policyType(rid), u.shownSettings().Routing.Locked(rid)}
@@ -894,7 +894,7 @@ func (u *UI) heroBoardExit(p *pal, room, h float32) {
 			case n.switching:
 				shimmer(ui.Text(i18n.T("正在切换并测速…", "Switching and testing…")).Style(style.FontSize(textRow), style.TextColor(p.ink2)), true, p)
 			case n.bad:
-				say(i18n.T("网页流量没有经过 Bowel", "Web traffic isn't going through Bowel"), p.ink2)
+				say(i18n.T("网页流量没有经过 Fish", "Web traffic isn't going through Fish"), p.ink2)
 			case !n.on: // the headline says it
 			case n.ok:
 				ex := u.heroEx(n)
@@ -1331,11 +1331,11 @@ func (u *UI) modeCards(p *pal) {
 // each in its own words.
 func vpnAskNote() string {
 	if onIOS {
-		return i18n.T("接管时，Bowel 建立一条 VPN，所有应用的流量都经过它分流；第一次接管时，iOS 会问是否允许 Bowel 添加 VPN 配置。",
-			"Taking over, Bowel sets up a VPN that every app's traffic goes through and is routed by; the first time, iOS asks whether to let Bowel add VPN configurations.")
+		return i18n.T("接管时，Fish 建立一条 VPN，所有应用的流量都经过它分流；第一次接管时，iOS 会问是否允许 Fish 添加 VPN 配置。",
+			"Taking over, Fish sets up a VPN that every app's traffic goes through and is routed by; the first time, iOS asks whether to let Fish add VPN configurations.")
 	}
-	return i18n.T("接管时，Bowel 建立一条 VPN，所有应用的流量都经过它分流；第一次接管时，安卓会问是否允许 Bowel 建立 VPN 连接。",
-		"Taking over, Bowel sets up a VPN that every app's traffic goes through and is routed by; the first time, Android asks whether to let Bowel set up a VPN connection.")
+	return i18n.T("接管时，Fish 建立一条 VPN，所有应用的流量都经过它分流；第一次接管时，安卓会问是否允许 Fish 建立 VPN 连接。",
+		"Taking over, Fish sets up a VPN that every app's traffic goes through and is routed by; the first time, Android asks whether to let Fish set up a VPN connection.")
 }
 
 // phoneVPNSection is what taking over is on a phone: the system's VPN,

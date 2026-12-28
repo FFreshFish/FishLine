@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/tun"
+	"github.com/fish/fish/internal/tun"
 )
 
 // fake is a system whose forwarding is a variable: nothing here touches

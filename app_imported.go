@@ -5,7 +5,7 @@ package main
 // docs/product-ia.md). The config comes from internal/core; here is what the
 // rest of the app sees of it. Its groups that rules point at are routes like
 // any other, so 今日, the map, 活动 and the menu bar need no second way of
-// working; what would edit bowel's route groups is out of reach until the
+// working; what would edit fish's route groups is out of reach until the
 // user comes back to them.
 
 import (
@@ -17,14 +17,14 @@ import (
 	"strings"
 	"time"
 
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/mcp"
-	"github.com/oboo/moho/internal/mihomo"
-	"github.com/oboo/moho/internal/provider"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
-	"github.com/oboo/moho/internal/speed"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/mcp"
+	"github.com/fish/fish/internal/mihomo"
+	"github.com/fish/fish/internal/provider"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
+	"github.com/fish/fish/internal/speed"
 )
 
 // importedCache is guarded by routesMu. Reading a config is not for every
@@ -45,7 +45,7 @@ type routingInfo struct {
 }
 
 // localFiles gives, for a `type: file` proxy-provider of config's, the files
-// bowel keeps under that name: those of the enabled local file Providers
+// fish keeps under that name: those of the enabled local file Providers
 // called the same. The user put each there; the path the config names for
 // its provider is never read (issue #75).
 func (a *App) localFiles(config string) func(name string) []string {
@@ -78,17 +78,17 @@ func (a *App) dropImported() {
 }
 
 // importedNow is the routing in use from a provider's config, nil with
-// bowel's own.
+// fish's own.
 func (a *App) importedNow() *core.Imported {
 	s := a.settings.Get()
 	im := a.sourceRouting(s)
 	if s.ImportedRouting == "" {
-		return nil // it is under bowel's, if any (belowNow)
+		return nil // it is under fish's, if any (belowNow)
 	}
 	return im
 }
 
-// belowNow is the provider's own routing used under bowel's (Plan.Below),
+// belowNow is the provider's own routing used under fish's (Plan.Below),
 // nil when there is none or it can't be read.
 func (a *App) belowNow() *core.Imported {
 	if s := a.settings.Get(); s.ImportedRouting == "" && s.Routing.Below != "" {
@@ -98,7 +98,7 @@ func (a *App) belowNow() *core.Imported {
 }
 
 // sourceRouting is the provider's own routing s uses, alone or under
-// bowel's.
+// fish's.
 func (a *App) sourceRouting(s settings.Settings) *core.Imported {
 	a.routesMu.Lock()
 	defer a.routesMu.Unlock()
@@ -106,7 +106,7 @@ func (a *App) sourceRouting(s settings.Settings) *core.Imported {
 }
 
 // routingSource is the provider whose own routing s uses, alone
-// (ImportedRouting) or under bowel's (Plan.Below); "" for none.
+// (ImportedRouting) or under fish's (Plan.Below); "" for none.
 func routingSource(s settings.Settings) string { return cmp.Or(s.ImportedRouting, s.Routing.Below) }
 
 func (a *App) importedLocked(s settings.Settings) *core.Imported {
@@ -266,7 +266,7 @@ func (a *App) importedIssue(s settings.Settings, snap Snapshot) *Issue {
 	why := a.imp.err
 	a.routesMu.Unlock()
 	if why != "" {
-		return &Issue{Level: "warn", Text: i18n.T("读不了这份配置的路由，现在用的是 Bowel 路由", "This config's routing can't be read; Bowel's routing is in use"), Detail: why, Action: "providers", Label: i18n.T("查看", "View")}
+		return &Issue{Level: "warn", Text: i18n.T("读不了这份配置的路由，现在用的是 Fish 路由", "This config's routing can't be read; Fish's routing is in use"), Detail: why, Action: "providers", Label: i18n.T("查看", "View")}
 	}
 	if snap.Imported == nil && snap.Below == nil {
 		return nil
@@ -301,7 +301,7 @@ func (w importedWaiting) issue(im *core.Imported) *Issue {
 	if len(w.sets) > 0 {
 		detail += " " + fmt.Sprintf(i18n.T("空的规则集：%s。用到它们的规则在下载好之前不会匹配。", "Empty rule sets: %s. The rules that use them match nothing until they arrive."), strings.Join(w.sets, i18n.T("、", ", ")))
 	}
-	detail += " " + i18n.T("如果这些地址在当前网络下打不开，可以改回 Bowel 路由，或把配置里的地址换成能直连的镜像。", "If these addresses can't be opened from this network, go back to Bowel's routing, or point the config at a mirror that can be reached directly.")
+	detail += " " + i18n.T("如果这些地址在当前网络下打不开，可以改回 Fish 路由，或把配置里的地址换成能直连的镜像。", "If these addresses can't be opened from this network, go back to Fish's routing, or point the config at a mirror that can be reached directly.")
 	text := fmt.Sprintf(i18n.T("这份配置有 %d 个规则集还没下载下来", "%d of this config's rule sets haven't been downloaded"), len(w.sets))
 	if len(w.subs) > 0 {
 		text = fmt.Sprintf(i18n.T("这份配置的订阅「%s」还没下载到节点", "This config's subscription %s has no nodes yet"), w.subs[0])
@@ -373,13 +373,13 @@ func (a *App) checkImported(s settings.Settings, im *core.Imported) error {
 }
 
 // setImportedRouting uses provider id's own routing; "" goes back to
-// bowel's alone. The user's rules and route groups are not touched either way.
+// fish's alone. The user's rules and route groups are not touched either way.
 // Connections already open would stay on the old routing: they are closed
 // so that the change shows at once, as a change of rules does.
 func (a *App) setImportedRouting(id string) error { return a.setRouting(id, false) }
 
 // setRouting is setImportedRouting, and with withMine uses provider id's
-// routing under bowel's own (Plan.Below): the user's rules and route groups
+// routing under fish's own (Plan.Below): the user's rules and route groups
 // first, then the provider's for what they leave.
 func (a *App) setRouting(id string, withMine bool) error {
 	if id != "" {
@@ -463,7 +463,7 @@ func (a *App) selectMember(group, member string) error {
 // config has them paused: it could not take effect.
 func (a *App) rulesEditable() error {
 	if a.importedNow() != nil {
-		return errors.New(i18n.T("正在使用导入配置的路由，你的规则已暂停。改回 Bowel 路由后才能修改", "An imported config's routing is in use and your rules are paused. Go back to Bowel's routing to change them"))
+		return errors.New(i18n.T("正在使用导入配置的路由，你的规则已暂停。改回 Fish 路由后才能修改", "An imported config's routing is in use and your rules are paused. Go back to Fish's routing to change them"))
 	}
 	return nil
 }

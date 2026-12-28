@@ -1,10 +1,10 @@
 package main
 
-// What Bowel sells in itself, through the App Store, each bought once:
+// What Fish sells in itself, through the App Store, each bought once:
 //
-//   - "Bowel: Central Network Manager", on an iPhone and an iPad, which
+//   - "Fish: Central Network Manager", on an iPhone and an iPad, which
 //     unlocks 请求处理 (app_process.go);
-//   - "Bowel for Apple TV", which lets an Apple TV turn the VPN on. It is
+//   - "Fish for Apple TV", which lets an Apple TV turn the VPN on. It is
 //     bought there, or on an iPhone or an iPad: one app on the App Store,
 //     whose purchases an Apple Account has on all of them.
 //
@@ -22,17 +22,17 @@ import (
 	"sync"
 	"time"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/iosstore"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/iosstore"
 )
 
 // The names are the same in every language, and in the App Store, which
 // takes 30 characters; the products are App Store Connect's.
 const (
-	managerName    = "Bowel: Central Network Manager"
-	managerProduct = "com.willingforce.bowel.manager"
-	tvName         = "Bowel for Apple TV"
-	tvProduct      = "com.willingforce.bowel.tv"
+	managerName    = "Fish: Central Network Manager"
+	managerProduct = "com.fish.app.manager"
+	tvName         = "Fish for Apple TV"
+	tvProduct      = "com.fish.app.tv"
 )
 
 // ownedFile keeps what is known to be bought, for a start before the App
@@ -144,7 +144,7 @@ func (a *App) owns(id string) bool {
 func (a *App) ownsManager() bool { return a.owns(managerProduct) }
 
 func errNotOwned() error {
-	return errors.New(i18n.T("这项功能要先解锁 Bowel: Central Network Manager", "This needs Bowel: Central Network Manager unlocked first"))
+	return errors.New(i18n.T("这项功能要先解锁 Fish: Central Network Manager", "This needs Fish: Central Network Manager unlocked first"))
 }
 
 // setOwned keeps the App Store's answer for product id, and says whether it
@@ -317,14 +317,6 @@ func (a *App) restore(id string) error {
 	return nil
 }
 
-// WareView is one of the things sold, as it is sold here.
-type WareView struct {
-	Sold  bool   `json:"sold"` // it is bought here, rather than free
-	Owned bool   `json:"owned"`
-	Price string `json:"price,omitempty"`
-	Note  string `json:"note,omitempty"`
-	Busy  string `json:"busy,omitempty"` // "buy", "restore" or "price"
-}
 
 func (a *App) wareView(id string) WareView {
 	t := &a.shop

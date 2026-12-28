@@ -11,8 +11,8 @@ import (
 	"os/exec"
 	"path/filepath"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/tun"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/tun"
 )
 
 // anchors are the folders the distributions keep an administrator's own
@@ -24,7 +24,7 @@ var anchors = []struct{ dir, update string }{
 	{"/etc/ca-certificates/trust-source/anchors", "update-ca-trust"},
 }
 
-const fileName = "bowel-requests.crt"
+const fileName = "fish-requests.crt"
 
 // anchor is this system's folder, ok false for a system known to have none.
 func anchor() (file, update string, ok bool) {

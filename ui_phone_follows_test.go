@@ -15,10 +15,10 @@ import (
 	"github.com/egoist/mygo"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
-	"github.com/oboo/moho/internal/sysproxy"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
+	"github.com/fish/fish/internal/sysproxy"
 )
 
 // takeoverApp is an app in a directory of its own that takes over by TUN
@@ -270,7 +270,7 @@ func TestPhoneEventRowFollowsItsGroupsName(t *testing.T) {
 	defer tt.Close()
 	var ev Event
 	for _, e := range ui.Untrack(u.events) {
-		if u.snap.Peek().route(e.Route).ID != "" {
+		if u.snap.Peek().Route(e.Route).ID != "" {
 			ev = e
 			break
 		}

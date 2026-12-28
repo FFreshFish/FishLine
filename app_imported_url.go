@@ -18,24 +18,24 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/mcp"
-	"github.com/oboo/moho/internal/mihomo"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
-	"github.com/oboo/moho/internal/speed"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/mcp"
+	"github.com/fish/fish/internal/mihomo"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
+	"github.com/fish/fish/internal/speed"
 )
 
 // groupOfRoute is the group of the config in use that route r is, "" when
-// it is none: a route of bowel's, or a rule that names a node.
+// it is none: a route of fish's, or a rule that names a node.
 func (a *App) groupOfRoute(s settings.Settings, r routes.Route) string {
 	im := a.sourceRouting(s)
 	if im == nil {
 		return ""
 	}
 	name := routes.Group(r)
-	if s.ImportedRouting == "" { // under bowel's, only what takes the rest is
+	if s.ImportedRouting == "" { // under fish's, only what takes the rest is
 		if r.Below == "" {
 			return ""
 		}
@@ -311,7 +311,7 @@ func (a *App) mcpGroupURL(ctx context.Context, s *mcp.Session, group string, sit
 	answer := func(changed bool) map[string]any {
 		out := map[string]any{"changed": changed, "group": group}
 		snap := a.snapshot()
-		if v := snap.config(); v != nil {
+		if v := snap.Config(); v != nil {
 			out["imported"] = mcpImported(v)
 		}
 		return out

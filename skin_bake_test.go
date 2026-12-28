@@ -8,8 +8,8 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/skinpack"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/skinpack"
 )
 
 // bakedSkins are the palettes whose window surface has layers that hold

@@ -12,8 +12,11 @@ import (
 	"image/color"
 	"image/png"
 	"math"
+	"runtime"
 	"strings"
 	"sync"
+
+	brandlogo "github.com/fish/fish/internal/brand/logo"
 
 	"golang.org/x/image/font"
 	"golang.org/x/image/font/gofont/gomedium"
@@ -175,24 +178,29 @@ func drawRatesIcon(f rateFont, on, white bool, lines [2]string) []byte {
 	}
 	f.draw(text, runs)
 
-	cov := make([]float64, width*n)
-	const scale = 34.0 / (170 + logoWidth) // as in trayIcon
-	const o = 18 - 100*scale
-	strokeLogo(logoPoints, cov, width, n, scale, o, o, logoWidth)
 	ink := 1.0
 	if !on {
-		ink = .4
+		ink = .45
 	}
 	var rgb uint8
 	if white {
 		rgb = 255
 	}
 	img := image.NewNRGBA(image.Rect(0, 0, width, n))
+	if src, err := brandlogo.Image(); err == nil {
+		pad := max(1, n/18)
+		inner := max(1, n-2*pad)
+		if runtime.GOOS == "darwin" {
+			brandlogo.DrawSilhouetteNearest(img, src, pad, pad, inner, inner, rgb, ink)
+		} else {
+			brandlogo.DrawNearest(img, src, pad, pad, inner, inner, ink)
+		}
+	}
 	for y := 0; y < n; y++ {
 		for x := 0; x < width; x++ {
-			c := math.Max(math.Min(1, cov[y*width+x])*ink, float64(text.AlphaAt(x, y).A)/255)
-			if c > 0 {
-				img.SetNRGBA(x, y, color.NRGBA{R: rgb, G: rgb, B: rgb, A: uint8(c * 255)})
+			ta := float64(text.AlphaAt(x, y).A) / 255
+			if ta > 0 {
+				img.SetNRGBA(x, y, color.NRGBA{R: rgb, G: rgb, B: rgb, A: uint8(ta * 255)})
 			}
 		}
 	}

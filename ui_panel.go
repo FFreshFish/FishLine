@@ -14,8 +14,8 @@ package main
 //	  …the fastest nodes
 //	  全部节点…                  42 个
 //	模式                   规则 全局 直连
-//	打开 bowel                         ⌘O
-//	退出 bowel                         ⌘Q
+//	打开 fish                         ⌘O
+//	退出 fish                         ⌘Q
 
 import (
 	"fmt"
@@ -27,7 +27,7 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/i18n"
 )
 
 // panelUI is the panel's state. The flyout is set and cleared on the main
@@ -92,8 +92,8 @@ func (u *UI) panelView() {
 			u.panelMode(p)
 			panelRule(p)
 			u.panelCopyProxy(p)
-			panelCmd(p, "open", i18n.T("打开 Bowel", "Open Bowel"), shortcutLabel("O")).OnClick(func() { u.panelShow(nil) })
-			panelCmd(p, "quit", i18n.T("退出 Bowel", "Quit Bowel"), shortcutLabel("Q")).OnClick(u.askQuit)
+			panelCmd(p, "open", i18n.T("打开 Fish", "Open Fish"), shortcutLabel("O")).OnClick(func() { u.panelShow(nil) })
+			panelCmd(p, "quit", i18n.T("退出 Fish", "Quit Fish"), shortcutLabel("Q")).OnClick(u.askQuit)
 		})
 	})
 }
@@ -245,17 +245,17 @@ func (u *UI) panelNodes(p *pal) {
 		}
 		ui.DynamicOn(func() shown {
 			s := u.snap.Get()
-			r := s.route("default")
+			r := s.Route("default")
 			note := ""
 			switch {
 			case !s.Takeover.On && !seen.Get():
-				note = i18n.T("流量不经过 Bowel", "Traffic isn’t going through Bowel")
+				note = i18n.T("流量不经过 Fish", "Traffic isn’t going through Fish")
 			case s.Mode == "direct":
 				note = i18n.T("直连模式：不经过任何节点", "Direct mode: no node is used")
-			case r.ID == "default" && r.Direct && !s.byConfig(r.ID):
-				note = i18n.T("没命中规则的流量直接连接 · 在 Bowel 里可以改", "Traffic no rule matches goes direct · Change it in Bowel")
+			case r.ID == "default" && r.Direct && !s.ByConfig(r.ID):
+				note = i18n.T("没命中规则的流量直接连接 · 在 Fish 里可以改", "Traffic no rule matches goes direct · Change it in Fish")
 			case len(s.Nodes) == 0:
-				note = i18n.T("还没有节点 · 在 Bowel 里添加提供商", "No nodes yet · Add a provider in Bowel")
+				note = i18n.T("还没有节点 · 在 Fish 里添加提供商", "No nodes yet · Add a provider in Fish")
 			case r.Reject:
 				note = noNodeWord(r)
 			case r.ID == "" || r.Direct:
@@ -264,7 +264,7 @@ func (u *UI) panelNodes(p *pal) {
 			if note != "" {
 				return shown{note: note}
 			}
-			_, imported := importedIn(s.config(), r)
+			_, imported := importedIn(s.Config(), r)
 			return shown{seen: seen.Get(), imported: imported}
 		}, func(k shown) {
 			if k.note != "" {
@@ -272,12 +272,12 @@ func (u *UI) panelNodes(p *pal) {
 				return
 			}
 			if k.seen {
-				ui.Text(i18n.T("只有代理指向 Bowel 端口的应用经过 Bowel", "Only apps pointed at Bowel’s port go through it")).Style(style.FontSize(textMeta), style.TextColor(p.mute), style.Margin(2, 10, 4, 10))
+				ui.Text(i18n.T("只有代理指向 Fish 端口的应用经过 Fish", "Only apps pointed at Fish’s port go through it")).Style(style.FontSize(textMeta), style.TextColor(p.mute), style.Margin(2, 10, 4, 10))
 			}
 			if k.imported {
 				// An imported config's group: its members, made again as
 				// the group changes.
-				ui.Dynamic(func() { u.panelGroup(p, u.snap.Get().route("default")) })
+				ui.Dynamic(func() { u.panelGroup(p, u.snap.Get().Route("default")) })
 				return
 			}
 			u.panelNodeList(p)
@@ -309,10 +309,10 @@ type panelNode struct {
 // fastest, and the way to all of them. The rows are kept as the snapshot
 // changes, and say what it says now.
 func (u *UI) panelNodeList(p *pal) {
-	route := func() RouteView { return u.snap.Get().route("default") }
+	route := func() RouteView { return u.snap.Get().Route("default") }
 	choose := func(node string) {
 		if u.app != nil {
-			id := u.snap.Peek().route("default").ID
+			id := u.snap.Peek().Route("default").ID
 			u.do(func() error { return u.app.selectNode(id, node) })
 		}
 	}
@@ -320,13 +320,13 @@ func (u *UI) panelNodeList(p *pal) {
 		ui.Text(i18n.T("自动", "Auto")).Style(style.FontSize(textBody), style.FontWeight(600), style.TextColor(p.ink))
 		ui.Text(i18n.T("最快 + 故障转移", "Fastest + failover")).Style(style.FontSize(textLabel), style.TextColor(p.mute), style.Grow(1))
 	}).OnClick(func() {
-		if !u.snap.Peek().route("default").Auto {
+		if !u.snap.Peek().Route("default").Auto {
 			choose("")
 		}
 	})
 	rows := func() []panelNode {
 		s := u.snap.Get()
-		r := s.route("default")
+		r := s.Route("default")
 		nodes := make([]NodeView, len(s.Nodes))
 		for i, n := range s.Nodes {
 			nodes[i] = n.On(r.ID)
@@ -378,7 +378,7 @@ func (u *UI) panelNodeList(p *pal) {
 	}).OnClick(func() {
 		u.panelShow(func() {
 			u.cellTab().Set("")
-			u.openExit(u.snap.Peek().route("default").ID)
+			u.openExit(u.snap.Peek().Route("default").ID)
 		})
 	})
 }

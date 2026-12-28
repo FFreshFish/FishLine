@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/mihomo"
+	"github.com/fish/fish/internal/mihomo"
 )
 
 // TestUsageRanges: the polls' bytes add up by group and host over a range

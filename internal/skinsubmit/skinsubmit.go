@@ -1,5 +1,5 @@
 // Package skinsubmit publishes a skin pack on this computer as a pull
-// request to Bowel's repository, without cloning it: the files go up
+// request to Fish's repository, without cloning it: the files go up
 // through GitHub's API, by the user's own signed-in gh.
 package skinsubmit
 
@@ -18,11 +18,12 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/oboo/moho/internal/skingallery"
+	"github.com/fish/fish/internal/brand"
+	"github.com/fish/fish/internal/skingallery"
 )
 
 // Repo is the repository the gallery is built from.
-const Repo = "21stware/bowel"
+const Repo = brand.Repo
 
 // UploadURL is the page to upload a pack's folder by hand.
 const UploadURL = "https://github.com/" + Repo + "/upload/main/skins"
@@ -544,7 +545,7 @@ func (s *submitter) body() string {
 
 Only files in %s change. CI posts previews of the skin here.
 
-Made with `+"`bowel skin submit`"+` in Bowel %s.
+Made with `+"`fish skin submit`"+` in Fish %s.
 `, code(s.m.Notes["en"]), code(s.m.ID), code(s.m.Version), code(s.m.Author), code(s.m.License),
 		code("skins/"+s.m.ID+"/"), inert(s.o.AppVersion))
 }

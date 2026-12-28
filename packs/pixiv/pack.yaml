@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://bowel.dev/packs/schema.json
+# yaml-language-server: $schema=https://fish.dev/packs/schema.json
 format: 1
 id: pixiv
 version: 1.0.0
@@ -8,7 +8,7 @@ notes:
   en: pixiv, FANBOX and BOOTH
   ja: pixiv、FANBOX、BOOTH
   zh-Hant: pixiv、FANBOX 和 BOOTH
-author: Bowel
+author: Fish
 tags: [art]
 domains: [pixiv.net, pximg.net, fanbox.cc, booth.pm, pixivision.net, pixiv.org]
 apps:

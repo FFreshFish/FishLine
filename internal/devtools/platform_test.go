@@ -53,14 +53,14 @@ func TestBashBlock(t *testing.T) {
 	if !strings.HasPrefix(text, "alias ll='ls -l'\n") || !strings.Contains(text, "(exec 3<>/dev/tcp/127.0.0.1/7899) 2>/dev/null") || strings.Contains(text, "nc ") {
 		t.Fatalf(".bashrc:\n%s", text)
 	}
-	if tool := o.readShell(context.Background()); tool.State != On || tool.Source != SourceBowel || tool.Port != 7899 {
+	if tool := o.readShell(context.Background()); tool.State != On || tool.Source != SourceFish || tool.Port != 7899 {
 		t.Errorf("read back: %+v", tool)
 	}
 	o.Port = 7900
 	if tool := o.readShell(context.Background()); tool.State != Stale {
 		t.Errorf("after the port moved: %+v", tool)
 	}
-	// The user moves to zsh: the block in .bashrc is still bowel's to undo.
+	// The user moves to zsh: the block in .bashrc is still fish's to undo.
 	o.Shell = "zsh"
 	if changed, err := Undo(o, Shell); err != nil || !changed {
 		t.Fatalf("undo: %v, %v", changed, err)

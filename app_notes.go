@@ -14,9 +14,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/oboo/moho/internal/monitor"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/monitor"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
 )
 
 // The kinds of a Note.
@@ -31,19 +31,6 @@ const (
 	noteProvider = "provider" // provider Name was updated: Added and Removed nodes; Bad: it failed, From why
 )
 
-// Note is one line of 最近事件. It holds what happened, not the words, which
-// follow the interface's language (noteWords).
-type Note struct {
-	Time    time.Time `json:"time"`
-	Kind    string    `json:"kind"`
-	Route   string    `json:"route,omitempty"`
-	Name    string    `json:"name,omitempty"`
-	From    string    `json:"from,omitempty"`
-	On      bool      `json:"on,omitempty"`
-	Bad     bool      `json:"bad,omitempty"`
-	Added   int       `json:"added,omitempty"`
-	Removed int       `json:"removed,omitempty"`
-}
 
 const (
 	maxNotes = 40 // kept

@@ -86,9 +86,9 @@ func permits(args ...string) bool {
 	return false
 }
 
-// The rule lets through what bowel runs, and no other subcommand, not
+// The rule lets through what fish runs, and no other subcommand, not
 // even one whose name starts as an allowed one does.
-func TestRuleCoversWhatBowelRuns(t *testing.T) {
+func TestRuleCoversWhatFishRuns(t *testing.T) {
 	for _, args := range [][]string{
 		{"-setwebproxy", "Wi-Fi", "127.0.0.1", "7899"},
 		{"-setsecurewebproxy", "Wi-Fi", "127.0.0.1", "7899"},
@@ -207,7 +207,7 @@ func TestWriteFailsThroughSudo(t *testing.T) {
 	}
 }
 
-// The rule deleted while bowel runs: sudo says no, the user is tried
+// The rule deleted while fish runs: sudo says no, the user is tried
 // again, and with the option still on that is ErrAdmin; with it off the
 // change is made as the user.
 func TestWriteAfterRuleRemoved(t *testing.T) {

@@ -3,8 +3,8 @@
 package configmerge
 
 import (
-	"github.com/oboo/moho/internal/provider"
-	"github.com/oboo/moho/internal/ruleset"
+	"github.com/fish/fish/internal/provider"
+	"github.com/fish/fish/internal/ruleset"
 )
 
 // Mode is how an import meets the local configuration.

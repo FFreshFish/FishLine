@@ -18,8 +18,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/devnet"
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/devnet"
+	"github.com/fish/fish/internal/routes"
 )
 
 const quicPrefix = "AND,((NETWORK,UDP),(DST-PORT,443)"
@@ -259,7 +259,7 @@ func TestQUICBlockAccepted(t *testing.T) {
 	p.SetLocked("media", true)
 	id := p.AddRuleSet(users, "ai", "list", "https://x.example/a.yaml")
 	set := filepath.Join(dir, "set.yaml")
-	if err := os.WriteFile(set, []byte("payload:\n  - DOMAIN-SUFFIX,set.bowel-test.dev\n  - IP-CIDR,192.0.2.0/24\n"), 0o600); err != nil {
+	if err := os.WriteFile(set, []byte("payload:\n  - DOMAIN-SUFFIX,set.fish-test.dev\n  - IP-CIDR,192.0.2.0/24\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	in := devInput("rule", devnet.Overlay{})

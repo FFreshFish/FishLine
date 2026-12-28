@@ -8,7 +8,7 @@ plugins {
 }
 
 android {
-    namespace = "com.github.oboo.moho.internal.droidscan"
+    namespace = "com.github.fish.fish.internal.droidscan"
 }
 
 dependencies {

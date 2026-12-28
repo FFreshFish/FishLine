@@ -1,7 +1,7 @@
 package main
 
 // Adding and removing a provider, for agents on the socket or over HTTP as
-// for the command line (`bowel providers add|remove` calls them on
+// for the command line (`fish providers add|remove` calls them on
 // cli.sock). A subscription's URL holds its token, so it is never shown,
 // logged or answered whole: the dialog that asks the user, an error from
 // its download and the provider in the answer all name it by its host.
@@ -11,9 +11,9 @@ import (
 	"encoding/json"
 	"errors"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/mcp"
-	"github.com/oboo/moho/internal/provider"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/mcp"
+	"github.com/fish/fish/internal/provider"
 )
 
 // providerTools are the tools that add and remove providers.
@@ -21,7 +21,7 @@ func (a *App) providerTools() []mcp.Tool {
 	return []mcp.Tool{
 		{
 			Name: "provider_add", Title: "Add a provider",
-			Description: "Adds a provider: a subscription URL or a node link (source), or a file on the machine Bowel runs on (file, an absolute path; not over HTTP, where that machine's files are not yours). A subscription link is the user's: ask them for it and never invent one. Its URL holds a token: the answer and any error name it by its host only, and so should you.",
+			Description: "Adds a provider: a subscription URL or a node link (source), or a file on the machine Fish runs on (file, an absolute path; not over HTTP, where that machine's files are not yours). A subscription link is the user's: ask them for it and never invent one. Its URL holds a token: the answer and any error name it by its host only, and so should you.",
 			Input:       obj(map[string]any{"source": str("A subscription URL or a node link."), "file": str("An absolute path.")}),
 			Run: func(ctx context.Context, s *mcp.Session, raw json.RawMessage) (any, error) {
 				var p struct{ Source, File string }
@@ -32,7 +32,7 @@ func (a *App) providerTools() []mcp.Tool {
 					return nil, errors.New("give source or file")
 				}
 				if p.File != "" && isRemote(s) {
-					return nil, errors.New(i18n.T("通过 HTTP 连接时不能添加 Bowel 所在机器上的文件：请用订阅链接或节点链接（source）", "Over HTTP, a file on the machine Bowel runs on can't be added: give a subscription URL or a node link (source)"))
+					return nil, errors.New(i18n.T("通过 HTTP 连接时不能添加 Fish 所在机器上的文件：请用订阅链接或节点链接（source）", "Over HTTP, a file on the machine Fish runs on can't be added: give a subscription URL or a node link (source)"))
 				}
 				detail := p.File
 				if p.Source != "" {

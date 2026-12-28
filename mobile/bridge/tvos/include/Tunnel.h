@@ -10,12 +10,12 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-extern char *_Nullable bowelTunnelStart(const char *dir, int32_t fd, int32_t memLimitMB);
-extern void bowelTunnelStop(void);
-extern void bowelTunnelNetworkChanged(void);
-extern void bowelTunnelWoke(void);
-extern void bowelTunnelFreeMemory(void);
-extern char *bowelTunnelGoStats(void);
+extern char *_Nullable fishTunnelStart(const char *dir, int32_t fd, int32_t memLimitMB);
+extern void fishTunnelStop(void);
+extern void fishTunnelNetworkChanged(void);
+extern void fishTunnelWoke(void);
+extern void fishTunnelFreeMemory(void);
+extern char *fishTunnelGoStats(void);
 
 /// The Go string s, which it frees.
 static inline NSString *_TunnelTake(char *s) {
@@ -25,17 +25,17 @@ static inline NSString *_TunnelTake(char *s) {
 }
 
 static inline BOOL TunnelStart(NSString *_Nullable dir, int32_t fd, int32_t memLimitMB, NSError *_Nullable *_Nullable error) {
-    char *why = bowelTunnelStart((dir ?: @"").UTF8String, fd, memLimitMB);
+    char *why = fishTunnelStart((dir ?: @"").UTF8String, fd, memLimitMB);
     if (why == NULL) return YES;
     NSString *s = _TunnelTake(why);
     if (error != NULL) *error = [NSError errorWithDomain:@"go" code:1 userInfo:@{NSLocalizedDescriptionKey: s}];
     return NO;
 }
 
-static inline void TunnelStop(void) { bowelTunnelStop(); }
-static inline void TunnelNetworkChanged(void) { bowelTunnelNetworkChanged(); }
-static inline void TunnelWoke(void) { bowelTunnelWoke(); }
-static inline void TunnelFreeMemory(void) { bowelTunnelFreeMemory(); }
-static inline NSString *TunnelGoStats(void) { return _TunnelTake(bowelTunnelGoStats()); }
+static inline void TunnelStop(void) { fishTunnelStop(); }
+static inline void TunnelNetworkChanged(void) { fishTunnelNetworkChanged(); }
+static inline void TunnelWoke(void) { fishTunnelWoke(); }
+static inline void TunnelFreeMemory(void) { fishTunnelFreeMemory(); }
+static inline NSString *TunnelGoStats(void) { return _TunnelTake(fishTunnelGoStats()); }
 
 NS_ASSUME_NONNULL_END

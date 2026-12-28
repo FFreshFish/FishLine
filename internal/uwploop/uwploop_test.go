@@ -109,7 +109,7 @@ func TestAllowAllThenUndoLeavesOthersExemptions(t *testing.T) {
 		t.Fatal(err)
 	}
 	if got := readRecord(rec); !slices.Equal(got, []string{sidA, sidC}) {
-		t.Fatalf("record = %v, want the two Bowel added", got)
+		t.Fatalf("record = %v, want the two Fish added", got)
 	}
 	st := status(f.all, f.ex, readRecord(rec))
 	if st != (Status{Total: 3, Exempt: 3, Added: 2}) || !st.All() {
@@ -124,13 +124,13 @@ func TestAllowAllThenUndoLeavesOthersExemptions(t *testing.T) {
 		t.Fatal(err)
 	}
 	if !slices.Equal(f.ex, []string{sidB}) {
-		t.Fatalf("exempt after undo = %v, want only the one Bowel didn't add", f.ex)
+		t.Fatalf("exempt after undo = %v, want only the one Fish didn't add", f.ex)
 	}
 	if _, err := os.Stat(rec); !os.IsNotExist(err) {
 		t.Fatalf("record should be gone after undo: %v", err)
 	}
 	// The SID lists are temporary.
-	if left, _ := filepath.Glob(filepath.Join(dir, "bowel-uwp-*")); len(left) != 0 {
+	if left, _ := filepath.Glob(filepath.Join(dir, "fish-uwp-*")); len(left) != 0 {
 		t.Fatalf("left behind: %v", left)
 	}
 }
@@ -156,7 +156,7 @@ func TestAllowAllSaysWhatWasRefused(t *testing.T) {
 	if err := AllowAll(rec, dir); err == nil || !strings.Contains(err.Error(), "1") {
 		t.Fatalf("err = %v, want one refused", err)
 	}
-	// What did go on is still bowel's to undo.
+	// What did go on is still fish's to undo.
 	if got := readRecord(rec); !slices.Equal(got, []string{sidA}) {
 		t.Fatalf("record = %v", got)
 	}

@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.github.oboo.moho.internal.droidtv"
+    namespace = "com.github.fish.fish.internal.droidtv"
 }
 
 dependencies {

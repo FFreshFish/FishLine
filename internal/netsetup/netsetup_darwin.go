@@ -11,8 +11,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/tun"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/tun"
 )
 
 // Supported says whether this system has networksetup, and with it the

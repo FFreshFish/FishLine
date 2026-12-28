@@ -8,7 +8,7 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/speed"
+	"github.com/fish/fish/internal/speed"
 )
 
 // The node list gets a download column once a node has been tested, and

@@ -12,21 +12,21 @@ package main
 // comes in, by the ports and by TUN, whether takeover is on or off: the
 // core is never told to send all but the locked groups direct (Guard).
 //
-// The environment `bowel daemon` reads at every start, beside
+// The environment `fish daemon` reads at every start, beside
 // app_container.go's, each applied and saved on its own, so that one that
 // is wrong leaves the others standing:
 //
-//	BOWEL_EXTRA_PORTS     the extra ports, as "7901=ai 7902=media" (port=
+//	FISH_EXTRA_PORTS     the extra ports, as "7901=ai 7902=media" (port=
 //	                      route id, separated by commas or spaces) or as
 //	                      extraPorts' JSON; "none" closes them all.
-//	BOWEL_LOCK            the route groups whose exit is locked, by id,
+//	FISH_LOCK            the route groups whose exit is locked, by id,
 //	                      separated by commas or spaces; the others are
 //	                      unlocked, unless an entry is not a group that can
 //	                      be locked: a typo never loosens the lock. "none"
 //	                      unlocks them all.
-//	BOWEL_TUN             TUN on or off (a boolean), as `bowel tun` does.
-//	BOWEL_SETTINGS        any other settings, as a JSON object by their
-//	                      keys ({"sniff": true}), as `bowel settings set`
+//	FISH_TUN             TUN on or off (a boolean), as `fish tun` does.
+//	FISH_SETTINGS        any other settings, as a JSON object by their
+//	                      keys ({"sniff": true}), as `fish settings set`
 //	                      takes them; applied first, so the variables above
 //	                      win. Not mcpPolicy: what agents may do is set by
 //	                      hand.
@@ -40,10 +40,10 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
 )
 
 // coreOptions are the options as the core is given them: in a container,
@@ -71,8 +71,8 @@ func containerLock(e *Entry) *Entry {
 	if e == nil || e.Status != "error" || !inContainer() {
 		return e
 	}
-	e.Detail = i18n.T("TUN 没有在转发流量：与 Bowel 共用网络的容器会直接连出去，从端口进来的流量仍按出口锁定走。",
-		"TUN isn't carrying traffic, so containers that share Bowel's network go out directly; what comes in by Bowel's ports still keeps the exit lock")
+	e.Detail = i18n.T("TUN 没有在转发流量：与 Fish 共用网络的容器会直接连出去，从端口进来的流量仍按出口锁定走。",
+		"TUN isn't carrying traffic, so containers that share Fish's network go out directly; what comes in by Fish's ports still keeps the exit lock")
 	return e
 }
 
@@ -87,38 +87,38 @@ type envChange struct {
 // cur, the settings as they stand.
 func envEgress(getenv func(string) string, cur settings.Settings) []envChange {
 	var out []envChange
-	if v := strings.TrimSpace(getenv("BOWEL_EXTRA_PORTS")); v != "" {
+	if v := strings.TrimSpace(getenv("FISH_EXTRA_PORTS")); v != "" {
 		if ports, err := parseExtraPorts(v); err != nil {
-			out = append(out, envChange{line: "BOWEL_EXTRA_PORTS: ignored: " + err.Error()})
+			out = append(out, envChange{line: "FISH_EXTRA_PORTS: ignored: " + err.Error()})
 		} else {
 			out = append(out, envChange{
 				change: func(s *settings.Settings) { s.ExtraPorts = slices.Clone(ports) },
-				line:   "BOWEL_EXTRA_PORTS: " + describePorts(ports, cur),
+				line:   "FISH_EXTRA_PORTS: " + describePorts(ports, cur),
 			})
 		}
 	}
-	if v := strings.TrimSpace(getenv("BOWEL_LOCK")); v != "" {
+	if v := strings.TrimSpace(getenv("FISH_LOCK")); v != "" {
 		out = append(out, envLock(v, cur))
 	}
-	if v := getenv("BOWEL_TUN"); strings.TrimSpace(v) != "" {
+	if v := getenv("FISH_TUN"); strings.TrimSpace(v) != "" {
 		if on, ok := envBool(v); ok {
 			out = append(out, envChange{
 				change: func(s *settings.Settings) {
 					s.Tun = on
-					if on && s.Paused { // as `bowel tun on`: only this switch goes on
+					if on && s.Paused { // as `fish tun on`: only this switch goes on
 						s.Paused, s.SystemProxy = false, false
 					}
 				},
-				line: fmt.Sprintf("BOWEL_TUN: tun %v", on),
+				line: fmt.Sprintf("FISH_TUN: tun %v", on),
 			})
 		} else {
-			out = append(out, envChange{line: "BOWEL_TUN: not a boolean, ignored: " + v})
+			out = append(out, envChange{line: "FISH_TUN: not a boolean, ignored: " + v})
 		}
 	}
 	return out
 }
 
-// parseExtraPorts reads BOWEL_EXTRA_PORTS: extraPorts' JSON, "none", or
+// parseExtraPorts reads FISH_EXTRA_PORTS: extraPorts' JSON, "none", or
 // port=route entries (port:route too).
 func parseExtraPorts(v string) ([]core.ExtraPort, error) {
 	var ports []core.ExtraPort
@@ -154,7 +154,7 @@ func parseExtraPorts(v string) ([]core.ExtraPort, error) {
 }
 
 // describePorts says what the ports will be: each port and its group,
-// with a word for one whose group isn't one of bowel's (closed, unless a
+// with a word for one whose group isn't one of fish's (closed, unless a
 // provider's own routing has a group of that name).
 func describePorts(ports []core.ExtraPort, cur settings.Settings) string {
 	if len(ports) == 0 {
@@ -172,10 +172,10 @@ func describePorts(ports []core.ExtraPort, cur settings.Settings) string {
 	return strings.Join(parts, " ")
 }
 
-// envLock reads BOWEL_LOCK against cur.
+// envLock reads FISH_LOCK against cur.
 func envLock(v string, cur settings.Settings) envChange {
 	if cur.ImportedRouting != "" {
-		return envChange{line: "BOWEL_LOCK: ignored: a provider's own routing is in use, which has none of Bowel's route groups"}
+		return envChange{line: "FISH_LOCK: ignored: a provider's own routing is in use, which has none of Fish's route groups"}
 	}
 	all := routes.Build(cur.Routing, nil)
 	var lock, bad []string
@@ -199,7 +199,7 @@ func envLock(v string, cur settings.Settings) envChange {
 			}
 		}
 	}
-	line := "BOWEL_LOCK: locked " + orNone(lock)
+	line := "FISH_LOCK: locked " + orNone(lock)
 	if len(bad) > 0 {
 		line += fmt.Sprintf("; %s: not a route group whose exit can be locked (default, direct and reject can't be), so none is unlocked", strings.Join(bad, " "))
 	}
@@ -223,30 +223,30 @@ func orNone(l []string) string {
 	return strings.Join(l, " ")
 }
 
-// envSettingsJSON reads BOWEL_SETTINGS: settings by their keys, as
-// `bowel settings set` takes them and with its checks, but for the ones
+// envSettingsJSON reads FISH_SETTINGS: settings by their keys, as
+// `fish settings set` takes them and with its checks, but for the ones
 // that have a command or a variable of their own (tun, mode, rules…) and
 // mcpPolicy, which says what agents may do. The line names the keys only:
 // a value may be a password.
 func (a *App) envSettingsJSON(v string) envChange {
 	var changes map[string]json.RawMessage
 	if err := json.Unmarshal([]byte(v), &changes); err != nil {
-		return envChange{line: "BOWEL_SETTINGS: ignored: not a JSON object of settings"}
+		return envChange{line: "FISH_SETTINGS: ignored: not a JSON object of settings"}
 	}
 	patch, err := a.settingsPatch(changes, false, false)
 	if err != nil {
-		return envChange{line: "BOWEL_SETTINGS: ignored: " + err.Error()}
+		return envChange{line: "FISH_SETTINGS: ignored: " + err.Error()}
 	}
 	keys := slices.Sorted(maps.Keys(changes))
-	return envChange{line: "BOWEL_SETTINGS: " + strings.Join(keys, " "), change: func(s *settings.Settings) { _ = json.Unmarshal(patch, s) }}
+	return envChange{line: "FISH_SETTINGS: " + strings.Join(keys, " "), change: func(s *settings.Settings) { _ = json.Unmarshal(patch, s) }}
 }
 
-// applyEnvEgress applies BOWEL_SETTINGS and then envEgress's settings,
+// applyEnvEgress applies FISH_SETTINGS and then envEgress's settings,
 // which win over it, before the core first starts, each on its own: one
 // that the settings refuse (a port another one has) is logged and leaves
 // the others, the lock above all, standing.
 func (a *App) applyEnvEgress(getenv func(string) string) {
-	if v := strings.TrimSpace(getenv("BOWEL_SETTINGS")); v != "" {
+	if v := strings.TrimSpace(getenv("FISH_SETTINGS")); v != "" {
 		a.applyEnv(a.envSettingsJSON(v))
 	}
 	for _, c := range envEgress(getenv, a.settings.Get()) {

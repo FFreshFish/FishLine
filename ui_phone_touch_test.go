@@ -10,11 +10,11 @@ import (
 	"github.com/egoist/mygo/ui"
 )
 
-// phoneShots saves tt's frame as name in BOWEL_PHONE_SHOTS, if it names a
+// phoneShots saves tt's frame as name in FISH_PHONE_SHOTS, if it names a
 // directory.
 func phoneShots(t *testing.T, tt *ui.Tester, name string) {
 	t.Helper()
-	dir := os.Getenv("BOWEL_PHONE_SHOTS")
+	dir := os.Getenv("FISH_PHONE_SHOTS")
 	if dir == "" {
 		return
 	}
@@ -44,7 +44,7 @@ func fingerTall(t *testing.T, tt *ui.Tester, what, label string) {
 // TestPhoneTouchTargets: on a phone every chip and small button takes a
 // finger (ctlTouch), whatever face it shows: the home's mode and issue
 // chips, the route group chips, the activity's errors chip, the search's ×
-// and a condition's chip and ×. BOWEL_PHONE_SHOTS names a directory for
+// and a condition's chip and ×. FISH_PHONE_SHOTS names a directory for
 // the frames, at 390×844.
 func TestPhoneTouchTargets(t *testing.T) {
 	// The home: the mode chip and an issue chip.

@@ -28,15 +28,15 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/robustio"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/robustio"
 	"golang.org/x/text/encoding/simplifiedchinese"
 )
 
 type Kind string
 
 const (
-	Subscription Kind = "subscription" // a URL Moho downloads and updates
+	Subscription Kind = "subscription" // a URL Fish downloads and updates
 	Link         Kind = "link"         // one or more node links pasted in
 	File         Kind = "file"         // a local file or pasted YAML
 	Composite    Kind = "composite"    // one node reached through another (composite.go)
@@ -432,7 +432,7 @@ func (s *Store) setFailed(id string, t time.Time) {
 
 // Reload reads a local file's provider again: from path, or from the file
 // it last came from when path is "". What it reads is checked as an update
-// is; if it won't do, the copy Moho has stays as it is.
+// is; if it won't do, the copy Fish has stays as it is.
 func (s *Store) Reload(id, path string) (Provider, error) {
 	p, ok := s.Get(id)
 	if !ok {
@@ -687,7 +687,7 @@ func looksLikeNodes(data []byte) error {
 		return errors.New(i18n.T("订阅地址返回的是网页，不是节点列表", "The subscription link returned a web page, not a node list"))
 	}
 	if loonNode.MatchString(t) {
-		return errors.New(i18n.T("这个订阅返回的是 Loon 自己的节点格式，Bowel 读不了。请到服务商那里换用 Clash 或 mihomo 的订阅链接", "This subscription answers in Loon's own node format, which Bowel can't read. Use your provider's Clash or mihomo subscription link instead"))
+		return errors.New(i18n.T("这个订阅返回的是 Loon 自己的节点格式，Fish 读不了。请到服务商那里换用 Clash 或 mihomo 的订阅链接", "This subscription answers in Loon's own node format, which Fish can't read. Use your provider's Clash or mihomo subscription link instead"))
 	}
 	return errors.New(i18n.T("没有找到节点：内容既不是 Clash 配置，也不是节点链接或 Base64 订阅", "No nodes found: the content is not a Clash config, node links or a Base64 subscription"))
 }
@@ -720,7 +720,7 @@ func fetch(ctx context.Context, client *http.Client, u, userAgent string) (fetch
 	}
 	// Providers answer Clash Meta clients with a Clash profile, and some
 	// answer one without a version, or below 1.19, with a single node that
-	// says to upgrade (#519). The version is the core bowel ships
+	// says to upgrade (#519). The version is the core fish ships
 	// (scripts/fetch-core.sh), as the core itself would send it.
 	if userAgent == "" {
 		userAgent = DefaultUserAgent

@@ -2,7 +2,7 @@ package main
 
 // The global shortcut that shows the main window, or hides it when it is
 // in front (#338). None is set until the user records one in 设置; the
-// system then gives bowel the keys while it runs, whichever app is in
+// system then gives fish the keys while it runs, whichever app is in
 // front.
 
 import (
@@ -12,17 +12,17 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/i18n"
 )
 
-// hotkeyState is the shortcut the system has for bowel. mu orders its
+// hotkeyState is the shortcut the system has for fish. mu orders its
 // changes: a new one from 设置, and the pause while one is recorded.
 type hotkeyState struct {
 	mu sync.Mutex
 	// acc is the accelerator registered, "" when none is.
 	acc string
 	// paused: 设置 is recording new keys and the system has none of
-	// bowel's, so that pressing the old ones there records them rather
+	// fish's, so that pressing the old ones there records them rather
 	// than toggling the window.
 	paused bool
 }
@@ -31,7 +31,7 @@ type hotkeyState struct {
 var (
 	registerHotkey = func(acc string, fn func()) error {
 		return mygo.GlobalShortcut.RegisterWith(acc, mygo.GlobalShortcutOptions{
-			Description: i18n.T("显示或隐藏 Bowel", "Show or hide Bowel"),
+			Description: i18n.T("显示或隐藏 Fish", "Show or hide Fish"),
 			OnKeys: func(keys string) { // Wayland: the desktop picks the keys
 				if keys == "" {
 					log.Printf("hotkey: the desktop bound no keys to %s", acc)

@@ -11,7 +11,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/i18n"
 )
 
 // groupHints are the overview's keys for the route in front; all of them

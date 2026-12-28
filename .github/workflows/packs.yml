@@ -3,7 +3,7 @@
 # schema, the folder named as the id. The summary says what each pack adds,
 # as the gallery and the confirmation will show it, for the reviewer.
 #
-# Merged to main, the packs are published under bowel.dev/packs/ by
+# Merged to main, the packs are published under fish.dev/packs/ by
 # pages.yml, in an index signed with the release key.
 name: Packs
 

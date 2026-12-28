@@ -13,8 +13,8 @@ import (
 
 	"golang.org/x/sys/windows"
 
-	"github.com/oboo/moho/internal/mihomo"
-	"github.com/oboo/moho/internal/nowindow"
+	"github.com/fish/fish/internal/mihomo"
+	"github.com/fish/fish/internal/nowindow"
 )
 
 func startCore(bin string, args []string, dir string, env []string, out io.Writer) (Process, error) {

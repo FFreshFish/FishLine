@@ -8,8 +8,8 @@ import (
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/pack"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/pack"
 )
 
 // dropState is a backup dropped on the window, waiting for its password:
@@ -24,13 +24,13 @@ func newDropState() dropState {
 	return dropState{open: ui.NewSignal(false), path: ui.NewSignal(""), pass: ui.NewSignal("")}
 }
 
-// dropFiles takes files dropped on the window. A .bowel backup opens the
+// dropFiles takes files dropped on the window. A .fish backup opens the
 // password dialog (empty for an unencrypted one); a Clash config or node list
 // is added as a Provider, which is what the same file does from the menu.
 func (u *UI) dropFiles(paths []string) {
 	for _, path := range paths {
 		switch strings.ToLower(filepath.Ext(path)) {
-		case ".bowel":
+		case ".fish":
 			u.drop.path.Set(path)
 			u.drop.pass.Set("")
 			u.drop.open.Set(true)

@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/oboo/moho/internal/droidvpn"
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/monitor"
+	"github.com/fish/fish/internal/droidvpn"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/monitor"
 )
 
 // vpnStatus is the notification's text, as the Flutter app's: the proxy's

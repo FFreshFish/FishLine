@@ -3,8 +3,8 @@ package configmerge
 import (
 	"testing"
 
-	"github.com/oboo/moho/internal/provider"
-	"github.com/oboo/moho/internal/ruleset"
+	"github.com/fish/fish/internal/provider"
+	"github.com/fish/fish/internal/ruleset"
 )
 
 func ids(ps []provider.Provider) []string {

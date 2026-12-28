@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://bowel.dev/packs/schema.json
+# yaml-language-server: $schema=https://fish.dev/packs/schema.json
 format: 1
 id: social
 version: 1.0.0
@@ -9,7 +9,7 @@ notes:
   en: Telegram, Discord, X, Instagram, WhatsApp and more, through one exit
   ja: Telegram、Discord、X、Instagram、WhatsApp などを 1 つの出口で
   zh-Hant: Telegram、Discord、X、Instagram、WhatsApp 等，共用一個出口
-author: Bowel
+author: Fish
 tags: [social, chat]
 group:
   names: {zh: 社交与聊天, en: Social and chat, ja: SNS とチャット, zh-Hant: 社群與聊天}

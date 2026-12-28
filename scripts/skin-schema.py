@@ -132,7 +132,7 @@ common = {
               "anyOf": [R("number"), {"type": "array", "prefixItems": [{"anyOf": [R("number"), R("posString")]}, {"anyOf": [R("number"), R("posString")]}], "minItems": 2, "maxItems": 2}, {"type": "string", "pattern": "^%(max|min)\\s+[0-9]+(\\.[0-9]+)?$"}, R("layerScale")]},
     "rotate": {"description": "Degrees, clockwise, about the item's origin. May be {\"swing\": …} in a frames layer.", "anyOf": [R("number"), R("swing")]},
     "when": R("when"),
-    "id": {"description": "A name for the checker's messages and for `bowel skin render --only <id>`.", "type": "string", "pattern": "^[a-zA-Z0-9_-]{1,40}$"},
+    "id": {"description": "A name for the checker's messages and for `fish skin render --only <id>`.", "type": "string", "pattern": "^[a-zA-Z0-9_-]{1,40}$"},
 }
 defs["itemCommon"] = {"type": "object", "properties": common, "required": ["kind"],
                       "description": "Fields every item may have, whatever its kind."}
@@ -235,7 +235,7 @@ defs["items"] = {"description": "A list of items, drawn in order (later on top).
 
 presets = ["sans", "mono", "plex", "jost", "serif", "din", "futura", "rounded", "didot"]
 defs["face"] = {
-    "description": "A face preset (" + ", ".join(presets) + ") or a CSS family list ending in a generic family (serif, sans-serif, monospace, system-ui). Only faces on the system or bundled with Bowel can be used.",
+    "description": "A face preset (" + ", ".join(presets) + ") or a CSS family list ending in a generic family (serif, sans-serif, monospace, system-ui). Only faces on the system or bundled with Fish can be used.",
     "anyOf": [{"enum": presets}, {"type": "string", "pattern": ",\\s*(serif|sans-serif|monospace|system-ui)\\s*$|^(serif|sans-serif|monospace|system-ui)$"}],
 }
 
@@ -274,9 +274,9 @@ defs["symbol"] = obj({
 
 schema = {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$id": "https://bowel.dev/skins/schema.json",
-    "title": "Bowel skin pack (skin.json)",
-    "description": "A skin is data, not code: a folder skins/<id>/ holding this file and the images it names. The app draws it, on the desktop and on phones, with one engine. The full contract is docs/skin-format.md; skins/AGENTS.md walks through writing one. Check with `bowel skin check <dir>`, look with `bowel skin render <dir> -o out.png`.",
+    "$id": "https://fish.dev/skins/schema.json",
+    "title": "Fish skin pack (skin.json)",
+    "description": "A skin is data, not code: a folder skins/<id>/ holding this file and the images it names. The app draws it, on the desktop and on phones, with one engine. The full contract is docs/skin-format.md; skins/AGENTS.md walks through writing one. Check with `fish skin check <dir>`, look with `fish skin render <dir> -o out.png`.",
     "type": "object",
     "additionalProperties": False,
     "required": ["format", "id", "version", "minApp", "names", "accent"],
@@ -285,7 +285,7 @@ schema = {
         "format": {"description": "The spec's version. Engines refuse a higher one. Always 1 today.", "const": 1},
         "id": {"description": "The pack's id: [a-z0-9-], 2-32 characters, equal to its folder's name. It never changes once published.", "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,30}[a-z0-9]$"},
         "version": {"description": "The pack's own semantic version (1.2.0). The gallery offers an update when it rises.", "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?$"},
-        "minApp": {"description": "The oldest Bowel version that draws this pack right. An older app shows it in the gallery but won't install it.", "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"},
+        "minApp": {"description": "The oldest Fish version that draws this pack right. An older app shows it in the gallery but won't install it.", "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"},
         "author": {"description": "Who made it: a name or a GitHub handle.", "type": "string", "maxLength": 80},
         "license": {"description": "An SPDX license id for the pack and its images (MIT, CC-BY-4.0, …).", "type": "string", "maxLength": 40},
         "names": {**R("text"), "description": "The pack's name in each language. zh and en are required.", "required": ["zh", "en"]},

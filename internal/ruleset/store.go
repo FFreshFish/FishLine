@@ -16,9 +16,9 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/robustio"
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/robustio"
+	"github.com/fish/fish/internal/routes"
 )
 
 // UpdateEvery is how often a set from a link is downloaded again.

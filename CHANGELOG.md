@@ -6,6 +6,13 @@
 窗口按 GitHub 的 Markdown 显示这一节：代码、加粗、链接、`### 小标题` 和缩进两格的子条目都能用，
 `#123` 会链到这个仓库的 issue；一条写得长时，可以把细节拆成子条目。
 
+## [0.1.0] - 2026-12-28
+
+- Fish 初始版本，基于 [21stware/bowel](https://github.com/21stware/bowel)（`d25e1800`）修改。
+- 全仓库品牌重命名为 **Fish**（Go 模块路径 `github.com/fish/fish`、Bundle ID `dev.fish.app` / `com.fish.app`、URL Scheme `fish://`、环境变量 `FISH_*`、Kotlin/Swift/文档/脚本）。
+- 更换为新的像素风 **Fish** Logo（桌面图标、托盘图标、应用内 Logo、Android 自适应图标与 TV Banner、iOS Widget Symbol）。
+- 架构优化：抽离 `internal/brand`（品牌常量单一来源）、`internal/brand/logo`（内嵌像素风 Logo 与托盘渲染）、`internal/model`（纯视图模型包），并拆解根目录超大文件。
+
 ## [Unreleased]
 
 ### 请求处理（macOS、Windows、Linux、iPhone、iPad）

@@ -45,14 +45,14 @@ func TestRequests(t *testing.T) {
 	if code, _, errOut := run(t, env, "requests", "show", "x"); code != 1 || !strings.Contains(errOut, "no request's id") {
 		t.Errorf("no id: %d %s", code, errOut)
 	}
-	if code, out, _ := run(t, env, "requests", "on"); code != 0 || !strings.Contains(out, "Request handling is on") || !strings.Contains(out, "No sites picked yet") || !strings.Contains(out, "bowel settings set processing") {
+	if code, out, _ := run(t, env, "requests", "on"); code != 0 || !strings.Contains(out, "Request handling is on") || !strings.Contains(out, "No sites picked yet") || !strings.Contains(out, "fish settings set processing") {
 		t.Errorf("on: %d\n%s", code, out)
 	}
 	if code, out, _ := run(t, env, "requests", "off"); code != 0 || !strings.Contains(out, "Request handling is off") {
 		t.Errorf("off: %d\n%s", code, out)
 	}
 	list = nil
-	if code, out, _ := run(t, env, "requests"); code != 0 || !strings.Contains(out, "No requests.") || !strings.Contains(out, "bowel requests on") {
+	if code, out, _ := run(t, env, "requests"); code != 0 || !strings.Contains(out, "No requests.") || !strings.Contains(out, "fish requests on") {
 		t.Errorf("none: %d\n%s", code, out)
 	}
 }

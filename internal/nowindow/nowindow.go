@@ -1,9 +1,9 @@
 // Package nowindow starts other programs without a console window.
 //
-// bowel is a GUI process on Windows and has no console of its own, so
+// fish is a GUI process on Windows and has no console of its own, so
 // Windows opens a new, visible one for every console program it starts,
 // for as long as that program runs: a window that flashes on screen each
-// time something is probed. Every program bowel starts is started through
+// time something is probed. Every program fish starts is started through
 // this package, which asks Windows not to do that. On the other systems
 // it is os/exec and nothing more.
 //

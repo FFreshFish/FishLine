@@ -1,3 +1,3 @@
-module github.com/oboo/moho/process
+module github.com/fish/fish/process
 
 go 1.27.3

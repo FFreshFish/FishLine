@@ -4,9 +4,9 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
 )
 
 // The exit lock: a route group whose traffic leaves by a node or not at
@@ -164,7 +164,7 @@ func (u *UI) lockDialog(p *pal) {
 		panel.Key("lock-ask")
 		// Made as it opens, for the group it was opened for.
 		rid := u.lockAsk.Peek()
-		name := u.snap.Peek().route(rid).Name
+		name := u.snap.Peek().Route(rid).Name
 		dialogBox(panel, p, 420, func() {
 			dialogTitle(p, i18n.T("锁定「", "Lock the exit of ")+name+i18n.T("」的出口", ""))
 			for _, line := range []string{
@@ -173,7 +173,7 @@ func (u *UI) lockDialog(p *pal) {
 				i18n.T("· 节点全部连不上时", "· When no node can be reached"),
 				i18n.T("· 在全局或直连模式下，它仍走自己的节点", "· In global or direct mode it still goes by its own node"),
 				"· " + proxyOnlySay() + i18n.T("。要全部管住，请开着 TUN", ". To hold everything, keep TUN on"),
-				i18n.T("关闭接管后，或者只开了 TUN 而 TUN 没有生效时，系统代理会指向 Bowel 来守住它。退出 Bowel 后不再拦截。", "With takeover off, or with only TUN on and TUN not working, the system proxy points at Bowel to hold it. Once Bowel quits, nothing is refused."),
+				i18n.T("关闭接管后，或者只开了 TUN 而 TUN 没有生效时，系统代理会指向 Fish 来守住它。退出 Fish 后不再拦截。", "With takeover off, or with only TUN on and TUN not working, the system proxy points at Fish to hold it. Once Fish quits, nothing is refused."),
 			} {
 				ui.Text(line).Style(style.FontSize(textBody), style.TextColor(p.ink2))
 			}

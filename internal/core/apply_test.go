@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/routes"
 	"gopkg.in/yaml.v3"
 )
 
@@ -18,7 +18,7 @@ import (
 // config.yaml, as they were, with what the check says (#60).
 func TestApplyRunningCoreChecks(t *testing.T) {
 	bin := coreBin(t)
-	dir, err := os.MkdirTemp("", "moho")
+	dir, err := os.MkdirTemp("", "fish")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -116,7 +116,7 @@ func TestApplyRunningCoreChecks(t *testing.T) {
 // not while something of it failed that a reload tries again (#200).
 func TestLoaded(t *testing.T) {
 	bin := coreBin(t)
-	dir, err := os.MkdirTemp("", "moho")
+	dir, err := os.MkdirTemp("", "fish")
 	if err != nil {
 		t.Fatal(err)
 	}

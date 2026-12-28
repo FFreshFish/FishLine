@@ -263,7 +263,7 @@ func TestSettleSharedDomain(t *testing.T) {
 	}
 }
 
-// The name of a held tunnel may go to bowel's own TUN, or to Tailscale.
+// The name of a held tunnel may go to fish's own TUN, or to Tailscale.
 // What the one before had must not be sent into it.
 func TestSettleNameTakenOver(t *testing.T) {
 	for name, taken := range map[string]Env{

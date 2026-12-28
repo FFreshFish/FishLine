@@ -12,8 +12,8 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/process"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/process"
 )
 
 // certServer hands the certificate to Safari: an app may not install one by
@@ -34,7 +34,7 @@ func handCert(ca *process.CA) error {
 	}
 	b := make([]byte, 8)
 	_, _ = rand.Read(b)
-	path := "/" + hex.EncodeToString(b) + "/bowel.crt"
+	path := "/" + hex.EncodeToString(b) + "/fish.crt"
 	served := make(chan struct{}, 1)
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET "+path, func(w http.ResponseWriter, _ *http.Request) {
@@ -45,7 +45,7 @@ func handCert(ca *process.CA) error {
 			}
 		}()
 		w.Header().Set("Content-Type", "application/x-x509-ca-cert")
-		w.Header().Set("Content-Disposition", `attachment; filename="bowel.crt"`)
+		w.Header().Set("Content-Disposition", `attachment; filename="fish.crt"`)
 		_, _ = w.Write(ca.Cert.Raw)
 	})
 	s := &http.Server{Handler: mux, ReadHeaderTimeout: 10 * time.Second}

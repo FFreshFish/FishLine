@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/oboo/moho/internal/pack"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/pack"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
 )
 
 // groupHit is a group pack whose service hit takes the test's host and
@@ -151,7 +151,7 @@ func TestGroupPackInTheCore(t *testing.T) {
 	}
 
 	// A backup carries all of it.
-	backup := filepath.Join(t.TempDir(), "c.bowel")
+	backup := filepath.Join(t.TempDir(), "c.fish")
 	if err := a.exportConfig(backup, ""); err != nil {
 		t.Fatal(err)
 	}

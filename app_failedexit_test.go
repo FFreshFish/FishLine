@@ -13,8 +13,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
 )
 
 // failedConn is the failed connection the core's log tells of once a client
@@ -104,7 +104,7 @@ rules:
 		t.Errorf("live.example by %v: node %q, unknown %v", live.Chains, node, unknown)
 	}
 
-	// By bowel's own groups: one of nodes, and one that goes direct.
+	// By fish's own groups: one of nodes, and one that goes direct.
 	if err := a.setImportedRouting(""); err != nil {
 		t.Fatal(err)
 	}

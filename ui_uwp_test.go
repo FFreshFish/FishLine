@@ -6,8 +6,8 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/uwploop"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/uwploop"
 )
 
 // TestSettingsUWP: on Windows, 入站 › 系统代理 has the option that lets

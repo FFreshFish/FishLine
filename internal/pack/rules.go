@@ -7,7 +7,7 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/routes"
 )
 
 // Rule is an entry of a service's domains as mihomo writes the rule,

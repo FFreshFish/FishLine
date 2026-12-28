@@ -23,7 +23,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/process"
+	"github.com/fish/fish/process"
 )
 
 func freePort(t *testing.T) string {
@@ -40,7 +40,7 @@ func freePort(t *testing.T) string {
 // The tunnel's own core and engine, as on an iPhone but for the TUN: a chosen
 // site's requests are read and rewritten, others aren't, a change of the
 // rules is taken over the socket, and the whole ends and starts again. With
-// BOWEL_TUNNEL_LOAD the site sends big answers, forty at a time, under the
+// FISH_TUNNEL_LOAD the site sends big answers, forty at a time, under the
 // phone's memory limit, and what the heap took is logged.
 func TestRequestsInTheTunnel(t *testing.T) {
 	big := bytes.Repeat([]byte("0123456789abcdef"), 1<<16) // 1 MB
@@ -70,16 +70,16 @@ tun: {enable: false}
 dns: {enable: false}
 hosts: {picked.test: 127.0.0.1, other.test: 127.0.0.1}
 proxies:
-  - {name: "bowel-process@DIRECT", type: socks5, server: 127.0.0.1, port: %s, username: exit-DIRECT, password: in}
+  - {name: "fish-process@DIRECT", type: socks5, server: 127.0.0.1, port: %s, username: exit-DIRECT, password: in}
 listeners:
-  - name: bowel-processed
+  - name: fish-processed
     type: mixed
     listen: 127.0.0.1
     port: %s
     users: [{username: exit-DIRECT, password: out}]
 rules:
-  - AND,((IN-NAME,bowel-processed),(IN-USER,exit-DIRECT)),DIRECT
-  - DOMAIN-SUFFIX,picked.test,bowel-process@DIRECT
+  - AND,((IN-NAME,fish-processed),(IN-USER,exit-DIRECT)),DIRECT
+  - DOMAIN-SUFFIX,picked.test,fish-process@DIRECT
   - MATCH,DIRECT
 `, mixed, listen, back)
 	if err := os.WriteFile(filepath.Join(dir, "config.yaml"), []byte(config), 0o600); err != nil {
@@ -147,7 +147,7 @@ rules:
 		t.Errorf("after the change the chosen site says %s", got)
 	}
 
-	if os.Getenv("BOWEL_TUNNEL_LOAD") != "" {
+	if os.Getenv("FISH_TUNNEL_LOAD") != "" {
 		heap := func(host string) uint64 {
 			var most uint64
 			done := make(chan bool)

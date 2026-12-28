@@ -13,7 +13,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/oboo/moho/internal/backup"
+	"github.com/fish/fish/internal/backup"
 )
 
 func bundle(t *testing.T) []byte {
@@ -139,21 +139,21 @@ func TestNotLocal(t *testing.T) {
 
 func TestLinks(t *testing.T) {
 	for in, want := range map[string]string{
-		"https://bowel.dev/s#192.168.1.60:7901": "192.168.1.60:7901",
-		"  https://bowel.dev/s#10.0.0.2:40000 ": "10.0.0.2:40000",
-		"bowel://send#192.168.1.23:7901":        "192.168.1.23:7901",
-		"https://bowel.dev/s#[fe80::1]:7901":    "[fe80::1]:7901",
+		"https://fish.dev/s#192.168.1.60:7901": "192.168.1.60:7901",
+		"  https://fish.dev/s#10.0.0.2:40000 ": "10.0.0.2:40000",
+		"fish://send#192.168.1.23:7901":        "192.168.1.23:7901",
+		"https://fish.dev/s#[fe80::1]:7901":    "[fe80::1]:7901",
 	} {
 		if got, ok := ParseLink(in); !ok || got != want {
 			t.Errorf("ParseLink(%q) = %q, %v", in, got, ok)
 		}
 	}
-	for _, bad := range []string{"https://bowel.dev/s#8.8.8.8:7901", "https://bowel.dev/s#192.168.1.2", "https://evil.example/s#192.168.1.2:1", "hello"} {
+	for _, bad := range []string{"https://fish.dev/s#8.8.8.8:7901", "https://fish.dev/s#192.168.1.2", "https://evil.example/s#192.168.1.2:1", "hello"} {
 		if got, ok := ParseLink(bad); ok {
 			t.Errorf("ParseLink(%q) = %q", bad, got)
 		}
 	}
-	if Link("192.168.1.60:7901") != "https://bowel.dev/s#192.168.1.60:7901" {
+	if Link("192.168.1.60:7901") != "https://fish.dev/s#192.168.1.60:7901" {
 		t.Error(Link("192.168.1.60:7901"))
 	}
 }

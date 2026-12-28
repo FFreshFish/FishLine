@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/backup"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/backup"
+	"github.com/fish/fish/internal/settings"
 )
 
 func TestValidateWebdavURL(t *testing.T) {
@@ -75,19 +75,19 @@ func TestWebdavPutGet(t *testing.T) {
 	defer srv.Close()
 
 	cl := srv.Client()
-	c := webdavConfig{URL: srv.URL, Dir: "bowel"}
+	c := webdavConfig{URL: srv.URL, Dir: "fish"}
 	payload := []byte("hello backup")
-	if err := webdavPut(cl, c, "x.bowel", payload); err != nil {
+	if err := webdavPut(cl, c, "x.fish", payload); err != nil {
 		t.Fatalf("put: %v", err)
 	}
-	got, err := webdavGet(cl, c, "x.bowel")
+	got, err := webdavGet(cl, c, "x.fish")
 	if err != nil {
 		t.Fatalf("get: %v", err)
 	}
 	if string(got) != string(payload) {
 		t.Fatalf("roundtrip got %q", got)
 	}
-	if _, err := webdavGet(cl, c, "missing.bowel"); err == nil {
+	if _, err := webdavGet(cl, c, "missing.fish"); err == nil {
 		t.Fatal("getting a missing file should fail")
 	}
 }
@@ -117,7 +117,7 @@ func TestWebdavRedirectNotFollowed(t *testing.T) {
 	defer redirector.Close()
 
 	app := &App{} // a.http is nil -> DefaultTransport, but the no-redirect policy is ours
-	if err := webdavPut(app.davClient(), webdavConfig{URL: redirector.URL, Dir: "bowel"}, "x.bowel", []byte("data")); err == nil {
+	if err := webdavPut(app.davClient(), webdavConfig{URL: redirector.URL, Dir: "fish"}, "x.fish", []byte("data")); err == nil {
 		t.Fatal("a redirect on PUT should be an error")
 	}
 	if n := atomic.LoadInt32(&putHits); n != 1 {
@@ -140,7 +140,7 @@ type fakeDAV struct {
 func (f *fakeDAV) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
-	name := strings.TrimPrefix(r.URL.Path, "/bowel/")
+	name := strings.TrimPrefix(r.URL.Path, "/fish/")
 	switch r.Method {
 	case "MKCOL":
 		w.WriteHeader(http.StatusCreated)
@@ -158,9 +158,9 @@ func (f *fakeDAV) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	case "PROPFIND":
 		var b strings.Builder
 		b.WriteString(`<?xml version="1.0"?><multistatus xmlns="DAV:">`)
-		b.WriteString(`<response><href>/bowel/</href><propstat><prop><resourcetype><collection/></resourcetype></prop></propstat></response>`)
+		b.WriteString(`<response><href>/fish/</href><propstat><prop><resourcetype><collection/></resourcetype></prop></propstat></response>`)
 		for n := range f.files {
-			b.WriteString(`<response><href>/bowel/` + n + `</href><propstat><prop><resourcetype/></prop></propstat></response>`)
+			b.WriteString(`<response><href>/fish/` + n + `</href><propstat><prop><resourcetype/></prop></propstat></response>`)
 		}
 		b.WriteString(`</multistatus>`)
 		w.WriteHeader(http.StatusMultiStatus)
@@ -180,10 +180,10 @@ func (f *fakeDAV) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 
 // TestWebdavBackupKeepsNewest: after a backup, only the newest timestamped
 // copies stay, as many as the user chose (20 when they have not, 0 for all);
-// latest.bowel and every file not named as ours are left alone, and a server
+// latest.fish and every file not named as ours are left alone, and a server
 // that refuses to delete does not fail the backup.
 func TestWebdavBackupKeepsNewest(t *testing.T) {
-	stamp := func(day int) string { return fmt.Sprintf("bowel-202401%02d-000000.000000000.bowel", day) }
+	stamp := func(day int) string { return fmt.Sprintf("fish-202401%02d-000000.000000000.fish", day) }
 	tests := []struct {
 		name       string
 		keep       *int
@@ -196,7 +196,7 @@ func TestWebdavBackupKeepsNewest(t *testing.T) {
 		{name: "0 keeps all", keep: intPtr(0), old: 21},
 		{name: "a refused delete is no failed backup", keep: intPtr(1), old: 2, failDelete: true},
 	}
-	others := []string{webdavLatest, "notes.txt", "bowel-mine.bowel", "bowel-20240101.bowel"}
+	others := []string{webdavLatest, "notes.txt", "fish-mine.fish", "fish-20240101.fish"}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			a, _ := backupApp(t)
@@ -211,7 +211,7 @@ func TestWebdavBackupKeepsNewest(t *testing.T) {
 			}
 			srv := httptest.NewServer(dav)
 			defer srv.Close()
-			if err := a.saveWebDAV(webdavConfig{URL: srv.URL, Dir: "bowel", KeepBackups: tt.keep}); err != nil {
+			if err := a.saveWebDAV(webdavConfig{URL: srv.URL, Dir: "fish", KeepBackups: tt.keep}); err != nil {
 				t.Fatal(err)
 			}
 			if _, err := a.webdavBackup(); err != nil {
@@ -223,7 +223,7 @@ func TestWebdavBackupKeepsNewest(t *testing.T) {
 				}
 			}
 			if slices.Contains(dav.deletes, webdavLatest) {
-				t.Error("deleted latest.bowel")
+				t.Error("deleted latest.fish")
 			}
 			var gone []string
 			for _, n := range before {

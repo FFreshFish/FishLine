@@ -11,12 +11,12 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/settings"
 )
 
-// shot saves the tester's frame when MOHO_SHOTS names a directory.
+// shot saves the tester's frame when FISH_SHOTS names a directory.
 func shot(t *testing.T, tt *ui.Tester, name string) {
-	dir := os.Getenv("MOHO_SHOTS")
+	dir := os.Getenv("FISH_SHOTS")
 	if dir == "" {
 		return
 	}

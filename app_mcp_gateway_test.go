@@ -7,10 +7,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/oboo/moho/internal/gateway"
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/mcp"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/gateway"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/mcp"
+	"github.com/fish/fish/internal/settings"
 )
 
 func TestGatewayOffRisk(t *testing.T) {
@@ -143,7 +143,7 @@ func TestGatewayToolsServed(t *testing.T) {
 	}
 }
 
-// An agent's off is refused while bowel hands out the LAN's addresses,
+// An agent's off is refused while fish hands out the LAN's addresses,
 // with the reason; force, or the user's own command, goes ahead.
 func TestSetGatewayOffGuard(t *testing.T) {
 	a, _ := gatewayMCPApp(t, true)

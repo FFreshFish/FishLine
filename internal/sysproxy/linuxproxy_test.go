@@ -142,7 +142,7 @@ func TestKdeSets(t *testing.T) {
 	}
 }
 
-// Ours takes HTTP and HTTPS at bowel's port, and no script before them.
+// Ours takes HTTP and HTTPS at fish's port, and no script before them.
 func TestServiceStatus(t *testing.T) {
 	sv := pointed(Service{}, "127.0.0.1", 7890, nil)
 	if s := serviceStatus(sv, 7890); !s.On || !s.Ours || s.Port != 7890 {

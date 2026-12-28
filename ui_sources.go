@@ -4,7 +4,7 @@ package main
 // pip, Go and Cargo get their packages, whether that answers, and one
 // press to put it right when it does not. Each is a built-in service of a
 // route group, so its official address follows that group; using a mirror
-// instead is the tool's own setting, which bowel changes on the press.
+// instead is the tool's own setting, which fish changes on the press.
 // See internal/devtools/sources.go.
 
 import (
@@ -14,10 +14,10 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/devtools"
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/devtools"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
 )
 
 // nested is what belongs to the row above it: set in, with a rule down

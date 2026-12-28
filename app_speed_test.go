@@ -9,11 +9,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/mihomo"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
-	"github.com/oboo/moho/internal/speed"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/mihomo"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
+	"github.com/fish/fish/internal/speed"
 )
 
 // /proxies has no provider nodes: without the providers' lists every node
@@ -183,9 +183,9 @@ func TestNodeTestForgetsAnOldFailure(t *testing.T) {
 // firewall of a TUN on Windows only the core reaches port 53, so it is the
 // core's there too.
 func TestResolveServerAsksTheNodesOwnServers(t *testing.T) {
-	const host = "a.bowel.test"
-	system, _ := nameServer(t, map[string]string{"a.bowel.test. A": "192.0.2.1"})
-	own, _ := nameServer(t, map[string]string{"a.bowel.test. A": "192.0.2.2"})
+	const host = "a.fish.test"
+	system, _ := nameServer(t, map[string]string{"a.fish.test. A": "192.0.2.1"})
+	own, _ := nameServer(t, map[string]string{"a.fish.test. A": "192.0.2.2"})
 	systemDNS(t, system)
 	api := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		_, _ = io.WriteString(w, `{"Answer":[{"type":1,"data":"192.0.2.3"}]}`)
@@ -204,7 +204,7 @@ func TestResolveServerAsksTheNodesOwnServers(t *testing.T) {
 		{"nothing set, TUN", core.Options{}, tun, "192.0.2.3"},
 		{"servers", servers, pingEnv{}, "192.0.2.2"},
 		{"servers, TUN", servers, tun, "192.0.2.2"},
-		{"a pattern", core.Options{ProxyNameserverPolicy: []string{"+.bowel.test=" + own}}, pingEnv{}, "192.0.2.2"},
+		{"a pattern", core.Options{ProxyNameserverPolicy: []string{"+.fish.test=" + own}}, pingEnv{}, "192.0.2.2"},
 		{"another name's pattern", core.Options{ProxyNameserverPolicy: []string{"+.other.test=" + own}}, pingEnv{}, "192.0.2.1"},
 		{"another name's pattern, TUN", core.Options{ProxyNameserverPolicy: []string{"+.other.test=" + own}}, tun, "192.0.2.3"},
 		{"servers only the core can ask", core.Options{ProxyNameservers: []string{"system"}}, pingEnv{}, "192.0.2.1"},

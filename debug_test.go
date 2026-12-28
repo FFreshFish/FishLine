@@ -7,9 +7,9 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
 )
 
 // TestDevBuildLeavesReleasePorts: a development build leaves the default

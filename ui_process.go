@@ -16,9 +16,9 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/settings"
-	"github.com/oboo/moho/process"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/settings"
+	"github.com/fish/fish/process"
 )
 
 var processIcon = icon(`<path d="M3 7h11"/><path d="m11 4 3 3-3 3"/><path d="M21 17H10"/><path d="m13 14-3 3 3 3"/><circle cx="19" cy="7" r="2"/><circle cx="5" cy="17" r="2"/>`)
@@ -46,7 +46,7 @@ func tierPoints() [][2]string {
 }
 
 func (u *UI) tierOffer(p *pal) {
-	sectionNote(p, i18n.T("看清并改写你选中的网站的请求。这是一个单独购买的档位，Bowel 现有的功能不受影响。", "See and rewrite the requests of the sites you pick. It's a tier bought on its own; everything Bowel already does stays as it is."))
+	sectionNote(p, i18n.T("看清并改写你选中的网站的请求。这是一个单独购买的档位，Fish 现有的功能不受影响。", "See and rewrite the requests of the sites you pick. It's a tier bought on its own; everything Fish already does stays as it is."))
 	optGroup(p, "", func() {
 		for _, it := range tierPoints() {
 			optRow(p, it[0], it[1], func() {})
@@ -139,7 +139,7 @@ func (u *UI) processOptions(p *pal) {
 	optGroup(p, "", func() {
 		u.optSwitch(p, "process-on", i18n.T("处理请求", "Handle requests"), func() string { return processSay(view(), len(u.shownSettings().Processing.Sites)) },
 			func() bool { return u.shownSettings().ProcessingOn }, func(s *settings.Settings, on bool) { s.ProcessingOn = on })
-		kept := i18n.T("只留在内存里，退出 Bowel 就没有了", "Kept in memory alone, and gone when Bowel quits")
+		kept := i18n.T("只留在内存里，退出 Fish 就没有了", "Kept in memory alone, and gone when Fish quits")
 		if onIOS { // they are the tunnel's
 			kept = i18n.T("只留在内存里，关掉 VPN 就没有了", "Kept in memory alone, and gone when the VPN turns off")
 		}
@@ -168,7 +168,7 @@ func (u *UI) certOptions(p *pal, view func() ProcessingView) {
 	busy := func() bool { return u.pending("cert") }
 	optGroup(p, i18n.T("证书", "Certificate"), func() {
 		ui.DynamicOn(func() at { c := view().Cert; return at{c.Made, c.Trusted} }, func(c at) {
-			title, say := i18n.T("还没有证书", "No certificate yet"), i18n.T("解密 HTTPS 要让系统信任一个 Bowel 自己的证书。它在这台设备上生成，密钥不会离开这里", "Decrypting HTTPS takes a certificate of Bowel's own that the system trusts. It's made on this device, and its key never leaves it")
+			title, say := i18n.T("还没有证书", "No certificate yet"), i18n.T("解密 HTTPS 要让系统信任一个 Fish 自己的证书。它在这台设备上生成，密钥不会离开这里", "Decrypting HTTPS takes a certificate of Fish's own that the system trusts. It's made on this device, and its key never leaves it")
 			install := i18n.T("安装证书", "Install")
 			switch {
 			case c.trusted:
@@ -243,8 +243,8 @@ func (u *UI) certOptions(p *pal, view func() ProcessingView) {
 func certSteps() [][2]string {
 	return [][2]string{
 		{i18n.T("下载描述文件", "Download the profile"), i18n.T("点「安装证书」，在 Safari 里点「允许」", "Tap Install, then Allow in Safari")},
-		{i18n.T("安装它", "Install it"), i18n.T("「设置 › 通用 › VPN 与设备管理」里点 Bowel HTTPS，再点「安装」", "In Settings › General › VPN & Device Management, tap Bowel HTTPS, then Install")},
-		{i18n.T("信任它", "Trust it"), i18n.T("「设置 › 通用 › 关于本机 › 证书信任设置」里打开 Bowel HTTPS", "In Settings › General › About › Certificate Trust Settings, turn Bowel HTTPS on")},
+		{i18n.T("安装它", "Install it"), i18n.T("「设置 › 通用 › VPN 与设备管理」里点 Fish HTTPS，再点「安装」", "In Settings › General › VPN & Device Management, tap Fish HTTPS, then Install")},
+		{i18n.T("信任它", "Trust it"), i18n.T("「设置 › 通用 › 关于本机 › 证书信任设置」里打开 Fish HTTPS", "In Settings › General › About › Certificate Trust Settings, turn Fish HTTPS on")},
 	}
 }
 

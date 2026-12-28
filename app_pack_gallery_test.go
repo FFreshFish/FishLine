@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/pack"
+	"github.com/fish/fish/internal/pack"
 )
 
 // gallerySite serves a gallery built from packs (id → pack.yaml) and

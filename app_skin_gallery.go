@@ -17,10 +17,10 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/oboo/moho/internal/settings"
-	"github.com/oboo/moho/internal/skingallery"
-	"github.com/oboo/moho/internal/skinpack"
-	skinfiles "github.com/oboo/moho/skins"
+	"github.com/fish/fish/internal/settings"
+	"github.com/fish/fish/internal/skingallery"
+	"github.com/fish/fish/internal/skinpack"
+	skinfiles "github.com/fish/fish/skins"
 )
 
 // skinEngine is the engine the gallery hands packs to (internal/skinpack),
@@ -74,8 +74,8 @@ func skinStoreFor(a *App) *skingallery.Store {
 // newSkinStore is the store of packs under data, for an app of version.
 // A development build (dev: mygo.IsDev, true for go build and mygo dev,
 // whose bundle carries a version too) may be pointed at another gallery
-// and key, to try a local one: BOWEL_SKIN_INDEX and BOWEL_SKIN_KEY. A
-// build made with mygo build only trusts bowel.dev's, signed with the
+// and key, to try a local one: FISH_SKIN_INDEX and FISH_SKIN_KEY. A
+// build made with mygo build only trusts fish.dev's, signed with the
 // release key.
 func newSkinStore(data, version string, dev bool) *skingallery.Store {
 	s := &skingallery.Store{
@@ -95,8 +95,8 @@ func newSkinStore(data, version string, dev bool) *skingallery.Store {
 		},
 	}
 	if dev {
-		s.IndexURL = os.Getenv("BOWEL_SKIN_INDEX")
-		if k, err := skingallery.ParseKey(os.Getenv("BOWEL_SKIN_KEY")); err == nil && len(k) == 32 {
+		s.IndexURL = os.Getenv("FISH_SKIN_INDEX")
+		if k, err := skingallery.ParseKey(os.Getenv("FISH_SKIN_KEY")); err == nil && len(k) == 32 {
 			s.PublicKey = k
 		}
 	}
@@ -122,7 +122,7 @@ func (a *App) loadSkins() {
 	if b, ok := a.readSkinBefore(); ok && b.To == id {
 		a.haveSkin(b.Skin)
 	}
-	if id == "" || a.haveSkin(id) || os.Getenv("BOWEL_SKIN_DEV") != "" {
+	if id == "" || a.haveSkin(id) || os.Getenv("FISH_SKIN_DEV") != "" {
 		return
 	}
 	log.Printf("skins: %s is not on this computer any more", id)

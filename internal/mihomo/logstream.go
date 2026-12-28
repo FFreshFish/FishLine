@@ -9,7 +9,7 @@ import (
 // StreamLevel is the level to ask GET /logs for when the user's log level
 // is setting: debug for debug, info for the rest. The core sends a stream
 // every entry at the level asked for, whatever its own log-level says, and
-// info is the least bowel can take: it reads failed dials (warning) and
+// info is the least fish can take: it reads failed dials (warning) and
 // refusals (info) from the log, whatever the user wants to see.
 func StreamLevel(setting string) string {
 	if setting == "debug" {

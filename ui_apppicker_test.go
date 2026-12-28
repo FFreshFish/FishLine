@@ -13,8 +13,8 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/droidvpn"
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/droidvpn"
+	"github.com/fish/fish/internal/routes"
 )
 
 // TestRoutesPickApp: with 应用 chosen, the field is a dropdown of the

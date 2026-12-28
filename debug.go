@@ -12,12 +12,12 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/settings"
 )
 
 // A development build runs beside the released app on the same Mac. Its
-// data is apart already ("bowel Dev"), so what's left is the ports and the
+// data is apart already ("fish Dev"), so what's left is the ports and the
 // system's one proxy setting.
 const (
 	devMixedPort = 17899
@@ -40,7 +40,7 @@ func (a *App) separateFromRelease() {
 	}
 }
 
-// debugDriver lets scripts drive a development build: with MOHO_DEBUG_DIR
+// debugDriver lets scripts drive a development build: with FISH_DEBUG_DIR
 // set under `mygo dev`, it runs the command written to <dir>/cmd and
 // writes "ok" or an error to <dir>/out. Commands: "shot" (the main window
 // to shot.png), "page <home|activity|providers>", "x <cell>" (expand a
@@ -51,7 +51,7 @@ func (a *App) separateFromRelease() {
 // menu bar panel, or away with it), "windows" (how many there are, to out).
 // Off otherwise.
 func (a *App) debugDriver() {
-	dir := os.Getenv("MOHO_DEBUG_DIR")
+	dir := os.Getenv("FISH_DEBUG_DIR")
 	if dir == "" || !mygo.IsDev() {
 		return
 	}

@@ -12,34 +12,34 @@ package main
 // #include <stdint.h>
 import "C"
 
-import "github.com/oboo/moho/mobile/bridge/tunnel"
+import "github.com/fish/fish/mobile/bridge/tunnel"
 
-// bowelTunnelStart is tunnel.Start: why it failed, for the caller to free,
+// fishTunnelStart is tunnel.Start: why it failed, for the caller to free,
 // or NULL.
 //
-//export bowelTunnelStart
-func bowelTunnelStart(dir *C.char, fd, memLimitMB C.int32_t) *C.char {
+//export fishTunnelStart
+func fishTunnelStart(dir *C.char, fd, memLimitMB C.int32_t) *C.char {
 	if err := tunnel.Start(C.GoString(dir), int32(fd), int32(memLimitMB)); err != nil {
 		return C.CString(err.Error())
 	}
 	return nil
 }
 
-//export bowelTunnelStop
-func bowelTunnelStop() { tunnel.Stop() }
+//export fishTunnelStop
+func fishTunnelStop() { tunnel.Stop() }
 
-//export bowelTunnelNetworkChanged
-func bowelTunnelNetworkChanged() { tunnel.NetworkChanged() }
+//export fishTunnelNetworkChanged
+func fishTunnelNetworkChanged() { tunnel.NetworkChanged() }
 
-//export bowelTunnelWoke
-func bowelTunnelWoke() { tunnel.Woke() }
+//export fishTunnelWoke
+func fishTunnelWoke() { tunnel.Woke() }
 
-//export bowelTunnelFreeMemory
-func bowelTunnelFreeMemory() { tunnel.FreeMemory() }
+//export fishTunnelFreeMemory
+func fishTunnelFreeMemory() { tunnel.FreeMemory() }
 
-// bowelTunnelGoStats is tunnel.GoStats, for the caller to free.
+// fishTunnelGoStats is tunnel.GoStats, for the caller to free.
 //
-//export bowelTunnelGoStats
-func bowelTunnelGoStats() *C.char { return C.CString(tunnel.GoStats()) }
+//export fishTunnelGoStats
+func fishTunnelGoStats() *C.char { return C.CString(tunnel.GoStats()) }
 
 func main() {}

@@ -16,7 +16,7 @@ import (
 	"time"
 )
 
-// The core and Bowel's part hand connections to each other over SOCKS5 on
+// The core and Fish's part hand connections to each other over SOCKS5 on
 // loopback (RFC 1928, 1929). The user name says which way out the connection
 // is for; the password keeps the machine's other programs out.
 

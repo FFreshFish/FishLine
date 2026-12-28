@@ -17,7 +17,7 @@ var errInvalidAPK = errors.New("invalid APK")
 var installTVAPK func(string) error // Android opens the system installer
 
 func (a *App) tvAPKUpdate(up apkUpdate) *foundUpdate {
-	path := filepath.Join(a.dataDir, "updates", "bowel-"+up.Version+"-"+up.Arch+".apk")
+	path := filepath.Join(a.dataDir, "updates", "fish-"+up.Version+"-"+up.Arch+".apk")
 	return &foundUpdate{Version: up.Version, install: func(ctx context.Context, progress func(int64, int64)) error {
 		if up.Arch == "" {
 			return errors.New("no APK for this device in the release")
@@ -26,7 +26,7 @@ func (a *App) tvAPKUpdate(up apkUpdate) *foundUpdate {
 			return err
 		}
 		// Keep at most one release in the private download directory.
-		old, _ := filepath.Glob(filepath.Join(filepath.Dir(path), "bowel-*.apk*"))
+		old, _ := filepath.Glob(filepath.Join(filepath.Dir(path), "fish-*.apk*"))
 		for _, file := range old {
 			if file != path {
 				_ = os.Remove(file)

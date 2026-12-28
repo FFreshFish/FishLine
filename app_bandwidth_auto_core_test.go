@@ -13,10 +13,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
-	"github.com/oboo/moho/internal/speed"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
+	"github.com/fish/fish/internal/speed"
 )
 
 // throttledExit is exitTo with the way back held to bytesPerSec: a node
@@ -93,9 +93,9 @@ func TestDownloadPickEndToEnd(t *testing.T) {
 	}))
 	t.Cleanup(site.Close)
 	_, sitePort, _ := net.SplitHostPort(site.Listener.Addr().String())
-	base := "http://dl.bowel.test:" + sitePort
+	base := "http://dl.fish.test:" + sitePort
 	a, _ := routingApp(t, func(s *settings.Settings) {
-		s.Hosts = []string{"dl.bowel.test=127.0.0.1"}
+		s.Hosts = []string{"dl.fish.test=127.0.0.1"}
 		s.DevOff = true
 		s.DownloadURL = base + "/down"
 		s.RouteTargets = map[string][]routes.Target{"media": {{Name: "Local", URL: base + "/204"}}}

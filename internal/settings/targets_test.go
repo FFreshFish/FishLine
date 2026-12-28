@@ -3,7 +3,7 @@ package settings
 import (
 	"testing"
 
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/routes"
 )
 
 func TestTargetsOf(t *testing.T) {

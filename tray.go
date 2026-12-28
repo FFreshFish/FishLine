@@ -1,13 +1,8 @@
 package main
 
 import (
-	"bytes"
 	"fmt"
-	"image"
-	"image/color"
-	"image/png"
 	"log"
-	"math"
 	"runtime"
 	"sort"
 	"sync"
@@ -17,11 +12,13 @@ import (
 	"github.com/egoist/mygo"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/brand"
+	brandlogo "github.com/fish/fish/internal/brand/logo"
+	"github.com/fish/fish/internal/i18n"
 )
 
 // The menu bar (L0 of docs/product-ia.md): a template icon, bright when
-// Moho has taken over and faint when it has not; nothing beside it, unless
+// Fish has taken over and faint when it has not; nothing beside it, unless
 // the user asks for the rates there (Settings.TraySpeed): then they stand
 // beside the icon as text, where the platform has text beside an icon
 // (macOS, and the Linux panels that show an indicator's label), and in the
@@ -40,7 +37,8 @@ func (a *App) setupTray() {
 	// MonospacedTitle: the rates beside the icon are always as many
 	// characters (trayText), and only in a monospaced font are a "K", an
 	// "M" and a "." as wide as each other (#175).
-	tray, err := mygo.NewTray(mygo.TrayOptions{ID: "moho", Icon: trayIcon(false, trayWhite(runtime.GOOS, taskbarLight())), IconIsTemplate: true, MonospacedTitle: true, ToolTip: trayName})
+	isTemplate := runtime.GOOS == "darwin"
+	tray, err := mygo.NewTray(mygo.TrayOptions{ID: brand.TrayID, Icon: trayIcon(false, trayWhite(runtime.GOOS, taskbarLight())), IconIsTemplate: isTemplate, MonospacedTitle: true, ToolTip: trayName})
 	if err != nil {
 		log.Println("tray:", err)
 		return
@@ -138,7 +136,7 @@ var trayOn = struct {
 }{tip: trayName}
 
 // trayName is the tooltip when it tells no rates.
-const trayName = "Bowel"
+const trayName = brand.Name
 
 func (a *App) refreshTray(s Snapshot) {
 	a.mu.Lock()
@@ -168,7 +166,7 @@ func (a *App) trayTick() {
 	if tray != nil {
 		a.traySpeed(tray)
 		// The taskbar follows the Windows mode, which the user can switch
-		// while bowel runs: redraw the icon in the ink it now needs.
+		// while fish runs: redraw the icon in the ink it now needs.
 		if runtime.GOOS == "windows" {
 			trayOn.Lock()
 			on, set, lines := trayOn.on, trayOn.set, trayOn.lines
@@ -350,7 +348,7 @@ func (a *App) trayMenu(s Snapshot) *mygo.Menu {
 		}
 		sub := a.routeMenu(r, s.Nodes)
 		if r.Group != "" {
-			sub = groupMenu(a, r, s.config())
+			sub = groupMenu(a, r, s.Config())
 		}
 		items = append(items, &mygo.MenuItem{Label: label, Submenu: sub,
 			Disabled: len(s.Nodes) == 0 || !trayNodes(s.Takeover.On, a.tick()) || s.Mode == "direct"})
@@ -363,13 +361,13 @@ func (a *App) trayMenu(s Snapshot) *mygo.Menu {
 	}
 	items = append(items,
 		mygo.Separator(),
-		&mygo.MenuItem{Label: i18n.T("打开 Bowel", "Open Bowel"), Accelerator: "CmdOrCtrl+O", Click: func(*mygo.MenuItem, *mygo.Window) { a.showWindow() }},
+		&mygo.MenuItem{Label: i18n.T("打开 Fish", "Open Fish"), Accelerator: "CmdOrCtrl+O", Click: func(*mygo.MenuItem, *mygo.Window) { a.showWindow() }},
 		&mygo.MenuItem{Label: i18n.T("设置…", "Settings…"), Accelerator: "CmdOrCtrl+,", Click: func(*mygo.MenuItem, *mygo.Window) {
 			if u := a.interfaceUp(); u != nil {
 				u.openSettings()
 			}
 		}},
-		&mygo.MenuItem{Role: mygo.RoleQuit, Label: i18n.T("退出 Bowel", "Quit Bowel")},
+		&mygo.MenuItem{Role: mygo.RoleQuit, Label: i18n.T("退出 Fish", "Quit Fish")},
 	)
 	return mygo.NewMenu(items)
 }
@@ -475,11 +473,12 @@ func trayDraw(tray *mygo.Tray, on, white bool, lines [2]string) {
 	if !changed {
 		return
 	}
+	isTemplate := runtime.GOOS == "darwin"
 	if lines != ([2]string{}) {
-		_ = tray.SetIcon(trayRatesIcon(on, white, lines), true)
+		_ = tray.SetIcon(trayRatesIcon(on, white, lines), isTemplate)
 		return
 	}
-	_ = tray.SetIcon(trayIcon(on, white), true)
+	_ = tray.SetIcon(trayIcon(on, white), isTemplate)
 }
 
 // trayWhite is whether the icon is drawn in white ink. macOS takes it as a
@@ -499,32 +498,8 @@ func trayWhite(goos string, taskbarLight bool) bool {
 	}
 }
 
-// trayIcon draws the icon, 36×36 px: the logo's squiggle in one ink, black
-// or white, full when on and faded when off. That is all it tells.
+// trayIcon draws the 36×36 px tray icon from the embedded pixel-art Fish logo:
+// monochrome template silhouette on macOS, full-color pixel art elsewhere.
 func trayIcon(on, white bool) []byte {
-	const n = 36
-	cov := make([]float64, n*n)
-	// The squiggle and its stroke span 194 of the logo's 200 units; fill 34 px.
-	const scale = 34.0 / (170 + logoWidth)
-	const o = 18 - 100*scale
-	strokeLogo(logoPoints, cov, n, n, scale, o, o, logoWidth)
-	ink := 1.0
-	if !on {
-		ink = .4
-	}
-	var rgb uint8
-	if white {
-		rgb = 255
-	}
-	img := image.NewNRGBA(image.Rect(0, 0, n, n))
-	for y := 0; y < n; y++ {
-		for x := 0; x < n; x++ {
-			if c := cov[y*n+x] * ink; c > 0 {
-				img.SetNRGBA(x, y, color.NRGBA{R: rgb, G: rgb, B: rgb, A: uint8(math.Min(1, c) * 255)})
-			}
-		}
-	}
-	var buf bytes.Buffer
-	_ = png.Encode(&buf, img)
-	return buf.Bytes()
+	return brandlogo.TrayPNG(36, on, runtime.GOOS == "darwin", white)
 }

@@ -161,7 +161,7 @@ func (s *TunnelSettler) hold(env Env, held []string) Env {
 }
 
 // observe notes that the interface is in state st at now. holder: it has
-// the default route, as a proxy's TUN, bowel's own included.
+// the default route, as a proxy's TUN, fish's own included.
 func (h *tunnelHistory) observe(st tunnelState, holder bool, now time.Time) {
 	old := func(t time.Time) bool { return now.Sub(t) >= settleWindow }
 	h.changes = slices.DeleteFunc(h.changes, old)

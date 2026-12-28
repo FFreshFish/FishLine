@@ -1,3 +1,5 @@
+> Note: Fish is a derivative work based on [21stware/bowel](https://github.com/21stware/bowel) (`d25e1800`). The original upstream packaging exception from Willingforce LLC is preserved below for provenance.
+
 # bowel Packaging Exception
 
 This is an additional permission from Willingforce LLC (the licensor) on top of the [PolyForm Noncommercial License 1.0.0](LICENSE) that bowel is licensed under. It adds to that license and takes nothing away from it.

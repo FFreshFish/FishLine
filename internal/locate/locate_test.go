@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/geo"
+	"github.com/fish/fish/internal/geo"
 )
 
 const sampleTrace = `fl=12f345

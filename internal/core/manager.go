@@ -30,9 +30,9 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/mihomo"
-	"github.com/oboo/moho/internal/nowindow"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/mihomo"
+	"github.com/fish/fish/internal/nowindow"
 )
 
 type State string
@@ -262,7 +262,7 @@ func controllerPipe(dir, goos string) string {
 		return ""
 	}
 	sum := sha256.Sum256([]byte(dir))
-	return `\\.\pipe\bowel-` + hex.EncodeToString(sum[:8])
+	return `\\.\pipe\fish-` + hex.EncodeToString(sum[:8])
 }
 
 // controllerFile keeps the TCP controller's address and secret, so that
@@ -332,7 +332,7 @@ func (m *Manager) ControllerFields() map[string]any {
 	}
 }
 
-// TCPAddr is the controller's TCP address when Moho fell back to TCP, ""
+// TCPAddr is the controller's TCP address when Fish fell back to TCP, ""
 // on a unix socket or named pipe.
 func (m *Manager) TCPAddr() string {
 	m.mu.Lock()
@@ -1474,11 +1474,11 @@ func (m *Manager) TunUp(ctx context.Context) (up, known bool) {
 // goes on without the port, its controller answering as usual, so this line
 // is all there is to tell that nothing is listening. The DNS listener and
 // the like are not the proxy, and have their own line.
-var proxyListenFailed = regexp.MustCompile(`(?:Start (?:Mixed\(http\+socks\)|HTTP|SOCKS) server error|Listener bowel-port-\d+ listen err): listen \S+ \S*:(\d+): bind:`)
+var proxyListenFailed = regexp.MustCompile(`(?:Start (?:Mixed\(http\+socks\)|HTTP|SOCKS) server error|Listener fish-port-\d+ listen err): listen \S+ \S*:(\d+): bind:`)
 
 func (m *Manager) noteListenError(line string) {
 	if g := proxyListenFailed.FindStringSubmatch(line); g != nil {
-		m.setListenErr(fmt.Sprintf(i18n.T("端口 %s 被其他程序占用或被系统保留，代理没有在监听。关掉那个程序后重启 Bowel，或换一个端口", "Port %s is taken by another program or reserved by the system, so the proxy isn't listening. Close that program and restart Bowel, or choose another port"), g[1]))
+		m.setListenErr(fmt.Sprintf(i18n.T("端口 %s 被其他程序占用或被系统保留，代理没有在监听。关掉那个程序后重启 Fish，或换一个端口", "Port %s is taken by another program or reserved by the system, so the proxy isn't listening. Close that program and restart Fish, or choose another port"), g[1]))
 	}
 }
 

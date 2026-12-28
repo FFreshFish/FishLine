@@ -13,8 +13,8 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/settings"
 )
 
 // takeoverTable is the rows.
@@ -51,7 +51,7 @@ func (u *UI) takeoverWays(p *pal) {
 					status = i18n.T("接管失败 · ", "Takeover failed · ") + t.System.Detail
 				}
 				return [][2]string{{i18n.T("状态", "Status"), status}, {i18n.T("地址", "Address"), fmt.Sprintf("HTTP / HTTPS / SOCKS → 127.0.0.1:%d", t.Port)},
-					{i18n.T("自检", "Self-check"), i18n.T("每 2 秒确认系统代理仍指向 Bowel", "Checks every 2 seconds that the system proxy still points at Bowel")}, {i18n.T("不走代理", "Bypass"), strings.Join(t.Bypass, ", ")}}
+					{i18n.T("自检", "Self-check"), i18n.T("每 2 秒确认系统代理仍指向 Fish", "Checks every 2 seconds that the system proxy still points at Fish")}, {i18n.T("不走代理", "Bypass"), strings.Join(t.Bypass, ", ")}}
 			})
 		}, func() {
 			appSwitch(p, func() bool { t := tk(); return t.On && t.System.Wanted }, func(on bool) {

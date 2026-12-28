@@ -1,4 +1,4 @@
-// Package routes is Moho's routing template: kinds of traffic and the rules
+// Package routes is Fish's routing template: kinds of traffic and the rules
 // that recognise them. Providers only supply nodes; every provider's nodes
 // can serve every route (decision D1 of docs/product-ia.md).
 package routes
@@ -11,7 +11,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/i18n"
 )
 
 // Route is a kind of traffic and where it may go.
@@ -37,7 +37,7 @@ type Route struct {
 	// Pack is the id of the group pack it is the group of (GroupConf.Pack).
 	Pack string `json:"-"`
 	// Below, on the default route, is the provider whose config takes what
-	// no rule of bowel's matched (Plan.Below): the route then has no nodes
+	// no rule of fish's matched (Plan.Below): the route then has no nodes
 	// of its own and stands for where that config sends the rest.
 	Below string `json:"-"`
 	// CoreName is its mihomo group's name where Name is taken, by a group
@@ -80,9 +80,9 @@ func ApartFrom(all []Route, taken func(name string) bool) {
 			return taken(Group(*r)) || taken(Auto(*r)) || taken(Backup(*r))
 		}
 		for n := 1; clash(); n++ {
-			r.CoreName = r.Name + " (Bowel)"
+			r.CoreName = r.Name + " (Fish)"
 			if n > 1 {
-				r.CoreName = fmt.Sprintf("%s (Bowel %d)", r.Name, n)
+				r.CoreName = fmt.Sprintf("%s (Fish %d)", r.Name, n)
 			}
 		}
 	}

@@ -1,7 +1,7 @@
 package pack
 
-// A link to one of the gallery's own files, as the page at bowel.dev/packs/
-// opens (bowel://add-pack?url=https://bowel.dev/packs/files/<id>-<version>.yaml):
+// A link to one of the gallery's own files, as the page at fish.dev/packs/
+// opens (fish://add-pack?url=https://fish.dev/packs/files/<id>-<version>.yaml):
 // it stands for the gallery's pack of that id, which is then read through
 // the signed index, whatever version the link names.
 
@@ -30,7 +30,7 @@ func isFileOf(rel, id string) bool {
 // origin is the host and port of https link u as they are dialled.
 func origin(u *url.URL) (host, port string) {
 	host = strings.ToLower(u.Hostname())
-	if a, err := idna.Lookup.ToASCII(host); err == nil { // as net/http does: ｂowel.dev is bowel.dev
+	if a, err := idna.Lookup.ToASCII(host); err == nil { // as net/http does: ｆish.dev is fish.dev
 		host = a
 	}
 	port = u.Port()

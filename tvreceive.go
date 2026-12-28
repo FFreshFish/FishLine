@@ -33,8 +33,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/provider"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/provider"
 )
 
 // recvEnd is why a linkReceiver is no longer listening.
@@ -411,7 +411,7 @@ func (r *linkReceiver) post(w http.ResponseWriter, req *http.Request) {
 	}
 	r.mu.Unlock()
 	if err == nil {
-		r.answer(w, 200, r.page(recvPageOpts{msg: i18n.T("已添加到 Bowel，可以关掉这个页面了。", "Added to Bowel. You can close this page."), noForm: true}))
+		r.answer(w, 200, r.page(recvPageOpts{msg: i18n.T("已添加到 Fish，可以关掉这个页面了。", "Added to Fish. You can close this page."), noForm: true}))
 		r.stop(recvAdded)
 		return
 	}
@@ -459,10 +459,10 @@ func (r *linkReceiver) page(o recvPageOpts) string {
 	}
 	title := o.title
 	if title == "" {
-		title = i18n.T("发送到 Bowel", "Send to Bowel")
+		title = i18n.T("发送到 Fish", "Send to Fish")
 	}
 	return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">` +
-		`<title>Bowel</title><style>` + recvCSS + `</style></head><body><main><h1>` + e(title) + `</h1>` + note + fields + o.body + `</main></body></html>`
+		`<title>Fish</title><style>` + recvCSS + `</style></head><body><main><h1>` + e(title) + `</h1>` + note + fields + o.body + `</main></body></html>`
 }
 
 const recvCSS = `body{font:16px/1.45 system-ui,sans-serif;margin:0;padding:24px 16px;background:#f6f4ef;color:#1d1c1a}` +
@@ -499,7 +499,7 @@ func cleanLink(raw string) (string, bool) {
 }
 
 // recvAddLink adds a link sent from a phone as a pasted one is added. A
-// bowel://add-provider link adds its subscription; a bowel://add-pack link
+// fish://add-provider link adds its subscription; a fish://add-pack link
 // is refused: the TV has no pack import.
 func (a *App) recvAddLink(link string) error {
 	if strings.HasPrefix(strings.ToLower(link), provider.LinkScheme+":") && !strings.ContainsAny(link, "\n") {

@@ -30,7 +30,7 @@ import (
 const Format = 1
 
 // EngineVersion changes whenever the same pack would draw differently:
-// the engine's drawing, or the app around it in bowel skin render
+// the engine's drawing, or the app around it in fish skin render
 // --surface app. With a pack's Digest it keys a cache of its previews.
 const EngineVersion = 2
 
@@ -66,7 +66,7 @@ func Digest(dir string) (string, error) {
 }
 
 // The faces a look may name by preset. Jost and IBM Plex Mono are bundled
-// with Bowel; the rest are the desktop's, each falling to a face that is
+// with Fish; the rest are the desktop's, each falling to a face that is
 // there.
 const (
 	FaceSans    = "Raise Sans, PingFang SC, system-ui"

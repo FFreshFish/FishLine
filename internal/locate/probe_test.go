@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/locate"
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/locate"
+	"github.com/fish/fish/internal/routes"
 )
 
 func TestProbeDirect(t *testing.T) {
@@ -19,7 +19,7 @@ func TestProbeDirect(t *testing.T) {
 		t.Skip("short")
 	}
 	bin, _ := filepath.Abs(filepath.Join("..", "..", "resources", runtime.GOOS+"-"+runtime.GOARCH, "bin", core.BinName))
-	if p := os.Getenv("MOHO_CORE"); p != "" {
+	if p := os.Getenv("FISH_CORE"); p != "" {
 		bin = p
 	}
 	if _, err := os.Stat(bin); err != nil {

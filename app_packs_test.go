@@ -12,9 +12,9 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/oboo/moho/internal/pack"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/pack"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
 )
 
 // packSite serves a pack at /hit.yaml, which can change, and a rule set at
@@ -190,7 +190,7 @@ func TestPackInTheCore(t *testing.T) {
 	}
 
 	// A backup carries the pack, its rule set and the user's changes.
-	backup := filepath.Join(t.TempDir(), "c.bowel")
+	backup := filepath.Join(t.TempDir(), "c.fish")
 	if err := a.exportConfig(backup, ""); err != nil {
 		t.Fatal(err)
 	}

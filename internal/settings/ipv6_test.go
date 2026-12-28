@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/oboo/moho/internal/core"
+	"github.com/fish/fish/internal/core"
 )
 
 func openWith(t *testing.T, file string) *Store {

@@ -7,8 +7,8 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/oboo/moho/internal/devnet"
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/devnet"
+	"github.com/fish/fish/internal/routes"
 )
 
 func ruleSetInput(t *testing.T, with bool) Input {

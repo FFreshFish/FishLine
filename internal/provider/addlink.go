@@ -7,26 +7,27 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/pack"
+	"github.com/fish/fish/internal/brand"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/pack"
 )
 
-// LinkScheme is the scheme of Bowel's own links, which the apps register
-// with the system: bowel://add-provider?url=<subscription link> and
-// bowel://add-pack?url=<service pack link>.
-const LinkScheme = "bowel"
+// LinkScheme is the scheme of Fish's own links, which the apps register
+// with the system: fish://add-provider?url=<subscription link> and
+// fish://add-pack?url=<service pack link>.
+const LinkScheme = brand.URLScheme
 
-// LinkKind is what a bowel:// link adds.
+// LinkKind is what a fish:// link adds.
 type LinkKind int
 
 const (
-	// LinkProvider is bowel://add-provider: a subscription.
+	// LinkProvider is fish://add-provider: a subscription.
 	LinkProvider LinkKind = iota
-	// LinkPack is bowel://add-pack: a service pack.
+	// LinkPack is fish://add-pack: a service pack.
 	LinkPack
 )
 
-// AddLink is what a bowel://add-provider or bowel://add-pack link asks
+// AddLink is what a fish://add-provider or fish://add-pack link asks
 // for: to add the subscription or import the service pack at URL, which
 // Host names for the confirmation.
 type AddLink struct {
@@ -74,8 +75,8 @@ func ruleWords() linkWords {
 	}
 }
 
-// linkAction is what a link asks for, in lower case. bowel://add-provider?…
-// has it as its host; bowel:add-provider?… as its opaque part.
+// linkAction is what a link asks for, in lower case. fish://add-provider?…
+// has it as its host; fish:add-provider?… as its opaque part.
 func linkAction(u *url.URL) string {
 	action := u.Host
 	if action == "" {
@@ -126,7 +127,7 @@ func linkedAddress(src string, w linkWords, plain bool) (*url.URL, error) {
 }
 
 // ClashScheme is the scheme of the one-click import links on subscription
-// sites. It is Clash clients' in common: Bowel registers it only when the
+// sites. It is Clash clients' in common: Fish registers it only when the
 // user asks (the app's clashLinks).
 const ClashScheme = "clash"
 
@@ -137,12 +138,12 @@ func IsClashLink(raw string) bool {
 }
 
 // ParseClashLink reads a clash://install-config link opened from outside,
-// as ParseAddLink does a bowel:// one and as strictly, but for http: many
+// as ParseAddLink does a fish:// one and as strictly, but for http: many
 // sites have no other address. Nothing else clash:// can say is taken.
 func ParseClashLink(raw string) (AddLink, error) {
 	u, err := url.Parse(strings.TrimSpace(raw))
 	if err != nil || !strings.EqualFold(u.Scheme, ClashScheme) || linkAction(u) != "install-config" {
-		return AddLink{}, errors.New(i18n.T("Bowel 只接收 clash://install-config 链接，这一条不是", "Bowel takes only clash://install-config links, and this isn't one"))
+		return AddLink{}, errors.New(i18n.T("Fish 只接收 clash://install-config 链接，这一条不是", "Fish takes only clash://install-config links, and this isn't one"))
 	}
 	w := wordsFor(LinkProvider)
 	src, q, err := linkQuery(u, w)
@@ -175,7 +176,7 @@ func linkedName(s string) string {
 	return strings.Trim(string(r), "\u200d ")
 }
 
-// ParseAddLink reads a bowel:// link. Any web page can open one, so it
+// ParseAddLink reads a fish:// link. Any web page can open one, so it
 // only says what the link asks for; the add itself waits for the user to
 // confirm it. Only add-provider and add-pack with an https address are
 // taken. A pack's GitHub or gist page is made the file's raw link, and Host
@@ -183,7 +184,7 @@ func linkedName(s string) string {
 func ParseAddLink(raw string) (AddLink, error) {
 	u, err := url.Parse(strings.TrimSpace(raw))
 	if err != nil || !strings.EqualFold(u.Scheme, LinkScheme) {
-		return AddLink{}, errors.New(i18n.T("这不是 Bowel 的链接", "This isn't a Bowel link"))
+		return AddLink{}, errors.New(i18n.T("这不是 Fish 的链接", "This isn't a Fish link"))
 	}
 	var kind LinkKind
 	switch linkAction(u) {
@@ -192,7 +193,7 @@ func ParseAddLink(raw string) (AddLink, error) {
 	case "add-pack":
 		kind = LinkPack
 	default:
-		return AddLink{}, errors.New(i18n.T("这个版本的 Bowel 不认得这个链接", "This version of Bowel doesn't know this link"))
+		return AddLink{}, errors.New(i18n.T("这个版本的 Fish 不认得这个链接", "This version of Fish doesn't know this link"))
 	}
 	w := wordsFor(kind)
 	src, _, err := linkQuery(u, w)

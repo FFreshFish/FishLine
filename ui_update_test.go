@@ -136,7 +136,7 @@ func TestUpdateRowReady(t *testing.T) {
 		}
 		want := "期间网络不受影响"
 		if status == updateReady {
-			want = "下次打开 Bowel 时生效"
+			want = "下次打开 Fish 时生效"
 			if !tt.HasText("立即重启") {
 				t.Errorf("no restart: %q", tt.Texts())
 			}
@@ -205,13 +205,13 @@ func TestChangelogUsesSkinFont(t *testing.T) {
 // TestChangelogMarkdown: the notes read as Markdown, as GitHub shows them
 // (#288: the window showed their backticks and asterisks as they were
 // written): code, strong text, links, a heading and a nested list, with
-// #123 a link to bowel's issue. Every version of CHANGELOG.md shows
+// #123 a link to fish's issue. Every version of CHANGELOG.md shows
 // without a mark of its syntax left over.
 func TestChangelogMarkdown(t *testing.T) {
 	u := updateOn(snapUI(), updateAvailable, "### 修复\n\n"+
 		"- 「更新内容」按 **Markdown** 显示，`code` 也是（#288）\n"+
 		"  - 嵌套的一条\n"+
-		"- 见 [使用指南](https://bowel.dev/docs/)，或 other/repo#7\n")
+		"- 见 [使用指南](https://fish.dev/docs/)，或 other/repo#7\n")
 	u.clog.next.Set(true)
 	tt := ui.NewTester(u.changelogView, 560, 620)
 	tt.Advance(time.Second)
@@ -232,7 +232,7 @@ func TestChangelogMarkdown(t *testing.T) {
 	if _, ok := tt.AccessByRole(ui.RoleLink, "other/repo#7"); ok {
 		t.Error("another repository's issue is a link")
 	}
-	want := []string{"https://github.com/21stware/bowel/issues/288", "https://bowel.dev/docs/"}
+	want := []string{"https://github.com/fish/fish/issues/288", "https://fish.dev/docs/"}
 	if got := tt.OpenedURLs(); !slices.Equal(got, want) {
 		t.Errorf("opened %q, want %q", got, want)
 	}

@@ -1,79 +1,73 @@
 {
-  "name": "bowel",
-  "identifier": "dev.moho.app",
-  "version": "0.5.11",
+  "name": "fish",
+  "identifier": "dev.fish.app",
+  "version": "0.1.0",
   "out": "build",
   "urlSchemes": [
-    "bowel"
+    "fish"
   ],
   "optionalUrlSchemes": [
     "clash"
   ],
-  "updates": {
-    "publicKey": "swwtdEhMxc+h4Tt910EY87sEMQu3Oe3I+ZFScLiu4dE=",
-    "github": "21stware/bowel"
-  },
   "linux": {
-    "comment": "A desktop client for mihomo",
+    "comment": "A desktop client for mihomo (based on 21stware/bowel)",
     "webview": false
   },
   "macos": {
     "icon": "assets/icon/AppIcon.icon",
-    "signingIdentity": "Developer ID Application: Willingforce LLC (939CP8MJL6)",
     "entitlements": "entitlements.plist",
     "helperEntitlements": {
-      "bin/dev.moho.app.core.bin": "core.entitlements.plist"
+      "bin/dev.fish.app.core.bin": "core.entitlements.plist"
     },
     "infoPlist": {
-      "NSCameraUsageDescription": "bowel 用摄像头扫描订阅或节点的二维码。"
+      "NSCameraUsageDescription": "Fish 用摄像头扫描订阅或节点的二维码。"
     }
   },
   "ios": {
-    "identifier": "com.willingforce.bowel",
+    "identifier": "com.fish.app",
     "icon": "assets/icon/AppIcon.icon",
-    "team": "939CP8MJL6",
-    "entitlements": "mobile/ios/Bowel.entitlements",
+    "entitlements": "mobile/ios/Fish.entitlements",
     "infoPlist": {
-      "CFBundleDisplayName": "Bowel",
+      "CFBundleDisplayName": "Fish",
       "ITSAppUsesNonExemptEncryption": null,
       "NSCameraUsageDescription": "Scans the QR code of a subscription or a node, when you ask it to.",
-      "NSLocalNetworkUsageDescription": "Finds other devices running Bowel on this network, to send and receive settings.",
+      "NSLocalNetworkUsageDescription": "Finds other devices running Fish on this network, to send and receive settings.",
       "NSBonjourServices": [
-        "_bowel._tcp"
+        "_fish._tcp"
       ]
     }
   },
   "tvos": {
     "icon": {
-      "background": "#DDFB4C",
+      "background": "#F4F8FF",
       "front": "assets/icon/android-foreground.png"
     },
     "topShelf": {
       "background": "#171615",
       "front": "assets/icon/tvos-shelf.png"
     },
-    "entitlements": "mobile/ios/Bowel.entitlements",
+    "entitlements": "mobile/ios/Fish.entitlements",
     "infoPlist": {
       "ITSAppUsesNonExemptEncryption": null,
-      "NSLocalNetworkUsageDescription": "Takes settings from your phone's browser, and finds other devices running Bowel on this network.",
+      "NSLocalNetworkUsageDescription": "Takes settings from your phone's browser, and finds other devices running Fish on this network.",
       "NSBonjourServices": [
-        "_bowel._tcp"
+        "_fish._tcp"
       ]
     }
   },
   "android": {
     "adaptiveIcon": {
       "foreground": "assets/icon/android-foreground.png",
-      "background": "#DDFB4C"
+      "background": "#F4F8FF"
     },
     "extractNativeLibs": true,
     "v1Signing": true,
     "hideSplashIcon": true,
     "tvBanner": "assets/android/tv_banner.xml",
     "appLinks": [
-      "bowel.dev/s"
+      "fish.dev/s"
     ],
-    "launcherAlias": "com.oboo.bowel.MainActivity",
+    "launcherAlias": "com.fish.app.MainActivity",
     "abis": [
       "arm64",
       "arm"

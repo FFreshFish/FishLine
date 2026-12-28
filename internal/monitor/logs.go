@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/oboo/moho/internal/mihomo"
+	"github.com/fish/fish/internal/mihomo"
 )
 
 // dialFailure is what a log line of mihomo says about a connection that
@@ -119,7 +119,7 @@ func (m *Monitor) ownerOf(f dialFailure) string {
 // addLog keeps one line of the core's log, at a level the log keeps
 // (SetLogLevel), and turns failed dials into
 // failed connections and events, and refusals into blocked connections.
-// Note adds a line of bowel's own among the core's, as info.
+// Note adds a line of fish's own among the core's, as info.
 func (m *Monitor) Note(text string) {
 	if m != nil {
 		m.addLog(mihomo.Log{Type: "info", Payload: text}, time.Now())

@@ -23,11 +23,11 @@ In a large window (about 1320×780 and up, such as full screen) the page has a w
 
 ## Log
 
-The Log page on a computer, and the Activity tab on Android, list every connection through Bowel, and the core's log. The head shows the number of connections, the download and upload rates now, and today's traffic.
+The Log page on a computer, and the Activity tab on Android, list every connection through Fish, and the core's log. The head shows the number of connections, the download and upload rates now, and today's traffic.
 
 <img src="../../site/shots/activity-en.webp" width="880" alt="Log">
 
-While Bowel is not taking over, only apps pointed at its port show up here, and the page offers Turn on in Proxy →.
+While Fish is not taking over, only apps pointed at its port show up here, and the page offers Turn on in Proxy →.
 
 ### Connections
 
@@ -96,10 +96,10 @@ The panel has:
 - The download and upload rates now, and today's traffic.
 - Node: the nodes of Other traffic, Auto (fastest + failover) and the fastest few, one click to switch; All nodes… opens the window.
 - Mode: rule, global, direct.
-- Copy terminal proxy command: copies a line that puts a terminal on the proxy, such as `export http_proxy=http://127.0.0.1:7890 https_proxy=… no_proxy="localhost,127.0.0.1,::1" …`, with Bowel's mixed port; with fish it is written with `set -gx`. Paste it into a terminal window and the commands in that window go through Bowel. To have every new terminal do so on macOS and Linux, use the developer tools; see [System proxy or TUN](takeover.md#system-proxy-or-tun).
-- Open Bowel (⌘O) and Quit Bowel (⌘Q).
+- Copy terminal proxy command: copies a line that puts a terminal on the proxy, such as `export http_proxy=http://127.0.0.1:7890 https_proxy=… no_proxy="localhost,127.0.0.1,::1" …`, with Fish's mixed port; with fish it is written with `set -gx`. Paste it into a terminal window and the commands in that window go through Fish. To have every new terminal do so on macOS and Linux, use the developer tools; see [System proxy or TUN](takeover.md#system-proxy-or-tun).
+- Open Fish (⌘O) and Quit Fish (⌘Q).
 
-The menu has the Takeover, System proxy and TUN switches, the Provider submenu (tick to enable or disable, see [Providers](providers.md#managing-them)), the nodes, the mode, Open Bowel, Settings… and Quit Bowel.
+The menu has the Takeover, System proxy and TUN switches, the Provider submenu (tick to enable or disable, see [Providers](providers.md#managing-them)), the nodes, the mode, Open Fish, Settings… and Quit Fish.
 
 ### Network speed in the menu bar
 
@@ -110,14 +110,14 @@ Turn on Show network speed in the menu bar under Settings › General, and while
 
 ## The global shortcut
 
-Global shortcut under Settings › General sets a shortcut that works anywhere and shows or hides Bowel's window. Click Click to record, then press the keys:
+Global shortcut under Settings › General sets a shortcut that works anywhere and shows or hides Fish's window. Click Click to record, then press the keys:
 
 - Hold ⌘, ⌃ or ⌥ with it (Ctrl, Alt or Super on Linux, Ctrl, Alt or Win on Windows); a function key can stand alone.
 - Escape stops recording; × (Clear the shortcut) takes it away.
-- When another program holds the keys, Bowel says it can't use the shortcut.
+- When another program holds the keys, Fish says it can't use the shortcut.
 
 ## Backup and restore
 
-Settings › Backup & restore exports the settings, providers, rules and rule sets as one `.bowel` file, to import on a new computer or after a reinstall; this machine's ports, LAN and TUN settings are not in it. With a Configuration file password, the file is encrypted with it. There are two imports: Import configuration (merge) only adds the providers this machine lacks, and Import configuration (overwrite) replaces the providers, rules and rule sets, with Undo last import afterwards. A `.bowel` file dropped on the window is imported too, after asking for its password. The same page sets up WebDAV, to keep the backup on your own server.
+Settings › Backup & restore exports the settings, providers, rules and rule sets as one `.fish` file, to import on a new computer or after a reinstall; this machine's ports, LAN and TUN settings are not in it. With a Configuration file password, the file is encrypted with it. There are two imports: Import configuration (merge) only adds the providers this machine lacks, and Import configuration (overwrite) replaces the providers, rules and rule sets, with Undo last import afterwards. A `.fish` file dropped on the window is imported too, after asking for its password. The same page sets up WebDAV, to keep the backup on your own server.
 
 Every option is described in the [settings reference](settings.md#backup--restore).

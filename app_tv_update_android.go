@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/oboo/moho/internal/droidtv"
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/droidtv"
+	"github.com/fish/fish/internal/i18n"
 )
 
 func init() {
@@ -24,7 +24,7 @@ func init() {
 		case "permission-settings":
 			return errors.New(i18n.T("允许安装后，请再次按安装", "After allowing installs, return here and choose Install again"))
 		case "permission-manual":
-			return errors.New(i18n.T("请在系统设置中允许 Bowel 安装应用，再返回安装", "Allow Bowel to install apps in Android settings, then return and choose Install"))
+			return errors.New(i18n.T("请在系统设置中允许 Fish 安装应用，再返回安装", "Allow Fish to install apps in Android settings, then return and choose Install"))
 		}
 		if why, invalid := strings.CutPrefix(msg, "invalid-apk:"); invalid {
 			return fmt.Errorf("%w: %s", errInvalidAPK, strings.TrimSpace(why))

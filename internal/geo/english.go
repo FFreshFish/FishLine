@@ -3,7 +3,7 @@ package geo
 import (
 	"strings"
 
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/i18n"
 )
 
 // Display is a place's name, as Place.City holds it, in the interface's

@@ -1,6 +1,6 @@
 // Package mcp is a small Model Context Protocol server: JSON-RPC 2.0 over
 // newline-delimited messages (MCP's stdio transport), offering tools only.
-// The app serves it on a unix socket of the user's own; `bowel mcp` bridges
+// The app serves it on a unix socket of the user's own; `fish mcp` bridges
 // an agent's stdio to that socket (Bridge), so agents register it as an
 // ordinary stdio server. Agents elsewhere reach it over HTTP (http.go).
 package mcp

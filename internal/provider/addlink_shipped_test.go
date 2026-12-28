@@ -4,16 +4,16 @@ import (
 	"net/url"
 	"testing"
 
-	"github.com/oboo/moho/internal/pack"
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/pack"
+	"github.com/fish/fish/internal/routes"
 )
 
-// What the gallery's page opens for a group or service Bowel ships keeps
+// What the gallery's page opens for a group or service Fish ships keeps
 // the part after the #, which says which it is.
 func TestAddLinkShipped(t *testing.T) {
 	g := &pack.Catalog{}
 	for _, st := range routes.Shipped() {
-		l, err := ParseAddLink("bowel://add-pack?url=" + url.QueryEscape(g.ShippedLink(st.ID)))
+		l, err := ParseAddLink("fish://add-pack?url=" + url.QueryEscape(g.ShippedLink(st.ID)))
 		if err != nil {
 			t.Fatal(err)
 		}

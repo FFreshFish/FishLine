@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/oboo/moho/internal/nowindow"
+	"github.com/fish/fish/internal/nowindow"
 )
 
 // Stale reports whether the root copy at installed is another version of

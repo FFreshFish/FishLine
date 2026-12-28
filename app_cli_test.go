@@ -9,12 +9,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/cli"
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/mcp"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/cli"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/mcp"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
 )
 
 // cliApp is mcpApp serving the command line on its socket. run runs a
@@ -50,7 +50,7 @@ func cliAppAsking(t *testing.T, ask func(prompt string) (string, error), person 
 			Args: args, Stdout: &out, Stderr: &errOut, Socket: cliSocket(a.dataDir), Version: "test", Ask: ask,
 			Person: func() bool { return *person },
 			Getenv: func(k string) string {
-				if k == "BOWEL_AGENT" {
+				if k == "FISH_AGENT" {
 					return agent
 				}
 				return ""
@@ -169,7 +169,7 @@ func TestCLIPolicy(t *testing.T) {
 	i18n.Set("en")
 	policy := func() string { return a.settings.Get().Policy() }
 
-	// No terminal, as for `docker exec bowel bowel …` or `ssh host bowel …`
+	// No terminal, as for `docker exec fish fish …` or `ssh host fish …`
 	// run by an agent: refused, saying who can and where.
 	answer = "no terminal"
 	for _, c := range [][2]string{{"ask", "allow"}, {"deny", "allow"}, {"deny", "ask"}} {
@@ -218,7 +218,7 @@ func TestCLIPolicy(t *testing.T) {
 		t.Errorf("an agent's command: %d, policy %s, %d questions", code, policy(), len(prompts)-n)
 	}
 
-	// The running bowel holds to it, whoever the client: the user's own
+	// The running fish holds to it, whoever the client: the user's own
 	// session needs confirmed to loosen it, and an agent's can't with it.
 	user := &mcp.Session{}
 	user.Set("local", true)
@@ -256,13 +256,13 @@ func TestCLIAgent(t *testing.T) {
 		t.Errorf("deny let an agent's command through: %d %q", code, errOut)
 	}
 	if code, _, _ := run("Robot", "stop"); code != cli.ExitFail {
-		t.Errorf("deny let an agent stop Bowel")
+		t.Errorf("deny let an agent stop Fish")
 	}
 	// The policy is not an agent's to change, by this way either.
 	if code, _, _ := run("Robot", "settings", "set", "mcpPolicy", "allow"); code != cli.ExitFail || a.settings.Get().Policy() != "deny" {
 		t.Errorf("an agent changed the policy")
 	}
-	if ch := agentChanges(); len(ch) == 0 || ch[0].Client != "Robot (Bowel CLI) test" || ch[0].Outcome != "denied" {
+	if ch := agentChanges(); len(ch) == 0 || ch[0].Client != "Robot (Fish CLI) test" || ch[0].Outcome != "denied" {
 		t.Errorf("the refusal is not listed: %+v", ch)
 	}
 

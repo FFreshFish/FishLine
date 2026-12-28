@@ -1,4 +1,4 @@
-// Package iosbars are an iPhone's and an iPad's own bars over Bowel's pages,
+// Package iosbars are an iPhone's and an iPad's own bars over Fish's pages,
 // which are drawn in one surface: the system's tab bar (UITabBar) and, over
 // it, the field and the buttons of the tab shown, both of the system's Liquid
 // Glass on iOS 26 and later. They are views above the surface, so what is drawn

@@ -8,7 +8,7 @@ import (
 	"net"
 	"sync"
 
-	"github.com/oboo/moho/internal/droidtv"
+	"github.com/fish/fish/internal/droidtv"
 )
 
 var (

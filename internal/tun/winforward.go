@@ -169,7 +169,7 @@ func ruleName(core string) string {
 	if i := strings.LastIndexAny(dir, `\/`); i >= 0 {
 		dir = dir[i+1:]
 	}
-	return "bowel-gateway-" + dir
+	return "fish-gateway-" + dir
 }
 
 // addRule lets what comes in to the core through, on every profile: the

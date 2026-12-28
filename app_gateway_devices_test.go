@@ -7,10 +7,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/dhcp"
-	"github.com/oboo/moho/internal/gateway"
-	"github.com/oboo/moho/internal/mcp"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/dhcp"
+	"github.com/fish/fish/internal/gateway"
+	"github.com/fish/fish/internal/mcp"
+	"github.com/fish/fish/internal/settings"
 )
 
 var (
@@ -21,7 +21,7 @@ var (
 func addr(s string) netip.Addr { return netip.MustParseAddr(s) }
 
 // A device's route goes with the device: to where its hardware address is
-// seen now, a lease of bowel's first; it waits while another device has
+// seen now, a lease of fish's first; it waits while another device has
 // its address; one known by its address alone learns its hardware address.
 func TestDevicesFollowed(t *testing.T) {
 	list := []settings.GatewayDevice{

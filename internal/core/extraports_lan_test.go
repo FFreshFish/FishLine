@@ -16,7 +16,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/routes"
 )
 
 // ownAddr is an IPv4 address of this machine that is not loopback: a

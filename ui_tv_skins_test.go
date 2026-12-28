@@ -13,7 +13,7 @@ import (
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/settings"
 )
 
 // tvSkinPages are what TestTVSkinShots takes of each skin: the four pages,
@@ -37,22 +37,22 @@ var tvSkinPages = []struct {
 }
 
 // TestTVSkinShots draws every skin, light and dark, on a TV's 960×540dp
-// screen, which lays out as the desktop's. With MOHO_TV_DESKTOP set it is
+// screen, which lays out as the desktop's. With FISH_TV_DESKTOP set it is
 // the desktop's 1060×760 window instead, not on a TV, to compare before and
-// after. Only with MOHO_SHOTS; each skin also gets a sheet of four.
+// after. Only with FISH_SHOTS; each skin also gets a sheet of four.
 func TestTVSkinShots(t *testing.T) {
-	dir := os.Getenv("MOHO_SHOTS")
+	dir := os.Getenv("FISH_SHOTS")
 	if dir == "" {
 		t.Skip()
 	}
 	w, h, tv := float32(960), float32(540), true
-	if os.Getenv("MOHO_TV_DESKTOP") != "" {
+	if os.Getenv("FISH_TV_DESKTOP") != "" {
 		w, h, tv = 1060, 760, false
 	}
 	was, rail := onTV, railTest
 	onTV, railTest = tv, tv
 	defer func() { onTV, railTest = was, rail }()
-	only := os.Getenv("MOHO_TV_SKIN")
+	only := os.Getenv("FISH_TV_SKIN")
 	for _, k := range allSkins() {
 		if only != "" && !strings.Contains(","+only+",", ","+k.id+",") {
 			continue

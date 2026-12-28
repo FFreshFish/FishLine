@@ -18,9 +18,9 @@ import (
 	"github.com/egoist/mygo/ui"
 	"github.com/egoist/mygo/ui/mobile"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
 )
 
 func init() {
@@ -489,7 +489,7 @@ func (u *UI) phoneRouteNodeSheet(p *pal) {
 		if r.ID == "" {
 			return "", GroupView{}, false, false
 		}
-		if u.snap.Get().byConfig(t) {
+		if u.snap.Get().ByConfig(t) {
 			if g, ok := u.importedGroup(r); ok {
 				return r.Name, g, true, g.Selectable
 			}
@@ -655,7 +655,7 @@ func (u *UI) phoneRouteNodeSheet(p *pal) {
 					}
 
 					s := u.snap.Get()
-					r := s.route(t)
+					r := s.Route(t)
 					pol := u.policy(t)
 					isDirect := pol.Direct
 					isFollow := u.following(t)

@@ -6,7 +6,7 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/devtools"
+	"github.com/fish/fish/internal/devtools"
 )
 
 // sourcesFixture: npm on a mirror that answers, the rest official; with

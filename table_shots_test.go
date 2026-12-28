@@ -9,26 +9,26 @@ import (
 	"time"
 
 	"github.com/egoist/mygo/ui"
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/settings"
 )
 
 // TestTableShots renders every table of the window in a few skins, light
-// and dark, when BOWEL_TABLE_SHOTS names a directory, to compare the
+// and dark, when FISH_TABLE_SHOTS names a directory, to compare the
 // tables before and after a change:
 //
-//	BOWEL_TABLE_SHOTS=/tmp/tables go test -run TableShots .
+//	FISH_TABLE_SHOTS=/tmp/tables go test -run TableShots .
 func TestTableShots(t *testing.T) {
-	dir := os.Getenv("BOWEL_TABLE_SHOTS")
+	dir := os.Getenv("FISH_TABLE_SHOTS")
 	if dir == "" {
-		t.Skip("BOWEL_TABLE_SHOTS not set")
+		t.Skip("FISH_TABLE_SHOTS not set")
 	}
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		t.Fatal(err)
 	}
 	defer i18n.Set("zh")
 	i18n.Set("zh")
-	if l := os.Getenv("BOWEL_TABLE_SHOTS_LANG"); l != "" {
+	if l := os.Getenv("FISH_TABLE_SHOTS_LANG"); l != "" {
 		i18n.Set(l)
 	}
 	tables := []struct {
@@ -89,10 +89,10 @@ func TestTableShots(t *testing.T) {
 		skin string
 		dark bool
 	}{{"paper", false}, {"paper", true}, {"obsidian", true}, {"riso", false}, {"phosphor", true}, {"dunhuang", false}}
-	if s := os.Getenv("BOWEL_TABLE_SHOTS_ONLY"); s != "" {
+	if s := os.Getenv("FISH_TABLE_SHOTS_ONLY"); s != "" {
 		looks = looks[:2]
 	}
-	only := os.Getenv("BOWEL_TABLE_SHOTS_TABLE")
+	only := os.Getenv("FISH_TABLE_SHOTS_TABLE")
 	for _, tb := range tables {
 		if only != "" && !strings.Contains(only, tb.name) {
 			continue

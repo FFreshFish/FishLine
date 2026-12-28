@@ -8,7 +8,7 @@ package main
 // agents as every other change does (app_mcp.go's change).
 //
 // While a provider's own config routes the traffic (app_imported.go), the
-// groups in use are that config's: bowel's are kept for coming back, and a
+// groups in use are that config's: fish's are kept for coming back, and a
 // change of them here is refused with the way back, rather than made where
 // it would not show.
 
@@ -24,11 +24,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/oboo/moho/internal/geo"
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/mcp"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/geo"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/mcp"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
 )
 
 // groupView is a route group as agents and the command line read it.
@@ -38,7 +38,7 @@ type groupView struct {
 	// Position is its place in the order rules apply, from 1; the default
 	// route, which takes what no group's rules match, is last.
 	Position int  `json:"position"`
-	Builtin  bool `json:"builtin"`         // shipped with bowel; false for one the user made
+	Builtin  bool `json:"builtin"`         // shipped with fish; false for one the user made
 	Fixed    bool `json:"fixed,omitempty"` // always there and keeps its name: default, direct, reject
 	Movable  bool `json:"movable"`
 	// UsesNodes: it can leave by a node. direct and reject never do.
@@ -132,7 +132,7 @@ func restorableViews(p routes.Plan) []map[string]string {
 			v["deleted"] = rec.At.UTC().Format(time.RFC3339)
 		}
 		if p.Uninstalled(id) {
-			v["needs"] = "its group pack, deleted with it: the user restores it in Bowel's window, where they confirm the pack"
+			v["needs"] = "its group pack, deleted with it: the user restores it in Fish's window, where they confirm the pack"
 		}
 		out = append(out, v)
 	}
@@ -222,12 +222,12 @@ func (a *App) groupViews(only string) []groupView {
 
 // ---- Changing them ----
 
-// ownRouting refuses a change of bowel's route groups while an imported
+// ownRouting refuses a change of fish's route groups while an imported
 // config's own are in use: it would not show.
 func (a *App) ownRouting() error {
 	if a.importedNow() != nil {
-		return errors.New(i18n.T("正在使用导入配置自带的路由组：路由组、它们的顺序和节点策略都由那份配置决定。select 类型的组仍可选成员（bowel route use、select_node），每个组可以单独设置测速地址（bowel route sites、set_route_sites）。先改回 Bowel 自己的路由（bowel routing bowel、set_routing_source），才能管理路由组。",
-			"An imported config's own route groups are in use: the groups, their order and strategies are that config's. A select group can still be given a member (bowel route use, select_node), and each group a test URL of its own (bowel route sites, set_route_sites). Switch back to Bowel's own routing first (bowel routing bowel, set_routing_source) to manage route groups."))
+		return errors.New(i18n.T("正在使用导入配置自带的路由组：路由组、它们的顺序和节点策略都由那份配置决定。select 类型的组仍可选成员（fish route use、select_node），每个组可以单独设置测速地址（fish route sites、set_route_sites）。先改回 Fish 自己的路由（fish routing fish、set_routing_source），才能管理路由组。",
+			"An imported config's own route groups are in use: the groups, their order and strategies are that config's. A select group can still be given a member (fish route use, select_node), and each group a test URL of its own (fish route sites, set_route_sites). Switch back to Fish's own routing first (fish routing fish, set_routing_source) to manage route groups."))
 	}
 	return nil
 }
@@ -544,7 +544,7 @@ func (a *App) strategyEdit(r routes.Route, p strategyArgs) (func(*settings.Setti
 		case q.Mode == routes.ModeFixed && q.Fixed == "":
 			return errors.New(i18n.T("固定节点要先选一个节点：给出 node（命令行里用 --node）", "A fixed node needs a node: give node (--node on the command line)"))
 		case q.Mode == routes.ModeOrder && len(q.Order) == 0:
-			return errors.New(i18n.T("顺序备用要有节点：给出 order（命令行里用 bowel route order）", "A backup order needs nodes: give order (bowel route order on the command line)"))
+			return errors.New(i18n.T("顺序备用要有节点：给出 order（命令行里用 fish route order）", "A backup order needs nodes: give order (fish route order on the command line)"))
 		}
 		return nil
 	}, nil
@@ -678,7 +678,7 @@ func (a *App) routingView() map[string]any {
 		id := a.settings.Get().Routing.Below
 		return map[string]any{"source": id, "name": a.providerTitle(id), "merge": true}
 	}
-	return map[string]any{"source": "bowel", "name": "bowel"}
+	return map[string]any{"source": "fish", "name": "fish"}
 }
 
 // ---- The tools ----
@@ -702,7 +702,7 @@ func (a *App) routeGroupTools() []mcp.Tool {
 	return []mcp.Tool{
 		{
 			Name: "list_route_groups", Title: "Route groups and their strategies", ReadOnly: true,
-			Description: "Every route group as it is set up, in the order rules apply: the first group with a rule that matches takes a connection, and default, which takes what no group's rules match, is last. For each: id, name and position; builtin (shipped with Bowel) or the user's; fixed groups (default, direct, reject) always exist and keep their names. Its strategy: mode auto (the fastest node of a range of regions, providers and hand-picked nodes, by delay or by download speed; exceptNodes says whether to leave the picked nodes out), order (the first node that works of a backup list) or fixed (one node); direct says its traffic goes out without a node now, the strategy being kept. Its exit lock, the node it uses now, its test sites (the main one first: its nodes' delays and the automatic choice go by it), its services and the user's rules sending traffic to it. With route, that group only. Under an imported config's own routing the groups are that config's: see imported, where testUrl is the test URL the user gave a group (set_route_sites), and list_routes.",
+			Description: "Every route group as it is set up, in the order rules apply: the first group with a rule that matches takes a connection, and default, which takes what no group's rules match, is last. For each: id, name and position; builtin (shipped with Fish) or the user's; fixed groups (default, direct, reject) always exist and keep their names. Its strategy: mode auto (the fastest node of a range of regions, providers and hand-picked nodes, by delay or by download speed; exceptNodes says whether to leave the picked nodes out), order (the first node that works of a backup list) or fixed (one node); direct says its traffic goes out without a node now, the strategy being kept. Its exit lock, the node it uses now, its test sites (the main one first: its nodes' delays and the automatic choice go by it), its services and the user's rules sending traffic to it. With route, that group only. Under an imported config's own routing the groups are that config's: see imported, where testUrl is the test URL the user gave a group (set_route_sites), and list_routes.",
 			Input:       obj(map[string]any{"route": routeArg}),
 			Run: func(ctx context.Context, s *mcp.Session, raw json.RawMessage) (any, error) {
 				var p struct{ Route string }
@@ -711,7 +711,7 @@ func (a *App) routeGroupTools() []mcp.Tool {
 				}
 				if a.importedNow() != nil {
 					out := map[string]any{"groups": []groupView{}, "routing": a.routingView(),
-						"note": "An imported config's own route groups are in use; Bowel's own are kept for when its routing is used again (set_routing_source)."}
+						"note": "An imported config's own route groups are in use; Fish's own are kept for when its routing is used again (set_routing_source)."}
 					if v := a.snapshot().Imported; v != nil {
 						out["imported"] = mcpImported(v)
 					}
@@ -885,7 +885,7 @@ func (a *App) routeGroupTools() []mcp.Tool {
 		},
 		{
 			Name: "restore_route_group", Title: "Restore a deleted route group",
-			Description: "Brings back a route group that was deleted (list_route_groups gives them as restorable): its id, name and colour, and its built-in services with the user's rules in them, wherever they went. A group deleted within the last 90 days (restorable gives when) also gets back its name, node strategy, exit lock and QUIC blocking, and its place after the group that was before it; nodes of the strategy that are gone are left out. Otherwise it comes back on the fastest of every node, in its place among the built-in groups. The user's own rules that were in it, handed to another group when it was deleted, stay there unless moveRulesBack, and the other groups don't change. Test sites are the default ones. A group pack's group can come back too, within the 90 days, with the pack's services; one whose pack was deleted with it (restorable says needs) only in Bowel's window, where the user confirms the pack again.",
+			Description: "Brings back a route group that was deleted (list_route_groups gives them as restorable): its id, name and colour, and its built-in services with the user's rules in them, wherever they went. A group deleted within the last 90 days (restorable gives when) also gets back its name, node strategy, exit lock and QUIC blocking, and its place after the group that was before it; nodes of the strategy that are gone are left out. Otherwise it comes back on the fastest of every node, in its place among the built-in groups. The user's own rules that were in it, handed to another group when it was deleted, stay there unless moveRulesBack, and the other groups don't change. Test sites are the default ones. A group pack's group can come back too, within the 90 days, with the pack's services; one whose pack was deleted with it (restorable says needs) only in Fish's window, where the user confirms the pack again.",
 			Input:       obj(map[string]any{"route": str("The deleted group, by id (ai, media, dev; others as restorable gives them) or name."), "moveRulesBack": map[string]any{"type": "boolean", "description": "Also move back the user's own rules handed to another group when it was deleted, those still there."}}, "route"),
 			Run: func(ctx context.Context, s *mcp.Session, raw json.RawMessage) (any, error) {
 				var p struct {
@@ -903,7 +903,7 @@ func (a *App) routeGroupTools() []mcp.Tool {
 					return nil, err
 				}
 				if a.settings.Get().Routing.Uninstalled(id) {
-					return nil, errors.New(i18n.T("这个路由组是和分组包一起删除的，要重新导入分组包：请在 Bowel 的路由组里点「恢复分组」并确认", "This route group was deleted with its group pack, which has to be imported again: use Restore groups in Bowel's route groups, and confirm there"))
+					return nil, errors.New(i18n.T("这个路由组是和分组包一起删除的，要重新导入分组包：请在 Fish 的路由组里点「恢复分组」并确认", "This route group was deleted with its group pack, which has to be imported again: use Restore groups in Fish's route groups, and confirm there"))
 				}
 				live := liveNodes(a.snapshot())
 				_, err = a.editGroups(ctx, s, words{"恢复路由组", "Restore a route group"}, func(old, next settings.Settings) string {
@@ -1061,8 +1061,8 @@ func (a *App) routeGroupTools() []mcp.Tool {
 		},
 		{
 			Name: "set_routing_source", Title: "Choose whose routing is used", Destructive: true,
-			Description: "Chooses whose route groups and rules are used: Bowel's own (source bowel), or those of a provider whose config has groups and rules of its own (source: its id or name, as list_providers gives them). Either way the other is kept, for coming back. With merge the two are used together: the user's own rules, rule sets and service packs first, in Bowel's route groups, and the provider's rules for what they leave; Bowel's built-in services then leave their traffic to the provider's rules unless the user turns one on. Open connections are closed so that they reconnect the new way.",
-			Input: obj(map[string]any{"source": str("bowel, or a provider's id or name."),
+			Description: "Chooses whose route groups and rules are used: Fish's own (source fish), or those of a provider whose config has groups and rules of its own (source: its id or name, as list_providers gives them). Either way the other is kept, for coming back. With merge the two are used together: the user's own rules, rule sets and service packs first, in Fish's route groups, and the provider's rules for what they leave; Fish's built-in services then leave their traffic to the provider's rules unless the user turns one on. Open connections are closed so that they reconnect the new way.",
+			Input: obj(map[string]any{"source": str("fish, or a provider's id or name."),
 				"merge": map[string]any{"type": "boolean", "description": "Merge: the provider's routing goes under the user's own rules. Without it, it takes their place (default false)."}}, "source"),
 			Run: func(ctx context.Context, s *mcp.Session, raw json.RawMessage) (any, error) {
 				var p struct {
@@ -1073,7 +1073,7 @@ func (a *App) routeGroupTools() []mcp.Tool {
 					return nil, err
 				}
 				id := ""
-				if src := strings.TrimSpace(p.Source); !strings.EqualFold(src, "bowel") {
+				if src := strings.TrimSpace(p.Source); !strings.EqualFold(src, "fish") {
 					pv, err := a.findProvider(src)
 					if err != nil {
 						return nil, err
@@ -1082,10 +1082,10 @@ func (a *App) routeGroupTools() []mcp.Tool {
 				}
 				withMine := p.Merge && id != ""
 				from := a.routingView()
-				if from["source"] == cmp.Or(id, "bowel") && (from["merge"] == true) == withMine {
+				if from["source"] == cmp.Or(id, "fish") && (from["merge"] == true) == withMine {
 					return map[string]any{"changed": false, "routing": from}, nil
 				}
-				to := "bowel"
+				to := "fish"
 				if id != "" {
 					to = a.providerTitle(id)
 				}

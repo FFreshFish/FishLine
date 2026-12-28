@@ -7,15 +7,15 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/routes"
 )
 
 // Every shipped thing has a link that comes back to it, and nothing else in
 // the gallery, or that looks like it, does.
 func TestShippedLink(t *testing.T) {
 	g := &Catalog{}
-	if got := g.ShippedLink("ai"); got != "https://bowel.dev/packs/#ai" {
+	if got := g.ShippedLink("ai"); got != "https://fish.dev/packs/#ai" {
 		t.Errorf("link: %s", got)
 	}
 	for _, want := range routes.Shipped() {
@@ -28,9 +28,9 @@ func TestShippedLink(t *testing.T) {
 		}
 	}
 	for _, link := range []string{
-		"https://bowel.dev/packs/", "https://bowel.dev/packs/#", "https://bowel.dev/packs/#notion", "https://bowel.dev/packs/#AI",
-		"https://bowel.dev/packs/files/notion-1.0.0.yaml#ai", "https://bowel.dev/packs/../packs/#ai", "https://bowel.dev/#ai",
-		"https://evil.example/packs/#ai", "http://bowel.dev/packs/#ai", "https://bowel.dev.evil.example/packs/#ai",
+		"https://fish.dev/packs/", "https://fish.dev/packs/#", "https://fish.dev/packs/#notion", "https://fish.dev/packs/#AI",
+		"https://fish.dev/packs/files/notion-1.0.0.yaml#ai", "https://fish.dev/packs/../packs/#ai", "https://fish.dev/#ai",
+		"https://evil.example/packs/#ai", "http://fish.dev/packs/#ai", "https://fish.dev.evil.example/packs/#ai",
 	} {
 		if st, ok := g.Shipped(link); ok {
 			t.Errorf("%s: %+v", link, st)

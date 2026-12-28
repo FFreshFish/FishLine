@@ -10,10 +10,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/mihomo"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
-	"github.com/oboo/moho/internal/speed"
+	"github.com/fish/fish/internal/mihomo"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
+	"github.com/fish/fish/internal/speed"
 )
 
 // TestPickingKeepsTheNodesTests: ticking a node in 自动最快 → 节点 → 挑选…
@@ -25,13 +25,13 @@ func TestPickingKeepsTheNodesTests(t *testing.T) {
 	site := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(http.StatusNoContent) }))
 	t.Cleanup(site.Close)
 	_, port, _ := net.SplitHostPort(site.Listener.Addr().String())
-	url := "http://t.bowel.test:" + port + "/204"
+	url := "http://t.fish.test:" + port + "/204"
 	a, _ := routingApp(t, func(s *settings.Settings) {
-		s.Hosts = []string{"t.bowel.test=127.0.0.1"}
+		s.Hosts = []string{"t.fish.test=127.0.0.1"}
 		s.DevOff = true
 		s.RouteTargets = map[string][]routes.Target{routes.Default: {{Name: "Local", URL: url}}}
 	})
-	// Every test Moho asks for is counted.
+	// Every test Fish asks for is counted.
 	var asked atomic.Int32
 	a.tests = speed.New(testWorkers, func(k speed.Target) bool { asked.Add(1); return a.testTarget(k) })
 	a.tests.Idle = a.readTests

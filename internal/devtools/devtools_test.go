@@ -45,7 +45,7 @@ func TestStripDeletesWholeBlocksOnly(t *testing.T) {
 	for _, c := range []struct{ in, want string }{
 		{"x\n" + block + "\ny\n", "x\ny\n"},
 		{block + "\n", ""},
-		{"# >>> bowel never closed\nmine\n", "# >>> bowel never closed\nmine\n"},
+		{"# >>> fish never closed\nmine\n", "# >>> fish never closed\nmine\n"},
 		{"plain\n", "plain\n"},
 	} {
 		if got := strip(c.in); got != c.want {
@@ -134,7 +134,7 @@ func TestColimaKeepsOtherDockerKeys(t *testing.T) {
 	}
 }
 
-func TestContainersOnlyTouchesWhatBowelWrote(t *testing.T) {
+func TestContainersOnlyTouchesWhatFishWrote(t *testing.T) {
 	applies(t)
 	o := opts(t)
 	path := o.path(dockerConfig)
@@ -192,14 +192,14 @@ func TestActions(t *testing.T) {
 		proxy, direct string
 	}{
 		{Tool{ID: Dockerd, State: Off, Source: SourceNone}, KindApply, ""},
-		{Tool{ID: Dockerd, State: On, Source: SourceBowel, Applied: AppliedProxy}, "", KindUndo},
-		{Tool{ID: Containers, State: Stale, Source: SourceBowel, Applied: AppliedProxy}, KindUpdate, KindUndo},
+		{Tool{ID: Dockerd, State: On, Source: SourceFish, Applied: AppliedProxy}, "", KindUndo},
+		{Tool{ID: Containers, State: Stale, Source: SourceFish, Applied: AppliedProxy}, KindUpdate, KindUndo},
 		{Tool{ID: Shell, State: On, Source: SourceOwn}, "", ""},
 		{Tool{ID: Shell, State: Other, Source: SourceOwn}, "", ""},
 		{Tool{ID: Langs, State: Off, Source: SourceFollow}, "", ""},
 		{Tool{ID: GitHTTPS, State: On, Source: SourceFollow}, "", KindDirect},
 		{Tool{ID: GitHTTPS, State: Off, Source: SourceFollow}, "", ""},
-		{Tool{ID: GitHTTPS, State: Off, Source: SourceBowel, Applied: AppliedDirect}, KindUndo, ""},
+		{Tool{ID: GitHTTPS, State: Off, Source: SourceFish, Applied: AppliedDirect}, KindUndo, ""},
 	} {
 		if p, d := c.t.ProxyAction(), c.t.DirectAction(); p != c.proxy || d != c.direct {
 			t.Errorf("%+v: proxy %q direct %q, want %q %q", c.t, p, d, c.proxy, c.direct)
@@ -323,7 +323,7 @@ func TestWriteGoesThroughSymlink(t *testing.T) {
 	}
 }
 
-// applies skips a test that writes the tools' settings where bowel does
+// applies skips a test that writes the tools' settings where fish does
 // not write them: Apply refuses under Windows.
 func applies(t *testing.T) {
 	t.Helper()

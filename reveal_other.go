@@ -3,8 +3,8 @@
 package main
 
 import (
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/nowindow"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/nowindow"
 )
 
 // revealFile shows the file at path in Finder, selected.

@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/i18n"
 )
 
 var (
@@ -34,40 +34,40 @@ func tree() *Command {
 		}
 	}
 	return &Command{
-		Name:  "bowel",
-		Short: words{"Bowel：mihomo 代理客户端。不带命令时打开应用，带命令时操作运行中的 Bowel。", "Bowel, a client for the mihomo proxy core. Without a command it opens the app; with one it drives the running Bowel."},
+		Name:  "fish",
+		Short: words{"Fish：mihomo 代理客户端。不带命令时打开应用，带命令时操作运行中的 Fish。", "Fish, a client for the mihomo proxy core. Without a command it opens the app; with one it drives the running Fish."},
 		Examples: []string{
-			"bowel status",
-			"bowel on",
-			"bowel mode global",
-			"bowel route use ai auto",
-			"bowel logs -f --level warning",
-			"bowel daemon",
+			"fish status",
+			"fish on",
+			"fish mode global",
+			"fish route use ai auto",
+			"fish logs -f --level warning",
+			"fish daemon",
 		},
 		Sub: []*Command{
 			{Name: "status", Short: words{"查看状态：状态灯、模式、接管、各路由的节点和流量", "Show the state: the light, the mode, the takeover, each route's node and the traffic"},
-				Examples: []string{"bowel status", "bowel status --json | jq .state"}, Run: runStatus},
-			{Name: "health", Short: words{"健康检查：Bowel 在应答、内核在运行并且代理端口有应答时退出码为 0，否则为 1", "Health check: exits 0 when Bowel answers and the core runs and serves the proxy port, 1 otherwise"},
-				Examples: []string{"bowel health"}, Run: runHealth},
+				Examples: []string{"fish status", "fish status --json | jq .state"}, Run: runStatus},
+			{Name: "health", Short: words{"健康检查：Fish 在应答、内核在运行并且代理端口有应答时退出码为 0，否则为 1", "Health check: exits 0 when Fish answers and the core runs and serves the proxy port, 1 otherwise"},
+				Examples: []string{"fish health"}, Run: runHealth},
 			{Name: "on", Short: words{"开始接管这台电脑的流量（系统代理）", "Start taking over this computer's traffic (the system proxy)"},
-				Examples: []string{"bowel on"}, Run: func(c *Ctx) error { return runTakeover(c, true) }},
+				Examples: []string{"fish on"}, Run: func(c *Ctx) error { return runTakeover(c, true) }},
 			{Name: "off", Short: words{"停止接管，系统代理恢复原样", "Stop taking over; the system proxy goes back as it was"},
-				Examples: []string{"bowel off"}, Run: func(c *Ctx) error { return runTakeover(c, false) }},
+				Examples: []string{"fish off"}, Run: func(c *Ctx) error { return runTakeover(c, false) }},
 			{Name: "mode", Args: "[rule|global|direct]", Max: 1, Choices: modes,
 				Short:    words{"查看或切换代理模式", "Show or switch the proxy mode"},
-				Examples: []string{"bowel mode", "bowel mode global", "bowel mode rule"}, Run: runMode},
+				Examples: []string{"fish mode", "fish mode global", "fish mode rule"}, Run: runMode},
 			{Name: "routes", Short: words{"列出路由，以及每条路由现在用的节点", "List the routes and the node each uses now"},
-				Examples: []string{"bowel routes", "bowel routes --json"}, Run: runRoutes},
+				Examples: []string{"fish routes", "fish routes --json"}, Run: runRoutes},
 			{Name: "route", Short: words{"操作一条路由，或新建、排序和设置路由组", "Work on one route, or make, order and set up route groups"}, Sub: append([]*Command{
 				{Name: "use", Args: i18n.T("<路由> <节点|auto>", "<route> <node|auto>"), Min: 2, Max: 2,
 					Short:    words{"让一条路由使用某个节点，auto 为自动选最快的", "Make a route use a node; auto picks the fastest"},
-					Examples: []string{"bowel route use ai auto", `bowel route use default "🇯🇵 Tokyo 02"`}, Run: runRouteUse},
+					Examples: []string{"fish route use ai auto", `fish route use default "🇯🇵 Tokyo 02"`}, Run: runRouteUse},
 				{Name: "lock", Args: i18n.T("<路由>", "<route>"), Min: 1, Max: 1,
 					Short:    words{"锁定出口：只走节点，走不了就断开，关闭接管后也拦下", "Lock the exit: only through a node, cut when none can carry it, refused while takeover is off"},
-					Examples: []string{"bowel route lock ai"}, Run: runRouteLock(true)},
+					Examples: []string{"fish route lock ai"}, Run: runRouteLock(true)},
 				{Name: "unlock", Args: i18n.T("<路由>", "<route>"), Min: 1, Max: 1,
 					Short:    words{"解除出口锁定", "Unlock the exit"},
-					Examples: []string{"bowel route unlock ai"}, Run: runRouteLock(false)},
+					Examples: []string{"fish route unlock ai"}, Run: runRouteLock(false)},
 			}, groupCommands()...)}, // groups.go
 			routingCommand(),
 			{Name: "nodes", Short: words{"列出节点和延迟", "List the nodes and their delays"},
@@ -75,35 +75,35 @@ func tree() *Command {
 					{Name: "route", Short: "r", Kind: "string", Help: words{"按这条路由的测速目标显示延迟（默认 default）", "Show delays on this route's test target (default: default)"}},
 					{Name: "test", Short: "t", Kind: "bool", Help: words{"先重新测速", "Test the delays first"}},
 				},
-				Examples: []string{"bowel nodes", "bowel nodes --test", "bowel nodes --route ai --test --json"}, Run: runNodes},
+				Examples: []string{"fish nodes", "fish nodes --test", "fish nodes --route ai --test --json"}, Run: runNodes},
 			{Name: "providers", Aliases: []string{"provider"}, Default: "list", Short: words{"管理 Provider（订阅、链接、文件）", "Manage Providers (subscriptions, links, files)"}, Sub: []*Command{
-				{Name: "list", Aliases: []string{"ls"}, Short: words{"列出 Provider", "List the Providers"}, Examples: []string{"bowel providers list"}, Run: runProviders},
+				{Name: "list", Aliases: []string{"ls"}, Short: words{"列出 Provider", "List the Providers"}, Examples: []string{"fish providers list"}, Run: runProviders},
 				{Name: "add", Args: i18n.T("<订阅地址|节点链接|文件>", "<subscription URL|node link|file>"), Min: 1, Max: 1,
 					Short:    words{"添加 Provider", "Add a Provider"},
-					Examples: []string{"bowel providers add https://example.com/sub?token=…", "bowel providers add ./nodes.yaml"}, Run: runProviderAdd},
+					Examples: []string{"fish providers add https://example.com/sub?token=…", "fish providers add ./nodes.yaml"}, Run: runProviderAdd},
 				{Name: "update", Args: "[id]", Max: 1, Short: words{"重新下载订阅：指定一个，或全部", "Download subscriptions again: one, or all"},
-					Examples: []string{"bowel providers update", "bowel providers update a1b2c3"}, Run: runProviderUpdate},
+					Examples: []string{"fish providers update", "fish providers update a1b2c3"}, Run: runProviderUpdate},
 				{Name: "remove", Aliases: []string{"rm"}, Args: "<id>", Min: 1, Max: 1, Short: words{"删除 Provider 和它的节点", "Remove a Provider and its nodes"},
-					Examples: []string{"bowel providers remove a1b2c3"}, Run: runProviderRemove},
+					Examples: []string{"fish providers remove a1b2c3"}, Run: runProviderRemove},
 				{Name: "enable", Args: "<id>", Min: 1, Max: 1, Short: words{"启用 Provider", "Turn a Provider on"},
-					Examples: []string{"bowel providers enable a1b2c3"}, Run: func(c *Ctx) error { return runProviderEnable(c, true) }},
+					Examples: []string{"fish providers enable a1b2c3"}, Run: func(c *Ctx) error { return runProviderEnable(c, true) }},
 				{Name: "disable", Args: "<id>", Min: 1, Max: 1, Short: words{"停用 Provider，不再使用它的节点", "Turn a Provider off: its nodes are not used"},
-					Examples: []string{"bowel providers disable a1b2c3"}, Run: func(c *Ctx) error { return runProviderEnable(c, false) }},
+					Examples: []string{"fish providers disable a1b2c3"}, Run: func(c *Ctx) error { return runProviderEnable(c, false) }},
 			}},
 			{Name: "rules", Aliases: []string{"rule"}, Default: "list", Short: words{"管理你自己的规则", "Manage your own rules"}, Sub: []*Command{
-				{Name: "list", Aliases: []string{"ls"}, Short: words{"列出你的规则，按生效顺序", "List your rules, in the order they apply"}, Examples: []string{"bowel rules list"}, Run: runRules},
+				{Name: "list", Aliases: []string{"ls"}, Short: words{"列出你的规则，按生效顺序", "List your rules, in the order they apply"}, Examples: []string{"fish rules list"}, Run: runRules},
 				{Name: "add", Args: i18n.T("<地址> <路由>", "<target> <route>"), Min: 2, Max: 2,
 					Short: words{"让某个域名、IP 或应用走指定路由", "Send a domain, an IP or an app to a route"},
 					Flags: []Flag{{Name: "kind", Kind: "string", Choices: ruleKinds, Help: words{"规则类型，不写时在域名和 IP 之间自动判断；app 是按名字匹配这台电脑上的应用", "The kind of rule; guessed between domain and IP when left out. app matches an app on this computer by its name"}},
 						{Name: "resolve", Kind: "bool", Help: words{"只用于 IP 和 GeoIP 规则：连接只带域名时先查 DNS 再按 IP 匹配，不加时这样的连接交给下一条规则（no-resolve）", "IP and GeoIP rules only: look a domain up and match its IP when a connection comes with a name alone; without it such a connection goes on to the next rule (no-resolve)"}}},
-					Examples: []string{"bowel rules add openai.com ai", "bowel rules add 10.0.0.0/8 direct", "bowel rules add geoip:cn direct --resolve", "bowel rules add example.com default --kind domain", "bowel rules add Telegram.exe ai --kind app", "bowel rules add Telegram.app ai --kind app"}, Run: runRuleAdd},
+					Examples: []string{"fish rules add openai.com ai", "fish rules add 10.0.0.0/8 direct", "fish rules add geoip:cn direct --resolve", "fish rules add example.com default --kind domain", "fish rules add Telegram.exe ai --kind app", "fish rules add Telegram.app ai --kind app"}, Run: runRuleAdd},
 				{Name: "remove", Aliases: []string{"rm"}, Args: i18n.T("<地址>", "<target>"), Min: 1, Max: 1,
 					Short:    words{"删除一条规则", "Remove a rule"},
 					Flags:    []Flag{{Name: "kind", Kind: "string", Choices: ruleKinds, Help: words{"规则类型，不写时自动判断", "The kind of rule; guessed when left out"}}},
-					Examples: []string{"bowel rules remove openai.com"}, Run: runRuleRemove},
+					Examples: []string{"fish rules remove openai.com"}, Run: runRuleRemove},
 				{Name: "test", Args: i18n.T("<地址>", "<target>"), Min: 1, Max: 1,
 					Short:    words{"查看某个地址会走哪条路由、由哪条规则决定", "Show which route an address would take, and the rule that decides"},
-					Examples: []string{"bowel rules test api.openai.com", "bowel rules test https://github.com/foo --json"}, Run: runRuleTest},
+					Examples: []string{"fish rules test api.openai.com", "fish rules test https://github.com/foo --json"}, Run: runRuleTest},
 			}},
 			{Name: "conns", Aliases: []string{"connections"}, Short: words{"列出最近的连接", "List recent connections"},
 				Flags: []Flag{
@@ -112,7 +112,7 @@ func tree() *Command {
 					{Name: "status", Kind: "string", Choices: []string{"active", "closed", "failed", "blocked"}, Help: words{"只看这种状态的连接", "Only connections in this state"}},
 					{Name: "limit", Short: "n", Kind: "int", Help: words{"最多显示多少条（默认 30）", "At most this many (default 30)"}},
 				},
-				Examples: []string{"bowel conns", "bowel conns --filter github --status active", "bowel conns --watch --json"}, Run: runConns},
+				Examples: []string{"fish conns", "fish conns --filter github --status active", "fish conns --watch --json"}, Run: runConns},
 			requestsCommand(), // requests.go
 			{Name: "logs", Short: words{"查看内核日志", "Show the core's logs"},
 				Flags: []Flag{
@@ -120,48 +120,48 @@ func tree() *Command {
 					{Name: "lines", Short: "n", Kind: "int", Help: words{"先显示最近多少行（默认 50）", "Start with this many recent lines (default 50)"}},
 					{Name: "level", Kind: "string", Choices: levels, Help: words{"只看这个级别及更严重的", "Only this level and worse"}},
 				},
-				Examples: []string{"bowel logs", "bowel logs -f", "bowel logs -f --level warning --json"}, Run: runLogs},
+				Examples: []string{"fish logs", "fish logs -f", "fish logs -f --level warning --json"}, Run: runLogs},
 			{Name: "settings", Default: "list", Short: words{"查看和修改设置", "Show and change the settings"}, Sub: []*Command{
-				{Name: "list", Aliases: []string{"ls"}, Short: words{"列出所有设置", "List every setting"}, Examples: []string{"bowel settings list"}, Run: runSettingsList},
-				{Name: "get", Args: "<key>", Min: 1, Max: 1, Short: words{"读取一项设置", "Read one setting"}, Examples: []string{"bowel settings get mixedPort"}, Run: runSettingsGet},
+				{Name: "list", Aliases: []string{"ls"}, Short: words{"列出所有设置", "List every setting"}, Examples: []string{"fish settings list"}, Run: runSettingsList},
+				{Name: "get", Args: "<key>", Min: 1, Max: 1, Short: words{"读取一项设置", "Read one setting"}, Examples: []string{"fish settings get mixedPort"}, Run: runSettingsGet},
 				{Name: "set", Args: i18n.T("<key> <值>", "<key> <value>"), Min: 2, Max: 2, Short: words{"修改一项设置；列表写成 JSON", "Change one setting; write a list as JSON"},
-					Examples: []string{"bowel settings set logLevel debug", "bowel settings set allowLan true", `bowel settings set bypass '["localhost","*.lan"]'`, "bowel settings set mcpPolicy deny", `bowel settings set extraPorts '[{"port":7901,"route":"ai"}]'`}, Run: runSettingsSet},
+					Examples: []string{"fish settings set logLevel debug", "fish settings set allowLan true", `fish settings set bypass '["localhost","*.lan"]'`, "fish settings set mcpPolicy deny", `fish settings set extraPorts '[{"port":7901,"route":"ai"}]'`}, Run: runSettingsSet},
 			}},
 			configCommand(),
 			{Name: "tun", Args: "<on|off>", Min: 1, Max: 1, Choices: onOffChoices, Short: words{"打开或关闭 TUN（接管全部流量）", "Turn TUN on or off (it takes all traffic)"},
-				Examples: []string{"bowel tun on", "bowel tun off"}, Run: runTun},
+				Examples: []string{"fish tun on", "fish tun off"}, Run: runTun},
 			{Name: "gateway", Args: "<on|off|check|auto|manual|devices|device>", Min: 1, Max: 3, Choices: []string{"on", "off", "check", "auto", "manual", "devices", "device"},
 				Short:    words{"网关模式（让局域网其他设备经这台电脑上网）：开关、检测 DHCP、自动或手动接入、列出设备、给一台设备单独设路由", "Gateway mode (other devices on the LAN go out through this computer): on and off, check for DHCP, automatic or manual, list devices, give one device a route of its own"},
-				Examples: []string{"bowel gateway on", "bowel gateway check", "bowel gateway auto", "bowel gateway devices", "bowel gateway device 192.168.1.50 media", "bowel gateway off"}, Run: runGateway},
+				Examples: []string{"fish gateway on", "fish gateway check", "fish gateway auto", "fish gateway devices", "fish gateway device 192.168.1.50 media", "fish gateway off"}, Run: runGateway},
 			{Name: "dns", Short: words{"DNS 相关操作", "Things to do with DNS"}, Sub: []*Command{
-				{Name: "flush", Short: words{"清空内核的 DNS 缓存和 fake-ip 映射", "Clear the core's DNS cache and fake-ip mappings"}, Examples: []string{"bowel dns flush"}, Run: runDNSFlush},
+				{Name: "flush", Short: words{"清空内核的 DNS 缓存和 fake-ip 映射", "Clear the core's DNS cache and fake-ip mappings"}, Examples: []string{"fish dns flush"}, Run: runDNSFlush},
 			}},
 			{Name: "tui", Aliases: []string{"ui"}, Short: words{"全屏界面：在终端里查看状态、选节点、看连接和日志、管理规则和 Provider", "The full-screen interface: the state, nodes, connections, logs, rules and Providers in a terminal"},
-				Examples: []string{"bowel tui", "ssh server -t bowel tui"}, Run: runTUI},
+				Examples: []string{"fish tui", "ssh server -t fish tui"}, Run: runTUI},
 			{Name: "bar", Short: words{"给状态栏（waybar、polybar 等）每秒输出一行：当前网速，提示里有状态和节点", "A line a second for a status bar (waybar, polybar and the like): the speeds now, with the state and the nodes in the tooltip"},
 				Flags: []Flag{
 					{Name: "format", Kind: "string", Choices: barFormats, Help: words{"输出格式：waybar（JSON，默认）或 text（纯文字）", "What to print: waybar (JSON, the default) or text (plain)"}},
 					{Name: "once", Kind: "bool", Help: words{"只输出一行就退出，给按间隔运行命令的状态栏用", "Print one line and end, for bars that run the command on an interval"}},
 				},
-				Examples: []string{"bowel bar", "bowel bar --format text --once"}, Run: runBar},
-			{Name: "daemon", Raw: true, Short: words{"无窗口运行 Bowel（前台运行，适合 systemd、launchd 和 SSH）", "Run Bowel without a window (in the foreground; for systemd, launchd and SSH)"},
-				Examples: []string{"bowel daemon", "BOWEL_DATA_DIR=/var/lib/bowel bowel daemon"}, Run: local("daemon")},
-			{Name: "stop", Short: words{"退出运行中的 Bowel（应用或 daemon）", "Quit the running Bowel (the app or the daemon)"}, Examples: []string{"bowel stop"}, Run: runStop},
+				Examples: []string{"fish bar", "fish bar --format text --once"}, Run: runBar},
+			{Name: "daemon", Raw: true, Short: words{"无窗口运行 Fish（前台运行，适合 systemd、launchd 和 SSH）", "Run Fish without a window (in the foreground; for systemd, launchd and SSH)"},
+				Examples: []string{"fish daemon", "FISH_DATA_DIR=/var/lib/fish fish daemon"}, Run: local("daemon")},
+			{Name: "stop", Short: words{"退出运行中的 Fish（应用或 daemon）", "Quit the running Fish (the app or the daemon)"}, Examples: []string{"fish stop"}, Run: runStop},
 			{Name: "mcp", Raw: true, Short: words{"给 agent 用的 MCP 服务（stdio）", "The MCP server for agents (stdio)"},
-				Examples: []string{"claude mcp add --scope user bowel -- bowel mcp", "bowel mcp token", "docker exec bowel bowel mcp token -q"}, Run: local("mcp")},
-			{Name: "devtools", Raw: true, Args: "off", Short: words{"撤销 Bowel 写进开发者工具的配置", "Undo what Bowel wrote into developer tools"},
-				Examples: []string{"bowel devtools off"}, Run: local("devtools")},
+				Examples: []string{"claude mcp add --scope user fish -- fish mcp", "fish mcp token", "docker exec fish fish mcp token -q"}, Run: local("mcp")},
+			{Name: "devtools", Raw: true, Args: "off", Short: words{"撤销 Fish 写进开发者工具的配置", "Undo what Fish wrote into developer tools"},
+				Examples: []string{"fish devtools off"}, Run: local("devtools")},
 			{Name: "skin", Raw: true, Args: "<list|use|back|remove|guide|new|check|render|export|submit> …",
 				Short:    words{"皮肤：列出、换上、换回上一款、删除，以及自己写一款并提交到皮肤库", "Skins: list them, put one on, go back to the last one, remove one; write your own and submit it to the gallery"},
-				Examples: []string{"bowel skin list", "bowel skin use sakura", "bowel skin guide", "bowel skin new frost --from paper", "bowel skin render ./frost --surface app --appearance dark -o frost.png", "bowel skin use ./frost", "bowel skin back", "bowel skin submit frost"}, Run: runSkin},
+				Examples: []string{"fish skin list", "fish skin use sakura", "fish skin guide", "fish skin new frost --from paper", "fish skin render ./frost --surface app --appearance dark -o frost.png", "fish skin use ./frost", "fish skin back", "fish skin submit frost"}, Run: runSkin},
 			{Name: "pack", Short: words{"写服务包和分组包用", "For writing service packs and group packs"}, Sub: []*Command{
 				{Name: "check", Args: "<file>", Min: 1, Max: 1, Short: words{"检查一个包文件：格式、上限、规则写法", "Check a pack file: its format, limits and how its rules are written"},
 					Flags:    []Flag{{Name: "gallery", Kind: "bool", Help: words{"按图库的要求检查：要有 id 和版本，不收整国的规则库和过短的关键词", "Check as the gallery does: an id and a version are needed, whole countries and short keywords refused"}}},
-					Examples: []string{"bowel pack check chatgpt.yaml", "bowel pack check --gallery packs/chatgpt/pack.yaml"}, Run: runPackCheck},
+					Examples: []string{"fish pack check chatgpt.yaml", "fish pack check --gallery packs/chatgpt/pack.yaml"}, Run: runPackCheck},
 			}},
 			{Name: "completion", Args: "<bash|zsh|fish|powershell>", Min: 1, Max: 1, Choices: shells, Short: words{"输出 shell 补全脚本", "Print a shell's completion script"},
-				Examples: []string{"bowel completion zsh > ~/.zfunc/_bowel", "bowel completion bash > /etc/bash_completion.d/bowel", "bowel completion fish > ~/.config/fish/completions/bowel.fish"}, Run: runCompletion},
-			{Name: "version", Short: words{"显示版本", "Show the version"}, Examples: []string{"bowel version"}, Run: runVersion},
+				Examples: []string{"fish completion zsh > ~/.zfunc/_fish", "fish completion bash > /etc/bash_completion.d/fish", "fish completion fish > ~/.config/fish/completions/fish.fish"}, Run: runCompletion},
+			{Name: "version", Short: words{"显示版本", "Show the version"}, Examples: []string{"fish version"}, Run: runVersion},
 		},
 	}
 }
@@ -307,7 +307,7 @@ func (c *Ctx) nodeText(r route) cell {
 // statusFacts are the lines under the light: the version, the mode, the
 // takeover and the traffic, each as its name and what it is now.
 func (c *Ctx) statusFacts(st status) [][]string {
-	ver := "Bowel"
+	ver := "Fish"
 	if st.Version != "" {
 		ver += " " + st.Version
 	}
@@ -393,7 +393,7 @@ func runStatus(c *Ctx) error {
 }
 
 // runHealth is a container's health check: one line, and the exit code
-// says it (1 also when bowel doesn't answer).
+// says it (1 also when fish doesn't answer).
 func runHealth(c *Ctx) error {
 	var out struct {
 		OK   bool   `json:"ok"`
@@ -567,7 +567,7 @@ func runRoutes(c *Ctx) error {
 	if c.json {
 		var m map[string]json.RawMessage
 		_ = json.Unmarshal(raw, &m)
-		delete(m, "nodes") // `bowel nodes` has them
+		delete(m, "nodes") // `fish nodes` has them
 		b, _ := json.Marshal(m)
 		c.printJSON(b, false)
 		return nil
@@ -598,7 +598,7 @@ func runRoutes(c *Ctx) error {
 		}
 		c.table([]string{i18n.T("路由组", "Group"), i18n.T("类型", "Kind"), i18n.T("当前", "Now"), ""}, rows)
 		if len(im.Unused) > 0 {
-			fmt.Fprintln(c.out, c.paint(gray, fmt.Sprintf(i18n.T("这份配置里的 %s 不会生效：DNS、TUN 和本机端口用的是 Bowel 自己的设置。", "Not used from this config: %s. DNS, TUN and local ports follow Bowel's own settings."), strings.Join(im.Unused, i18n.T("、", ", ")))))
+			fmt.Fprintln(c.out, c.paint(gray, fmt.Sprintf(i18n.T("这份配置里的 %s 不会生效：DNS、TUN 和本机端口用的是 Fish 自己的设置。", "Not used from this config: %s. DNS, TUN and local ports follow Fish's own settings."), strings.Join(im.Unused, i18n.T("、", ", ")))))
 		}
 	}
 	return nil
@@ -662,7 +662,7 @@ func runNodes(c *Ctx) error {
 		return nil
 	}
 	if len(out.Nodes) == 0 {
-		fmt.Fprintln(c.out, i18n.T("还没有节点。用 `bowel providers add <订阅地址>` 添加一个 Provider。", "No nodes yet. Add a Provider with `bowel providers add <subscription URL>`."))
+		fmt.Fprintln(c.out, i18n.T("还没有节点。用 `fish providers add <订阅地址>` 添加一个 Provider。", "No nodes yet. Add a Provider with `fish providers add <subscription URL>`."))
 		return nil
 	}
 	var rows [][]cell
@@ -722,7 +722,7 @@ type providerView struct {
 
 func (c *Ctx) providerTable(ps []providerView) {
 	if len(ps) == 0 {
-		fmt.Fprintln(c.out, i18n.T("还没有 Provider。用 `bowel providers add <订阅地址>` 添加。", "No Providers yet. Add one with `bowel providers add <subscription URL>`."))
+		fmt.Fprintln(c.out, i18n.T("还没有 Provider。用 `fish providers add <订阅地址>` 添加。", "No Providers yet. Add one with `fish providers add <subscription URL>`."))
 		return
 	}
 	var rows [][]cell
@@ -892,7 +892,7 @@ func runRules(c *Ctx) error {
 		return nil
 	}
 	if len(out.Rules) == 0 {
-		fmt.Fprintln(c.out, i18n.T("还没有自己的规则。用 `bowel rules add <地址> <路由>` 添加。", "No rules of your own yet. Add one with `bowel rules add <target> <route>`."))
+		fmt.Fprintln(c.out, i18n.T("还没有自己的规则。用 `fish rules add <地址> <路由>` 添加。", "No rules of your own yet. Add one with `fish rules add <target> <route>`."))
 	} else {
 		var rows [][]cell
 		for _, r := range out.Rules {
@@ -975,8 +975,8 @@ func runRuleTest(c *Ctx) error {
 	}
 	if !out.Sure {
 		fmt.Fprintln(c.out, host+" → "+c.paint(yellow, i18n.T("不确定", "not sure")))
-		fmt.Fprintln(c.out, "  "+c.paint(gray, i18n.T("没有明确匹配的规则，通常走默认路由；按应用、端口或解析到的 IP 匹配的规则，连接时才能确定。用 `bowel conns --filter <域名>` 看实际走向。",
-			"No rule matches for sure, so it usually takes the default route; rules for apps, ports or resolved IPs are only known once it connects. See what happens with `bowel conns --filter <host>`.")))
+		fmt.Fprintln(c.out, "  "+c.paint(gray, i18n.T("没有明确匹配的规则，通常走默认路由；按应用、端口或解析到的 IP 匹配的规则，连接时才能确定。用 `fish conns --filter <域名>` 看实际走向。",
+			"No rule matches for sure, so it usually takes the default route; rules for apps, ports or resolved IPs are only known once it connects. See what happens with `fish conns --filter <host>`.")))
 		return nil
 	}
 	fmt.Fprintln(c.out, host+" → "+c.paint(bold, out.Route))
@@ -1001,7 +1001,7 @@ type conn struct {
 	Start  time.Time `json:"start"`
 	Status string    `json:"status"`
 	Error  string    `json:"error"`
-	// The route's name and the rule as the window shows them; a bowel
+	// The route's name and the rule as the window shows them; a fish
 	// from before them has only route, rule and payload.
 	RouteName string `json:"routeName"`
 	RuleName  string `json:"ruleName"`
@@ -1010,7 +1010,7 @@ type conn struct {
 	Payload   string `json:"payload"`
 }
 
-// routeText is the route's name, or its id from a bowel that gives none.
+// routeText is the route's name, or its id from a fish that gives none.
 func (cn conn) routeText() string {
 	switch {
 	case cn.RouteName != "":
@@ -1290,8 +1290,8 @@ func runSettingsGet(c *Ctx) error {
 
 // ownCommand are the settings that have a command of their own.
 var ownCommand = map[string]string{
-	"mode": "bowel mode <rule|global|direct>", "systemProxy": "bowel on / bowel off", "paused": "bowel on / bowel off",
-	"tun": "bowel tun <on|off>", "rules": "bowel rules add / bowel rules remove", "gateway": "bowel gateway <on|off>",
+	"mode": "fish mode <rule|global|direct>", "systemProxy": "fish on / fish off", "paused": "fish on / fish off",
+	"tun": "fish tun <on|off>", "rules": "fish rules add / fish rules remove", "gateway": "fish gateway <on|off>",
 }
 
 // sendSetting changes one setting to val as it was typed: as JSON when it
@@ -1447,7 +1447,7 @@ func runStop(c *Ctx) error {
 	if err != nil {
 		return err
 	}
-	c.done(raw, i18n.T("Bowel 正在退出", "Bowel is quitting"))
+	c.done(raw, i18n.T("Fish 正在退出", "Fish is quitting"))
 	return nil
 }
 
@@ -1457,7 +1457,7 @@ func runVersion(c *Ctx) error {
 		c.printJSON(b, false)
 		return nil
 	}
-	fmt.Fprintln(c.out, "bowel "+c.env.Version)
+	fmt.Fprintln(c.out, "fish "+c.env.Version)
 	return nil
 }
 
@@ -1485,13 +1485,13 @@ func runGatewayCheck(c *Ctx) error {
 	}
 	switch {
 	case len(out.Servers) > 0 && out.Gateway.Auto.Status == "on":
-		fmt.Fprintf(c.out, i18n.T("%s 也在分配地址。两个 DHCP 服务器会抢设备：关掉它的，或执行 `bowel gateway manual`。\n", "%s hands out addresses too. Two DHCP servers fight over devices: turn that one off, or run `bowel gateway manual`.\n"), strings.Join(out.Servers, ", "))
+		fmt.Fprintf(c.out, i18n.T("%s 也在分配地址。两个 DHCP 服务器会抢设备：关掉它的，或执行 `fish gateway manual`。\n", "%s hands out addresses too. Two DHCP servers fight over devices: turn that one off, or run `fish gateway manual`.\n"), strings.Join(out.Servers, ", "))
 	case len(out.Servers) > 0:
-		fmt.Fprintf(c.out, i18n.T("当前网络的 DHCP 服务器是 %s。关闭它的 DHCP 服务后，可以用 `bowel gateway auto` 把这台电脑设为内网代理网关。\n", "The DHCP server of this network is %s. Once its DHCP service is off, `bowel gateway auto` makes this computer the LAN's gateway for every device.\n"), strings.Join(out.Servers, ", "))
+		fmt.Fprintf(c.out, i18n.T("当前网络的 DHCP 服务器是 %s。关闭它的 DHCP 服务后，可以用 `fish gateway auto` 把这台电脑设为内网代理网关。\n", "The DHCP server of this network is %s. Once its DHCP service is off, `fish gateway auto` makes this computer the LAN's gateway for every device.\n"), strings.Join(out.Servers, ", "))
 	case out.Gateway.Auto.Status == "on":
-		fmt.Fprintln(c.out, i18n.T("只有 Bowel 在分配地址。", "Only Bowel hands out addresses."))
+		fmt.Fprintln(c.out, i18n.T("只有 Fish 在分配地址。", "Only Fish hands out addresses."))
 	default:
-		fmt.Fprintln(c.out, i18n.T("局域网里没有 DHCP 服务器在应答。可以执行 `bowel gateway auto`：开启后所有内网流量都将通过这台电脑代理。", "No DHCP server answers on the LAN. `bowel gateway auto` is possible: all of the LAN's traffic will then go through this computer."))
+		fmt.Fprintln(c.out, i18n.T("局域网里没有 DHCP 服务器在应答。可以执行 `fish gateway auto`：开启后所有内网流量都将通过这台电脑代理。", "No DHCP server answers on the LAN. `fish gateway auto` is possible: all of the LAN's traffic will then go through this computer."))
 	}
 	return nil
 }

@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/i18n"
 )
 
 // Written is what the last Enable gave the OS, for a report to show. Only
@@ -14,7 +14,7 @@ type Written struct {
 	// Bypass is the bypass list as it was written, in the OS's own form:
 	// empty when none was.
 	Bypass string `json:"bypass"`
-	// Dropped are the entries of bowel's list that were left out of it.
+	// Dropped are the entries of fish's list that were left out of it.
 	Dropped []Dropped `json:"dropped,omitempty"`
 	// Refused is the value the OS would not take, if it refused one.
 	Refused *Refused `json:"refused,omitempty"`

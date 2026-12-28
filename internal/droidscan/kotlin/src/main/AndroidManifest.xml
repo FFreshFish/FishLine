@@ -6,7 +6,7 @@
     <application>
         <!-- The scanner: upright whatever way the phone is held, dark. -->
         <activity
-            android:name="com.github.oboo.moho.internal.droidscan.ScanActivity"
+            android:name="com.github.fish.fish.internal.droidscan.ScanActivity"
             android:exported="false"
             android:excludeFromRecents="true"
             android:screenOrientation="portrait"

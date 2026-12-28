@@ -16,8 +16,8 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/routes"
 )
 
 // kindLabel is the kind of a new rule as the label at the start of its
@@ -162,8 +162,8 @@ func (u *UI) appOption(p *pal, a appChoice, all []routes.Route) {
 	}
 	o := ui.ButtonBase().Key("app:"+strings.ToLower(a.Name)).Style(style.Direction(style.Horizontal), style.Gap(8), style.Align(style.Center), style.Padding(5, 8), style.Radius(p.r(radiusInner)), style.Hover(style.Background(p.hover))).
 		Label(label).Role(ui.RoleCheckBox).Checked(on)
-	// An app that skips Bowel takes no rule: picking it says why.
-	skips := appSkipsBowel(routes.UserRule{Kind: routes.KindApp, Value: a.Name}, excludedApps(u.settingsNow()))
+	// An app that skips Fish takes no rule: picking it says why.
+	skips := appSkipsFish(routes.UserRule{Kind: routes.KindApp, Value: a.Name}, excludedApps(u.settingsNow()))
 	// Tell the user when this app already has a rule, and which group it is in.
 	addedBadge := ""
 	if r, err := routes.ParseRule(routes.KindApp, a.Name, ""); err == nil {
@@ -184,7 +184,7 @@ func (u *UI) appOption(p *pal, a appChoice, all []routes.Route) {
 		st.added.Set("")
 		switch {
 		case skips && !on:
-			st.ruleErr.Set(skipsBowelErr(a.Name).Error())
+			st.ruleErr.Set(skipsFishErr(a.Name).Error())
 		case !on:
 			apps = append(apps, a.Name)
 		}
@@ -211,7 +211,7 @@ func (u *UI) appOption(p *pal, a appChoice, all []routes.Route) {
 			ui.Text(displayApp(a.Name)).Style(style.FontSize(textBody), style.FontWeight(500), style.TextColor(col), style.SingleLine(true), style.Grow(1), style.Basis(0), style.MinWidth(0))
 		}
 		if skips {
-			ui.Text(i18n.T("不走 Bowel", "skips Bowel")).Style(style.FontSize(textLabel), style.TextColor(p.mute), style.NoWrap(true), style.NoShrink(true))
+			ui.Text(i18n.T("不走 Fish", "skips Fish")).Style(style.FontSize(textLabel), style.TextColor(p.mute), style.NoWrap(true), style.NoShrink(true))
 		} else if addedBadge != "" {
 			ui.Text(addedBadge).Style(style.FontSize(textLabel), style.TextColor(p.mute), style.NoWrap(true), style.NoShrink(true))
 		}
@@ -260,8 +260,8 @@ func (u *UI) addApps(s routes.Service) {
 	// order they were picked.
 	for _, a := range slices.Backward(st.apps.Peek()) {
 		r, err := routes.ParseRule(routes.KindApp, a, s.Group)
-		if err == nil && appSkipsBowel(r, excludedApps(u.settingsNow())) {
-			err = skipsBowelErr(a) // vpn_rules.go
+		if err == nil && appSkipsFish(r, excludedApps(u.settingsNow())) {
+			err = skipsFishErr(a) // vpn_rules.go
 		}
 		if err != nil {
 			st.ruleErr.Set(fmt.Sprintf("%s：%v", a, err))

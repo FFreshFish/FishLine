@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>bowel 移动端设计</title>
+<title>fish 移动端设计</title>
 <style>
 @font-face { font-family: "Raise Sans"; src: url("../resources/windows/fonts/RaiseSans.ttf"); font-weight: 100 900; }
 * { box-sizing: border-box; }
@@ -354,7 +354,7 @@ body.reach .reach-ov { display: block; }
 </head>
 <body>
 <div class="bar">
-  <h1>bowel 移动端设计</h1>
+  <h1>fish 移动端设计</h1>
   <div class="ctl" id="c-skin"><span>皮肤</span></div>
   <div class="ctl" id="c-app"><span>外观</span></div>
   <div class="ctl" id="c-os"><span>平台</span></div>
@@ -584,9 +584,9 @@ function settings(s) {
   return `<div class="page"><div class="px" style="padding-top:8px"><div class="ptitle disp">设置</div></div><div class="scroll">
     <div class="group" style="padding-top:8px"><div class="eyebrow">接管</div>
       ${row('VPN','生效中')}
-      ${android?row('分应用代理','全部 App','选择哪些 App 不走 bowel'):tog('断线后自动接管',true,'网络恢复或切换后自动重连')}
+      ${android?row('分应用代理','全部 App','选择哪些 App 不走 fish'):tog('断线后自动接管',true,'网络恢复或切换后自动重连')}
       ${android?row('始终开启 VPN','系统设置','系统级，开机即接管'):''}
-      ${tog('局域网不经过 bowel',true)}
+      ${tog('局域网不经过 fish',true)}
     </div>
     <div class="group"><div class="eyebrow">外观</div>
       <div class="skins">${Object.entries(SKINS).map(([id,k])=>{ const p=look(id,DARK); return `<button class="skin ${GLOBAL===id?'on':''}" data-a="skin:${id}" style="background:${p.paper};color:${p.ink};font-family:${p.disp.replace(/"/g,"'")}"><i><b style="background:${p.accent}"></b><b style="background:${p['r-default']}"></b><b style="background:${p['r-media']}"></b></i>${k.name}</button>`; }).join('')}</div>
@@ -602,8 +602,8 @@ function setup(s) {
     <textarea placeholder="https://…  vmess://…  trojan://…" aria-label="订阅或节点链接"></textarea>
     <div style="display:flex;gap:8px;margin-top:10px"><button class="btn quiet" style="flex:1">${icon('scan','width:17px;height:17px')}扫描二维码</button><button class="btn quiet" style="flex:1">${icon('file','width:17px;height:17px')}选择文件</button></div>
     <div class="grow"></div><button class="btn acc big" data-a="setup:2">继续</button></div>`;
-  return `<div class="setup"><div class="eyebrow">第 2 步，共 2 步</div><h3 class="disp">接管流量</h3><p>bowel 通过系统 VPN 接管这台设备的流量，并按规则分流。</p>
-    <ul class="pts"><li>系统会询问一次<small>${s.os==='android'?'确认 bowel 可以建立 VPN 连接':'允许 bowel 添加 VPN 配置，需要面容或密码'}</small></li><li>流量只经过你添加的节点<small>bowel 没有自己的服务器</small></li><li>随时可以关闭<small>${s.os==='android'?'App 内、快捷设置磁贴或常驻通知':'App 内、控制中心或小组件'}</small></li></ul>
+  return `<div class="setup"><div class="eyebrow">第 2 步，共 2 步</div><h3 class="disp">接管流量</h3><p>fish 通过系统 VPN 接管这台设备的流量，并按规则分流。</p>
+    <ul class="pts"><li>系统会询问一次<small>${s.os==='android'?'确认 fish 可以建立 VPN 连接':'允许 fish 添加 VPN 配置，需要面容或密码'}</small></li><li>流量只经过你添加的节点<small>fish 没有自己的服务器</small></li><li>随时可以关闭<small>${s.os==='android'?'App 内、快捷设置磁贴或常驻通知':'App 内、控制中心或小组件'}</small></li></ul>
     <div class="grow"></div><button class="btn acc big" data-a="setup:0">允许并接管</button><button class="btn big" style="margin-top:4px" data-a="setup:skip">先跳过</button></div>`;
 }
 
@@ -943,8 +943,8 @@ const glance = () => `<div class="gl-wrap" id="gl">
   <div class="gl-col"><div class="oswall"><div class="cc">${icon('power','width:30px;height:30px')}</div><div class="cc off">${icon('power','width:30px;height:30px')}</div></div><small>iOS 控制中心，开启 / 关闭</small></div>
   <div class="gl-col"><div class="oswall"><div class="lock"><b>● 正常</b> 规则<br>香港 03 IPLC · 41 ms</div></div><small>iOS 锁屏小组件</small></div>
   <div class="gl-col"><div class="gl g-skin"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:600;font-size:14px"><span class="dot" style="display:inline-block;margin-right:6px"></span>正常</span><span class="sw on" style="transform:scale(.7);transform-origin:right"><i></i></span></div><div class="grow"></div><div class="eyebrow">当前出口</div><div class="disp" style="font-size:21px;font-weight:700;line-height:1.2">香港 03 IPLC</div><div style="font-size:12.5px;color:var(--mute)">41 ms · 今日 2.26 GB</div></div><small>iOS 桌面小组件，跟随皮肤</small></div>
-  <div class="gl-col"><div class="oswall" style="flex-direction:column;align-items:stretch"><div style="display:flex;gap:10px"><div class="qs">${icon('power')}<span><b>bowel</b><br>香港 03 IPLC</span></div><div class="qs off">${icon('power')}<span><b>bowel</b><br>已关闭</span></div></div></div><small>Android 快捷设置磁贴</small></div>
-  <div class="gl-col"><div class="notif"><b>bowel · 正常</b> <span style="color:#6a6870">香港 03 IPLC</span><div>↓ 2.54 MB/s  ↑ 212 KB/s · 今日 2.26 GB</div><div class="acts"><span>断开</span><span>换节点</span><span>切换模式</span></div></div><small>Android 常驻通知</small></div>
+  <div class="gl-col"><div class="oswall" style="flex-direction:column;align-items:stretch"><div style="display:flex;gap:10px"><div class="qs">${icon('power')}<span><b>fish</b><br>香港 03 IPLC</span></div><div class="qs off">${icon('power')}<span><b>fish</b><br>已关闭</span></div></div></div><small>Android 快捷设置磁贴</small></div>
+  <div class="gl-col"><div class="notif"><b>fish · 正常</b> <span style="color:#6a6870">香港 03 IPLC</span><div>↓ 2.54 MB/s  ↑ 212 KB/s · 今日 2.26 GB</div><div class="acts"><span>断开</span><span>换节点</span><span>切换模式</span></div></div><small>Android 常驻通知</small></div>
   <div class="gl-col"><div class="gl wide g-skin" style="height:150px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-weight:600;font-size:14px"><span class="dot" style="display:inline-block;margin-right:6px"></span>正常 · 规则</span><span class="sw on" style="transform:scale(.7);transform-origin:right"><i></i></span></div><div class="grow"></div><div style="display:flex;align-items:flex-end;justify-content:space-between"><div><div class="disp" style="font-size:24px;font-weight:700;line-height:1.2">香港 03 IPLC</div><div style="font-size:12.5px;color:var(--mute)">41 ms</div></div><div style="text-align:right;font-size:13px">↓ 2.54 MB/s<br><span style="color:var(--mute)">今日 2.26 GB</span></div></div></div><small>Android 桌面小组件，跟随皮肤</small></div>
 </div>`;
 

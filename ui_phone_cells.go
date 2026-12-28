@@ -17,7 +17,7 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/i18n"
 )
 
 // phoneStrip is cell id squeezed into a strip of the board, v the
@@ -290,7 +290,7 @@ func (u *UI) phoneAppsExpanded(p *pal) {
 			})
 		})
 		ui.Show(func() bool { return len(apps()) == 0 }, func() {
-			ui.Text(i18n.T("现在没有经过 Bowel 的连接", "No connections through Bowel right now")).Style(style.FontSize(phoneTextMeta), style.TextColor(p.mute), style.Padding(20, phoneX))
+			ui.Text(i18n.T("现在没有经过 Fish 的连接", "No connections through Fish right now")).Style(style.FontSize(phoneTextMeta), style.TextColor(p.mute), style.Padding(20, phoneX))
 		})
 	})
 }

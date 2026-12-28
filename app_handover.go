@@ -46,7 +46,7 @@ package main
 // ask about it. The guard, a process the old version leaves behind, waits
 // for the marker to be taken and otherwise asks the user. It never ends
 // the core unasked, as that would send the traffic out directly: with no
-// answer the core runs on, and opening bowel again takes it over. Whoever
+// answer the core runs on, and opening fish again takes it over. Whoever
 // acts on the marker claims it first (claimHandover), so that the guard
 // cannot end a core the new version is taking over.
 
@@ -62,11 +62,11 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/mihomo"
-	"github.com/oboo/moho/internal/procinfo"
-	"github.com/oboo/moho/internal/tun"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/mihomo"
+	"github.com/fish/fish/internal/procinfo"
+	"github.com/fish/fish/internal/tun"
 )
 
 const (
@@ -304,7 +304,7 @@ func runHandoverGuard() error {
 	if !watching() || !osHandover.ask() {
 		return nil
 	}
-	// The question may have been open for long: bowel may be back.
+	// The question may have been open for long: fish may be back.
 	if running(data) {
 		return nil
 	}
@@ -329,7 +329,7 @@ func runHandoverGuard() error {
 
 // stopLeftCoreText is what the guard asks.
 func stopLeftCoreText() (msg, stop, keep string) {
-	return i18n.T("Bowel 更新后没有重新打开，代理还在按更新前的配置运行。\n\n重新打开 Bowel 就能接着用。要停止代理并还原系统的网络设置吗？停止后流量不再经过代理。",
-			"Bowel did not reopen after updating, and the proxy is still running with the config it had.\n\nOpening Bowel again picks it up. Stop the proxy and put the system's network settings back? Traffic will then no longer go through the proxy."),
+	return i18n.T("Fish 更新后没有重新打开，代理还在按更新前的配置运行。\n\n重新打开 Fish 就能接着用。要停止代理并还原系统的网络设置吗？停止后流量不再经过代理。",
+			"Fish did not reopen after updating, and the proxy is still running with the config it had.\n\nOpening Fish again picks it up. Stop the proxy and put the system's network settings back? Traffic will then no longer go through the proxy."),
 		i18n.T("停止代理", "Stop the Proxy"), i18n.T("继续代理", "Keep It Running")
 }

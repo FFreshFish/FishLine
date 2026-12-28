@@ -14,9 +14,9 @@ import (
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/provider"
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/provider"
+	"github.com/fish/fish/internal/routes"
 )
 
 const (
@@ -99,7 +99,7 @@ type entryChosen struct{ from, node string }
 func (u *UI) entryRows(snap Snapshot, q entryFilter, cur entryChosen, udpOnly, testing bool) (list pickList, total int) {
 	ids, nodes := chainSegments(snap)
 	query := strings.ToLower(strings.TrimSpace(q.query))
-	main := snap.route(routes.Default).Main
+	main := snap.Route(routes.Default).Main
 	all := pickRow{picking: true, words: true, testing: testing, sortBy: q.sortBy, mainName: main.Name, url: main.URL}
 	var autos, rows []pickRow
 	for _, id := range ids {

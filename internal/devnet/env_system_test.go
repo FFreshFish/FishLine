@@ -5,7 +5,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/oboo/moho/internal/netif"
+	"github.com/fish/fish/internal/netif"
 )
 
 // What Linux and Windows read of the system, as every system's tests can

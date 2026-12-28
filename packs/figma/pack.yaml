@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://bowel.dev/packs/schema.json
+# yaml-language-server: $schema=https://fish.dev/packs/schema.json
 format: 1
 id: figma
 version: 1.0.0
@@ -8,7 +8,7 @@ notes:
   en: Figma on the web and the desktop
   ja: Figma の Web 版とデスクトップ版
   zh-Hant: Figma 的網頁和桌面版
-author: Bowel
+author: Fish
 tags: [work, design]
 domains: [figma.com, figmausercontent.com]
 apps:

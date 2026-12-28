@@ -116,7 +116,7 @@ func TestHostOfAnotherProgram(t *testing.T) {
 		t.Error("nothing was said of the missing certificate")
 	}
 	get("real")
-	ca, err := NewCA("Bowel test")
+	ca, err := NewCA("Fish test")
 	if err != nil {
 		t.Fatal(err)
 	}

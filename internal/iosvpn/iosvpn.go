@@ -51,7 +51,7 @@ type VPN interface {
 	// them show it.
 	SetWidget(state string)
 	// FlutterPrefs is the choices the Flutter app kept in the app's
-	// UserDefaults (bowel.prefs: the look, 断线后自动接管), a JSON object of
+	// UserDefaults (fish.prefs: the look, 断线后自动接管), a JSON object of
 	// strings; "" when it kept none, or they were forgotten.
 	FlutterPrefs() string
 	// ForgetFlutterPrefs removes them, once the settings have them.

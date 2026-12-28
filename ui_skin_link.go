@@ -1,6 +1,6 @@
 package main
 
-// bowel://skin/<id>: the website's 在 Bowel 中打开 (site/skins/gallery.js).
+// fish://skin/<id>: the website's 在 Fish 中打开 (site/skins/gallery.js).
 // It opens the skin gallery on that skin; nothing downloads until the user
 // presses 下载, since any web page can open such a link.
 
@@ -8,10 +8,10 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/oboo/moho/internal/provider"
+	"github.com/fish/fish/internal/provider"
 )
 
-// skinLinkID reads a bowel://skin/<id> link (or bowel:skin/<id>). ok says
+// skinLinkID reads a fish://skin/<id> link (or fish:skin/<id>). ok says
 // whether it is a skin link at all; id may still be one the gallery can't
 // have, which the gallery then says.
 func skinLinkID(raw string) (id string, ok bool) {

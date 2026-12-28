@@ -3,7 +3,7 @@ package main
 // The skins that were built in up to 0.5.11 and are in the gallery now. An
 // update must not take off the one a user wears, with or without a network,
 // so the app still carries them, offered nowhere: the one that is wanted,
-// by the settings, an imported configuration or `bowel skin use`, goes
+// by the settings, an imported configuration or `fish skin use`, goes
 // among the downloaded skins as if it had come from the gallery, and is
 // used, updated and deleted as those are.
 
@@ -13,9 +13,9 @@ import (
 	"log"
 	"slices"
 
-	"github.com/oboo/moho/internal/settings"
-	"github.com/oboo/moho/internal/skingallery"
-	"github.com/oboo/moho/internal/skinpack"
+	"github.com/fish/fish/internal/settings"
+	"github.com/fish/fish/internal/skingallery"
+	"github.com/fish/fish/internal/skinpack"
 )
 
 // formerSkin is the files of the pack id, one that was built in once; nil

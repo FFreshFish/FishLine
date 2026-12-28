@@ -6,11 +6,11 @@ import (
 	"context"
 	"errors"
 
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/i18n"
 )
 
 // DefaultBypass is the bypass list a service gets back when Forget clears
-// one that was all Moho's.
+// one that was all Fish's.
 var DefaultBypass []string
 
 func Enable(host string, port int, bypass []string) error {

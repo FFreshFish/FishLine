@@ -15,7 +15,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/oboo/moho/internal/netsetup"
+	"github.com/fish/fish/internal/netsetup"
 )
 
 // DefaultBypass is macOS's own bypass list for a new service.

@@ -15,9 +15,9 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
 )
 
 // routeListW is the width of the list of groups beside the open group.
@@ -596,7 +596,7 @@ func (u *UI) narrowRow(p *pal, rid string, sel func() string, inPage bool) ui.El
 // it chooses among. What it uses now is 总控's to show.
 func (u *UI) rangeWord(r RouteView) string {
 	word := u.policyLong(r)
-	if r.Reject || u.snap.Get().byConfig(r.ID) || !routes.ChoosesExit(r.ID) {
+	if r.Reject || u.snap.Get().ByConfig(r.ID) || !routes.ChoosesExit(r.ID) {
 		return word
 	}
 	q := u.policy(r.ID)
@@ -913,7 +913,7 @@ func (u *UI) exitCard(p *pal, rid string, inPage bool) {
 			return "" // refused or direct: the tab under it says what that is
 		}
 		var parts []string
-		if !u.snap.Get().byConfig(rid) && routes.ChoosesExit(rid) {
+		if !u.snap.Get().ByConfig(rid) && routes.ChoosesExit(rid) {
 			// Direct is chosen, and not in effect yet: the node still is.
 			if key := u.policyType(rid); key != "direct" {
 				for _, t := range policyTypes(rid) {

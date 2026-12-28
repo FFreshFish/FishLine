@@ -13,12 +13,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/mihomo"
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/mihomo"
+	"github.com/fish/fish/internal/routes"
 )
 
 func coreBin(t *testing.T) string {
-	if p := os.Getenv("MOHO_CORE"); p != "" {
+	if p := os.Getenv("FISH_CORE"); p != "" {
 		return p
 	}
 	p, _ := filepath.Abs(filepath.Join("..", "..", "resources", runtime.GOOS+"-"+runtime.GOARCH, "bin", BinName))
@@ -40,7 +40,7 @@ func TestWindowsControllerUsesPipe(t *testing.T) {
 	if !ok || pipe == "" {
 		t.Fatal("missing Windows controller pipe")
 	}
-	if !strings.HasPrefix(pipe, `\\.\pipe\bowel-`) {
+	if !strings.HasPrefix(pipe, `\\.\pipe\fish-`) {
 		t.Fatalf("windows controller pipe = %q", pipe)
 	}
 	if fields["external-controller"] != "" || fields["secret"] != "" || m.TCPAddr() != "" {
@@ -55,7 +55,7 @@ func TestWindowsControllerUsesPipe(t *testing.T) {
 		t.Fatal(err)
 	}
 	text := string(cfg)
-	for _, want := range []string{"external-controller-pipe:", `\\.\pipe\bowel-`, "external-controller: 127.0.0.1:9090", "secret: secret"} {
+	for _, want := range []string{"external-controller-pipe:", `\\.\pipe\fish-`, "external-controller: 127.0.0.1:9090", "secret: secret"} {
 		if !strings.Contains(text, want) {
 			t.Fatalf("generated Windows config lacks %q:\n%s", want, text)
 		}
@@ -96,7 +96,7 @@ const linkNodes = "trojan://pw@203.0.113.11:443?sni=example.com#%E9%A6%99%E6%B8%
 
 func TestManagerLifecycle(t *testing.T) {
 	bin := coreBin(t)
-	dir, err := os.MkdirTemp("", "moho")
+	dir, err := os.MkdirTemp("", "fish")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -178,11 +178,11 @@ func TestManagerLifecycle(t *testing.T) {
 }
 
 // TestDashboardControllerBesideOwn: the dashboards' TCP controller answers
-// with its secret while Bowel's own controller (a pipe on Windows, a unix
+// with its secret while Fish's own controller (a pipe on Windows, a unix
 // socket elsewhere) keeps working (#495).
 func TestDashboardControllerBesideOwn(t *testing.T) {
 	bin := coreBin(t)
-	dir, err := os.MkdirTemp("", "moho") // short enough for a unix socket
+	dir, err := os.MkdirTemp("", "fish") // short enough for a unix socket
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -228,7 +228,7 @@ func TestBuildConfigWithoutProviders(t *testing.T) {
 		t.Fatal(err)
 	}
 	s := string(out)
-	for _, want := range []string{"MATCH,默认", "GEOSITE,cn,DIRECT", "DOMAIN-SUFFIX,openai.com,AI 服务", "proxy: MOHO-PROBE"} {
+	for _, want := range []string{"MATCH,默认", "GEOSITE,cn,DIRECT", "DOMAIN-SUFFIX,openai.com,AI 服务", "proxy: FISH-PROBE"} {
 		if !strings.Contains(s, want) {
 			t.Errorf("config lacks %q", want)
 		}
@@ -316,7 +316,7 @@ func TestCloseKeepsCoreDown(t *testing.T) {
 // route is on.
 func TestStrategyGroups(t *testing.T) {
 	bin := coreBin(t)
-	dir, err := os.MkdirTemp("", "moho")
+	dir, err := os.MkdirTemp("", "fish")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -437,8 +437,8 @@ func TestListenErrorFromCoreLog(t *testing.T) {
 		{"reserved on windows", `Start Mixed(http+socks) server error: listen tcp 127.0.0.1:7899: bind: An attempt was made to access a socket in a way forbidden by its access permissions.`, "7899"},
 		{"all interfaces", `Start HTTP server error: listen tcp :8080: bind: address already in use`, "8080"},
 		{"socks", `Start SOCKS server error: listen tcp [::1]:1080: bind: address already in use`, "1080"},
-		{"an extra port", `Listener bowel-port-7901 listen err: listen tcp 127.0.0.1:7901: bind: address already in use`, "7901"},
-		{"the probe's is not the user's", `Listener moho-probe listen err: listen tcp 127.0.0.1:7900: bind: address already in use`, ""},
+		{"an extra port", `Listener fish-port-7901 listen err: listen tcp 127.0.0.1:7901: bind: address already in use`, "7901"},
+		{"the probe's is not the user's", `Listener fish-probe listen err: listen tcp 127.0.0.1:7900: bind: address already in use`, ""},
 		{"dns is not the proxy", `Start DNS server error: listen udp 127.0.0.1:1053: bind: address already in use`, ""},
 		{"not a bind", `Start Mixed(http+socks) server error: too many open files`, ""},
 	} {

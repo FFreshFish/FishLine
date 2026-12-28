@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://bowel.dev/packs/schema.json
+# yaml-language-server: $schema=https://fish.dev/packs/schema.json
 format: 1
 id: 1password
 version: 1.0.0
@@ -8,7 +8,7 @@ notes:
   en: 1Password on the web and in its apps
   ja: 1Password の Web 版とアプリ
   zh-Hant: 1Password 的網站和應用程式
-author: Bowel
+author: Fish
 tags: [work, passwords]
 domains: [1password.com, 1password.ca, 1password.eu, 1passwordservices.com, 1passwordusercontent.com, 1passwordusercontent.ca, 1passwordusercontent.eu]
 apps:

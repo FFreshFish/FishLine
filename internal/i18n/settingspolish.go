@@ -5,10 +5,10 @@ package i18n
 func init() { add(jaSettingsPolish, hantSettingsPolish) }
 
 var jaSettingsPolish = map[string]string{
-	"Bowel 现在没有接管流量。开启接管后，经过 Bowel VPN 的应用会出现在这里。": "Bowel は現在トラフィックをテイクオーバーしていません。テイクオーバーをオンにすると、Bowel の VPN を通るアプリがここに表示されます。",
+	"Fish 现在没有接管流量。开启接管后，经过 Fish VPN 的应用会出现在这里。": "Fish は現在トラフィックをテイクオーバーしていません。テイクオーバーをオンにすると、Fish の VPN を通るアプリがここに表示されます。",
 	"设备与数据": "デバイスとデータ",
-	"Bowel 自己的偏好：语言、启动和快捷键": "Bowel 自身の設定：言語、起動、ショートカット",
-	"Bowel 自己的偏好：语言和通知":     "Bowel 自身の設定：言語と通知",
+	"Fish 自己的偏好：语言、启动和快捷键": "Fish 自身の設定：言語、起動、ショートカット",
+	"Fish 自己的偏好：语言和通知":     "Fish 自身の設定：言語と通知",
 	"启动":         "起動",
 	"托盘":         "トレイ",
 	"通知":         "通知",
@@ -21,10 +21,10 @@ var jaSettingsPolish = map[string]string{
 }
 
 var hantSettingsPolish = map[string]string{
-	"Bowel 现在没有接管流量。开启接管后，经过 Bowel VPN 的应用会出现在这里。": "Bowel 現在沒有接管流量。開啟接管後，經過 Bowel VPN 的 App 會出現在這裡。",
+	"Fish 现在没有接管流量。开启接管后，经过 Fish VPN 的应用会出现在这里。": "Fish 現在沒有接管流量。開啟接管後，經過 Fish VPN 的 App 會出現在這裡。",
 	"设备与数据": "裝置與資料",
-	"Bowel 自己的偏好：语言、启动和快捷键": "Bowel 自己的偏好：語言、啟動和快捷鍵",
-	"Bowel 自己的偏好：语言和通知":     "Bowel 自己的偏好：語言和通知",
+	"Fish 自己的偏好：语言、启动和快捷键": "Fish 自己的偏好：語言、啟動和快捷鍵",
+	"Fish 自己的偏好：语言和通知":     "Fish 自己的偏好：語言和通知",
 	"启动":         "啟動",
 	"托盘":         "系統匣",
 	"通知":         "通知",

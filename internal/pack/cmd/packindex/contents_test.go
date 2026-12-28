@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/pack"
+	"github.com/fish/fish/internal/pack"
 )
 
 // The page shows what contents.json says: it has to be everything the file

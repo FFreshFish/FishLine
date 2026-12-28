@@ -12,10 +12,10 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
 )
 
 // TestSettingsButton: the gear is the title bar's last control, and it
@@ -49,7 +49,7 @@ func TestSettingsButton(t *testing.T) {
 func TestSettingsWindow(t *testing.T) {
 	for _, dark := range []bool{false, true} {
 		u := snapUI()
-		u.editSnap(func(s *Snapshot) { s.ConfigPath = "/Users/me/Library/Application Support/bowel/core/config.yaml" })
+		u.editSnap(func(s *Snapshot) { s.ConfigPath = "/Users/me/Library/Application Support/fish/core/config.yaml" })
 		tt := ui.NewTesterWith(u.settingsView, 760, 660, ui.TesterOptions{Dark: dark})
 		tt.Advance(time.Second)
 		if !tt.HasText("通用") || !tt.HasText("语言") || tt.HasText("混合端口") {
@@ -326,7 +326,7 @@ func TestSettingsSections(t *testing.T) {
 			}
 		}
 	}
-	// The dashboards' controller cannot be set while Moho's own is on TCP.
+	// The dashboards' controller cannot be set while Fish's own is on TCP.
 	i18n.Set("zh")
 	u := snapUI()
 	u.editSnap(func(s *Snapshot) { s.ControllerTCP = "127.0.0.1:53111" })
@@ -527,7 +527,7 @@ func TestSettingsSearch(t *testing.T) {
 			t.Errorf("searching 端口 lacks %q: %q", w, tt.Texts())
 		}
 	}
-	for _, w := range []string{"开机启动", "日志级别", "Bowel 自己的偏好", "允许局域网连接"} {
+	for _, w := range []string{"开机启动", "日志级别", "Fish 自己的偏好", "允许局域网连接"} {
 		if tt.HasText(w) {
 			t.Errorf("searching 端口 shows %q: %q", w, tt.Texts())
 		}
@@ -653,7 +653,7 @@ func TestSettingsSearchJump(t *testing.T) {
 	}
 }
 
-// TestAboutProjectLinks: 关于 opens bowel's repository and its user
+// TestAboutProjectLinks: 关于 opens fish's repository and its user
 // guide, in the interface's language (#288: the app had no way there).
 func TestAboutProjectLinks(t *testing.T) {
 	opened := make(chan string, 1)
@@ -662,11 +662,11 @@ func TestAboutProjectLinks(t *testing.T) {
 	prev := i18n.Lang()
 	t.Cleanup(func() { i18n.Set(prev) })
 	for _, c := range []struct{ lang, button, url string }{
-		{"zh", "GitHub", "https://github.com/21stware/bowel"},
-		{"zh", "使用指南", "https://bowel.dev/docs/"},
-		{"zh-Hant", "使用指南", "https://bowel.dev/docs/"},
-		{"en", "User guide", "https://bowel.dev/en/docs/"},
-		{"ja", "ユーザーガイド", "https://bowel.dev/en/docs/"},
+		{"zh", "GitHub", "https://github.com/fish/fish"},
+		{"zh", "使用指南", "https://fish.dev/docs/"},
+		{"zh-Hant", "使用指南", "https://fish.dev/docs/"},
+		{"en", "User guide", "https://fish.dev/en/docs/"},
+		{"ja", "ユーザーガイド", "https://fish.dev/en/docs/"},
 	} {
 		i18n.Set(c.lang)
 		u := snapUI()

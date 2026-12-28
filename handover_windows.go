@@ -7,7 +7,7 @@ import (
 
 	"golang.org/x/sys/windows"
 
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/i18n"
 )
 
 // startGuard runs this executable as the guard (runHandoverGuard), with no
@@ -38,7 +38,7 @@ func askStopLeftCore() bool {
 	if err != nil {
 		return false
 	}
-	title, _ := windows.UTF16PtrFromString("Bowel")
+	title, _ := windows.UTF16PtrFromString("Fish")
 	const idYes = 6
 	r, err := windows.MessageBox(0, text, title,
 		windows.MB_YESNO|windows.MB_ICONWARNING|windows.MB_DEFBUTTON2|windows.MB_SETFOREGROUND|windows.MB_TOPMOST)

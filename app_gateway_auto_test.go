@@ -12,10 +12,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/dhcp"
-	"github.com/oboo/moho/internal/gateway"
-	"github.com/oboo/moho/internal/monitor"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/dhcp"
+	"github.com/fish/fish/internal/gateway"
+	"github.com/fish/fish/internal/monitor"
+	"github.com/fish/fish/internal/settings"
 )
 
 // No test of this package sends a packet to the LAN it runs on: the probe
@@ -372,9 +372,9 @@ func TestGatewayAutoNeedsFixedAddress(t *testing.T) {
 	}
 }
 
-// A check that begins before bowel's own server runs and ends after it
+// A check that begins before fish's own server runs and ends after it
 // started hears that server too: it is not reported as another one. An
-// answer from this computer while bowel does not serve is another
+// answer from this computer while fish does not serve is another
 // program's server, and is reported.
 func TestCheckLeavesOutOwnServer(t *testing.T) {
 	a, l, _ := autoApp(t)
@@ -383,14 +383,14 @@ func TestCheckLeavesOutOwnServer(t *testing.T) {
 	// Another program on this computer hands out addresses.
 	l.set(func(l *lanFake) { l.others = []netip.Addr{self} })
 	if others, err := a.checkDHCP(); err != nil || len(others) != 1 || others[0] != self {
-		t.Fatalf("a server on this computer that is not Bowel's: %v, %v", others, err)
+		t.Fatalf("a server on this computer that is not Fish's: %v, %v", others, err)
 	}
 	if err := a.setGatewayAuto(true); err == nil || !strings.Contains(err.Error(), self.String()) {
 		t.Fatalf("turned on beside it: %v", err)
 	}
 	l.set(func(l *lanFake) { l.others = nil })
 
-	// bowel's own starts while a check listens, and answers it: the check
+	// fish's own starts while a check listens, and answers it: the check
 	// began after the one that cleared the LAN ended, before the server ran.
 	if err := a.setGatewayAuto(true); err != nil {
 		t.Fatal(err)
@@ -417,7 +417,7 @@ func TestCheckLeavesOutOwnServer(t *testing.T) {
 		t.Fatal("the server did not start during the check")
 	}
 	if err != nil || len(others) != 0 {
-		t.Fatalf("Bowel's own server reported as another: %v, %v", others, err)
+		t.Fatalf("Fish's own server reported as another: %v, %v", others, err)
 	}
 	if v := a.autoView(a.settings.Get(), true); v.Status != "on" || len(v.Servers) != 0 {
 		t.Fatalf("view: %+v", v)
@@ -561,7 +561,7 @@ func TestGatewayAutoViewAndServerDoNotDeadlock(t *testing.T) {
 	}
 }
 
-// Devices: one that has connections is there, by hand unless bowel leased
+// Devices: one that has connections is there, by hand unless fish leased
 // its address; silent for long enough it is gone, and both are recorded.
 func TestDevices(t *testing.T) {
 	d := &devices{}

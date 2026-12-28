@@ -6,14 +6,14 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/configmerge"
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/nearby"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/configmerge"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/nearby"
+	"github.com/fish/fish/internal/settings"
 )
 
-// TestNearbyPage: 附近的 Bowel lists who was found with a way to send to
+// TestNearbyPage: 附近的 Fish lists who was found with a way to send to
 // each, takes an address, shows the code a phone scans to send here, and
 // the name.
 func TestNearbyPage(t *testing.T) {
@@ -41,14 +41,14 @@ func TestNearbyPage(t *testing.T) {
 		})
 		tt := ui.NewTesterWith(u.settingsView, 760, 900, ui.TesterOptions{})
 		tt.Advance(time.Second)
-		if err := tt.Click(i18n.T("附近的 Bowel", "Nearby")); err != nil {
+		if err := tt.Click(i18n.T("附近的 Fish", "Nearby")); err != nil {
 			t.Fatal(err)
 		}
 		tt.Frame()
 		for _, w := range []string{
 			"客厅电视", "Pixel 9", "Android TV · 192.168.1.23:7901",
 			i18n.T("发送配置", "Send configuration"), i18n.T("直接输入地址", "Send to an address"),
-			i18n.T("用装了 Bowel 的手机扫码", "Scan with a phone that has Bowel"), i18n.T("这台电脑的名字", "This computer's name"),
+			i18n.T("用装了 Fish 的手机扫码", "Scan with a phone that has Fish"), i18n.T("这台电脑的名字", "This computer's name"),
 		} {
 			if !tt.HasText(w) {
 				t.Errorf("%s: the page lacks %q: %q", lang, w, tt.Texts())

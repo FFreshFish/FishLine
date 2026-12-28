@@ -20,8 +20,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/provider"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/provider"
 )
 
 const (

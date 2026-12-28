@@ -8,8 +8,8 @@ import (
 	"github.com/dlclark/regexp2"
 	"gopkg.in/yaml.v3"
 
-	"github.com/oboo/moho/internal/provider"
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/provider"
+	"github.com/fish/fish/internal/routes"
 )
 
 // The nodes the user removed from a Provider (#160) are left out by the

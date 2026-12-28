@@ -105,8 +105,8 @@ func TestPastedAppRule(t *testing.T) {
 	}
 }
 
-// TestGeoRuleIsTheBuiltIns: the user's rule for a list Moho ships reads
-// as Moho's does, so adding it takes the list from its built-in service.
+// TestGeoRuleIsTheBuiltIns: the user's rule for a list Fish ships reads
+// as Fish's does, so adding it takes the list from its built-in service.
 func TestGeoRuleIsTheBuiltIns(t *testing.T) {
 	withGeoLists(t, []string{"cn", "youtube"}, []string{"cn", "private"})
 	for _, tc := range []struct{ text, group, line string }{

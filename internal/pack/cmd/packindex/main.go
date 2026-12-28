@@ -1,5 +1,5 @@
 // Command packindex checks the packs in packs/ and builds the gallery that
-// CI publishes under bowel.dev/packs/ (docs/pack-format.md §6).
+// CI publishes under fish.dev/packs/ (docs/pack-format.md §6).
 //
 //	go run ./internal/pack/cmd/packindex -check            # PRs: every pack as the gallery checks it
 //	go run ./internal/pack/cmd/packindex -out build/packs  # main: index.json, .sig, files/, schema.json, contents.json, shipped.json
@@ -18,8 +18,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/oboo/moho/internal/pack"
-	"github.com/oboo/moho/internal/skingallery"
+	"github.com/fish/fish/internal/pack"
+	"github.com/fish/fish/internal/skingallery"
 )
 
 func main() {

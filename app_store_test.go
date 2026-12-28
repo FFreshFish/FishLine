@@ -13,9 +13,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/iosstore"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/iosstore"
+	"github.com/fish/fish/internal/settings"
 )
 
 // fakeStore is an App Store of a test's own.

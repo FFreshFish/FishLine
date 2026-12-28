@@ -1,6 +1,10 @@
 package core
 
-import "runtime"
+import (
+	"runtime"
+
+	"github.com/fish/fish/internal/brand"
+)
 
 // BinName is the file name of the core among the app's resources.
 //
@@ -10,7 +14,7 @@ import "runtime"
 // one with a dot in it. A release build signs the core without naming an
 // identifier, and codesign then makes one of the file's name less its last
 // extension: "mihomo" for mihomo, which names no process and matches no
-// rule for an application, and "dev.moho.app.core" for this name. (The
+// rule for an application, and "dev.fish.app.core" for this name. (The
 // core as upstream ships it is signed "a.out" by the linker, which passes,
 // and an ad hoc build leaves that signature alone, as `mygo dev` does
 // since MyGo 0.9.1.) The kind of signature counts as well: ad hoc and
@@ -24,7 +28,7 @@ var BinName = binName(runtime.GOOS)
 func binName(goos string) string {
 	switch goos {
 	case "darwin":
-		return "dev.moho.app.core.bin"
+		return brand.CoreBinNameDarwin
 	case "windows":
 		return "mihomo.exe"
 	}

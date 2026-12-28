@@ -11,8 +11,8 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/routes"
 )
 
 // pages are the window's tabs, named in each language.
@@ -310,7 +310,7 @@ func (u *UI) stateEntry(p *pal, it stateItem, rule bool) {
 // stateCalm is the popover with nothing to fix: how things stand.
 func (u *UI) stateCalm(p *pal) { u.stateCalmOf(p, u.snap.Get().State == StateOff) }
 
-// stateCalmOf is stateCalm for Bowel off, or on.
+// stateCalmOf is stateCalm for Fish off, or on.
 func (u *UI) stateCalmOf(p *pal, off bool) {
 	ui.Row().Key("calm").Style(style.Gap(11), style.Padding(11, 12, 12, 12), style.Align(style.Start)).Children(func() {
 		col := p.good

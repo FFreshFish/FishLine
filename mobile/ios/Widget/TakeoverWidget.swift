@@ -2,7 +2,7 @@ import SwiftUI
 import WidgetKit
 
 @main
-struct BowelWidgets: WidgetBundle {
+struct FishWidgets: WidgetBundle {
     var body: some Widget {
         TakeoverWidget()
         if #available(iOS 18.0, *) {
@@ -11,16 +11,16 @@ struct BowelWidgets: WidgetBundle {
     }
 }
 
-/// Whether Bowel takes over, with a switch for it, and where the traffic
+/// Whether Fish takes over, with a switch for it, and where the traffic
 /// leaves: on the Home Screen, in StandBy and, without the switch, on the
 /// Lock Screen.
 struct TakeoverWidget: Widget {
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "com.willingforce.bowel.widget.takeover", provider: Provider()) { entry in
+        StaticConfiguration(kind: "com.fish.app.widget.takeover", provider: Provider()) { entry in
             TakeoverView(entry: entry)
         }
         .configurationDisplayName("Takeover")
-        .description("Turns Bowel's VPN on and off, and shows where your traffic leaves.")
+        .description("Turns Fish's VPN on and off, and shows where your traffic leaves.")
         .supportedFamilies([.systemSmall, .systemMedium, .accessoryCircular, .accessoryRectangular, .accessoryInline])
     }
 
@@ -76,19 +76,19 @@ struct TakeoverView: View {
     @ViewBuilder private var content: some View {
         switch family {
         case .accessoryInline:
-            Label { Text(verbatim: on ? entry.shown?.exit.name ?? state : state) } icon: { Image("bowel") }
+            Label { Text(verbatim: on ? entry.shown?.exit.name ?? state : state) } icon: { Image("fish") }
         case .accessoryCircular:
             ZStack {
                 AccessoryWidgetBackground()
-                Image("bowel").font(.system(size: 26, weight: .semibold)).opacity(on ? 1 : 0.45).widgetAccentable()
+                Image("fish").font(.system(size: 26, weight: .semibold)).opacity(on ? 1 : 0.45).widgetAccentable()
                 if on { Circle().strokeBorder(lineWidth: 3).widgetAccentable() }
             }
             .accessibilityElement()
-            .accessibilityLabel(Text(verbatim: "Bowel, " + state))
+            .accessibilityLabel(Text(verbatim: "Fish, " + state))
         case .accessoryRectangular:
             VStack(alignment: .leading, spacing: 1) {
                 HStack(spacing: 4) {
-                    Image("bowel")
+                    Image("fish")
                     Text(verbatim: state)
                 }
                 .font(.headline)
@@ -122,7 +122,7 @@ struct TakeoverView: View {
     private var card: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(alignment: .top) {
-                Image("bowel").font(.system(size: 24, weight: .semibold)).foregroundStyle(paint.ink).accessibilityHidden(true)
+                Image("fish").font(.system(size: 24, weight: .semibold)).foregroundStyle(paint.ink).accessibilityHidden(true)
                 Spacer(minLength: 8)
                 if entry.takeover != .missing {
                     Toggle(isOn: on, intent: TurnTakeover(on: !on)) { Text(verbatim: words("Takeover")) }
@@ -193,17 +193,17 @@ struct TakeoverView: View {
         case .connecting: words("Turning on…")
         case .off: words("Off")
         case .failed: words("Didn't start")
-        case .missing: "Bowel"
+        case .missing: "Fish"
         }
     }
 
     /// The line under the exit: which traffic it is of, or what to do about a
     /// VPN that did not start.
     private func under(_ shown: Shown) -> String {
-        entry.takeover == .failed ? words("Try again in Bowel") : shown.title + " · " + shown.mode
+        entry.takeover == .failed ? words("Try again in Fish") : shown.title + " · " + shown.mode
     }
 
-    private var hint: String { words(entry.takeover == .missing ? "Open Bowel and take over there once." : "Open Bowel once to show where your traffic leaves.") }
+    private var hint: String { words(entry.takeover == .missing ? "Open Fish and take over there once." : "Open Fish once to show where your traffic leaves.") }
 
     /// A widget's words are the app's language, which may not be the system's:
     /// the names beside them are.

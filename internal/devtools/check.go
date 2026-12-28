@@ -2,7 +2,7 @@ package devtools
 
 // Testing a tool: run what the tool itself runs, the way a terminal
 // would, and see from its own account of the connection whether that went
-// to bowel's port. A request that merely works proves nothing (it may have
+// to fish's port. A request that merely works proves nothing (it may have
 // gone out directly), so each check reads where the tool connected:
 //
 //   - the terminal: curl, run by an interactive shell so it has the
@@ -33,10 +33,10 @@ import (
 
 // What a check found.
 const (
-	CheckOK        = "ok"        // through bowel, and the request worked
+	CheckOK        = "ok"        // through fish, and the request worked
 	CheckDirect    = "direct"    // it went out without a proxy
-	CheckElsewhere = "elsewhere" // through a proxy that isn't bowel's port: Via
-	CheckFailed    = "failed"    // to bowel, but the request failed: Detail
+	CheckElsewhere = "elsewhere" // through a proxy that isn't fish's port: Via
+	CheckFailed    = "failed"    // to fish, but the request failed: Detail
 	CheckCannot    = "cannot"    // the check couldn't run: Detail
 )
 
@@ -104,8 +104,8 @@ func (o Options) inShell(ctx context.Context, script string) (before, after stri
 		return "", "", fmt.Errorf("no zsh or bash")
 	}
 	out, err := o.cmd(ctx, sh, "-ic", script).CombinedOutput()
-	if i := strings.LastIndex(string(out), "__BOWEL__"); i >= 0 {
-		return string(out)[:i], string(out)[i+len("__BOWEL__"):], nil
+	if i := strings.LastIndex(string(out), "__FISH__"); i >= 0 {
+		return string(out)[:i], string(out)[i+len("__FISH__"):], nil
 	}
 	if err == nil {
 		err = fmt.Errorf("no answer")
@@ -148,7 +148,7 @@ func (o Options) testShell(ctx context.Context) Check {
 	what := "curl " + checkURL
 	ctx, cancel := context.WithTimeout(ctx, 20*time.Second)
 	defer cancel()
-	before, out, err := o.inShell(ctx, `curl -sS -o /dev/null --max-time 10 -w '__BOWEL__%{remote_ip} %{remote_port} %{http_code}\n' `+checkURL)
+	before, out, err := o.inShell(ctx, `curl -sS -o /dev/null --max-time 10 -w '__FISH__%{remote_ip} %{remote_port} %{http_code}\n' `+checkURL)
 	if err != nil {
 		return cannot(what, err)
 	}
@@ -192,7 +192,7 @@ func (o Options) testGitHTTPS(ctx context.Context) Check {
 	}
 	ctx, cancel := context.WithTimeout(ctx, 30*time.Second)
 	defer cancel()
-	trace, status, err := o.inShell(ctx, fmt.Sprintf(`GIT_TRACE_CURL=1 GIT_TRACE_CURL_NO_DATA=1 GIT_TERMINAL_PROMPT=0 %s ls-remote %s HEAD 2>&1; echo "__BOWEL__$?"`, quote(g), checkRepo))
+	trace, status, err := o.inShell(ctx, fmt.Sprintf(`GIT_TRACE_CURL=1 GIT_TRACE_CURL_NO_DATA=1 GIT_TERMINAL_PROMPT=0 %s ls-remote %s HEAD 2>&1; echo "__FISH__$?"`, quote(g), checkRepo))
 	if err != nil {
 		return cannot(what, err)
 	}

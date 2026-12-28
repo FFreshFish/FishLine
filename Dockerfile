@@ -1,11 +1,11 @@
 # syntax=docker/dockerfile:1.7
 #
-# bowel without a window, for servers, NAS boxes and routers: `bowel daemon`
+# fish without a window, for servers, NAS boxes and routers: `fish daemon`
 # with the mihomo core beside it, on distroless's glibc base. See
 # docs/docker.md.
 #
-#   docker build -t bowel .
-#   docker run -d --name bowel -p 7899:7899 -v bowel:/data bowel
+#   docker build -t fish .
+#   docker run -d --name fish -p 7899:7899 -v fish:/data fish
 #
 # Every stage but the last runs on the build machine and cross-compiles,
 # so a multi-arch build needs no emulation.
@@ -25,11 +25,11 @@ RUN case "$TARGETARCH" in \
       arm) export GOARCH=armv7 ;; \
     esac; \
     GOOS=linux GOARCH="${GOARCH:-$TARGETARCH}" ./scripts/fetch-core.sh \
- && mkdir -p /out/opt/bowel/bin \
- && mv resources/linux-*/bin/mihomo /out/opt/bowel/bin/mihomo \
- && mv resources/geo resources/licenses /out/opt/bowel/
+ && mkdir -p /out/opt/fish/bin \
+ && mv resources/linux-*/bin/mihomo /out/opt/fish/bin/mihomo \
+ && mv resources/geo resources/licenses /out/opt/fish/
 
-# ---- bowel itself ----
+# ---- fish itself ----
 FROM --platform=$BUILDPLATFORM golang:${GO_VERSION}-bookworm AS build
 ARG TARGETARCH
 ARG TARGETVARIANT
@@ -47,13 +47,13 @@ RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache
     version=$(sed -n 's/^ *"version": *"\([^"]*\)".*/\1/p' mygo.json | head -n1) \
  && m=github.com/egoist/mygo \
  && CGO_ENABLED=0 GOOS=linux GOARCH=$TARGETARCH GOARM=${TARGETVARIANT#v} \
-    go build -trimpath -o /out/opt/bowel/bowel \
-      -ldflags "-s -w -X $m.production=1 -X $m.packageName=bowel -X $m.packageVersion=$version -X $m.packageIdentifier=dev.moho.app" . \
- && mkdir -p /out/opt/bowel/licenses/bowel /out/data \
- && cp LICENSE PACKAGING-EXCEPTION.md /out/opt/bowel/licenses/bowel/
+    go build -trimpath -o /out/opt/fish/fish \
+      -ldflags "-s -w -X $m.production=1 -X $m.packageName=fish -X $m.packageVersion=$version -X $m.packageIdentifier=dev.fish.app" . \
+ && mkdir -p /out/opt/fish/licenses/fish /out/data \
+ && cp LICENSE PACKAGING-EXCEPTION.md /out/opt/fish/licenses/fish/
 
 # ---- the image ----
-# MyGo reaches system libraries through purego, so bowel links glibc (the
+# MyGo reaches system libraries through purego, so fish links glibc (the
 # core is static): base-nossl is glibc, CA certificates and zoneinfo, and
 # no shell or package manager.
 FROM gcr.io/distroless/base-nossl-debian12
@@ -61,32 +61,32 @@ COPY --from=build /out/ /
 COPY --from=core /out/ /
 
 ARG VERSION=dev
-LABEL org.opencontainers.image.title="bowel" \
-      org.opencontainers.image.description="bowel without a window: a mihomo proxy with routes, a terminal interface and an MCP server for agents" \
-      org.opencontainers.image.source="https://github.com/21stware/bowel" \
-      org.opencontainers.image.url="https://bowel.dev" \
-      org.opencontainers.image.documentation="https://github.com/21stware/bowel/blob/main/docs/docker.md" \
+LABEL org.opencontainers.image.title="fish" \
+      org.opencontainers.image.description="fish without a window: a mihomo proxy with routes, a terminal interface and an MCP server for agents" \
+      org.opencontainers.image.source="https://github.com/fish/fish" \
+      org.opencontainers.image.url="https://fish.dev" \
+      org.opencontainers.image.documentation="https://github.com/fish/fish/blob/main/docs/docker.md" \
       org.opencontainers.image.licenses="PolyForm-Noncommercial-1.0.0 AND GPL-3.0-only" \
       org.opencontainers.image.version="${VERSION}"
 
-# BOWEL_CONTAINER: the defaults of a container (the proxy open to the LAN,
-# no desktop to take over). MOHO_CORE: the core above, by name.
-# BOWEL_MCP_HTTP: MCP over HTTP for agents elsewhere, behind the token in
-# /data/mcp-token (`bowel mcp token`); reachable only where 7900 is published.
-ENV PATH=/opt/bowel \
+# FISH_CONTAINER: the defaults of a container (the proxy open to the LAN,
+# no desktop to take over). FISH_CORE: the core above, by name.
+# FISH_MCP_HTTP: MCP over HTTP for agents elsewhere, behind the token in
+# /data/mcp-token (`fish mcp token`); reachable only where 7900 is published.
+ENV PATH=/opt/fish \
     HOME=/data \
-    BOWEL_DATA_DIR=/data \
-    BOWEL_CONTAINER=1 \
-    BOWEL_MCP_HTTP=:7900 \
-    MOHO_CORE=/opt/bowel/bin/mihomo
+    FISH_DATA_DIR=/data \
+    FISH_CONTAINER=1 \
+    FISH_MCP_HTTP=:7900 \
+    FISH_CORE=/opt/fish/bin/mihomo
 
 VOLUME ["/data"]
 WORKDIR /data
 # 7899: the mixed (HTTP and SOCKS5) proxy port. 7900: MCP over HTTP (an
-# empty BOWEL_MCP_HTTP turns it off).
+# empty FISH_MCP_HTTP turns it off).
 EXPOSE 7899 7900
 STOPSIGNAL SIGTERM
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
-  CMD ["bowel", "health"]
-ENTRYPOINT ["bowel"]
+  CMD ["fish", "health"]
+ENTRYPOINT ["fish"]
 CMD ["daemon"]

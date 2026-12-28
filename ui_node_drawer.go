@@ -17,10 +17,10 @@ import (
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
-	"github.com/oboo/moho/internal/speed"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
+	"github.com/fish/fish/internal/speed"
 )
 
 // drawerUI is the drawer's state. The filters last as long as it is open.
@@ -167,7 +167,7 @@ type undoPolicy struct {
 // strategy it had. Only the last choice has one: the toast of the one
 // before gives way to it.
 func (u *UI) offerUndo(rid, now string, was routes.Policy) {
-	if u.snap.Peek().byConfig(rid) {
+	if u.snap.Peek().ByConfig(rid) {
 		return // its members are the core's, with no strategy to give back
 	}
 	say := fmt.Sprintf(i18n.T("「%s」已改为 %s", "%s now uses %s"), u.routeNow(rid).Name, now)
@@ -213,7 +213,7 @@ func (u *UI) drawList() []drawRow {
 	d := &u.drawer
 	rid := d.rid.Get()
 	sn := u.snap.Get()
-	r := sn.route(rid)
+	r := sn.Route(rid)
 	q := u.policy(rid)
 	typ := u.drawerType(rid)
 	query := strings.ToLower(strings.TrimSpace(d.q.Get()))
@@ -334,7 +334,7 @@ func (u *UI) nodeDrawer(p *pal) {
 	// What it was opened for may go: the group, or the direct mode comes.
 	ui.Watch(func() bool {
 		sn := u.snap.Get()
-		return d.open.Get() && (sn.Mode == "direct" && !sn.route(d.rid.Get()).Locked || sn.route(d.rid.Get()).ID == "")
+		return d.open.Get() && (sn.Mode == "direct" && !sn.Route(d.rid.Get()).Locked || sn.Route(d.rid.Get()).ID == "")
 	}, func(gone, _ bool) {
 		if gone {
 			c.Post(d.close)
@@ -359,7 +359,7 @@ func (u *UI) nodeDrawer(p *pal) {
 			rid      string
 			imported bool
 		}
-		ui.DynamicOn(func() look { return look{d.rid.Get(), u.snap.Get().byConfig(d.rid.Get())} }, func(l look) {
+		ui.DynamicOn(func() look { return look{d.rid.Get(), u.snap.Get().ByConfig(d.rid.Get())} }, func(l look) {
 			u.drawerGrab(p)
 			u.drawerHead(p, l.rid, l.imported)
 			ui.DynamicOn(d.sub.Get, func(sub string) {
@@ -367,7 +367,7 @@ func (u *UI) nodeDrawer(p *pal) {
 				case sub != "":
 					u.drawerStep(p, l.rid, sub)
 				case l.imported:
-					u.groupPicker(p, u.snap.Peek().route(l.rid))
+					u.groupPicker(p, u.snap.Peek().Route(l.rid))
 					u.drawerFoot(p, l.rid, true)
 				default:
 					u.drawerPolicies(p, l.rid)

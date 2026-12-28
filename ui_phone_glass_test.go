@@ -6,7 +6,7 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/iosbars"
+	"github.com/fish/fish/internal/iosbars"
 )
 
 // fakeBars are the system's bars as the tests have them: what they were

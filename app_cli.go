@@ -1,8 +1,8 @@
 package main
 
-// The command line's side in the app. `bowel status`, `bowel mode global`
-// and the rest (internal/cli) are a thin client of the running bowel, the
-// app or `bowel daemon`: they call the same tools agents do (app_mcp.go's
+// The command line's side in the app. `fish status`, `fish mode global`
+// and the rest (internal/cli) are a thin client of the running fish, the
+// app or `fish daemon`: they call the same tools agents do (app_mcp.go's
 // mcpServer), and a few only the command line has, over a second socket
 // in the data folder, cli.sock, in the protocol of the first.
 //
@@ -15,7 +15,7 @@ package main
 //
 // The environment does not always come along: `docker exec` runs a command
 // with the container's, and `ssh` with the server's, so an agent that
-// reaches bowel that way reads as the user. The policy is what keeps that
+// reaches fish that way reads as the user. The policy is what keeps that
 // from mattering most, so loosening it takes more than a command on
 // cli.sock: the person typing the confirmation at a terminal, which the
 // command says with update_settings' confirmed (policyChange).
@@ -24,7 +24,7 @@ package main
 // user is who has a terminal: a command whose stdin is no person's
 // terminal (internal/cli's atTerminal: none, or the 0×0 one of an agent's
 // `docker exec -t`) is unattended, and its changes follow the policy as an
-// agent's do. The user's `docker exec -it`, and so `bowel tui`, are still
+// agent's do. The user's `docker exec -it`, and so `fish tui`, are still
 // the user's.
 
 import (
@@ -41,18 +41,18 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/oboo/moho/internal/backup"
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/mcp"
-	"github.com/oboo/moho/internal/provider"
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/backup"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/mcp"
+	"github.com/fish/fish/internal/provider"
+	"github.com/fish/fish/internal/routes"
 )
 
 // cliSocket is where the app serves the command line, beside mcp.sock
 // (app_socket.go).
 func cliSocket(dataDir string) string { return cliSocketIn(socketDir(dataDir), dataDir) }
 
-// olderCLISocket is where bowel 0.4.9 and before served it, "" when that
+// olderCLISocket is where fish 0.4.9 and before served it, "" when that
 // is cliSocket.
 func olderCLISocket(dataDir string) string {
 	return olderSocket(cliSocket(dataDir), cliSocketIn(dataDir, dataDir))
@@ -67,7 +67,7 @@ func cliSocketIn(dir, dataDir string) string {
 	}
 	// Told apart by the folder, so that two long ones don't share a socket.
 	sum := sha256.Sum256([]byte(dataDir))
-	return filepath.Join(os.TempDir(), fmt.Sprintf("bowel-%d-%x-cli.sock", os.Getuid(), sum[:4]))
+	return filepath.Join(os.TempDir(), fmt.Sprintf("fish-%d-%x-cli.sock", os.Getuid(), sum[:4]))
 }
 
 // isLocal says the session is the user's own command, not an agent's.
@@ -93,15 +93,15 @@ func unattendedNote(s *mcp.Session, err error) error {
 	if err == nil || s == nil || s.Get("unattended") != true {
 		return err
 	}
-	return fmt.Errorf("%s %w", i18n.T("没有终端的 `docker exec` 命令算作 agent 的命令，因为 Bowel 分不清是谁运行的。用户可以在自己的终端里用 `docker exec -it` 运行；agent 不行。",
-		"A command through `docker exec` with no terminal counts as an agent's, since Bowel can't tell who ran it. The user can run it at their own terminal with `docker exec -it`; an agent can't."), err)
+	return fmt.Errorf("%s %w", i18n.T("没有终端的 `docker exec` 命令算作 agent 的命令，因为 Fish 分不清是谁运行的。用户可以在自己的终端里用 `docker exec -it` 运行；agent 不行。",
+		"A command through `docker exec` with no terminal counts as an agent's, since Fish can't tell who ran it. The user can run it at their own terminal with `docker exec -it`; an agent can't."), err)
 }
 
 // cliServer is mcpServer with the command line's own tools, for sessions
 // that are the user's unless they say an agent runs them.
 func (a *App) cliServer() *mcp.Server {
 	srv := a.mcpServer()
-	srv.Name, srv.Title, srv.Instructions = "bowel-cli", "Bowel CLI", ""
+	srv.Name, srv.Title, srv.Instructions = "fish-cli", "Fish CLI", ""
 	for i, t := range srv.Tools {
 		if t.Name == "list_connections" || t.Name == "get_logs" {
 			run := t.Run
@@ -336,10 +336,10 @@ func (a *App) cliTools() []mcp.Tool {
 			},
 		},
 		{
-			Name: "stop", Title: "Quit Bowel", Destructive: true,
-			Description: "Quits bowel: the system proxy and the gateway go back as they were, and the core ends.",
+			Name: "stop", Title: "Quit Fish", Destructive: true,
+			Description: "Quits fish: the system proxy and the gateway go back as they were, and the core ends.",
 			Run: func(ctx context.Context, s *mcp.Session, _ json.RawMessage) (any, error) {
-				err := a.change(ctx, s, words{"退出 Bowel", "Quit Bowel"}, "Bowel", func() error {
+				err := a.change(ctx, s, words{"退出 Fish", "Quit Fish"}, "Fish", func() error {
 					// After the answer has gone: quitting closes this socket.
 					time.AfterFunc(200*time.Millisecond, a.quit)
 					return nil
@@ -366,7 +366,7 @@ func userOnly(s *mcp.Session, path string) error {
 	return nil
 }
 
-// quit ends bowel as its menu's 退出 does, or ends a run without a window.
+// quit ends fish as its menu's 退出 does, or ends a run without a window.
 func (a *App) quit() {
 	if !a.headless {
 		mygo.App.Quit()
@@ -389,7 +389,7 @@ var cliStop context.CancelFunc
 func (a *App) startCLI() {
 	if onIOS {
 		// No program but the app may reach a socket in its sandbox or its
-		// App Group (the tunnel aside), and iOS has no bowel command.
+		// App Group (the tunnel aside), and iOS has no fish command.
 		return
 	}
 	ctx, cancel := context.WithCancel(context.Background())

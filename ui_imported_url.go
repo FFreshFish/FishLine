@@ -10,13 +10,13 @@ import (
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/i18n"
 )
 
 // importedNamed is group name of the config in use. Read in a binding, it
 // follows the snapshot.
 func (u *UI) importedNamed(name string) (GroupView, bool) {
-	return importedIn(u.snap.Get().config(), RouteView{Group: name})
+	return importedIn(u.snap.Get().Config(), RouteView{Group: name})
 }
 
 // groupURLRow says what group name is tested against, with the test and the
@@ -50,7 +50,7 @@ func (u *UI) groupURLRow(p *pal, name string) {
 
 func (u *UI) groupURLOpen(name string) {
 	st := &u.routes
-	g, _ := importedIn(u.snap.Peek().config(), RouteView{Group: name})
+	g, _ := importedIn(u.snap.Peek().Config(), RouteView{Group: name})
 	st.urlOf.Set(name)
 	st.urlNew.Set(g.TestURL)
 	st.urlErr.Set("")
@@ -64,7 +64,7 @@ func (u *UI) groupURLDialog(p *pal) {
 	ui.Dialog(st.urlOpen, func(panel ui.Element) {
 		panel.Key("group-url")
 		name := st.urlOf.Peek()
-		g, _ := importedIn(u.snap.Peek().config(), RouteView{Group: name})
+		g, _ := importedIn(u.snap.Peek().Config(), RouteView{Group: name})
 		busy := func() bool { return u.pending("group-url:" + name) }
 		save := func(url string) {
 			if u.app == nil || ui.Untrack(busy) {

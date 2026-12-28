@@ -8,10 +8,10 @@ import (
 	"time"
 
 	"github.com/egoist/mygo/ui"
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/geodata"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/geodata"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
 )
 
 // flutterIPhone is an iPhone the Flutter app ran on: its App Group's
@@ -144,7 +144,7 @@ func TestMoveFlutterIOSKeepsThisAppsOwn(t *testing.T) {
 // the files then, by the names the core gives them.
 func TestIdleCoreCountsTheFilesNodes(t *testing.T) {
 	asIOS(t)
-	t.Setenv("MOHO_CORE", os.Args[0]) // a file that is there, as the manager asks: none is run
+	t.Setenv("FISH_CORE", os.Args[0]) // a file that is there, as the manager asks: none is run
 	a, _, _ := mcpApp(t)
 	p, err := a.providers.Add(context.Background(), nil, "trojan://pw@one.example:443#one\ntrojan://pw@two.example:443#two")
 	if err != nil {
@@ -181,7 +181,7 @@ func TestIdleCoreCountsTheFilesNodes(t *testing.T) {
 // 主控 and as 其他流量's exit, not 直接连接 · 国内 · 局域网.
 func TestIdleCoreShowsTheFixedNodes(t *testing.T) {
 	asIOS(t)
-	t.Setenv("MOHO_CORE", os.Args[0])
+	t.Setenv("FISH_CORE", os.Args[0])
 	a, _, _ := mcpApp(t)
 	p, err := a.providers.Add(context.Background(), nil, "trojan://pw@one.example:443#one\ntrojan://pw@two.example:443#two")
 	if err != nil {
@@ -235,7 +235,7 @@ func TestIdleCoreShowsTheFixedNodes(t *testing.T) {
 // VPN starts with it. It was refused, as no core runs then.
 func TestIdleCoreTakesANode(t *testing.T) {
 	asIOS(t)
-	t.Setenv("MOHO_CORE", os.Args[0])
+	t.Setenv("FISH_CORE", os.Args[0])
 	a, _, _ := mcpApp(t)
 	p, err := a.providers.Add(context.Background(), nil, "trojan://pw@one.example:443#one\ntrojan://pw@two.example:443#two")
 	if err != nil {

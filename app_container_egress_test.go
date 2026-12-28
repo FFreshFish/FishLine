@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
 	"gopkg.in/yaml.v3"
 )
 
@@ -109,24 +109,24 @@ func TestEnvExtraPorts(t *testing.T) {
 		`[{"port":7901,"route":"ai","lan":true}]`:  {{Port: 7901, Route: "ai", Lan: true}},
 		"none": {},
 	} {
-		s, lines := apply(map[string]string{"BOWEL_EXTRA_PORTS": v}, base.Clone())
+		s, lines := apply(map[string]string{"FISH_EXTRA_PORTS": v}, base.Clone())
 		if !slices.Equal(s.ExtraPorts, want) || s.ExtraPorts == nil || len(lines) != 1 {
 			t.Errorf("%q: %+v %q", v, s.ExtraPorts, lines)
 		}
 	}
 	for _, v := range []string{"7901", "ai=7901", "70000=ai", "7901=", "[7901]"} {
-		s, lines := apply(map[string]string{"BOWEL_EXTRA_PORTS": v}, base.Clone())
+		s, lines := apply(map[string]string{"FISH_EXTRA_PORTS": v}, base.Clone())
 		if s.ExtraPorts != nil || len(lines) != 1 || !strings.Contains(lines[0], "ignored") {
 			t.Errorf("%q: %+v %q", v, s.ExtraPorts, lines)
 		}
 	}
-	_, lines := apply(map[string]string{"BOWEL_EXTRA_PORTS": "7901=ai 7902=nope"}, base.Clone())
+	_, lines := apply(map[string]string{"FISH_EXTRA_PORTS": "7901=ai 7902=nope"}, base.Clone())
 	if len(lines) != 1 || !strings.Contains(lines[0], "7902=nope (no such route group") || strings.Contains(lines[0], "7901=ai (") {
 		t.Errorf("a group that isn't there: %q", lines)
 	}
 }
 
-// TestEnvLock: BOWEL_LOCK locks the groups it names and unlocks the rest,
+// TestEnvLock: FISH_LOCK locks the groups it names and unlocks the rest,
 // but never unlocks anything when one of its entries is wrong.
 func TestEnvLock(t *testing.T) {
 	base := settings.Defaults.Clone()
@@ -147,17 +147,17 @@ func TestEnvLock(t *testing.T) {
 		"direct ai": {"ai", "media"},
 		"none":      nil,
 	} {
-		s, lines := apply(map[string]string{"BOWEL_LOCK": v}, base.Clone())
+		s, lines := apply(map[string]string{"FISH_LOCK": v}, base.Clone())
 		if got := locked(s); !slices.Equal(got, want) || len(lines) != 1 {
 			t.Errorf("%q: locked %v, want %v; %q", v, got, want, lines)
 		}
 	}
-	if _, lines := apply(map[string]string{"BOWEL_LOCK": "ai, nope"}, base.Clone()); !strings.Contains(lines[0], "nope") || !strings.Contains(lines[0], "none is unlocked") {
+	if _, lines := apply(map[string]string{"FISH_LOCK": "ai, nope"}, base.Clone()); !strings.Contains(lines[0], "nope") || !strings.Contains(lines[0], "none is unlocked") {
 		t.Errorf("the wrong entry isn't told: %q", lines)
 	}
 	im := base.Clone()
 	im.ImportedRouting = "p1"
-	if s, lines := apply(map[string]string{"BOWEL_LOCK": "ai"}, im); s.Routing.Locked("ai") || !strings.Contains(lines[0], "ignored") {
+	if s, lines := apply(map[string]string{"FISH_LOCK": "ai"}, im); s.Routing.Locked("ai") || !strings.Contains(lines[0], "ignored") {
 		t.Errorf("under a provider's routing: %v %q", s.Routing.Locked("ai"), lines)
 	}
 }
@@ -165,14 +165,14 @@ func TestEnvLock(t *testing.T) {
 func TestEnvTun(t *testing.T) {
 	paused := settings.Defaults.Clone()
 	paused.Paused, paused.SystemProxy = true, true
-	s, _ := apply(map[string]string{"BOWEL_TUN": "on"}, paused)
+	s, _ := apply(map[string]string{"FISH_TUN": "on"}, paused)
 	if !s.Tun || s.Paused || s.SystemProxy {
 		t.Errorf("on: tun %v paused %v systemProxy %v", s.Tun, s.Paused, s.SystemProxy)
 	}
-	if s, _ = apply(map[string]string{"BOWEL_TUN": "false"}, s); s.Tun {
+	if s, _ = apply(map[string]string{"FISH_TUN": "false"}, s); s.Tun {
 		t.Error("off")
 	}
-	if s, lines := apply(map[string]string{"BOWEL_TUN": "maybe"}, settings.Defaults.Clone()); s.Tun || !strings.Contains(lines[0], "ignored") {
+	if s, lines := apply(map[string]string{"FISH_TUN": "maybe"}, settings.Defaults.Clone()); s.Tun || !strings.Contains(lines[0], "ignored") {
 		t.Errorf("not a boolean: %q", lines)
 	}
 	if _, lines := apply(map[string]string{}, settings.Defaults.Clone()); len(lines) != 0 {
@@ -180,7 +180,7 @@ func TestEnvTun(t *testing.T) {
 	}
 }
 
-// TestEnvSettingsJSON: BOWEL_SETTINGS sets what `bowel settings set`
+// TestEnvSettingsJSON: FISH_SETTINGS sets what `fish settings set`
 // does, with its checks; not what has a variable or command of its own,
 // nor what agents may do. The specific variables win over it.
 func TestEnvSettingsJSON(t *testing.T) {
@@ -190,14 +190,14 @@ func TestEnvSettingsJSON(t *testing.T) {
 		t.Fatal(err)
 	}
 	a := &App{settings: st}
-	env := map[string]string{"BOWEL_SETTINGS": `{"sniff": true, "authentication": ["u:secret"], "extraPorts": [{"port": 7905, "route": "dev"}]}`,
-		"BOWEL_EXTRA_PORTS": "7901=ai"}
+	env := map[string]string{"FISH_SETTINGS": `{"sniff": true, "authentication": ["u:secret"], "extraPorts": [{"port": 7905, "route": "dev"}]}`,
+		"FISH_EXTRA_PORTS": "7901=ai"}
 	a.applyEnvEgress(func(k string) string { return env[k] })
 	s := st.Get()
 	if !s.Sniff || !slices.Equal(s.Authentication, []string{"u:secret"}) || !slices.Equal(s.ExtraPorts, []core.ExtraPort{{Port: 7901, Route: "ai"}}) {
 		t.Errorf("sniff %v authentication %v ports %+v", s.Sniff, s.Authentication, s.ExtraPorts)
 	}
-	if c := a.envSettingsJSON(env["BOWEL_SETTINGS"]); strings.Contains(c.line, "secret") || !strings.Contains(c.line, "authentication") {
+	if c := a.envSettingsJSON(env["FISH_SETTINGS"]); strings.Contains(c.line, "secret") || !strings.Contains(c.line, "authentication") {
 		t.Errorf("the line shows a value: %q", c.line)
 	}
 	for _, v := range []string{`{"mcpPolicy": "allow"}`, `{"tun": true}`, `{"sniff": "yes"}`, `{"nope": 1}`, `sniff=true`, `[]`} {
@@ -220,7 +220,7 @@ func TestApplyEnvEgress(t *testing.T) {
 	}
 	a := &App{settings: st}
 	mixed := st.Get().MixedPort
-	env := map[string]string{"BOWEL_EXTRA_PORTS": "7901=ai " + itoa(mixed) + "=media", "BOWEL_LOCK": "ai", "BOWEL_TUN": "1"}
+	env := map[string]string{"FISH_EXTRA_PORTS": "7901=ai " + itoa(mixed) + "=media", "FISH_LOCK": "ai", "FISH_TUN": "1"}
 	a.applyEnvEgress(func(k string) string { return env[k] })
 	again, err := settings.Open(dir)
 	if err != nil {
@@ -230,7 +230,7 @@ func TestApplyEnvEgress(t *testing.T) {
 	if len(s.ExtraPorts) != 0 || !s.Routing.Locked("ai") || !s.Tun {
 		t.Errorf("ports %+v, ai locked %v, tun %v", s.ExtraPorts, s.Routing.Locked("ai"), s.Tun)
 	}
-	env["BOWEL_EXTRA_PORTS"] = "7901=ai"
+	env["FISH_EXTRA_PORTS"] = "7901=ai"
 	a.applyEnvEgress(func(k string) string { return env[k] })
 	if got := st.Get().ExtraPorts; !slices.Equal(got, []core.ExtraPort{{Port: 7901, Route: "ai"}}) {
 		t.Errorf("ports %+v", got)

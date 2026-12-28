@@ -9,10 +9,10 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/pack"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/pack"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
 )
 
 // searchUI is u with the import's first step open on the gallery in packs/.
@@ -44,7 +44,7 @@ func typeIn(t *testing.T, tt *ui.Tester, label, s string) {
 }
 
 // The search leaves the packs whose names, notes, tags or id have every word
-// typed, in any language, and Bowel's groups by their services' names too. It
+// typed, in any language, and Fish's groups by their services' names too. It
 // keeps the focus and the dialog its size, whatever it finds.
 func TestPackGallerySearch(t *testing.T) {
 	names := []string{"香港银行", "美国的银行", "Notion", "Slack", "AI 服务", "流媒体", "开发", "直连"}
@@ -114,7 +114,7 @@ func TestPackGallerySearchNone(t *testing.T) {
 	}
 }
 
-// What isn't here yet comes before what is: Bowel's own groups are after the
+// What isn't here yet comes before what is: Fish's own groups are after the
 // group packs. A service the search found is named first of its group's.
 func TestPackGalleryOrder(t *testing.T) {
 	u := searchUI(t, snapUI())
@@ -130,7 +130,7 @@ func TestPackGalleryOrder(t *testing.T) {
 	}
 }
 
-// A group of Bowel's is found by the name the user gave it, and still by its own.
+// A group of Fish's is found by the name the user gave it, and still by its own.
 func TestPackGallerySearchRenamed(t *testing.T) {
 	u := snapUI()
 	u.changeRouting(func(s *settings.Settings) { s.Routing.RenameGroup("ai", "机器人") }, nil)
@@ -146,7 +146,7 @@ func TestPackGallerySearchRenamed(t *testing.T) {
 	}
 }
 
-// Bowel's services are found in every language, whichever the interface is in.
+// Fish's services are found in every language, whichever the interface is in.
 func TestShippedTerms(t *testing.T) {
 	defer i18n.Set(i18n.Lang())
 	i18n.Set("en")

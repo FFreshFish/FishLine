@@ -11,14 +11,14 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/droidvpn"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/droidvpn"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
 )
 
 // What the Flutter app's VPN service did beside the VPN itself (its
-// BowelVpnService, BowelTileService, BootReceiver and MainActivity): the
+// FishVpnService, FishTileService, BootReceiver and MainActivity): the
 // system's side asks the app to turn the VPN on or off (the Quick Settings
 // tile, the system's always-on VPN, a restart, the notification's buttons),
 // the VPN comes back after a kill, an update or the phone's start, the

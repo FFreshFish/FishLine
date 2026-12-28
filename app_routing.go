@@ -14,11 +14,11 @@ import (
 	"slices"
 	"time"
 
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/mihomo"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/mihomo"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
 )
 
 // routes are the route groups as the user has them now. It is asked for
@@ -37,7 +37,7 @@ func (a *App) routes() []routes.Route {
 			a.routesNow = routes.Build(s.Routing, s.Rules)
 			routes.ApartFrom(a.routesNow, im.Names)
 		default:
-			s.Routing.Below = "" // its provider is off, or can't be read: bowel's alone
+			s.Routing.Below = "" // its provider is off, or can't be read: fish's alone
 			a.routesNow = routes.Build(s.Routing, s.Rules)
 		}
 		a.routesAt = gen

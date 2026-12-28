@@ -9,7 +9,7 @@ import (
 
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/i18n"
 )
 
 // providersUIFixture is the window on the providers page, once the files
@@ -625,7 +625,7 @@ func TestProviderHiddenNodes(t *testing.T) {
 }
 
 // The nodes of a config's own proxy-providers are listed, with no tick: it
-// isn't bowel's to take them out of use (#615).
+// isn't fish's to take them out of use (#615).
 func TestProviderConfigNodes(t *testing.T) {
 	tick := "不再使用：路由组不会选它，订阅更新后仍保持"
 	for _, phone := range []bool{false, true} {

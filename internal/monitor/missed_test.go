@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/mihomo"
+	"github.com/fish/fish/internal/mihomo"
 )
 
 // Bytes of connections that came and went between two polls are in the

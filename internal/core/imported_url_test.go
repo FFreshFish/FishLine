@@ -32,7 +32,7 @@ rules: ["MATCH,Hand"]
 	if g, _ := im.GroupOf("Auto"); g["url"] != "http://old/204" || g["expected-status"] != 204 {
 		t.Errorf("the config itself changed: %v", g)
 	}
-	// Under bowel's own groups the same.
+	// Under fish's own groups the same.
 	merged := buildImported(t, Input{Below: im, GroupURLs: map[string]string{"Auto": mesh}})
 	if g := groupNamed(t, merged, "Auto"); g["url"] != mesh || groupNamed(t, merged, "Back")["url"] != "http://old/204" {
 		t.Errorf("merged: %v", g)

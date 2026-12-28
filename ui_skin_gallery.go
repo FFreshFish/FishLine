@@ -1,7 +1,7 @@
 package main
 
 // The skins in Settings → 外观 (docs/skin-format.md, "The gallery"), in two
-// lists of the same cards. 皮肤库 has every skin of bowel.dev/skins: a press
+// lists of the same cards. 皮肤库 has every skin of fish.dev/skins: a press
 // downloads one, and the next puts it on. 我的皮肤 has those on this device,
 // to put on or delete, with no network. internal/skingallery does the work;
 // app_skin_gallery.go makes its store.
@@ -18,9 +18,9 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/settings"
-	"github.com/oboo/moho/internal/skingallery"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/settings"
+	"github.com/fish/fish/internal/skingallery"
 )
 
 // skinGalleryUI is the gallery's state, kept on the main thread: st is what
@@ -52,7 +52,7 @@ const (
 type skinGalleryState struct {
 	// tab is the list chosen, "" for the one landed on.
 	tab string
-	// focus is the skin a bowel://skin/<id> link opened the gallery on
+	// focus is the skin a fish://skin/<id> link opened the gallery on
 	// (ui_skin_link.go): its card is the first.
 	focus   string
 	loading bool
@@ -457,7 +457,7 @@ func (u *UI) galleryCard(p *pal, st *skingallery.Store, e skingallery.Entry, nar
 				if here() {
 					return i18n.T("已下载", "Downloaded")
 				}
-				return fmt.Sprintf(i18n.T("需要 Bowel %s", "Needs Bowel %s"), e.MinApp)
+				return fmt.Sprintf(i18n.T("需要 Fish %s", "Needs Fish %s"), e.MinApp)
 			},
 			press: func() {
 				if here() {
@@ -469,7 +469,7 @@ func (u *UI) galleryCard(p *pal, st *skingallery.Store, e skingallery.Entry, nar
 	})
 }
 
-// skinCover is the picture of a skin of the gallery: Bowel's window in it,
+// skinCover is the picture of a skin of the gallery: Fish's window in it,
 // and until that is here the skin's own color.
 func skinCover(p *pal, img func() ui.ImageSource, e skingallery.Entry) {
 	skinPicture(p, p.r(radiusBox)).Style(style.Background(p.card.Mix(packAccent(p, e.Accent), .2))).Children(func() {
@@ -618,10 +618,10 @@ func (u *UI) ownSkins(p *pal, st *skingallery.Store) {
 }
 
 // skinPrompt is what the user gives an agent to have a skin made: the
-// agent finds the rest in `bowel skin guide`.
+// agent finds the rest in `fish skin guide`.
 func skinPrompt(exe string) string {
-	return fmt.Sprintf(i18n.T("帮我给 Bowel 做一款皮肤，风格是：（写下你想要的样子）。\n先运行 %s skin guide 了解写法，不需要下载源代码。做好后用 skin render 画出浅色和深色的效果图给我看，我满意了再用 skin use 换上。",
-		"Make me a skin for Bowel that looks like: (say what you want).\nRun %s skin guide first to see how; you don't need the source code. When it is ready, draw it light and dark with skin render and show me, and put it on with skin use once I'm happy with it."), shellQuote(exe))
+	return fmt.Sprintf(i18n.T("帮我给 Fish 做一款皮肤，风格是：（写下你想要的样子）。\n先运行 %s skin guide 了解写法，不需要下载源代码。做好后用 skin render 画出浅色和深色的效果图给我看，我满意了再用 skin use 换上。",
+		"Make me a skin for Fish that looks like: (say what you want).\nRun %s skin guide first to see how; you don't need the source code. When it is ready, draw it light and dark with skin render and show me, and put it on with skin use once I'm happy with it."), shellQuote(exe))
 }
 
 // galleryUpdateOf is the gallery's newer version of pack id, if any.

@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://bowel.dev/packs/schema.json
+# yaml-language-server: $schema=https://fish.dev/packs/schema.json
 format: 1
 id: notion
 version: 1.0.0
@@ -8,7 +8,7 @@ notes:
   en: Notion on the web, the desktop and phones
   ja: Notion の Web 版、デスクトップ版、モバイル版
   zh-Hant: Notion 的網頁、桌面版和手機版
-author: Bowel
+author: Fish
 tags: [work, docs]
 domains: [notion.so, notion.site, notion.com, notion-static.com, notionusercontent.com]
 apps:

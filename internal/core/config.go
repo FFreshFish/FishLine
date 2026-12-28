@@ -13,10 +13,10 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/oboo/moho/internal/devnet"
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/provider"
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/devnet"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/provider"
+	"github.com/fish/fish/internal/routes"
 )
 
 // TunFD is the descriptor of a TUN device the system made for the core,
@@ -28,16 +28,16 @@ var TunFD int
 // it, to run beside the released app.
 var LocalDNSPort = 1053
 
-// NodeSep separates a node's own name from the provider marker Moho appends
+// NodeSep separates a node's own name from the provider marker Fish appends
 // (mihomo would otherwise see duplicate names across providers). Display
 // names cut at it.
 const NodeSep = "​‹"
 
 // ProbeGroup is the selector the location probe points at a node.
-const ProbeGroup = "MOHO-PROBE"
+const ProbeGroup = "FISH-PROBE"
 
 // ProbeListener is the listener that leaves by ProbeGroup.
-const ProbeListener = "moho-probe"
+const ProbeListener = "fish-probe"
 
 // ProviderRef is an enabled provider and its file.
 type ProviderRef struct {
@@ -70,7 +70,7 @@ type Entry struct {
 }
 
 // EntryGroup is the name of composite node id's entry group.
-func EntryGroup(id string) string { return "bowel-entry-" + id }
+func EntryGroup(id string) string { return "fish-entry-" + id }
 
 // RuleSetRef is a rule set whose file is there to be read.
 type RuleSetRef struct {
@@ -149,11 +149,11 @@ type Input struct {
 	// direct but the locked groups' traffic, which it refuses.
 	Guard bool
 
-	// Options are the 设置 window's; zero values fall back to Moho's.
+	// Options are the 设置 window's; zero values fall back to Fish's.
 	Options
 }
 
-// locks says whether the exit lock is on for one of bowel's own route
+// locks says whether the exit lock is on for one of fish's own route
 // groups. A provider's routing has none of them.
 func (in Input) locks() bool { return in.Imported == nil && routes.AnyLocked(in.Routes) }
 
@@ -218,7 +218,7 @@ func withTarget(rule, target string) string {
 // lanAllowed is nets as the core is given them (lan-allowed-ips): with this
 // computer always among them. The core asks every connection to a listener
 // without users of its own, those on 127.0.0.1 included, so networks that
-// name only the LAN's would shut out the system proxy, Bowel's own probes
+// name only the LAN's would shut out the system proxy, Fish's own probes
 // and the extra ports.
 func lanAllowed(nets []string) []string {
 	out := slices.Clone(nets)
@@ -305,7 +305,7 @@ func BuildConfig(in Input) ([]byte, error) {
 	}
 	if len(o.Authentication) > 0 {
 		cfg["authentication"] = o.Authentication
-		// This Mac (the system proxy, Moho's own probes) needs no password.
+		// This Mac (the system proxy, Fish's own probes) needs no password.
 		cfg["skip-auth-prefixes"] = []string{"127.0.0.1/8", "::1/128"}
 	}
 	if o.Interface != "" {
@@ -319,13 +319,13 @@ func BuildConfig(in Input) ([]byte, error) {
 			cfg[k] = v
 		}
 	}
-	// The dashboards' controller, unless Moho's own already took TCP.
+	// The dashboards' controller, unless Fish's own already took TCP.
 	if own, _ := in.Controller["external-controller"].(string); own == "" && o.ExtController != "" {
 		cfg["external-controller"] = o.ExtController
 		cfg["secret"] = o.ExtSecret
 	}
 	hosts := map[string]any{}
-	// The DNS servers in use that Moho knows the addresses of; the lines
+	// The DNS servers in use that Fish knows the addresses of; the lines
 	// below, the user's among them, replace these.
 	servers := slices.Concat(o.Nameservers, o.Fallback, o.ProxyNameservers, o.DirectNameservers)
 	if len(o.Nameservers) == 0 {
@@ -475,7 +475,7 @@ func BuildConfig(in Input) ([]byte, error) {
 		}
 		for name, p := range im.ProxyProviders {
 			if _, taken := providers[name]; taken {
-				return nil, fmt.Errorf(i18n.T("「%s」这个名字是 Bowel 自己用的", "The name %s is Bowel's own"), name)
+				return nil, fmt.Errorf(i18n.T("「%s」这个名字是 Fish 自己用的", "The name %s is Fish's own"), name)
 			}
 			providers[name] = p
 			use = append(use, name) // the probe has to reach these nodes too
@@ -492,13 +492,13 @@ func BuildConfig(in Input) ([]byte, error) {
 	} else {
 		probed := slices.Clone(use)
 		if im := in.Below; im != nil {
-			// Its groups are made whole beside bowel's, which can use the
-			// nodes the core downloads for it. Its inline ones bowel's
+			// Its groups are made whole beside fish's, which can use the
+			// nodes the core downloads for it. Its inline ones fish's
 			// providers have already, under their own names.
 			for _, name := range im.ProviderNames() {
 				p := im.ProxyProviders[name]
 				if _, taken := providers[name]; taken {
-					return nil, fmt.Errorf(i18n.T("「%s」这个名字是 Bowel 自己用的", "The name %s is Bowel's own"), name)
+					return nil, fmt.Errorf(i18n.T("「%s」这个名字是 Fish 自己用的", "The name %s is Fish's own"), name)
 				}
 				providers[name] = p
 				probed = append(probed, name)
@@ -661,7 +661,7 @@ func BuildConfig(in Input) ([]byte, error) {
 		if len(o.Fallback) > 0 {
 			dns["fallback"] = o.Fallback
 		}
-		// The system's own servers, unless bowel has set those to its
+		// The system's own servers, unless fish has set those to its
 		// placeholder for TUN: then the network's, which it kept.
 		local := []string{"system"}
 		if in.Tun && len(dev.LocalDNS) > 0 {
@@ -787,7 +787,7 @@ func nodeDNS(dns map[string]any, o Options) {
 // not always an address the network at hand can reach: a company's network
 // may reach a site only at the addresses its own DNS gives. The policy still
 // comes first, so split DNS keeps its servers. local stands for "system"
-// where that is not the system's own: under TUN it is bowel's placeholder,
+// where that is not the system's own: under TUN it is fish's placeholder,
 // a public server, and the network's own servers are what was meant (#241).
 func directDNS(dns map[string]any, o Options, local []string) {
 	if len(o.DirectNameservers) == 0 {
@@ -838,7 +838,7 @@ const (
 	BackupMaxFailed = 2
 )
 
-// templateRouting is the groups and rules of Moho's own route groups.
+// templateRouting is the groups and rules of Fish's own route groups.
 func templateRouting(in Input, o Options, dev devnet.Overlay, cfg map[string]any, use []string, withNodes func(map[string]any, ...string) map[string]any) ([]any, []string, error) {
 	var groups []any
 	var def routes.Route
@@ -933,7 +933,7 @@ func templateRouting(in Input, o Options, dev devnet.Overlay, cfg map[string]any
 	if in.Below != nil {
 		for name, p := range in.Below.RuleProviders {
 			if _, taken := given[name]; taken {
-				return nil, nil, fmt.Errorf(i18n.T("「%s」这个名字是 Bowel 自己用的", "The name %s is Bowel's own"), name)
+				return nil, nil, fmt.Errorf(i18n.T("「%s」这个名字是 Fish 自己用的", "The name %s is Fish's own"), name)
 			}
 			given[name] = p
 		}
@@ -943,7 +943,7 @@ func templateRouting(in Input, o Options, dev devnet.Overlay, cfg map[string]any
 	}
 	// With the exit lock, rule mode's list is kept outside it too, and while
 	// takeover is off (guard): a group that isn't locked sends its traffic
-	// where the mode (or, off, no bowel) would, and a locked one's rules keep
+	// where the mode (or, off, no fish) would, and a locked one's rules keep
 	// their place, so that a group above it still comes first.
 	guard := in.guarding()
 	lockMode := in.locks() && (guard || in.Mode != "rule")
@@ -1129,7 +1129,7 @@ func ownRules(dev devnet.Overlay) []string {
 
 // ipv6Leaks says whether IPv6 the TUN doesn't take gets out around it.
 // Android's VPN refuses a family it was given no address or route of
-// (VpnService.Builder.allowFamily), and bowel's gives it IPv4 alone.
+// (VpnService.Builder.allowFamily), and fish's gives it IPv4 alone.
 var ipv6Leaks = runtime.GOOS != "android"
 
 // strictBlocksIPv6 says whether strict-route refuses all IPv6 while the TUN
@@ -1324,7 +1324,7 @@ func exitOf(all []routes.Route, id string, guard bool) (string, bool) {
 }
 
 // ExtraPortListener is the name of the listener of an extra port.
-func ExtraPortListener(port int) string { return fmt.Sprintf("bowel-port-%d", port) }
+func ExtraPortListener(port int) string { return fmt.Sprintf("fish-port-%d", port) }
 
 // TsnetStateDir is where the core keeps a tsnet node's state, under its
 // own folder: the core refuses a path outside it.

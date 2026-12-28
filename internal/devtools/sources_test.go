@@ -160,7 +160,7 @@ func TestSetMirrorInPlace(t *testing.T) {
 	}
 }
 
-// Only bowel's own addresses are written into a config file.
+// Only fish's own addresses are written into a config file.
 func TestSetMirrorRefuses(t *testing.T) {
 	o := opts(t)
 	for _, bad := range []string{"https://x.example/", "https://registry.npmmirror.com/\nalways-auth=true"} {
@@ -211,7 +211,7 @@ func TestProbe(t *testing.T) {
 	}
 	// With no proxy the official source is not measured.
 	if _, ok := s.ProbeOf(""); ok {
-		t.Error("the official source was measured without Bowel")
+		t.Error("the official source was measured without Fish")
 	}
 	if kind, m := s.Fix(false); kind != FixMirror || m != up.URL+"/" {
 		t.Errorf("fix: %q %q", kind, m)
@@ -243,7 +243,7 @@ func TestFix(t *testing.T) {
 	}
 }
 
-// pipFile is where bowel writes pip's settings in a home with none:
+// pipFile is where fish writes pip's settings in a home with none:
 // ~/.config without macOS's Application Support, AppData under Windows.
 func pipFile() string {
 	if runtime.GOOS == "windows" {
@@ -252,7 +252,7 @@ func pipFile() string {
 	return ".config/pip/pip.conf"
 }
 
-// pipOld is a place pip still reads that bowel does not write first.
+// pipOld is a place pip still reads that fish does not write first.
 func pipOld() string {
 	if runtime.GOOS == "windows" {
 		return "pip/pip.ini"

@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/devnet"
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/devnet"
+	"github.com/fish/fish/internal/routes"
 )
 
 // The real core names every line that refuses as Refusals has it: each kind
@@ -28,7 +28,7 @@ func TestRefusalsAsTheCoreNamesThem(t *testing.T) {
 			p := quicPlan("ai", "media", routes.Default)
 			p.SetLocked("ai", true)
 			id := p.AddRuleSet(users, "ai", "list", "https://x.example/a.yaml")
-			if err := os.WriteFile(filepath.Join(dir, "set.yaml"), []byte("payload:\n  - DOMAIN-SUFFIX,set.bowel-test.dev\n"), 0o600); err != nil {
+			if err := os.WriteFile(filepath.Join(dir, "set.yaml"), []byte("payload:\n  - DOMAIN-SUFFIX,set.fish-test.dev\n"), 0o600); err != nil {
 				t.Fatal(err)
 			}
 			in := devInput("rule", devnet.Overlay{})

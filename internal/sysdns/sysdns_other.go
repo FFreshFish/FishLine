@@ -4,7 +4,7 @@ package sysdns
 
 import "context"
 
-// Supported says whether this system's DNS servers are bowel's to set. On
+// Supported says whether this system's DNS servers are fish's to set. On
 // Linux the core points systemd-resolved at itself, and Windows is left
 // for later (docs/platform-parity.md).
 const Supported = false

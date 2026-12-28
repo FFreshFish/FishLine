@@ -1,6 +1,6 @@
 package main
 
-// 附近的 Bowel: this Bowel's configuration sent to another on the same
+// 附近的 Fish: this Fish's configuration sent to another on the same
 // network, and theirs taken here once the person says so (internal/nearby).
 // The server and the announcement run as long as the app does; an offer
 // brings the window up and asks: merge, overwrite or no.
@@ -21,13 +21,13 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/oboo/moho/internal/backup"
-	"github.com/oboo/moho/internal/configmerge"
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/nearby"
-	"github.com/oboo/moho/internal/nearby/dnssd"
-	"github.com/oboo/moho/internal/nowindow"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/backup"
+	"github.com/fish/fish/internal/configmerge"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/nearby"
+	"github.com/fish/fish/internal/nearby/dnssd"
+	"github.com/fish/fish/internal/nowindow"
+	"github.com/fish/fish/internal/settings"
 )
 
 // nearbyRun is the server and the announcement while the app runs.
@@ -43,7 +43,7 @@ type nearbyRun struct {
 
 var nearbyHere nearbyRun
 
-// startNearby serves offers and announces this Bowel, and keeps the
+// startNearby serves offers and announces this Fish, and keeps the
 // announcement up as the network and the name change.
 func (a *App) startNearby() {
 	// Not on a port the core is to listen on (the guides' own example of an
@@ -98,7 +98,7 @@ func (a *App) startNearbyOn(port int) {
 	}()
 }
 
-// nearbyAnnounce announces this Bowel again if its name or addresses
+// nearbyAnnounce announces this Fish again if its name or addresses
 // changed since, or always with force.
 func (a *App) nearbyAnnounce(force bool) {
 	r := &nearbyHere
@@ -171,7 +171,7 @@ func (a *App) nearbyID() string {
 	return a.settings.Get().Nearby.ID
 }
 
-// nearbySelf is this Bowel as the others see it.
+// nearbySelf is this Fish as the others see it.
 func (a *App) nearbySelf() nearby.Device {
 	n := a.settings.Get().Nearby
 	name := strings.TrimSpace(n.Name)
@@ -181,7 +181,7 @@ func (a *App) nearbySelf() nearby.Device {
 	return nearby.Device{ID: n.ID, Name: name, Kind: nearbyKind(), Version: mygo.App.Version()}
 }
 
-// setNearbyName renames this Bowel for the others; "" is the computer's
+// setNearbyName renames this Fish for the others; "" is the computer's
 // name.
 func (a *App) setNearbyName(name string) error {
 	name = strings.TrimSpace(name)
@@ -226,7 +226,7 @@ var computerName = sync.OnceValue(func() string {
 	h, _ := os.Hostname()
 	h = strings.TrimSuffix(strings.TrimSuffix(h, ".local"), ".lan")
 	if h == "" {
-		return "Bowel"
+		return "Fish"
 	}
 	return h
 })
@@ -245,7 +245,7 @@ func (a *App) nearbyBundle() ([]byte, error) {
 	return backup.Encode(b, "")
 }
 
-// nearbySend offers this configuration to the Bowel at addr and waits for
+// nearbySend offers this configuration to the Fish at addr and waits for
 // the answer there.
 func (a *App) nearbySend(ctx context.Context, addr, via string) (nearby.Answer, error) {
 	data, err := a.nearbyBundle()
@@ -290,7 +290,7 @@ func (a *App) nearbyReceive(ctx context.Context, o nearby.Offer) (nearby.Answer,
 	if !ans.Taken() {
 		return ans, nil
 	}
-	f, err := os.CreateTemp("", "bowel-nearby-*."+backup.Ext) // 0600
+	f, err := os.CreateTemp("", "fish-nearby-*."+backup.Ext) // 0600
 	if err != nil {
 		return ans, err
 	}

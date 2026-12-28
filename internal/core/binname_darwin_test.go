@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/routes"
 )
 
 // signedAs is the code-signing identifier of the program at bin.
@@ -40,7 +40,7 @@ func signedAs(t *testing.T, bin string) string {
 
 // TestCodesignNamesTheCore: signed the way a build signs the code among
 // the resources, with no identifier given, a program called BinName comes
-// out as dev.moho.app.core. (An ad hoc signature stands in for the
+// out as dev.fish.app.core. (An ad hoc signature stands in for the
 // Developer ID here; the name is made the same way.)
 func TestCodesignNamesTheCore(t *testing.T) {
 	self, err := os.Executable()
@@ -58,7 +58,7 @@ func TestCodesignNamesTheCore(t *testing.T) {
 	if out, err := exec.Command("/usr/bin/codesign", "--force", "--sign", "-", "--preserve-metadata=entitlements", bin).CombinedOutput(); err != nil {
 		t.Skipf("codesign: %v\n%s", err, out)
 	}
-	if id := signedAs(t, bin); id != "dev.moho.app.core" {
+	if id := signedAs(t, bin); id != "dev.fish.app.core" {
 		t.Errorf("signed as %q", id)
 	}
 }
@@ -75,7 +75,7 @@ func TestDetachedCoreNamesProcess(t *testing.T) {
 	if id := signedAs(t, bin); !strings.Contains(id, ".") {
 		t.Skipf("the core at %s is signed as %q; macOS shows the socket list only to an identifier with a dot", bin, id)
 	}
-	dir, err := os.MkdirTemp("", "moho")
+	dir, err := os.MkdirTemp("", "fish")
 	if err != nil {
 		t.Fatal(err)
 	}

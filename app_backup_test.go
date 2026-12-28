@@ -9,12 +9,12 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/oboo/moho/internal/backup"
-	"github.com/oboo/moho/internal/configmerge"
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/provider"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/backup"
+	"github.com/fish/fish/internal/configmerge"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/provider"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
 )
 
 // withBackupState gives a a provider of its own, a rule, and settings of
@@ -42,7 +42,7 @@ func withBackupState(t *testing.T, a *App) string {
 // config fails, as it does when the core refuses one.
 func backupApp(t *testing.T) (*App, string) {
 	t.Helper()
-	t.Setenv("MOHO_CORE", filepath.Join(t.TempDir(), "no-core"))
+	t.Setenv("FISH_CORE", filepath.Join(t.TempDir(), "no-core"))
 	a, _, _ := mcpApp(t)
 	return a, withBackupState(t, a)
 }
@@ -353,7 +353,7 @@ func TestConfigImportRefuses(t *testing.T) {
 	}
 
 	// A file whose imported routing's provider is not in it: the routing
-	// is bowel's own again, not a name for nothing.
+	// is fish's own again, not a name for nothing.
 	path := write("routing", func(b *backup.Bundle) { b.Settings = []byte(`{"importedRouting":"ffffff"}`) })
 	c, err := readImport(path, "", a.settings.Get())
 	if err != nil || c.settings.ImportedRouting != "" {
@@ -368,7 +368,7 @@ func TestConfigImportRefuses(t *testing.T) {
 // TestConfigCLI: the command line exports and imports; an agent that runs
 // it may do neither, whatever the policy.
 func TestConfigCLI(t *testing.T) {
-	t.Setenv("MOHO_CORE", filepath.Join(t.TempDir(), "no-core"))
+	t.Setenv("FISH_CORE", filepath.Join(t.TempDir(), "no-core"))
 	a, _, run := cliApp(t)
 	if _, err := a.settings.Update(func(s *settings.Settings) { s.Language, s.LogLevel, s.MCPPolicy = "en", "warning", "allow" }); err != nil {
 		t.Fatal(err)

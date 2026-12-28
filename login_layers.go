@@ -3,8 +3,8 @@ package main
 import "strings"
 
 // Windows skips, at login, a Run entry whose program must be elevated:
-// with no prompt and no message, so that 开机启动 is on in bowel and in
-// Windows' Startup apps and bowel still doesn't open. bowel never asks to
+// with no prompt and no message, so that 开机启动 is on in fish and in
+// Windows' Startup apps and fish still doesn't open. fish never asks to
 // be elevated (TUN's core is, on its own), but the user can mark the
 // program 以管理员身份运行 in its Compatibility tab, which Windows keeps in
 // AppCompatFlags\Layers as RUNASADMIN under the program's path.

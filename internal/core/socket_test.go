@@ -59,7 +59,7 @@ func TestControllerSocketElsewhere(t *testing.T) {
 			t.Errorf("%s: %s, unix %v", goos, path, unix)
 		}
 	}
-	if _, unix := controllerSocket(`C:\Users\x\AppData\Roaming\bowel\core`, "windows"); unix {
+	if _, unix := controllerSocket(`C:\Users\x\AppData\Roaming\fish\core`, "windows"); unix {
 		t.Errorf("Windows has a unix socket")
 	}
 	if _, unix := controllerSocket("/"+strings.Repeat("d", 95), "linux"); unix {

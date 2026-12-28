@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/oboo/moho/internal/devnet"
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/devnet"
+	"github.com/fish/fish/internal/routes"
 )
 
 // portUsers are rules for ports of each network, in the AI group.

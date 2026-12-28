@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bowel 移动端设计 v2</title>
+<title>Fish 移动端设计 v2</title>
 <style>
 /* VOICE  calm product spec: the phone speaks, the notes stay quiet
    IDEA   a working phone on a desk with the spec sheet beside it
    PICTURE the live prototype, every sheet and page really moves
-   COLOUR and TYPE  Bowel 纸墨 skin (paper #F6F4EF, ink #151413, lime #7A9E00), Raise Sans
+   COLOUR and TYPE  Fish 纸墨 skin (paper #F6F4EF, ink #151413, lime #7A9E00), Raise Sans
    LAYOUT phone left (sticky on wide), spec right; stacks under 900px */
 @font-face { font-family: "Raise Sans"; src: url("fonts/RaiseSans.ttf"), url("../resources/windows/fonts/RaiseSans.ttf"); font-weight: 100 900; }
 :root{color-scheme:light dark;--bg:light-dark(#e9e6df,#121110);--ink:light-dark(#151413,#f3f1ec);--ink2:light-dark(#4a4741,#c9c5bd);--mute:light-dark(#6f6b63,#9a968e);--line:light-dark(rgba(21,20,19,.12),rgba(243,241,236,.14));--card:light-dark(#f6f4ef,#1d1c1a);--acc:light-dark(#5f7d00,#ddfb4c)}
@@ -40,7 +40,7 @@ td b{font-weight:600}
 @media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.stage{position:static;justify-self:center}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-6.5em;color:var(--mute)}}
 
-/* ---------- the phone (Bowel's own skin tokens) ---------- */
+/* ---------- the phone (Fish's own skin tokens) ---------- */
 .phone{--paper:#F6F4EF;--paper2:#EFECE5;--card:#FBFAF7;--sheet:#FDFCF9;--ink:#151413;--ink2:#3B3936;--mute:#78746B;--faint:#C2BDB2;--hair:rgba(21,20,19,.11);--hair2:rgba(21,20,19,.06);--press:rgba(21,20,19,.06);--signal:#C9361C;--good:#23824B;--warn:#A86E0A;--accent:#7A9E00;--on:#151413;--segon:#FDFCF9;
   position:relative;width:390px;height:844px;border-radius:44px;overflow:hidden;background:var(--paper);color:var(--ink);box-shadow:0 0 0 10px #17161a,0 30px 60px -20px rgba(0,0,0,.5);margin:10px;isolation:isolate;font-size:15px;line-height:1.4;user-select:none;-webkit-user-select:none;touch-action:none}
 .phone.dark{--paper:#171615;--paper2:#242321;--card:#201F1D;--sheet:#262523;--ink:#F3F1EC;--ink2:#CFCCC5;--mute:#98948C;--faint:#4D4A45;--hair:rgba(244,243,238,.12);--hair2:rgba(244,243,238,.07);--press:rgba(244,243,238,.08);--signal:#FF6A4D;--good:#3FC07A;--warn:#F0A630;--accent:#DDFB4C;--segon:#3a3936}
@@ -130,7 +130,7 @@ textarea.in:focus{box-shadow:inset 0 0 0 1.5px var(--accent)}
 <body>
 <div class="wrap">
   <div class="stage">
-    <div class="phone" id="ph" aria-label="Bowel 移动端可交互原型">
+    <div class="phone" id="ph" aria-label="Fish 移动端可交互原型">
       <div class="screen" id="screen"></div>
       <nav class="tabs" id="tabs"></nav>
       <div class="scrim" id="scrim"></div>
@@ -280,7 +280,7 @@ function settings() {
   return `<div class="page" id="pg"><div class="ptitle">设置</div>
     <div class="sec">接管</div>
     ${row('VPN', null, { sw: S.vpn, key: 'vpn', sub: S.vpn ? '生效中' : '已关闭' })}
-    ${row('不走 Bowel 的 App', '无', { go: 'sp-apps', sub: '排除列表：这些 App 直接联网，不经过 VPN' })}
+    ${row('不走 Fish 的 App', '无', { go: 'sp-apps', sub: '排除列表：这些 App 直接联网，不经过 VPN' })}
     ${row('Tailscale', '', { go: 'sp-tail', sub: '不用官方 App 访问 tailnet' })}
     ${row('断线后自动接管', null, { sw: S.ondemand, key: 'ondemand', sub: '网络恢复或切换后自动重连，下次开启 VPN 时生效' })}
     <div class="sec">外观</div>
@@ -315,7 +315,7 @@ function subContent(k) {
   if (k === 'options') return { title: '内核选项', body: `<div class="sec">基本</div>${row('日志级别', S.log, { go: 'o-log' })}${row('默认测速地址', S.testUrl.replace('https://', ''), { go: 'o-url' })}${row('IPv6', null, { sw: S.ipv6, key: 'ipv6' })}${row('统一延迟', null, { sw: S.unified, key: 'unified', sub: '只算节点到目标的时间，不算握手' })}<div class="sec">DNS</div>${row('DNS 服务器', S.dns.length + ' 条', { go: 'o-dns' })}${row('DNS 模式', 'Fake IP', { go: 'o-dnsmode' })}${row('Fake IP 地址段', '198.18.0.1/16', { go: 'o-fake' })}<div class="sec">域名嗅探</div>${row('域名嗅探', null, { sw: true, key: 'x', sub: '从流量本身读出域名' })}${row('跳过这些域名', '2 条', { go: 'o-skip' })}`, dock: back };
   if (k === 'routes') return { title: '路由组', body: [...routes.map(r => [r[0], r[1], '走节点 · ' + r[2]]), ['其他流量', '#2F5BEA', '走节点 · 香港 03 IPLC'], ['直连', '#9A968C', '直接连接'], ['拦截', '#78746B', '已拦截']].map(r => `<button class="row" data-a="group" data-g="${r[0]}"><span class="sq" style="background:${r[1]}"></span><span class="t"><span>${r[0]}</span><small>${r[2]}</small></span><span class="chev"></span></button>`).join(''), dock: back + `<span style="flex:1"></span><button class="btn" data-a="newgroup">新建路由组</button>` };
   if (k.startsWith('group:')) { const g = k.slice(6); return { title: g, fold: true, small: g === '拦截' ? '3 条规则 · 今日拦截 1,204 次' : '4 个服务 · 7 条规则 · 今日 0% 的流量', body: `<div style="padding:0 16px"><div class="seg"><button class="on">走节点</button><button>直接连接</button></div></div>${row('出口锁定', null, { sw: false, key: 'x', sub: '只走节点，不改走直连' })}<div class="sec">节点策略</div><div style="padding:0 16px"><div class="seg"><button class="on">自动最快</button><button>顺序备用</button><button>固定节点</button></div></div><div class="sec">服务 · 4</div>${['OpenAI|3 条规则 · openai.com、chatgpt.com 等', 'Claude|2 条规则 · claude.ai、anthropic.com', 'Gemini|1 条规则 · gemini.google.com', 'Copilot|1 条规则 · copilot.microsoft.com'].map(s => { const [a, b] = s.split('|'); return row(a, null, { sw: true, key: 'x', sub: b }); }).join('')}${row('我的规则', null, { go: 'sp-rules', sub: '还没有规则' })}<div class="sec">测试地址</div>${row('chatgpt.com', '210 ms')}${row('claude.ai', '188 ms')}${row('gemini.google.com', '231 ms')}<div style="height:16px"></div>`, dock: back + `<span style="flex:1"></span><button class="btn" data-a="addsvc">添加服务</button><button class="icon more" data-a="gmore" data-g="${esc(g)}" aria-label="更多"></button>` }; }
-  const names = { apps: '不走 Bowel 的 App', tail: 'Tailscale', rules: '我的规则', about: '关于与开源许可' };
+  const names = { apps: '不走 Fish 的 App', tail: 'Tailscale', rules: '我的规则', about: '关于与开源许可' };
   return { title: names[k] || k, body: `<p style="padding:0 16px;color:var(--mute)">（这一页内容不变，原型里从略。）</p>`, dock: back };
 }
 function push(k) {

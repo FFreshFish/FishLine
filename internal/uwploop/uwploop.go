@@ -3,14 +3,14 @@
 //
 // Those apps run in an AppContainer, which Windows keeps from connecting
 // to the computer itself: to 127.0.0.1, or any of its own addresses. The
-// system proxy bowel sets points there, so with it on they lose the
+// system proxy fish sets points there, so with it on they lose the
 // network (issue #320). Windows lifts that one container at a time, for
 // those on its loopback exemption list; CheckNetIsolation.exe is its own
 // tool for changing it. Some users may change it as they are, others
 // only as an administrator.
 //
 // Everything the user asks to allow is added at once: as the user first,
-// then, for what that did not add, behind one UAC prompt. What bowel
+// then, for what that did not add, behind one UAC prompt. What fish
 // added is kept in a record, so that undoing takes away those and leaves
 // the ones someone else exempted.
 package uwploop
@@ -24,7 +24,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/i18n"
 )
 
 // ErrCanceled is a UAC prompt the user dismissed: nothing changed, and
@@ -35,7 +35,7 @@ var ErrCanceled = errors.New("uwploop: canceled")
 type Status struct {
 	Total  int // the app containers there are
 	Exempt int // those of them on the exemption list
-	Added  int // those of them bowel put there, and can take away
+	Added  int // those of them fish put there, and can take away
 }
 
 // All is whether there is nothing left to allow.
@@ -95,7 +95,7 @@ func union(a, b []string) []string {
 	return out
 }
 
-// readRecord is what bowel added, as the record at path has it; none when
+// readRecord is what fish added, as the record at path has it; none when
 // there is no record.
 func readRecord(path string) []string {
 	b, err := os.ReadFile(path)
@@ -158,7 +158,7 @@ var (
 )
 
 // Read is how many packaged apps may reach the proxy, with record the
-// file that says which bowel added.
+// file that says which fish added.
 func Read(record string) (Status, error) {
 	if !Supported {
 		return Status{}, nil
@@ -208,7 +208,7 @@ func AllowAll(record, tmpDir string) error {
 	return nil
 }
 
-// Undo takes away from the exemption list what bowel added, and leaves
+// Undo takes away from the exemption list what fish added, and leaves
 // the rest.
 func Undo(record, tmpDir string) error {
 	ex, err := exempted()
@@ -257,7 +257,7 @@ func change(sids []string, add bool, tmpDir string) error {
 	if len(left) == 0 {
 		return nil
 	}
-	f, err := os.CreateTemp(tmpDir, "bowel-uwp-*.txt")
+	f, err := os.CreateTemp(tmpDir, "fish-uwp-*.txt")
 	if err != nil {
 		return err
 	}

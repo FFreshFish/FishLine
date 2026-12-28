@@ -17,9 +17,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/devnet"
-	"github.com/oboo/moho/internal/geodata"
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/devnet"
+	"github.com/fish/fish/internal/geodata"
+	"github.com/fish/fish/internal/routes"
 )
 
 // siteData is a GeoSite.dat as the core reads it: lists by name, each with

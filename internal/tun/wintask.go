@@ -11,7 +11,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/brand"
+	"github.com/fish/fish/internal/i18n"
 )
 
 func markPath(dst string) string { return winDir(dst) + `\installed` }
@@ -67,7 +68,7 @@ func stepText(step string) string {
 	case "dir":
 		return i18n.T("建立安装目录并设置权限", "making the installation's folder and setting its permissions")
 	case "launcher":
-		return i18n.T("替换启动器 bowel-tun.exe", "replacing the launcher bowel-tun.exe")
+		return i18n.T("替换启动器 fish-tun.exe", "replacing the launcher fish-tun.exe")
 	case "core":
 		return i18n.T("替换内核 mihomo.exe", "replacing the core mihomo.exe")
 	case "mark":
@@ -328,7 +329,7 @@ const launcherApp = "--app"
 
 // launcherPath is where the launcher is kept: beside the core, where only
 // administrators can replace it.
-func launcherPath(dst string) string { return winDir(dst) + `\bowel-tun.exe` }
+func launcherPath(dst string) string { return winDir(dst) + `\` + brand.TunLauncherExe }
 
 // appRef is how the launcher finds the app it starts the core for: its
 // process, which it ends the core with, told from a later process with
@@ -442,7 +443,7 @@ func sameImage(path, bin string) bool {
 // taskNameOf is the name of the scheduled task versions before this one
 // started the core through, one per user; fallbackName is their second
 // task's, from the first's. The elevated command deletes both.
-func taskNameOf(sid string) string { return "bowel-tun-" + sid }
+func taskNameOf(sid string) string { return brand.TunTaskName(sid) }
 
 func fallbackName(task string) string { return task + "-interactive" }
 

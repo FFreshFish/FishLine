@@ -5,7 +5,7 @@ package main
 // UI with its state, where without it the window only hides. The app behind
 // it stays as it is: the tray, the core, the monitor, the MCP and command
 // line sockets. interfaceUp makes the interface again for whatever needs it
-// next: the tray, the global shortcut, a second start, a bowel:// link.
+// next: the tray, the global shortcut, a second start, a fish:// link.
 //
 // It goes by the timer that trims a hidden window's memory (armTrayTrim),
 // so a window brought back within trayTrimAfter is the one that was there.
@@ -21,7 +21,7 @@ func (a *App) lightweight() bool {
 }
 
 // interfaceUp is the interface, made anew with its window hidden when 轻量模式
-// let it go; nil in an app without one (`bowel daemon`) or on its way out.
+// let it go; nil in an app without one (`fish daemon`) or on its way out.
 // On the main thread.
 func (a *App) interfaceUp() *UI {
 	if u := a.uiRef(); u != nil || !a.hasGUI() || a.leaving || a.isQuitting() {
@@ -66,7 +66,7 @@ func (a *App) releaseInterface() (released, held bool) {
 
 // held says whether something besides the main window uses the interface:
 // another window of the app's, as 设置 or the menu bar panel, or another
-// Bowel waiting for an answer to what it offers. On the main thread.
+// Fish waiting for an answer to what it offers. On the main thread.
 func (u *UI) held() bool {
 	for _, w := range mygo.Windows() {
 		if w != u.win {

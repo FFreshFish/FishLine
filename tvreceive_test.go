@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/settings"
 )
 
 func noRedirect() *http.Client {
@@ -342,7 +342,7 @@ func TestPhonePanel(t *testing.T) {
 	}
 }
 
-// TestPhonePanelAndroid: Android's sections, Tailscale and 不走 Bowel 的 App,
+// TestPhonePanelAndroid: Android's sections, Tailscale and 不走 Fish 的 App,
 // as the Flutter app's page had them. A page on the LAN posts them, so
 // every field is bounded and checked, and the auth key never goes back to
 // the page.
@@ -518,18 +518,18 @@ func TestRecvTailnet(t *testing.T) {
 	}
 }
 
-// A bowel://add-pack link sent to the TV is refused with a reason and adds
-// nothing; a bad bowel:// link says what's wrong with it.
+// A fish://add-pack link sent to the TV is refused with a reason and adds
+// nothing; a bad fish:// link says what's wrong with it.
 func TestRecvAddLinkPack(t *testing.T) {
 	a := &App{}
-	for _, src := range []string{"https%3A%2F%2Fpacks.example.com%2Fp.yaml", "https%3A%2F%2Fbowel.dev%2Fpacks%2Ffiles%2Fnotion-1.0.0.yaml"} {
-		err := a.recvAddLink("bowel://add-pack?url=" + src)
+	for _, src := range []string{"https%3A%2F%2Fpacks.example.com%2Fp.yaml", "https%3A%2F%2Ffish.dev%2Fpacks%2Ffiles%2Fnotion-1.0.0.yaml"} {
+		err := a.recvAddLink("fish://add-pack?url=" + src)
 		if err == nil || !strings.Contains(err.Error(), "电视") {
 			t.Errorf("pack link %s on the TV: %v; want it refused", src, err)
 		}
 	}
-	err := a.recvAddLink("bowel://add-provider?url=http%3A%2F%2Fsub.example.com%2Fs")
+	err := a.recvAddLink("fish://add-provider?url=http%3A%2F%2Fsub.example.com%2Fs")
 	if err == nil || !strings.Contains(err.Error(), "https") {
-		t.Errorf("an http subscription in a bowel link: %v; want it refused", err)
+		t.Errorf("an http subscription in a fish link: %v; want it refused", err)
 	}
 }

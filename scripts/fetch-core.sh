@@ -57,7 +57,7 @@ fetch_source() {
 }
 
 # notices <how>: the GPL-3.0 notices for the core, which the app carries
-# from resources/licenses; how says how bowel comes to run it.
+# from resources/licenses; how says how fish comes to run it.
 notices() {
 NOTICES="$ROOT/resources/licenses/mihomo"
 mkdir -p "$NOTICES"
@@ -80,12 +80,12 @@ $1
 
 Source code for this version:
   https://github.com/MetaCubeX/mihomo/tree/$VERSION
-A copy is attached to each bowel release:
-  https://github.com/21stware/bowel/releases
+A copy is attached to each fish release:
+  https://github.com/fish/fish/releases
 EOF
 }
 
-# A release attaches the matching source, so it stays available from bowel.
+# A release attaches the matching source, so it stays available from fish.
 source_copy() {
 if [ -n "${MIHOMO_SOURCE_DIR:-}" ]; then
   mkdir -p "$MIHOMO_SOURCE_DIR"
@@ -95,7 +95,7 @@ fi
 }
 
 if [ "$OS" = android ]; then
-  notices "bowel's Android app runs mihomo as a separate program, built from the
+  notices "fish's Android app runs mihomo as a separate program, built from the
 source below with these changes, which mobile/android/build.sh makes:
   - listener/sing_tun/server_android.go: buildAndroidRules does nothing,
     as apps may not read /data/system/packages.list; the VPN service
@@ -104,23 +104,23 @@ source below with these changes, which mobile/android/build.sh makes:
     finds the app behind a connection, as Android 10 and later require;
   - owner_android.go, from mobile/android/owner, is added to its main
     package as that resolver, with the package it is in.
-What bowel adds and changes here is under the GNU General Public License,
+What fish adds and changes here is under the GNU General Public License,
 version 3, as well.
-bowel's source code, with build.sh and these files, is attached to each
-bowel release."
+fish's source code, with build.sh and these files, is attached to each
+fish release."
   source_copy
   fetch_geo
   exit 0
 fi
 if [ "$OS" = ios ]; then
-  notices "bowel's iOS app runs mihomo as a library in its VPN extension, a program
+  notices "fish's iOS app runs mihomo as a library in its VPN extension, a program
 of its own (PlugIns/PacketTunnel.appex). The extension links mihomo, built
 unmodified from the source below, and is as a whole under the GNU General
 Public License, version 3.
 
 The extension's own source code is in mobile/bridge, mobile/ios/PacketTunnel
-and mobile/ios/build-tunnel.sh of bowel's, under the tag of the app's version:
-  https://github.com/21stware/bowel
+and mobile/ios/build-tunnel.sh of fish's, under the tag of the app's version:
+  https://github.com/fish/fish
 TUNNEL-LICENSE.md there says what the license covers. The app itself is under
 a license of its own."
   source_copy
@@ -131,7 +131,7 @@ mkdir -p "$DEST"
 
 if [ "$OS-$ARCH" = windows-amd64 ] || [ "$OS-$ARCH" = linux-amd64 ]; then
   # The default amd64 build needs AVX2 (x86-64-v3): on older PCs, and the
-  # Atoms and Celerons of many NAS boxes, the core never starts and Bowel
+  # Atoms and Celerons of many NAS boxes, the core never starts and Fish
   # shows no core at all. v1 runs on any amd64 CPU, as on Intel Macs below.
   MIHOMO_VARIANT="${MIHOMO_VARIANT-v1}"
 fi
@@ -142,9 +142,9 @@ else
 fi
 if [ "$OS" = darwin ]; then
   # The name a release build's codesign makes the core's identifier of
-  # (dev.moho.app.core): macOS 27 shows the core who opens connections only
+  # (dev.fish.app.core): macOS 27 shows the core who opens connections only
   # under an identifier with a dot. See core.BinName.
-  BIN="dev.moho.app.core.bin"
+  BIN="dev.fish.app.core.bin"
   rm -f "$DEST/mihomo" # the name before; mygo would bundle it as well
 fi
 if [ "$OS-$ARCH" = darwin-amd64 ]; then
@@ -175,6 +175,6 @@ fi
 "$DEST/$BIN" -v 2>/dev/null || true
 echo "installed $DEST/$BIN"
 
-notices "bowel runs the unmodified official binary ($ASSET) as a separate program."
+notices "fish runs the unmodified official binary ($ASSET) as a separate program."
 source_copy
 fetch_geo

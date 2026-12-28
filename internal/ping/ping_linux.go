@@ -14,7 +14,7 @@ import (
 var pingBins = []string{"ping", "/usr/bin/ping", "/bin/ping", "/usr/sbin/ping", "/sbin/ping"}
 
 // ICMP times one echo to an IPv4 address with the system's ping (iputils'
-// or BusyBox's), which needs no privileges of bowel's. iface, if set, is
+// or BusyBox's), which needs no privileges of fish's. iface, if set, is
 // the interface to leave through; a TUN would otherwise answer in the
 // server's place.
 func ICMP(ctx context.Context, ip string, iface string, timeout time.Duration) (int, error) {

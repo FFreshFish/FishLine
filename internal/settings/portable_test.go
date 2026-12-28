@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/routes"
 )
 
 // machineKeys are the settings an exported configuration leaves out and an

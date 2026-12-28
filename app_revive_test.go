@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/core"
+	"github.com/fish/fish/internal/core"
 )
 
 // fakeCore is a core as the reviver sees it.

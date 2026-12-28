@@ -7,12 +7,12 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/process"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/process"
 )
 
-// Processing (请求处理) is which sites' requests Bowel reads, and what it
+// Processing (请求处理) is which sites' requests Fish reads, and what it
 // changes in them. The certificate that takes for HTTPS is the machine's,
 // and is not here.
 type Processing struct {

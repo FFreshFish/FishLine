@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/sysproxy"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/sysproxy"
 )
 
 // TestQuitStepsNeverHang: a step that never returns costs the limit and

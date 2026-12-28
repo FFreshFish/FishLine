@@ -9,10 +9,10 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/provider"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/speed"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/provider"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/speed"
 )
 
 // addComposite makes a composite node of ch; link is its landing when ch

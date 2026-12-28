@@ -286,7 +286,7 @@ func kdeSets(sv Service) [][2]string {
 
 // ---- Both ----
 
-// linuxBypass turns bowel's bypass list into what both desktops take:
+// linuxBypass turns fish's bypass list into what both desktops take:
 // names, "*.suffix", addresses and networks. macOS's short form of a
 // network (169.254/16) is written out.
 func linuxBypass(list []string) []string {
@@ -327,7 +327,7 @@ func off(sv Service) Service {
 }
 
 // serviceStatus is Check's answer for one desktop's settings. A script
-// comes before the proxies, so while one is on they are not bowel's.
+// comes before the proxies, so while one is on they are not fish's.
 func serviceStatus(sv Service, port int) Status {
 	ep := func(e Endpoint) endpoint { return endpoint{on: e.On, host: e.Host, port: e.Port} }
 	s := status(ep(sv.Web), ep(sv.Secure), ep(sv.Socks), port)

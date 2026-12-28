@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/skinpack"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/skinpack"
 )
 
 // TestSkinRenderApp: --surface app draws the main window wearing the pack

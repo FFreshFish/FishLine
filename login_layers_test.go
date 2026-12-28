@@ -19,11 +19,11 @@ func TestHasRunAsAdmin(t *testing.T) {
 }
 
 func TestLayerIsExe(t *testing.T) {
-	paths := []string{`C:\Users\a\scoop\apps\bowel\current\bowel.exe`, `C:\Users\a\scoop\apps\bowel\0.4.12\bowel.exe`}
-	if !layerIsExe(`c:\users\a\scoop\apps\bowel\0.4.12\BOWEL.EXE`, paths) {
+	paths := []string{`C:\Users\a\scoop\apps\fish\current\fish.exe`, `C:\Users\a\scoop\apps\fish\0.4.12\fish.exe`}
+	if !layerIsExe(`c:\users\a\scoop\apps\fish\0.4.12\FISH.EXE`, paths) {
 		t.Error("a path in other case is the same program")
 	}
-	if layerIsExe(`C:\Users\a\scoop\shims\bowel.exe`, paths) {
+	if layerIsExe(`C:\Users\a\scoop\shims\fish.exe`, paths) {
 		t.Error("the shim is another program")
 	}
 	if layerIsExe("", []string{""}) {

@@ -12,8 +12,8 @@ On a computer it is the window's Provider page. On Android it is the Provider ta
 
 The add bar at the top of the page takes whatever you paste. Press Enter or click Add:
 
-- **A subscription link**: an `https://` subscription address. Bowel downloads its nodes, then updates them on schedule.
-- **Node links**: links such as `vless://`, `hy2://` or `trojan://`, one per line; several lines can be pasted at once. If no node can be read from them, for example because a link wasn't copied whole, nothing is added and Bowel says why.
+- **A subscription link**: an `https://` subscription address. Fish downloads its nodes, then updates them on schedule.
+- **Node links**: links such as `vless://`, `hy2://` or `trojan://`, one per line; several lines can be pasted at once. If no node can be read from them, for example because a link wasn't copied whole, nothing is added and Fish says why.
 - **A Clash config**: the YAML itself can be pasted too.
 
 Under the bar, "Will add as" says what it becomes, such as "Subscription · Downloads the nodes from sub.example.com, then updates them on schedule", or why it can't be read. With the focus outside a text field, ⌘V (Ctrl+V on Windows and Linux) pastes into the add bar too.
@@ -21,7 +21,7 @@ Under the bar, "Will add as" says what it becomes, such as "Subscription · Down
 Other ways:
 
 - **Choose file…**: pick a local Clash / mihomo config file.
-- **Drop a file on the window**: a `.yaml`, `.yml`, `.txt` or `.conf` file is added as a provider named after the file, as Choose file… does. A `.bowel` backup dropped there asks for its password and imports the backup instead.
+- **Drop a file on the window**: a `.yaml`, `.yml`, `.txt` or `.conf` file is added as a provider named after the file, as Choose file… does. A `.fish` backup dropped there asks for its password and imports the backup instead.
 - **Scan QR**:
   - Scan with the camera: hold up a code on a phone or paper; once read, it goes into the add bar. Only macOS has this for now.
   - Scan the screen: reads codes in view on every display, and frames the one it read.
@@ -81,9 +81,9 @@ The menu of the menu bar icon (right-click it on macOS and Windows; on Linux, th
 
 Some notes:
 
-- **Disable**: its nodes leave every route group, while the provider stays in the list with all its settings; enabling it brings them back. Disabling the provider whose config's routing is in use goes back to Bowel's routing, which returns when you enable it again.
+- **Disable**: its nodes leave every route group, while the provider stays in the list with all its settings; enabling it brings them back. Disabling the provider whose config's routing is in use goes back to Fish's routing, which returns when you enable it again.
 - **Order**: the providers' order is the order of the nodes everywhere, the route groups' node lists too.
-- **Share**: what is shared is the subscription link or the node links themselves; Bowel, Clash Meta, Shadowrocket and others can add them from the code. A subscription link works like the account for that subscription, so only send it to people you trust. The QR code window can also Save image…. Local files and composite nodes can't be shared.
+- **Share**: what is shared is the subscription link or the node links themselves; Fish, Clash Meta, Shadowrocket and others can add them from the code. A subscription link works like the account for that subscription, so only send it to people you trust. The QR code window can also Save image…. Local files and composite nodes can't be shared.
 - **Delete**: it can't be undone, and its nodes go with it.
 
 ## Removing a single node
@@ -97,29 +97,29 @@ For a node you don't want, untick the box at the start of its row (Take out of u
 
 ## Usage, expiry and renewal reminders
 
-When a subscription sends its usage and expiry, Bowel shows them and warns:
+When a subscription sends its usage and expiry, Fish shows them and warns:
 
 - Over 90% of the data used: "almost out of data".
 - Ending within 7 days: "expires in N days" or "expires today".
 - Ended or out of data: "has expired", "is out of data". Its nodes no longer connect then; renew, then update the subscription.
 
-The reminder shows in the window's title bar after the tabs and at the top of the menu bar panel, for enabled providers only. When Bowel knows the provider's website (one the subscription names, an entry like "官网：example.com" among the nodes, or the subscription's own host), its button is Renew; otherwise View, which opens the Provider page. Renew while the nodes still work: once a plan lapses, its site may not open.
+The reminder shows in the window's title bar after the tabs and at the top of the menu bar panel, for enabled providers only. When Fish knows the provider's website (one the subscription names, an entry like "官网：example.com" among the nodes, or the subscription's own host), its button is Renew; otherwise View, which opens the Provider page. Renew while the nodes still work: once a plan lapses, its site may not open.
 
 ## A complete config: its routing, or only its nodes
 
 When a subscription or file is a complete config with route groups and rules of its own, there are three ways to use it:
 
-- **Merge**: keeps your rules in Bowel, and what they don't match goes by its rules and route groups.
+- **Merge**: keeps your rules in Fish, and what they don't match goes by its rules and route groups.
 - **Overwrite**: goes by its rules and route groups alone. Your rules stop applying but aren't deleted; change back any time.
-- **Use its nodes only**: takes its nodes; route groups and rules are Bowel's.
+- **Use its nodes only**: takes its nodes; route groups and rules are Fish's.
 
 Choosing and changing:
 
 - Just after you add it, a dialog says how many route groups and rules it brings and asks which, with Merge chosen; click OK to apply. Cancel changes nothing and uses only its nodes. If another config's rules are already in use, Use its nodes only is chosen instead; choosing another way replaces that config.
 - You can change it at any time: select the provider, click More, then How it's used…, which shows the current one. A provider that is turned off doesn't have it. On a phone it is under More as well.
-- With Overwrite, the top of the Routes page says which config the routing is from, with Back to Bowel's routing. The page shows this config's groups instead, in the config's order; new route groups, rule changes and testing an address aren't available, and your rules and rule sets don't apply until you go back.
-- In all three, DNS, TUN and local ports follow Bowel's own settings. With Merge or Overwrite, the config's DNS can be copied into Settings › DNS once, with Copy its DNS into settings… on the Routes page.
-- Updates of the subscription keep its routing in use. Deleting the provider goes back to Bowel's routing.
+- With Overwrite, the top of the Routes page says which config the routing is from, with Back to Fish's routing. The page shows this config's groups instead, in the config's order; new route groups, rule changes and testing an address aren't available, and your rules and rule sets don't apply until you go back.
+- In all three, DNS, TUN and local ports follow Fish's own settings. With Merge or Overwrite, the config's DNS can be copied into Settings › DNS once, with Copy its DNS into settings… on the Routes page.
+- Updates of the subscription keep its routing in use. Deleting the provider goes back to Fish's routing.
 - When a config has route groups that can't be used, a line under its name says why; if what it lacks is a local file it refers to, Choose file… there adds it.
 
 ### Merge
@@ -127,16 +127,16 @@ Choosing and changing:
 Choose Merge to keep the subscription's own route groups and rules and add some of yours. Its rules aren't copied into your configuration, only placed after yours: an update of the subscription replaces only its part; your rules, route groups and service packs stay as they are.
 
 - The rules, rule sets, service packs and route groups you added all apply, ahead of the subscription's rules. When both have a rule for a site, yours decides.
-- Bowel's built-in services (AI, streaming and so on) stay out by default, and their traffic goes by the subscription's rules; turn on the ones you want on their pages. Built-in services you moved to another group, and Local network, apply as before.
+- Fish's built-in services (AI, streaming and so on) stay out by default, and their traffic goes by the subscription's rules; turn on the ones you want on their pages. Built-in services you moved to another group, and Local network, apply as before.
 - Other now stands for the subscription's rules: they decide where traffic goes that none of yours matched. The Routes page lists the subscription's groups at the bottom, under Route groups from its name, where you can change the member of a select group.
 - Testing an address can only tell about your own rules; for the rest, Activity shows which rule a connection matched.
-- A subscription's group with the same name as one of yours stays separate: Bowel gives its own another name in the core.
-- The subscription's rules and groups are read-only in Bowel. Nodes its config downloads from further links (`proxy-providers`) aren't counted when a group picks nodes by region or provider, or in a backup order.
-- Only one provider's routing can be used at a time. Turning that provider off goes back to Bowel's own routing until you turn it on again.
+- A subscription's group with the same name as one of yours stays separate: Fish gives its own another name in the core.
+- The subscription's rules and groups are read-only in Fish. Nodes its config downloads from further links (`proxy-providers`) aren't counted when a group picks nodes by region or provider, or in a backup order.
+- Only one provider's routing can be used at a time. Turning that provider off goes back to Fish's own routing until you turn it on again.
 
 ### A test URL for one group
 
-Bowel tests a config's groups on the Test URL in Settings. A group whose nodes only reach a private network, such as an EasyTier mesh, can't open it and shows as down while it works. Give that group an address its nodes can reach: open it on the Routes page, click Change… beside Test URL, type the address and save. **Test** there tests the group's members now.
+Fish tests a config's groups on the Test URL in Settings. A group whose nodes only reach a private network, such as an EasyTier mesh, can't open it and shows as down while it works. Give that group an address its nodes can reach: open it on the Routes page, click Change… beside Test URL, type the address and save. **Test** there tests the group's members now.
 
 - Any HTTP response counts as up, 401 and 404 included. Write `http://` in front of an address that only speaks http; an https address needs a valid certificate.
 - The address is tried through the group's nodes first, and isn't saved if none gets an answer.
@@ -144,8 +144,8 @@ Bowel tests a config's groups on the Test URL in Settings. A group whose nodes o
 - Other groups stay as they are, and the config file isn't changed.
 - It is kept by the provider and the group's name, so updates of the subscription don't lose it. If the group is renamed or removed, the address is unused until a group of that name is back; set it again for the new name. Deleting the provider deletes it.
 
-From the command line: `bowel route sites MESH http://10.0.0.2/`, and `--reset` for the default.
+From the command line: `fish route sites MESH http://10.0.0.2/`, and `--reset` for the default.
 
 ### Switching from the command line
 
-From the command line, `bowel routing <provider>` uses a config's routing in place of yours, `--merge` merges the two, and `bowel routing bowel` goes back; see [the command line page](../cli.md#route-groups).
+From the command line, `fish routing <provider>` uses a config's routing in place of yours, `--merge` merges the two, and `fish routing fish` goes back; see [the command line page](../cli.md#route-groups).

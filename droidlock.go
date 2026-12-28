@@ -16,8 +16,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/settings"
 	"gopkg.in/yaml.v3"
 )
 
@@ -28,11 +28,11 @@ var coreFinish func(map[string]any) error
 const (
 	// droidUser is the user name of the probe's and the app's own login,
 	// and of the login sharing with the LAN makes.
-	droidUser = "bowel"
+	droidUser = "fish"
 	// selfListener is the core's listener for the app's own requests.
-	selfListener = "bowel-self"
+	selfListener = "fish-self"
 	// probeListener is core.BuildConfig's listener for the probes.
-	probeListener = "moho-probe"
+	probeListener = "fish-probe"
 )
 
 // droidLock is what lockListeners gives the listeners of the app's own.

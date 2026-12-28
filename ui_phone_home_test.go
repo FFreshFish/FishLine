@@ -10,10 +10,10 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/devnet"
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
+	"github.com/fish/fish/internal/devnet"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
 )
 
 // phoneFixture is the window at a phone's width, 390×800 under a status
@@ -950,7 +950,7 @@ func TestPhoneCellsInPlace(t *testing.T) {
 	if !tt.HasText("结果") || pushed() {
 		t.Errorf("event row not open: %q", u.phone.row.Peek())
 	}
-	if rv := u.snap.Peek().route(evs[0].Route); rv.ID != "" {
+	if rv := u.snap.Peek().Route(evs[0].Route); rv.ID != "" {
 		// The row's, not the cell's behind it.
 		var g ui.Rect
 		for _, a := range tt.AccessAll() {

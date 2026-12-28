@@ -10,11 +10,11 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/core"
-	"github.com/oboo/moho/internal/geo"
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/mihomo"
-	"github.com/oboo/moho/internal/provider"
+	"github.com/fish/fish/internal/core"
+	"github.com/fish/fish/internal/geo"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/mihomo"
+	"github.com/fish/fish/internal/provider"
 )
 
 // compositeFixture is the providers page with a composite node: a home

@@ -24,7 +24,7 @@ func TestFlagDrawn(t *testing.T) {
 // AppKit yet must leave NSFont working (mygo asks it for the system font
 // next). It runs in a fresh process, since by now AppKit may be loaded.
 func TestFlagDrawnThenNSFont(t *testing.T) {
-	if os.Getenv("MOHO_FLAG_NSFONT") == "1" {
+	if os.Getenv("FISH_FLAG_NSFONT") == "1" {
 		flagDrawn("🇯🇵")
 		runtime.LockOSThread()
 		defer runtime.UnlockOSThread()
@@ -39,7 +39,7 @@ func TestFlagDrawnThenNSFont(t *testing.T) {
 		return
 	}
 	cmd := exec.Command(os.Args[0], "-test.run=^TestFlagDrawnThenNSFont$", "-test.count=1")
-	cmd.Env = append(os.Environ(), "MOHO_FLAG_NSFONT=1")
+	cmd.Env = append(os.Environ(), "FISH_FLAG_NSFONT=1")
 	if out, err := cmd.CombinedOutput(); err != nil {
 		t.Fatalf("NSFont after flagDrawn: %v\n%s", err, out)
 	}

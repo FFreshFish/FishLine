@@ -12,8 +12,8 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/routes"
 )
 
 // ruleToast says what a change of rule did.
@@ -136,7 +136,7 @@ func (u *UI) actRouteBtn(p *pal, cn Conn) {
 			if note := appMenuNote(app.Value); note != "" {
 				m.Item(note).Disabled(true)
 			}
-			if u.tick.Peek().AppsUnknown { // the name may be bowel's own lookup's
+			if u.tick.Peek().AppsUnknown { // the name may be fish's own lookup's
 				m.Item(appsUnknownNote()).Disabled(true)
 			}
 		}
@@ -172,7 +172,7 @@ func (u *UI) openRules(group string) {
 	u.openRoutes(group, routes.MineID(group))
 }
 
-// mineTag marks what the user made, as against what came with bowel.
+// mineTag marks what the user made, as against what came with fish.
 func mineTag(p *pal) ui.Element {
 	return ui.Text(i18n.T("你的规则", "Yours")).Style(style.FontSize(textLabel), style.FontWeight(600), style.TextColor(p.ink2), style.Padding(1, 6), style.Radius(p.r(radiusTag)), style.Background(p.hair2), style.NoWrap(true), style.NoShrink(true))
 }

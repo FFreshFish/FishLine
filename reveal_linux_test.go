@@ -10,13 +10,13 @@ import (
 // The path goes to the file manager as one file:// URI, escaped, inside
 // a one-element array; the startup id after it is empty.
 func TestShowItemsArgs(t *testing.T) {
-	got := showItemsArgs("/home/a b/.config/bowel/core/config #1,2.yaml")
+	got := showItemsArgs("/home/a b/.config/fish/core/config #1,2.yaml")
 	want := []string{
 		"--session", "--print-reply", "--reply-timeout=5000",
 		"--dest=org.freedesktop.FileManager1",
 		"/org/freedesktop/FileManager1",
 		"org.freedesktop.FileManager1.ShowItems",
-		"array:string:file:///home/a%20b/.config/bowel/core/config%20%231%2C2.yaml",
+		"array:string:file:///home/a%20b/.config/fish/core/config%20%231%2C2.yaml",
 		"string:",
 	}
 	if !slices.Equal(got, want) {

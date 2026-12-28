@@ -11,11 +11,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/i18n"
 )
 
 // DefaultBypass is GNOME's own list, which KDE's has no equal of: what a
-// desktop gets back when Forget clears a list that was all bowel's.
+// desktop gets back when Forget clears a list that was all fish's.
 var DefaultBypass = []string{"localhost", "127.0.0.0/8", "::1"}
 
 // perCall bounds one gsettings or kwriteconfig: a stuck one must not hold
@@ -93,7 +93,7 @@ const (
 	gnomeRecheck = 5 * time.Minute
 )
 
-// forget drops the reading: bowel has just written the settings.
+// forget drops the reading: fish has just written the settings.
 func (l *gnomeReading) forget() {
 	l.Lock()
 	l.ok = false
@@ -218,8 +218,8 @@ var errNoDesktop error = noDesktop{}
 type noDesktop struct{}
 
 func (noDesktop) Error() string {
-	return i18n.T("这个桌面没有 Bowel 能设置的系统代理（支持 GNOME 一系和 KDE）。可以改用 TUN，或者在「开发工具」里接入终端",
-		"This desktop has no system proxy Bowel can set (GNOME's family and KDE are supported). Use TUN instead, or connect the terminal under Developer tools")
+	return i18n.T("这个桌面没有 Fish 能设置的系统代理（支持 GNOME 一系和 KDE）。可以改用 TUN，或者在「开发工具」里接入终端",
+		"This desktop has no system proxy Fish can set (GNOME's family and KDE are supported). Use TUN instead, or connect the terminal under Developer tools")
 }
 
 // Enable points every desktop's proxies at host:port, with the hosts and
@@ -300,7 +300,7 @@ func Restore(ctx context.Context, saved Saved) error {
 
 // Check reads the session's own desktop's proxy and tells whether it
 // points at the core's mixed port. It changes nothing. A session with no
-// desktop bowel knows reads as off.
+// desktop fish knows reads as off.
 func Check(port int) (Status, error) {
 	ctx := context.Background()
 	ds := desktops(ctx)

@@ -6,7 +6,7 @@ import (
 	"runtime"
 	"testing"
 
-	"github.com/oboo/moho/internal/mcp"
+	"github.com/fish/fish/internal/mcp"
 )
 
 // TestSocketDir: on Windows the sockets of a data folder in AppData are
@@ -15,29 +15,29 @@ import (
 // folder does elsewhere.
 func TestSocketDir(t *testing.T) {
 	if runtime.GOOS != "windows" {
-		if d := socketDir("/home/me/.config/bowel"); d != "/home/me/.config/bowel" {
+		if d := socketDir("/home/me/.config/fish"); d != "/home/me/.config/fish" {
 			t.Errorf("moved: %s", d)
 		}
 		t.Skip("the rest is Windows' paths")
 	}
 	d := windowsDirs{home: `C:\Users\me`, roaming: `C:\Users\me\AppData\Roaming`, local: `C:\Users\me\AppData\Local`, temp: `C:\Users\me\AppData\Local\Temp`}
-	profile := `C:\Users\me\.bowel`
-	def := windowsSocketDir(`C:\Users\me\AppData\Roaming\bowel`, d)
+	profile := `C:\Users\me\.fish`
+	def := windowsSocketDir(`C:\Users\me\AppData\Roaming\fish`, d)
 	if filepath.Dir(def) != profile || len(filepath.Base(def)) != 8 {
 		t.Errorf("the default data folder's: %s", def)
 	}
-	if got := windowsSocketDir(`c:\users\ME\appdata\roaming\Bowel\`, d); got != def {
+	if got := windowsSocketDir(`c:\users\ME\appdata\roaming\Fish\`, d); got != def {
 		t.Errorf("the same folder written otherwise: %s, want %s", got, def)
 	}
 	seen := map[string]bool{def: true}
-	for _, dir := range []string{`C:\Users\me\AppData\Local\bowel`, `C:\Users\me\AppData\LocalLow\bowel`, `C:\Users\me\AppData\bowel`, `C:\Users\me\AppData\Roaming\bowel\x`} {
+	for _, dir := range []string{`C:\Users\me\AppData\Local\fish`, `C:\Users\me\AppData\LocalLow\fish`, `C:\Users\me\AppData\fish`, `C:\Users\me\AppData\Roaming\fish\x`} {
 		got := windowsSocketDir(dir, d)
 		if filepath.Dir(got) != profile || seen[got] {
 			t.Errorf("%s: %s", dir, got)
 		}
 		seen[got] = true
 	}
-	for _, dir := range []string{`C:\Users\me\AppData\Local\Temp\mh123`, `C:\ProgramData\bowel`, `D:\bowel`, `C:\Users\me\AppDataX\bowel`, `C:\Users\me\bowel`} {
+	for _, dir := range []string{`C:\Users\me\AppData\Local\Temp\mh123`, `C:\ProgramData\fish`, `D:\fish`, `C:\Users\me\AppDataX\fish`, `C:\Users\me\fish`} {
 		if got := windowsSocketDir(dir, d); got != dir {
 			t.Errorf("%s moved to %s", dir, got)
 		}
@@ -46,23 +46,23 @@ func TestSocketDir(t *testing.T) {
 	// copy all the same.
 	r := d
 	r.roaming = `\\server\home\me\AppData\Roaming`
-	if got := windowsSocketDir(`\\server\home\me\AppData\Roaming\bowel`, r); filepath.Dir(got) != profile {
+	if got := windowsSocketDir(`\\server\home\me\AppData\Roaming\fish`, r); filepath.Dir(got) != profile {
 		t.Errorf("redirected: %s", got)
 	}
 	// No profile, nowhere better.
-	if got := windowsSocketDir(`C:\Users\me\AppData\Roaming\bowel`, windowsDirs{}); got != `C:\Users\me\AppData\Roaming\bowel` {
+	if got := windowsSocketDir(`C:\Users\me\AppData\Roaming\fish`, windowsDirs{}); got != `C:\Users\me\AppData\Roaming\fish` {
 		t.Errorf("no profile: %s", got)
 	}
 }
 
 // TestSocketsLeaveAppData: with the user's folders of a made-up profile, a
 // data folder in Roaming has both sockets in one folder under the profile,
-// made when the first is served, and bowel 0.4.9's place in the data
+// made when the first is served, and fish 0.4.9's place in the data
 // folder is still looked at: by running, and by dropOlderSocket, which
 // keeps a socket that answers and removes one that doesn't.
 func TestSocketsLeaveAppData(t *testing.T) {
 	if runtime.GOOS != "windows" {
-		if p := olderCLISocket("/home/me/.config/bowel"); p != "" {
+		if p := olderCLISocket("/home/me/.config/fish"); p != "" {
 			t.Errorf("an older place: %s", p)
 		}
 		t.Skip("Windows' AppData")
@@ -78,13 +78,13 @@ func TestSocketsLeaveAppData(t *testing.T) {
 	// The made-up profile is in the real temporary folder: one of its own.
 	t.Setenv("TMP", filepath.Join(home, "AppData", "Local", "Temp"))
 	t.Setenv("TEMP", filepath.Join(home, "AppData", "Local", "Temp"))
-	data := filepath.Join(home, "AppData", "Roaming", "bowel")
+	data := filepath.Join(home, "AppData", "Roaming", "fish")
 	if err := os.MkdirAll(data, 0o755); err != nil {
 		t.Fatal(err)
 	}
 
 	cliP, mcpP := cliSocket(data), mcpSocket(data)
-	if dir := filepath.Dir(cliP); filepath.Dir(dir) != filepath.Join(home, ".bowel") || filepath.Dir(mcpP) != dir {
+	if dir := filepath.Dir(cliP); filepath.Dir(dir) != filepath.Join(home, ".fish") || filepath.Dir(mcpP) != dir {
 		t.Fatalf("sockets: %s, %s", cliP, mcpP)
 	}
 	if p := olderCLISocket(data); p != filepath.Join(data, "cli.sock") {
@@ -116,7 +116,7 @@ func TestSocketsLeaveAppData(t *testing.T) {
 	}
 	defer old.Close()
 	if !running(data) {
-		t.Error("an older Bowel serving the data folder, not running")
+		t.Error("an older Fish serving the data folder, not running")
 	}
 	dropOlderSocket(olderCLISocket(data))
 	if _, err := os.Stat(olderCLISocket(data)); err != nil {

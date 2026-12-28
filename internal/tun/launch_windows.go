@@ -11,8 +11,8 @@ import (
 
 	"golang.org/x/sys/windows"
 
-	"github.com/oboo/moho/internal/mihomo"
-	"github.com/oboo/moho/internal/nowindow"
+	"github.com/fish/fish/internal/mihomo"
+	"github.com/fish/fish/internal/nowindow"
 )
 
 var procSetProcessWorkingSetSize = windows.NewLazySystemDLL("kernel32.dll").NewProc("SetProcessWorkingSetSize")

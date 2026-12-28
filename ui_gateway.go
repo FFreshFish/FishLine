@@ -1,7 +1,7 @@
 package main
 
 // Gateway mode in the interface: its switch, the two addresses to fill in
-// on a device (manual), and under them the step to automatic, where bowel
+// on a device (manual), and under them the step to automatic, where fish
 // hands out the LAN's addresses. Both windows show them: the settings'
 // 入站 page under 局域网, and the home board's takeover.
 
@@ -12,7 +12,7 @@ import (
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/i18n"
+	"github.com/fish/fish/internal/i18n"
 )
 
 // gatewayUI is the switch's flick while the app applies it.
@@ -21,7 +21,7 @@ type gatewayUI struct {
 	flipping *ui.Signal[bool]
 	// ask is a question waiting for its answer, in place of the automatic
 	// step's line: "off" (the gateway's switch) or "manual" (back from
-	// automatic). Either leaves the devices bowel gave addresses without
+	// automatic). Either leaves the devices fish gave addresses without
 	// a way out.
 	ask *ui.Signal[string]
 	// dialog: the home board's 让新设备自动接入 dialog is up, with the
@@ -138,8 +138,8 @@ func (u *UI) gatewayStatus(p *pal) (s.Color, string) {
 
 // gatewayDesc says what gateway mode is, beside its switch.
 func gatewayDesc() string {
-	return phoneSays(i18n.T("让手机、电视、游戏机把这台 Mac 当网关，按 Bowel 的规则上网。会同时打开 TUN",
-		"Phones, TVs and consoles use this Mac as their gateway and follow Bowel's rules. Turns TUN on too"))
+	return phoneSays(i18n.T("让手机、电视、游戏机把这台 Mac 当网关，按 Fish 的规则上网。会同时打开 TUN",
+		"Phones, TVs and consoles use this Mac as their gateway and follow Fish's rules. Turns TUN on too"))
 }
 
 // gatewayGuide is the gateway while it is wanted: the two addresses to

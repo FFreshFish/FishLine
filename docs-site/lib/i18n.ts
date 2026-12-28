@@ -1,7 +1,7 @@
 import { defineI18n } from 'fumadocs-core/i18n';
 
-export const SITE = 'https://bowel.dev';
-export const REPO = 'https://github.com/21stware/bowel';
+export const SITE = 'https://fish.dev';
+export const REPO = 'https://github.com/fish/fish';
 
 export type Lang = 'zh' | 'en';
 
@@ -31,7 +31,7 @@ export const WORDS = {
     skins: '皮肤库',
     source: '在 GitHub 上查看和修改这一页',
     only: '这一页目前只有英文。',
-    suffix: 'bowel 文档',
+    suffix: 'fish 文档',
     tag: 'EN',
     search: '搜索文档',
   },
@@ -41,7 +41,7 @@ export const WORDS = {
     skins: 'Skin gallery',
     source: 'View and edit this page on GitHub',
     only: 'This page is only in Chinese for now.',
-    suffix: 'bowel docs',
+    suffix: 'fish docs',
     tag: '中文',
     search: 'Search docs',
   },

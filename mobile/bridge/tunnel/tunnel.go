@@ -31,7 +31,7 @@ import (
 	"github.com/metacubex/mihomo/tunnel/statistic"
 	"gopkg.in/yaml.v3"
 
-	"github.com/oboo/moho/process"
+	"github.com/fish/fish/process"
 )
 
 var (
@@ -99,7 +99,7 @@ func Start(dir string, fd int32, memLimitMB int32) error {
 	if errors.Is(err, fs.ErrNotExist) {
 		// An Apple TV empties the folder when it needs the room; the app
 		// writes it again as it opens.
-		return fmt.Errorf("no config yet: open Bowel and turn the VPN on there (%w)", err)
+		return fmt.Errorf("no config yet: open Fish and turn the VPN on there (%w)", err)
 	}
 	if err != nil {
 		return err

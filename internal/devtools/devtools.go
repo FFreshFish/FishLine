@@ -4,7 +4,7 @@
 // What is written sits between two comments, and undoing deletes all of it;
 // nothing of what was there before is kept or restored. Where a format has
 // no comments (JSON), or the program may rewrite the file (colima.yaml), the
-// key itself is removed, and written.json remembers that bowel put it there.
+// key itself is removed, and written.json remembers that fish put it there.
 package devtools
 
 import (
@@ -28,8 +28,8 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/nowindow"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/nowindow"
 )
 
 // The tools, by ID.
@@ -42,30 +42,30 @@ const (
 	GitSSH     = "git-ssh"
 )
 
-// Whether a tool's traffic reaches bowel.
+// Whether a tool's traffic reaches fish.
 const (
 	On      = "on"
 	Off     = "off"
 	Other   = "other"   // another proxy
-	Stale   = "stale"   // bowel's, but not at the address bowel is at now
+	Stale   = "stale"   // fish's, but not at the address fish is at now
 	Unknown = "unknown" // could not be read
 )
 
 // Where a tool's setting comes from.
 const (
 	SourceNone   = "none"
-	SourceBowel  = "bowel"
+	SourceFish  = "fish"
 	SourceOwn    = "own"    // the user's: shown, never changed
 	SourceFollow = "follow" // no setting of its own, it follows the shell
 )
 
-// What bowel has written for a tool.
+// What fish has written for a tool.
 const (
 	AppliedProxy  = "proxy"
 	AppliedDirect = "direct"
 )
 
-// What a tool does when bowel is not running.
+// What a tool does when fish is not running.
 const (
 	GuardNeed = "need" // it cannot reach the proxy: it fails
 	GuardAuto = "auto" // it connects directly
@@ -89,7 +89,7 @@ type Tool struct {
 	// Value is the proxy it was found pointing at.
 	Value string `json:"value,omitempty"`
 	File  string `json:"file,omitempty"`
-	// Port is the one in what bowel wrote.
+	// Port is the one in what fish wrote.
 	Port int `json:"port,omitempty"`
 	// Pending: written, but the running program has not taken it yet.
 	Pending bool `json:"pending,omitempty"`
@@ -127,7 +127,7 @@ func (t Tool) DirectAction() string {
 type Options struct {
 	Home    string
 	DataDir string // where written.json is
-	Port    int    // bowel's mixed port
+	Port    int    // fish's mixed port
 	NoProxy []string
 	// Shell is the terminal's shell, "zsh" or "bash"; "" is this
 	// machine's (platform.go). Netcat likewise is the nc that ssh and
@@ -176,14 +176,14 @@ func (o Options) path(rel string) string { return filepath.Join(o.Home, rel) }
 // ---- The block ----
 
 func blockOpen() string {
-	return i18n.T("# >>> bowel 管理 · 请勿在此区域内添加内容，撤销时会整段删除", "# >>> managed by bowel · do not add anything here, undo deletes the whole block")
+	return i18n.T("# >>> fish 管理 · 请勿在此区域内添加内容，撤销时会整段删除", "# >>> managed by fish · do not add anything here, undo deletes the whole block")
 }
 
-const blockClose = "# <<< bowel"
+const blockClose = "# <<< fish"
 
 func isOpen(line string) bool {
 	t := strings.TrimSpace(line)
-	return strings.HasPrefix(t, "# >>>") && strings.Contains(t, "bowel")
+	return strings.HasPrefix(t, "# >>>") && strings.Contains(t, "fish")
 }
 func isClose(line string) bool { return strings.TrimSpace(line) == blockClose }
 
@@ -212,7 +212,7 @@ func block(text string) []string {
 }
 
 // strip deletes every whole block. A block that never closes stays: what
-// follows its opening is not known to be bowel's.
+// follows its opening is not known to be fish's.
 func strip(text string) string {
 	lines := strings.Split(text, "\n")
 	out := make([]string, 0, len(lines))
@@ -266,7 +266,7 @@ func write(path, text string, mode os.FileMode) error {
 	if err := os.MkdirAll(filepath.Dir(path), 0o700); err != nil {
 		return err
 	}
-	f, err := os.CreateTemp(filepath.Dir(path), ".bowel-*")
+	f, err := os.CreateTemp(filepath.Dir(path), ".fish-*")
 	if err != nil {
 		return err
 	}
@@ -283,7 +283,7 @@ func write(path, text string, mode os.FileMode) error {
 	return os.Rename(f.Name(), path)
 }
 
-// ---- What bowel wrote where a comment cannot say so ----
+// ---- What fish wrote where a comment cannot say so ----
 
 type written map[string]int
 
@@ -424,7 +424,7 @@ func setColimaProxies(text string, lines []string) (string, error) {
 	at := slices.IndexFunc(all, colimaDockerKey.MatchString)
 	if at < 0 {
 		if slices.ContainsFunc(all, func(l string) bool { return strings.HasPrefix(l, "docker:") }) {
-			return "", errors.New("colima.yaml: docker is not in a form Bowel can add to")
+			return "", errors.New("colima.yaml: docker is not in a form Fish can add to")
 		}
 		return appended(text, append([]string{"docker:"}, lines...)), nil
 	}
@@ -550,11 +550,11 @@ func hostOf(addr string) string {
 	return u.Hostname()
 }
 
-// judge is the state of a tool with this proxy that bowel wrote or not.
+// judge is the state of a tool with this proxy that fish wrote or not.
 func (o Options) judge(t *Tool, value string, ours bool, hosts ...string) {
 	t.Value = value
 	if ours {
-		t.Source, t.Applied, t.Port = SourceBowel, AppliedProxy, portOf(value)
+		t.Source, t.Applied, t.Port = SourceFish, AppliedProxy, portOf(value)
 		t.State = On
 		if t.Port != o.Port {
 			t.State = Stale
@@ -683,12 +683,12 @@ func (o Options) shellValue(ctx context.Context) (string, bool) {
 	}
 	c, cancel := context.WithTimeout(ctx, 6*time.Second)
 	defer cancel()
-	out, err := o.cmd(c, sh, "-ic", `printf '%s\n' "__BOWEL__${https_proxy:-$HTTPS_PROXY}"`).Output()
+	out, err := o.cmd(c, sh, "-ic", `printf '%s\n' "__FISH__${https_proxy:-$HTTPS_PROXY}"`).Output()
 	if err != nil && len(out) == 0 {
 		return "", false
 	}
-	if i := strings.LastIndex(string(out), "__BOWEL__"); i >= 0 {
-		v, _, _ := strings.Cut(string(out)[i+len("__BOWEL__"):], "\n")
+	if i := strings.LastIndex(string(out), "__FISH__"); i >= 0 {
+		v, _, _ := strings.Cut(string(out)[i+len("__FISH__"):], "\n")
 		return strings.TrimSpace(v), true
 	}
 	return "", false
@@ -696,7 +696,7 @@ func (o Options) shellValue(ctx context.Context) (string, bool) {
 
 func (o Options) readShell(ctx context.Context) Tool {
 	rel := o.shellRel()
-	if rel == "" { // a shell bowel writes nothing for (fish, say)
+	if rel == "" { // a shell fish writes nothing for (fish, say)
 		return Tool{ID: Shell, State: Unknown, Source: SourceNone, Guard: GuardAuto}
 	}
 	t := Tool{ID: Shell, State: Off, Source: SourceNone, Guard: GuardAuto, File: "~/" + rel}
@@ -706,7 +706,7 @@ func (o Options) readShell(ctx context.Context) Tool {
 		return t
 	}
 	if b := block(text); b != nil {
-		t.Source, t.Applied, t.Port = SourceBowel, AppliedProxy, blockPortOf(b)
+		t.Source, t.Applied, t.Port = SourceFish, AppliedProxy, blockPortOf(b)
 		t.State = On
 		if t.Port != o.Port {
 			t.State = Stale
@@ -750,7 +750,7 @@ func (o Options) readGitHTTPS(ctx context.Context, shell Tool) Tool {
 		return t
 	}
 	if block(text) != nil {
-		t.State, t.Source, t.Applied, t.Value = Off, SourceBowel, AppliedDirect, ""
+		t.State, t.Source, t.Applied, t.Value = Off, SourceFish, AppliedDirect, ""
 		return t
 	}
 	c, cancel := context.WithTimeout(ctx, 3*time.Second)
@@ -791,7 +791,7 @@ func (o Options) readGitSSH(ctx context.Context) Tool {
 		return t
 	}
 	if b := block(text); b != nil {
-		t.Source, t.Applied, t.Port = SourceBowel, AppliedProxy, blockPortOf(b)
+		t.Source, t.Applied, t.Port = SourceFish, AppliedProxy, blockPortOf(b)
 		t.State = On
 		if t.Port != o.Port {
 			t.State = Stale
@@ -827,7 +827,7 @@ func (o Options) readGitSSH(ctx context.Context) Tool {
 }
 
 // Detect reads every tool found on this machine. On Windows there is
-// nothing yet that bowel knows how to connect, and nothing is read.
+// nothing yet that fish knows how to connect, and nothing is read.
 func Detect(ctx context.Context, o Options) []Tool {
 	if !Supported() {
 		return nil
@@ -848,9 +848,9 @@ func Detect(ctx context.Context, o Options) []Tool {
 	return append(out, o.readGitSSH(ctx))
 }
 
-// Absent names the programs bowel can connect that a Detect result found
+// Absent names the programs fish can connect that a Detect result found
 // no trace of, nil before there is a result. Only these are named:
-// bowel knows nothing to write for any other.
+// fish knows nothing to write for any other.
 func Absent(list []Tool) []string {
 	has := func(id string) bool { return slices.ContainsFunc(list, func(t Tool) bool { return t.ID == id }) }
 	if !has(Shell) { // every result has it
@@ -871,7 +871,7 @@ func Absent(list []Tool) []string {
 
 // ---- Changing ----
 
-// Apply points a tool at the proxy, replacing what bowel wrote before.
+// Apply points a tool at the proxy, replacing what fish wrote before.
 func Apply(o Options, id string) error {
 	c, err := o.planApply(id)
 	if err != nil {
@@ -889,7 +889,7 @@ func Direct(o Options, id string) error {
 	return o.commit(c)
 }
 
-// Undo removes what bowel wrote for a tool. changed: there was something.
+// Undo removes what fish wrote for a tool. changed: there was something.
 func Undo(o Options, id string) (changed bool, err error) {
 	c, err := o.planUndo(id)
 	if err != nil {

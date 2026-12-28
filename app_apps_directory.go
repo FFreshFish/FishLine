@@ -8,7 +8,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/routes"
 )
 
 // appsInDirectory returns executable applications below dir, once each and

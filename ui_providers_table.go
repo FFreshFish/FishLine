@@ -17,8 +17,8 @@ import (
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/routes"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/routes"
 )
 
 // The states of a node, as the table's filter names them.
@@ -146,7 +146,7 @@ type provNode struct {
 
 // ticks says whether the row can be taken out of use: a composite node is
 // the one its provider has, which 删除 takes, and a node of the config's own
-// proxy-providers isn't bowel's to leave out.
+// proxy-providers isn't fish's to leave out.
 func (r provNode) ticks() bool { return !r.n.Composite && !r.n.FromConfig }
 
 func provCC(n NodeView) string { return countryCode(nodeFlag(n)) }

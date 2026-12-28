@@ -18,12 +18,12 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/nearby"
-	"github.com/oboo/moho/internal/provider"
-	"github.com/oboo/moho/internal/routes"
-	"github.com/oboo/moho/internal/settings"
-	"github.com/oboo/moho/internal/speed"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/nearby"
+	"github.com/fish/fish/internal/provider"
+	"github.com/fish/fish/internal/routes"
+	"github.com/fish/fish/internal/settings"
+	"github.com/fish/fish/internal/speed"
 )
 
 // hasPart reports whether any text drawn contains s.
@@ -254,13 +254,13 @@ func TestDevnetSwitchTurnsBack(t *testing.T) {
 	noUntracked(t, tt)
 }
 
-// TestSecondLinkWhileAsking: a second bowel://add-provider link opened
+// TestSecondLinkWhileAsking: a second fish://add-provider link opened
 // while the first one's dialog still asks is what the dialog then names,
 // and what 添加 adds: the dialog is the only thing between a web page and
 // a subscription.
 func TestSecondLinkWhileAsking(t *testing.T) {
 	link := func(host, token string) provider.AddLink {
-		l, err := provider.ParseAddLink("bowel://add-provider?url=" + url.QueryEscape("https://"+host+"/sub?token="+token))
+		l, err := provider.ParseAddLink("fish://add-provider?url=" + url.QueryEscape("https://"+host+"/sub?token="+token))
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -311,7 +311,7 @@ func TestSecondLinkWhileAsking(t *testing.T) {
 	noUntracked(t, tt)
 }
 
-// TestSecondNearbyCodeWhileAsking: a second Bowel's code scanned while
+// TestSecondNearbyCodeWhileAsking: a second Fish's code scanned while
 // the first one's dialog still asks is the one the dialog names, and the
 // one 发送 sends to.
 func TestSecondNearbyCodeWhileAsking(t *testing.T) {
@@ -321,7 +321,7 @@ func TestSecondNearbyCodeWhileAsking(t *testing.T) {
 	defer tt.Close()
 	tt.Advance(time.Second)
 	if !hasTextPart(tt, "把配置发给 客厅的电视？") {
-		t.Fatalf("the dialog doesn't name the first Bowel: %q", tt.Texts())
+		t.Fatalf("the dialog doesn't name the first Fish: %q", tt.Texts())
 	}
 	u.nearbyLinkHello(nearby.Device{Name: "书房的 Mac", Kind: nearby.KindMac, Addr: "192.168.1.61:7901"}, nil)
 	tt.Advance(time.Second)
@@ -343,7 +343,7 @@ func TestNewGroupStrategyActs(t *testing.T) {
 	tt.Advance(time.Second)
 	u.newGroupHere()
 	id := u.routes.group.Peek()
-	if id == "" || u.snap.Peek().route(id).ID != "" {
+	if id == "" || u.snap.Peek().Route(id).ID != "" {
 		t.Fatalf("the new group %q: in the snapshot already, or not made", id)
 	}
 	tt.Advance(time.Second)
@@ -834,7 +834,7 @@ func TestStateListKeepsFocusAsSnapshotsCome(t *testing.T) {
 	u := fixtureUI()
 	u.editSnap(func(s *Snapshot) {
 		s.State = StateError
-		s.Issue = &Issue{Level: "error", Text: "系统代理被其他程序改掉了", Detail: "网页流量现在没有经过 Bowel。", Action: "retake", Label: "重新接管"}
+		s.Issue = &Issue{Level: "error", Text: "系统代理被其他程序改掉了", Detail: "网页流量现在没有经过 Fish。", Action: "retake", Label: "重新接管"}
 		s.More = []*Issue{{Level: "warn", Text: "服务商 A 的订阅 3 天后到期", Detail: "到期后节点会失效。", Action: "site:https://example.com", Label: "去续费"}}
 	})
 	tt := ui.NewTester(u.view, 1060, 760)

@@ -1,6 +1,6 @@
 # Publishes a release to the MCP Registry (registry.modelcontextprotocol.io)
-# as io.github.21stware/bowel. It builds the MCPB bundle in mcp/, which runs
-# the installed app's `bowel mcp`, attaches it to the release, and publishes a
+# as io.github.fish/fish. It builds the MCPB bundle in mcp/, which runs
+# the installed app's `fish mcp`, attaches it to the release, and publishes a
 # server.json that points at it with its SHA-256.
 #
 # The release workflow calls this once a release is published. Run it by hand,
@@ -44,13 +44,13 @@ jobs:
           VERSION="${TAG#v}"
           echo "VERSION=$VERSION" >>"$GITHUB_ENV"
           mkdir -p out
-          if gh release download "$TAG" --pattern "bowel-$VERSION.mcpb" --dir out; then
-            echo "The release already has bowel-$VERSION.mcpb"
+          if gh release download "$TAG" --pattern "fish-$VERSION.mcpb" --dir out; then
+            echo "The release already has fish-$VERSION.mcpb"
           else
             ./scripts/build-mcpb.sh "$VERSION" out
-            gh release upload "$TAG" "out/bowel-$VERSION.mcpb"
+            gh release upload "$TAG" "out/fish-$VERSION.mcpb"
           fi
-          sha="$(sha256sum "out/bowel-$VERSION.mcpb" | cut -d' ' -f1)"
+          sha="$(sha256sum "out/fish-$VERSION.mcpb" | cut -d' ' -f1)"
           ./scripts/render-server-json.sh "$VERSION" "$sha" >out/server.json
           cat out/server.json
 

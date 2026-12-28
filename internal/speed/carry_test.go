@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/oboo/moho/internal/mihomo"
+	"github.com/fish/fish/internal/mihomo"
 )
 
 // What was held lies under the new core's tests, which stand; a node the

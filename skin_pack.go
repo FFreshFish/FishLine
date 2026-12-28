@@ -22,9 +22,9 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/oboo/moho/internal/i18n"
-	"github.com/oboo/moho/internal/settings"
-	"github.com/oboo/moho/internal/skinpack"
+	"github.com/fish/fish/internal/i18n"
+	"github.com/fish/fish/internal/settings"
+	"github.com/fish/fish/internal/skinpack"
 )
 
 // Only the default pack is built in. The other folders of skins/ are in the
@@ -228,7 +228,7 @@ func layerRuns(layers []*skinpack.Layer) [][]*skinpack.Layer {
 const bakeMasksMax = 12
 
 // skinFrozen, when set, is the moment every pack draws at: its twinkle
-// layers at phase, its frames layers at time seconds. Only bowel skin
+// layers at phase, its frames layers at time seconds. Only fish skin
 // render sets it, for a still picture of the app at a chosen moment.
 var skinFrozen *struct {
 	time  float64
@@ -438,10 +438,10 @@ func watchSkinDir(dir string, stop <-chan struct{}) {
 	}
 }
 
-// skinDevDir is the folder BOWEL_SKIN_DEV names: a pack to load and
+// skinDevDir is the folder FISH_SKIN_DEV names: a pack to load and
 // reload on every save, for whoever is writing one.
 func startSkinDev() {
-	if dir := os.Getenv("BOWEL_SKIN_DEV"); dir != "" {
+	if dir := os.Getenv("FISH_SKIN_DEV"); dir != "" {
 		go watchSkinDir(dir, nil)
 	}
 }
