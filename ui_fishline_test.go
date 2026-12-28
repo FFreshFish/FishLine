@@ -401,6 +401,25 @@ func TestFishLineBettboxToolboxPagesAndCharts(t *testing.T) {
 	}
 	dumpShotIfSet(mtt, "mobile_speedtest.png")
 
+	// Mobile connecting scanner animation & live download needle states
+	mu.toolbox.busy.Set(true)
+	mu.toolbox.speedPhase.Set("connecting")
+	mu.toolbox.speedSpin.Set(0.45)
+	phoneSettle(mtt)
+	dumpShotIfSet(mtt, "mobile_speedtest_connecting.png")
+
+	mu.toolbox.busy.Set(false)
+	mu.toolbox.speedPhase.Set("done")
+	mu.toolbox.speedServerName.Set("CN · SHA · Apple")
+	mu.toolbox.speedServerFlag.Set("CN")
+	mu.toolbox.speedLiveMbps.Set(248.6)
+	mu.toolbox.speedDownMbps.Set(248.6)
+	mu.toolbox.speedUpMbps.Set(92.4)
+	mu.toolbox.speedLatencyMs.Set(18.4)
+	mu.toolbox.speedJitterMs.Set(1.6)
+	phoneSettle(mtt)
+	dumpShotIfSet(mtt, "mobile_speedtest_live.png")
+
 	mu.phoneBack()
 	phoneSettle(mtt)
 	mu.openToolbox(toolbox.ToolTraceroute, false)

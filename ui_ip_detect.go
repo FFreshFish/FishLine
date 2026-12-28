@@ -86,8 +86,8 @@ func (d *ipDetectUI) isRisky() bool {
 func (u *UI) refreshLiveIP() {
 	d := &u.ipDetect
 	gen := d.gen.Add(1)
-	d.loading.Set(true)
 	d.errMsg.Set("")
+	d.loading.Set(true)
 	if u.app == nil {
 		d.loading.Set(false)
 		return
@@ -179,7 +179,7 @@ func flagBadgeCC(p *pal, cc string, size float32) ui.Element {
 
 func (u *UI) ipDisplayText() string {
 	d := &u.ipDetect
-	if d.loading.Get() && d.ip.Get() == "" {
+	if d.loading.Get() {
 		return i18n.T("正在检测…", "Detecting…")
 	}
 	ip := d.ip.Get()

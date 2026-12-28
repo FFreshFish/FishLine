@@ -43,6 +43,8 @@ Latest stable release assets are built automatically via GitHub Actions with bun
 | **Android (ARMv7 / TV Box)** | `fishline-android-armv7.apk` | [Direct APK](https://github.com/FFreshFish/FishLine/releases/latest/download/fishline-android-armv7.apk) |
 | **iOS (Unsigned IPA)** | `fishline-ios-unsigned.ipa` | [Direct IPA](https://github.com/FFreshFish/FishLine/releases/latest/download/fishline-ios-unsigned.ipa) |
 
+> **Android In-Place Upgrade Note**: Starting from `v0.1.3`, all Android APKs are signed with FishLine's permanent release keystore (SHA-256: `49:1B:A8:B6:17:2B:97:FD:8D:D0:69:06:82:86:04:17:04:65:C1:30:20:35:23:B9:DF:7D:E3:C6:72:BB:7B:DB`) and monotonic `versionCode`, enabling seamless in-place upgrades across all future versions with zero package conflicts. (If upgrading from earlier `v0.1.0`–`v0.1.2` ephemeral-key builds, back up settings and do a one-time reinstall to `v0.1.3`.)
+>
 > **iOS Note**: `fishline-ios-unsigned.ipa` includes the full `PacketTunnel.appex` VPN Network Extension and Widgets. Install directly via **TrollStore**, or re-sign with a paid Apple Developer certificate carrying the `Network Extension (Packet Tunnel)` and `App Groups` entitlements (free 7-day Apple ID signing cannot grant VPN Network Extension entitlements). See [All Releases](https://github.com/FFreshFish/FishLine/releases).
 
 ## Highlights

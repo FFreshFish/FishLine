@@ -43,6 +43,8 @@
 | **Android（ARMv7 / 电视盒子）** | `fishline-android-armv7.apk` | [直链下载 APK](https://github.com/FFreshFish/FishLine/releases/latest/download/fishline-android-armv7.apk) |
 | **iOS（未签名 IPA · 巨魔/自签）** | `fishline-ios-unsigned.ipa` | [直链下载 IPA](https://github.com/FFreshFish/FishLine/releases/latest/download/fishline-ios-unsigned.ipa) |
 
+> **Android 覆盖升级说明**：自 `v0.1.3` 起，Android 安装包统一采用 FishLine 永久正式签名密钥构建（SHA-256：`49:1B:A8:B6:17:2B:97:FD:8D:D0:69:06:82:86:04:17:04:65:C1:30:20:35:23:B9:DF:7D:E3:C6:72:BB:7B:DB`）并严格递增 `versionCode`。如果你此前装过 `v0.1.0`–`v0.1.2`，首次升级到 `v0.1.3` 请先备份配置后卸载旧版安装一次；**从 `v0.1.3` 往后所有版本全部支持直接点击安装包覆盖升级，零「软件包冲突」并自动保留订阅、规则与设置。**
+>
 > **iOS 安装说明**：`fishline-ios-unsigned.ipa` 为未签名完整包，已打包 `PacketTunnel.appex`（Mihomo VPN 隧道扩展）与 `FishLineWidget.appex`（桌面/控制中心小组件）。**巨魔商店（TrollStore）** 用户可直接安装并开启 VPN；普通未越狱设备需使用具备 `Network Extension (Packet Tunnel)` 与 `App Groups` 权限的**付费 Apple 开发者证书**重签（免费 Apple ID 的 7 天自签无法授予 VPN 扩展权限）。查看全部历史版本：[Releases](https://github.com/FFreshFish/FishLine/releases)。
 
 ## 核心特性

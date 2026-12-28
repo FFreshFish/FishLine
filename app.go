@@ -67,8 +67,9 @@ type App struct {
 	tunAsking atomic.Bool // Windows' UAC prompt for TUN's core waits for an answer (tunPrompt)
 	lockFell  atomic.Bool // the exit lock's fallback to the system proxy, as refresh last found it
 	tunUp     tunUpProbe  // whether the core's TUN device is up, as last asked (app_tun.go); under mu
-	probePort int
-	gw        *gateway.Gateway
+	probePort    int
+	selfProxyURL atomic.Pointer[string] // authenticated loopback proxy URL set by lockCore on Android
+	gw           *gateway.Gateway
 	// tunFirewall is whether a firewall that may drop what comes back on
 	// the TUN device was on at the last look (probeTunDNS).
 	tunFirewall atomic.Bool

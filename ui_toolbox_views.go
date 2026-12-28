@@ -133,15 +133,24 @@ func pillSearchBar(p *pal, key string, leadIcon *ui.SVG, placeholder string, sig
 }
 
 // metricSubCard renders Bettbox Screenshot-2's compact tinted metric tile.
+// Value and unit are formatted as one clean text run so they never overlap on
+// Android or Desktop CJK font shapers.
 func metricSubCard(p *pal, ico *ui.SVG, tint s.Color, label string, value func() string, unit string) {
+	metricSubCardActive(p, ico, tint, label, value, func() string { return unit }, nil)
+}
+
+func metricSubCardActive(p *pal, ico *ui.SVG, tint s.Color, label string, value, unit func() string, active func() bool) {
 	iconBg := p.card.Mix(tint, .16)
 	if p.dark {
 		iconBg = p.card.Mix(tint, .24)
 	}
+	isActive := func() bool { return active != nil && active() }
 	ui.Row().Style(
 		s.Grow(1), s.Basis(0), s.MinWidth(132), s.Padding(space3, space3), s.Gap(space2),
 		s.Align(s.Center), s.Radius(p.r(radiusPanel)), s.Background(p.hair2.Alpha(.65)),
 		s.BorderWidth(1), s.BorderColor(p.hair2),
+		s.When(isActive, s.Background(p.card.Mix(tint, .12)), s.BorderColor(tint.Alpha(.48))),
+		colorsFade(),
 	).Children(func() {
 		ui.Box().Style(
 			s.Width(32), s.Height(32), s.NoShrink(true),
@@ -152,12 +161,17 @@ func metricSubCard(p *pal, ico *ui.SVG, tint s.Color, label string, value func()
 		})
 		ui.Column().Style(s.Gap(2), s.Grow(1), s.Basis(0), s.MinWidth(0)).Children(func() {
 			ui.Text(label).Style(s.FontSize(textLabel), s.FontWeight(500), s.TextColor(p.mute), s.SingleLine(true))
-			ui.Row().Style(s.Gap(space1), s.Align(s.Baseline), s.MinWidth(0)).Children(func() {
-				ui.Text(value).Style(s.FontSize(textRow), s.FontWeight(600), s.FontFeatures("tnum"), s.TextColor(p.ink), s.SingleLine(true), s.Ellipsis("…"))
-				if unit != "" {
-					ui.Text(unit).Style(s.FontSize(textLabel), s.TextColor(p.mute), s.NoWrap(true))
+			ui.Text(func() string {
+				v := value()
+				u := ""
+				if unit != nil {
+					u = unit()
 				}
-			})
+				if u != "" {
+					return v + " " + u
+				}
+				return v
+			}).Style(s.FontSize(textRow), s.FontWeight(600), s.FontFeatures("tnum"), s.TextColor(p.ink), s.SingleLine(true), s.Ellipsis("…"))
 		})
 	})
 }
@@ -267,7 +281,7 @@ func (u *UI) viewSpeedTest(c *ui.Context, p *pal, compact bool) {
 				if compact {
 					gSize = 212
 				}
-				speedTestGauge(p, gSize, tb.speedLiveMbps.Get, tb.speedPhase.Get, accent)
+				speedTestGauge(p, gSize, tb.speedLiveMbps.Get, tb.speedPhase.Get, tb.speedSpin.Get, accent)
 				ui.ButtonBase().Key("st-start").
 					Label(func() string {
 						if tb.busy.Get() {
@@ -308,11 +322,11 @@ func (u *UI) viewSpeedTest(c *ui.Context, p *pal, compact bool) {
 
 			// Right half of Hero Card: 3-step phase bar + 2x2 metric sub-cards
 			ui.Column().Style(s.Grow(1), s.Basis(0), s.MinWidth(250), s.Gap(space4), s.Align(s.Stretch)).Children(func() {
-				// 3-step progress indicator: ● 延迟 — ● 下载 — ● 上传
+				// 3-step progress indicator: ● 延迟 — ● 下载 — ● 上传 (Bettbox expanding active pill)
 				phaseStep := func(stepID, label string, order int) {
 					state := func() int {
 						ph := tb.speedPhase.Get()
-						cur := map[string]int{"": 0, "latency": 1, "download": 2, "upload": 3, "done": 4}[ph]
+						cur := map[string]int{"": 0, "connecting": 1, "latency": 1, "download": 2, "upload": 3, "done": 4}[ph]
 						if cur > order {
 							return 2 // done
 						}
@@ -322,16 +336,26 @@ func (u *UI) viewSpeedTest(c *ui.Context, p *pal, compact bool) {
 						return 0 // pending
 					}
 					ui.Row().Style(s.Gap(space1), s.Align(s.Center), s.NoShrink(true)).Children(func() {
-						ui.Box().Style(s.Width(7), s.Height(7), s.Radius(p.r(radiusPill)), s.Background(func() s.Color {
-							switch state() {
-							case 2:
-								return p.good
-							case 1:
-								return accent
-							default:
-								return p.faint
-							}
-						}), colorsFade())
+						ui.Box().Style(
+							s.Width(func() float32 {
+								if state() == 1 {
+									return 16
+								}
+								return 7
+							}),
+							s.Height(7), s.Radius(p.r(radiusPill)),
+							s.Background(func() s.Color {
+								switch state() {
+								case 2:
+									return p.good
+								case 1:
+									return accent
+								default:
+									return p.faint
+								}
+							}),
+							ui.Animate(&ui.Transition{Animation: motionShort, Colors: true, Width: true}),
+						)
 						ui.Text(label).Style(s.FontSize(textMeta), s.FontWeight(500), s.NoWrap(true), s.TextColor(func() s.Color {
 							if state() > 0 {
 								return p.ink
@@ -352,33 +376,55 @@ func (u *UI) viewSpeedTest(c *ui.Context, p *pal, compact bool) {
 					return func() string {
 						v := sig.Get()
 						if v <= 0.01 {
-							return "——"
+							return "—"
 						}
-						if v >= 100 {
+						if v >= 1000 {
+							return fmt.Sprintf("%.2f", v/1000)
+						}
+						if v >= 10 {
 							return fmt.Sprintf("%.1f", v)
 						}
 						return fmt.Sprintf("%.2f", v)
+					}
+				}
+				unitMbps := func(sig *ui.Signal[float64]) func() string {
+					return func() string {
+						if sig.Get() >= 1000 {
+							return "Gbps"
+						}
+						return "Mbps"
 					}
 				}
 				fmtMs := func(sig *ui.Signal[float64]) func() string {
 					return func() string {
 						v := sig.Get()
 						if v <= 0.01 {
-							return "——"
+							return "—"
 						}
 						return fmt.Sprintf("%.1f", v)
+					}
+				}
+				unitMs := func(sig *ui.Signal[float64]) func() string {
+					return func() string {
+						if sig.Get() <= 0.01 {
+							return ""
+						}
+						return "ms"
 					}
 				}
 
 				// 2x2 Metric Sub-Cards (Download / Upload / Latency / Jitter)
 				ui.Column().Style(s.Gap(space2)).Children(func() {
 					ui.Row().Style(s.Gap(space2), s.Wrap(true)).Children(func() {
-						metricSubCard(p, tbDownIcon, accent, i18n.T("下载", "Download"), fmtMbps(tb.speedDownMbps), "Mbps")
-						metricSubCard(p, tbUpIcon, s.Hex("#8E5BD0"), i18n.T("上传", "Upload"), fmtMbps(tb.speedUpMbps), "Mbps")
+						metricSubCardActive(p, tbDownIcon, accent, i18n.T("下载", "Download"), fmtMbps(tb.speedDownMbps), unitMbps(tb.speedDownMbps), func() bool { return tb.speedPhase.Get() == "download" })
+						metricSubCardActive(p, tbUpIcon, s.Hex("#8E5BD0"), i18n.T("上传", "Upload"), fmtMbps(tb.speedUpMbps), unitMbps(tb.speedUpMbps), func() bool { return tb.speedPhase.Get() == "upload" })
 					})
 					ui.Row().Style(s.Gap(space2), s.Wrap(true)).Children(func() {
-						metricSubCard(p, tbTimerIcon, s.Hex("#2E7DD7"), i18n.T("延迟", "Latency"), fmtMs(tb.speedLatencyMs), "ms")
-						metricSubCard(p, tbPulseIcon, s.Hex("#00A3A3"), i18n.T("抖动", "Jitter"), fmtMs(tb.speedJitterMs), "ms")
+						metricSubCardActive(p, tbTimerIcon, s.Hex("#2E7DD7"), i18n.T("延迟", "Latency"), fmtMs(tb.speedLatencyMs), unitMs(tb.speedLatencyMs), func() bool {
+							ph := tb.speedPhase.Get()
+							return ph == "connecting" || ph == "latency"
+						})
+						metricSubCardActive(p, tbPulseIcon, s.Hex("#00A3A3"), i18n.T("抖动", "Jitter"), fmtMs(tb.speedJitterMs), unitMs(tb.speedJitterMs), nil)
 					})
 				})
 			})
@@ -414,17 +460,13 @@ func (u *UI) viewSpeedTest(c *ui.Context, p *pal, compact bool) {
 					}).Style(s.FontSize(textBody), s.FontWeight(500), s.TextColor(accent), s.SingleLine(true), s.Ellipsis("…"))
 				})
 				infoRow(tbServerIcon, i18n.T("测速服务器", "Server"), func() {
-					ui.DynamicOn(tb.speedServerID.Get, func(sid string) {
-						srv := toolbox.SpeedServerByID(sid)
-						if sid == "custom" {
-							srv = toolbox.SpeedServer{ID: "custom", Name: i18n.T("自定义测速节点", "Custom server")}
-						}
-						flagBadgeCC(p, srv.Country, 16)
-						ui.Text(srv.Name).Style(s.FontSize(textBody), s.FontWeight(600), s.TextColor(p.ink), s.SingleLine(true), s.Ellipsis("…"))
+					ui.DynamicOn(tb.speedServerFlag.Get, func(cc string) {
+						flagBadgeCC(p, cc, 16)
 					})
+					ui.Text(tb.speedServerName.Get).Style(s.FontSize(textBody), s.FontWeight(600), s.TextColor(p.ink), s.SingleLine(true), s.Ellipsis("…"))
 				})
 
-				// Server selector chips directly inside the info card
+				// Server selector chips directly inside the info card (Bettbox: Apple / Cloudflare / Speedtest / Custom)
 				ui.Box().Style(s.Height(1), s.Background(p.hair2))
 				ui.Row().Style(s.Gap(6), s.Wrap(true)).Children(func() {
 					for _, srv := range toolbox.DefaultSpeedServers {
@@ -439,6 +481,8 @@ func (u *UI) viewSpeedTest(c *ui.Context, p *pal, compact bool) {
 								colorsFade(),
 							).OnClick(func() {
 							tb.speedServerID.Set(sv.ID)
+							tb.speedServerName.Set(sv.Name)
+							tb.speedServerFlag.Set(sv.Country)
 							tb.target.Set(sv.DownloadURL)
 						}).Children(func() {
 							flagBadgeCC(p, sv.Country, 13)
@@ -457,7 +501,11 @@ func (u *UI) viewSpeedTest(c *ui.Context, p *pal, compact bool) {
 							s.BorderWidth(1), s.BorderColor(p.hair),
 							s.When(onCustom, s.BorderColor(accent), s.Background(p.card.Mix(accent, .14))),
 							colorsFade(),
-						).OnClick(func() { tb.speedServerID.Set("custom") }).Children(func() {
+						).OnClick(func() {
+						tb.speedServerID.Set("custom")
+						tb.speedServerName.Set(i18n.T("自定义测速节点", "Custom server"))
+						tb.speedServerFlag.Set("")
+					}).Children(func() {
 						ui.Text(i18n.T("自定义", "Custom")).Style(s.FontSize(textLabel), s.FontWeight(600), s.TextColor(func() s.Color {
 							if onCustom() {
 								return accent
@@ -475,7 +523,7 @@ func (u *UI) viewSpeedTest(c *ui.Context, p *pal, compact bool) {
 			// Attribution footnote matching Bettbox Screenshot 2
 			ui.Row().Style(s.Gap(6), s.Align(s.Start), s.Padding(0, space1)).Children(func() {
 				ui.Icon(tbInfoIcon).Style(s.Width(14), s.Height(14), s.TextColor(p.mute), s.NoShrink(true), s.Margin(2, 0, 0, 0))
-				ui.Text(i18n.T("测速服务器由网络上公开的第三方提供，特别感谢 Apple、Cloudflare 以及开放测速节点。", "Speed test endpoints are provided by public third-party CDNs including Apple and Cloudflare.")).
+				ui.Text(i18n.T("测速服务器由网络上公开的第三方提供，特别感谢 Apple、Cloudflare 以及 Speedtest by Ookla。", "Speed test endpoints are provided by public third-party CDNs including Apple, Cloudflare, and Speedtest by Ookla.")).
 					Style(s.FontSize(textLabel), s.LineHeight(leadText), s.TextColor(p.mute), s.Grow(1), s.Basis(0), s.MinWidth(0))
 			})
 		})

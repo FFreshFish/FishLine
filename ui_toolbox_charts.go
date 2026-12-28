@@ -1,7 +1,8 @@
 package main
 
 // Custom GPU-drawn charts for FishLine's Bettbox-identical Toolbox pages:
-//   - Semicircular Speed Test Arc Gauge (0..1G+ non-linear Bettbox scale)
+//   - 270° Bettbox Speed Test Arc Gauge (0..1G+ non-linear scale, connecting
+//     orbiting scanner arc, tapered speedometer needle, clean centered readout)
 //   - Traffic Stats Donut Ring Chart (Upload vs Download split)
 //   - Local Ping RTT Sparkline Bar Chart
 
@@ -17,8 +18,8 @@ import (
 	"github.com/FFreshFish/FishLine/internal/toolbox"
 )
 
-// appendArcPolyline appends a smooth circular arc from startDeg to endDeg
-// (screen coordinates, 0° = right, 90° = down, 150° = bottom-left, 270° = top, 390° = bottom-right).
+// appendArcPath appends a smooth circular arc from startDeg to endDeg
+// (screen coordinates, 0° = right, 90° = down, 135° = bottom-left, 270° = top, 405° = bottom-right).
 func appendArcPath(path *ui.Path, cx, cy, r, startDeg, endDeg float32, steps int) {
 	if steps < 4 {
 		steps = 4
@@ -36,19 +37,23 @@ func appendArcPath(path *ui.Path, cx, cy, r, startDeg, endDeg float32, steps int
 	}
 }
 
-// speedTestGauge paints Bettbox's exact 240° semicircular speed gauge:
-// non-linear tick labels (0, 5, 10, 50, 100, 250, 500, 750, 1G+), animated
-// active arc driven by gaugeSweepAnim, center status & live Mbps readout.
-func speedTestGauge(p *pal, size float32, liveMbps func() float64, phase func() string, accent s.Color) ui.Element {
+// speedTestGauge paints Bettbox's exact 270° speedometer gauge (matching
+// lib/pages/speed_test/gauge.dart):
+//   - non-linear ticks (0, 5, 10, 50, 100, 250, 500, 750, 1G+)
+//   - orbiting scanner arc while connecting / testing latency
+//   - animated tapered needle + progress arc during download / upload / done
+//   - clean single-dash "—" idle placeholder centered well clear of 0 and 1G+
+func speedTestGauge(p *pal, size float32, liveMbps func() float64, phase func() string, spin func() float32, accent s.Color) ui.Element {
 	frac := ui.AnimateTo(func() float32 {
 		return float32(toolbox.SpeedGaugeFraction(liveMbps()))
 	}, gaugeSweepAnim)
 
-	box := ui.Box().Key("speed-gauge").Style(s.Width(size), s.Height(size*.88), s.NoShrink(true))
+	box := ui.Box().Key("speed-gauge").Style(s.Width(size), s.Height(size*.92), s.NoShrink(true))
 	ui.Effect(func() {
 		_ = frac.Get()
 		_ = phase()
 		_ = liveMbps()
+		_ = spin()
 		box.Repaint()
 	})
 
@@ -56,43 +61,52 @@ func speedTestGauge(p *pal, size float32, liveMbps func() float64, phase func() 
 		f := ui.Untrack(frac.Get)
 		ph := ui.Untrack(phase)
 		mbps := ui.Untrack(liveMbps)
+		sp := ui.Untrack(spin)
 
 		cx := r.X + r.W/2
 		cy := r.Y + r.W*0.49
-		strokeW := max(float32(12), r.W*0.072)
-		radius := r.W*0.44 - strokeW/2
+		strokeW := max(float32(12), r.W/13.0)
+		radius := r.W*0.48 - strokeW/2
 
-		const startDeg = float32(150)
-		const sweepDeg = float32(240)
+		// Bettbox exact geometry: _start = 135° (0.75π), _sweep = 270° (1.5π)
+		const startDeg = float32(135)
+		const sweepDeg = float32(270)
+
+		isUpload := ph == "upload"
+		activeCol := accent
+		if isUpload {
+			activeCol = s.Hex("#8E5BD0")
+		}
 
 		// 1. Background track arc
 		var track ui.Path
-		appendArcPath(&track, cx, cy, radius, startDeg, startDeg+sweepDeg, 72)
+		appendArcPath(&track, cx, cy, radius, startDeg, startDeg+sweepDeg, 80)
 		track.Cap(ui.RoundCap)
 		pt.StrokePath(&track, strokeW, p.hair2)
 
-		// 2. Animated active speed arc + glowing indicator tip
-		if f > 0.004 {
+		// 2. Active speed arc (during download / upload / done)
+		hasValue := ph == "download" || ph == "upload" || ph == "done"
+		if hasValue && f > 0.004 {
 			endDeg := startDeg + sweepDeg*min(1, f)
 			var active ui.Path
-			appendArcPath(&active, cx, cy, radius, startDeg, endDeg, max(12, int(72*f)))
+			appendArcPath(&active, cx, cy, radius, startDeg, endDeg, max(12, int(80*f)))
 			active.Cap(ui.RoundCap)
-			arcCol := accent
-			if ph == "upload" {
-				arcCol = s.Hex("#8E5BD0")
-			}
-			pt.StrokePath(&active, strokeW, arcCol)
-
-			// Indicator dot at tip
-			tipRad := float64(endDeg) * math.Pi / 180.0
-			tx := cx + radius*float32(math.Cos(tipRad))
-			ty := cy + radius*float32(math.Sin(tipRad))
-			dotR := strokeW * 0.36
-			pt.Fill(ui.Rect{X: tx - dotR, Y: ty - dotR, W: dotR * 2, H: dotR * 2}, p.paper, dotR)
+			pt.StrokePath(&active, strokeW, activeCol)
 		}
 
-		// 3. Bettbox's exact 9 non-linear dial tick labels inside the arc
-		labelR := radius - strokeW*1.28
+		// 3. Bettbox orbiting scanner arc while connecting or testing latency
+		isSpinning := ph == "connecting" || ph == "latency"
+		if isSpinning {
+			const segDeg = float32(38)
+			segStart := startDeg + (sweepDeg-segDeg)*max(0, min(1, sp))
+			var scanner ui.Path
+			appendArcPath(&scanner, cx, cy, radius, segStart, segStart+segDeg, 20)
+			scanner.Cap(ui.RoundCap)
+			pt.StrokePath(&scanner, strokeW, activeCol.Alpha(.78))
+		}
+
+		// 4. Bettbox's exact 9 non-linear dial tick labels inside the arc
+		labelR := radius - strokeW/2 - r.W*0.085
 		n := len(toolbox.SpeedGaugeLabels) - 1
 		for i, lbl := range toolbox.SpeedGaugeLabels {
 			t := float32(i) / float32(n)
@@ -101,19 +115,45 @@ func speedTestGauge(p *pal, size float32, liveMbps func() float64, phase func() 
 			lx := cx + labelR*float32(math.Cos(rad))
 			ly := cy + labelR*float32(math.Sin(rad))
 			col := p.mute
-			weight := 500
-			if i == 0 || (f > 0.01 && t <= f+0.02) {
+			weight := 600
+			if hasValue && t <= f+0.015 {
 				col = p.ink
-				weight = 600
+				weight = 700
+			} else if i == 0 && !isSpinning {
+				col = p.ink2
 			}
 			span := ui.Span{Text: lbl, Style: s.Of(s.FontSize(textLabel), s.FontWeight(weight), s.TextColor(col))}
 			met := pt.ShapeText(lbl, span.Style, 0)
 			pt.RichText(lx-met.Width/2, ly-met.Height/2, 0, span)
 		}
 
-		// 4. Center status text + big speed readout + Mbps label
+		// 5. Bettbox tapered speedometer needle (drawn during download/upload/done)
+		if hasValue && f > 0.002 {
+			deg := startDeg + sweepDeg*min(1, f)
+			rad := float64(deg) * math.Pi / 180.0
+			dx, dy := float32(math.Cos(rad)), float32(math.Sin(rad))
+			nx, ny := -dy, dx
+			outer := r.W * 0.48
+			bx, by := cx-dx*outer*0.08, cy-dy*outer*0.08
+			tx, ty := cx+dx*outer*0.50, cy+dy*outer*0.50
+			baseHalf := outer * 0.055
+			tipHalf := outer * 0.022
+			var needle ui.Path
+			needle.MoveTo(bx+nx*baseHalf, by+ny*baseHalf)
+			needle.LineTo(tx+nx*tipHalf, ty+ny*tipHalf)
+			needle.LineTo(tx-nx*tipHalf, ty-ny*tipHalf)
+			needle.LineTo(bx-nx*baseHalf, by-ny*baseHalf)
+			needle.Close()
+			pt.FillPath(&needle, p.ink.Alpha(.78))
+			hubR := outer * 0.055
+			pt.Fill(ui.Rect{X: cx - hubR, Y: cy - hubR, W: hubR * 2, H: hubR * 2}, activeCol, hubR)
+		}
+
+		// 6. Clean centered readout inside the lower well (strictly clear of 0 and 1G+)
 		status := i18n.T("准备就绪", "Ready")
 		switch ph {
+		case "connecting":
+			status = i18n.T("正在连接测速节点", "Connecting")
 		case "latency":
 			status = i18n.T("正在测试延迟", "Testing ping")
 		case "download":
@@ -125,26 +165,37 @@ func speedTestGauge(p *pal, size float32, liveMbps func() float64, phase func() 
 		}
 		stSpan := ui.Span{Text: status, Style: s.Of(s.FontSize(textMeta), s.FontWeight(500), s.TextColor(p.ink2))}
 		stMet := pt.ShapeText(status, stSpan.Style, 0)
-		pt.RichText(cx-stMet.Width/2, cy-stMet.Height/2+6, 0, stSpan)
+		pt.RichText(cx-stMet.Width/2, cy+radius*0.12, 0, stSpan)
 
-		valText := "——"
-		valCol := p.mute
-		if mbps > 0.01 {
-			if mbps >= 100 {
+		unitText := "⇄ Mbps"
+		if hasValue && mbps > 0.01 {
+			var valText string
+			if mbps >= 1000 {
+				valText = fmt.Sprintf("%.2f", mbps/1000)
+				unitText = "⇄ Gbps"
+			} else if mbps >= 10 {
 				valText = fmt.Sprintf("%.1f", mbps)
 			} else {
 				valText = fmt.Sprintf("%.2f", mbps)
 			}
-			valCol = p.ink
+			valSize := float32(textPage)
+			if r.W < 220 {
+				valSize = float32(textTitle)
+			}
+			valSpan := ui.Span{Text: valText, Style: s.Of(s.FontSize(valSize), s.FontWeight(700), s.FontFeatures("tnum"), s.TextColor(p.ink))}
+			valMet := pt.ShapeText(valText, valSpan.Style, 0)
+			pt.RichText(cx-valMet.Width/2, cy+radius*0.34, 0, valSpan)
+		} else {
+			// Draw a crisp vector centered dash when idle so Android CJK font
+			// fallbacks for U+2014 can never drift off-center or touch 1G+.
+			dashW := min(float32(28), r.W*0.14)
+			dashH := float32(2.6)
+			pt.Fill(ui.Rect{X: cx - dashW/2, Y: cy + radius*0.50 - dashH/2, W: dashW, H: dashH}, p.mute.Alpha(.85), dashH/2)
 		}
-		valSpan := ui.Span{Text: valText, Style: s.Of(s.FontSize(textPage), s.FontWeight(700), s.FontFeatures("tnum"), s.TextColor(valCol))}
-		valMet := pt.ShapeText(valText, valSpan.Style, 0)
-		pt.RichText(cx-valMet.Width/2, cy+22, 0, valSpan)
 
-		unitText := "⇄ Mbps"
-		uSpan := ui.Span{Text: unitText, Style: s.Of(s.FontSize(textMeta), s.FontWeight(600), s.TextColor(accent))}
+		uSpan := ui.Span{Text: unitText, Style: s.Of(s.FontSize(textMeta), s.FontWeight(600), s.TextColor(activeCol))}
 		uMet := pt.ShapeText(unitText, uSpan.Style, 0)
-		pt.RichText(cx-uMet.Width/2, cy+54, 0, uSpan)
+		pt.RichText(cx-uMet.Width/2, cy+radius*0.74, 0, uSpan)
 	})
 	return box
 }
@@ -168,7 +219,6 @@ func trafficDonutChart(p *pal, size float32, upBytes, downBytes func() int64, up
 		strokeW := max(float32(10), r.W*0.13)
 		radius := r.W*0.44 - strokeW/2
 
-		// Base subtle ring
 		var ring ui.Path
 		ring.Circle(cx, cy, radius)
 		pt.StrokePath(&ring, strokeW, p.hair2)
@@ -180,7 +230,6 @@ func trafficDonutChart(p *pal, size float32, upBytes, downBytes func() int64, up
 			if up > 0 && down > 0 {
 				gap = 5
 			}
-			// Start at top (-90°)
 			start := float32(-90)
 			if up > 0 {
 				sweep := max(6, 360*upFrac-gap)
@@ -199,7 +248,6 @@ func trafficDonutChart(p *pal, size float32, upBytes, downBytes func() int64, up
 			}
 		}
 
-		// Center total volume text
 		totText := toolbox.HumanBytes(total)
 		tSpan := ui.Span{Text: totText, Style: s.Of(s.FontSize(textMeta), s.FontWeight(600), s.FontFeatures("tnum"), s.TextColor(p.ink))}
 		tMet := pt.ShapeText(totText, tSpan.Style, 0)
@@ -226,7 +274,6 @@ func pingBarChart(p *pal, samples []time.Duration, avg time.Duration) ui.Element
 			}
 			maxMs *= 1.15
 
-			// Average dashed line
 			if avg > 0 {
 				avgMs := float64(avg) / float64(time.Millisecond)
 				ay := r.Y + padY + innerH*float32(1-avgMs/maxMs)

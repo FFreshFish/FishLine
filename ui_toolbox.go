@@ -3,8 +3,11 @@ package main
 import (
 	"context"
 	"maps"
+	"math"
 	"strings"
 	"sync"
+	"sync/atomic"
+	"time"
 
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
@@ -38,7 +41,10 @@ type toolboxUI struct {
 
 	// Speed Test live telemetry & history
 	speedServerID    *ui.Signal[string]
+	speedServerName  *ui.Signal[string]
+	speedServerFlag  *ui.Signal[string]
 	speedPhase       *ui.Signal[string]
+	speedSpin        *ui.Signal[float32]
 	speedLiveMbps    *ui.Signal[float64]
 	speedDownMbps    *ui.Signal[float64]
 	speedUpMbps      *ui.Signal[float64]
@@ -63,8 +69,10 @@ type toolboxUI struct {
 	mrsFilter    *ui.Signal[string]
 	unlockFilter *ui.Signal[string]
 
-	cancelMu sync.Mutex
-	cancelFn context.CancelFunc
+	cancelMu     sync.Mutex
+	cancelFn     context.CancelFunc
+	runGen       atomic.Int64
+	userCanceled atomic.Bool
 }
 
 func defaultTileSizes() map[toolbox.ToolID]string {
@@ -100,7 +108,10 @@ func newToolboxUI() toolboxUI {
 		lastPub:          ui.NewSignal(""),
 		lastSec:          ui.NewSignal(""),
 		speedServerID:    ui.NewSignal(toolbox.DefaultSpeedServers[0].ID),
+		speedServerName:  ui.NewSignal(toolbox.DefaultSpeedServers[0].Name),
+		speedServerFlag:  ui.NewSignal(toolbox.DefaultSpeedServers[0].Country),
 		speedPhase:       ui.NewSignal(""),
+		speedSpin:        ui.NewSignal(float32(0)),
 		speedLiveMbps:    ui.NewSignal(0.0),
 		speedDownMbps:    ui.NewSignal(0.0),
 		speedUpMbps:      ui.NewSignal(0.0),
@@ -132,16 +143,30 @@ func init() {
 	})
 }
 
-func (u *UI) setToolboxCancel(fn context.CancelFunc) {
+func (u *UI) startToolboxRun() (int64, context.Context) {
+	u.toolbox.userCanceled.Store(false)
+	gen := u.toolbox.runGen.Add(1)
+	ctx, cancel := context.WithCancel(context.Background())
 	u.toolbox.cancelMu.Lock()
 	if u.toolbox.cancelFn != nil {
 		u.toolbox.cancelFn()
 	}
-	u.toolbox.cancelFn = fn
+	u.toolbox.cancelFn = cancel
+	u.toolbox.cancelMu.Unlock()
+	return gen, ctx
+}
+
+func (u *UI) finishToolboxRun(gen int64) {
+	u.toolbox.cancelMu.Lock()
+	if u.toolbox.runGen.Load() == gen {
+		u.toolbox.cancelFn = nil
+	}
 	u.toolbox.cancelMu.Unlock()
 }
 
 func (u *UI) cancelToolbox() {
+	u.toolbox.userCanceled.Store(true)
+	u.toolbox.runGen.Add(1)
 	u.toolbox.cancelMu.Lock()
 	fn := u.toolbox.cancelFn
 	u.toolbox.cancelFn = nil
@@ -219,7 +244,8 @@ func (u *UI) openToolbox(id toolbox.ToolID, autoRun bool) {
 	}
 }
 
-// execSpeedTest executes the 3-phase Bettbox speed test with live gauge updates.
+// execSpeedTest executes Bettbox's multi-phase, multi-stream speed test with
+// immediate gauge scanner animation and live 100ms needle updates.
 func (u *UI) execSpeedTest() {
 	tb := &u.toolbox
 	if tb.busy.Peek() {
@@ -228,7 +254,8 @@ func (u *UI) execSpeedTest() {
 	tb.active.Set(toolbox.ToolSpeedTest)
 	tb.busy.Set(true)
 	tb.errMsg.Set("")
-	tb.speedPhase.Set("latency")
+	tb.speedPhase.Set("connecting")
+	tb.speedSpin.Set(0)
 	tb.speedLiveMbps.Set(0)
 	tb.speedDownMbps.Set(0)
 	tb.speedUpMbps.Set(0)
@@ -255,18 +282,61 @@ func (u *UI) execSpeedTest() {
 			PingURL:     dl,
 		}
 	}
+	tb.speedServerName.Set(srv.Name)
+	tb.speedServerFlag.Set(srv.Country)
 	useProxy := tb.useProxy.Peek()
-	ctx, cancel := context.WithCancel(context.Background())
-	u.setToolboxCancel(cancel)
+	gen, ctx := u.startToolboxRun()
+
+	// Drive Bettbox's smooth orbiting scanner arc during connecting & latency phases.
+	stopSpin := make(chan struct{})
+	go func() {
+		ticker := time.NewTicker(40 * time.Millisecond)
+		defer ticker.Stop()
+		t0 := time.Now()
+		for {
+			select {
+			case <-stopSpin:
+				return
+			case <-ctx.Done():
+				return
+			case <-ticker.C:
+				if u.win == nil || tb.runGen.Load() != gen {
+					return
+				}
+				ph := tb.speedPhase.Peek()
+				if ph != "connecting" && ph != "latency" {
+					continue
+				}
+				sec := time.Since(t0).Seconds()
+				// Smooth 1.1s back-and-forth cosine ease (0 -> 1 -> 0) matching Bettbox _spinner.
+				val := float32(0.5 - 0.5*math.Cos(sec*2*math.Pi/1.1))
+				u.win.Update(func() {
+					if tb.runGen.Load() == gen {
+						tb.speedSpin.Set(val)
+					}
+				})
+			}
+		}
+	}()
 
 	go func() {
-		defer u.setToolboxCancel(nil)
+		defer close(stopSpin)
+		defer u.finishToolboxRun(gen)
 		res, err := u.app.runSpeedTestLive(ctx, srv, useProxy, func(pg toolbox.SpeedTestProgress) {
-			if u.win == nil {
+			if u.win == nil || tb.runGen.Load() != gen {
 				return
 			}
 			u.win.Update(func() {
+				if tb.runGen.Load() != gen {
+					return
+				}
 				tb.speedPhase.Set(pg.Phase)
+				if pg.ServerName != "" {
+					tb.speedServerName.Set(pg.ServerName)
+				}
+				if pg.ServerFlag != "" {
+					tb.speedServerFlag.Set(pg.ServerFlag)
+				}
 				tb.speedLiveMbps.Set(pg.LiveMbps)
 				if pg.DownloadMbps > 0 {
 					tb.speedDownMbps.Set(pg.DownloadMbps)
@@ -282,15 +352,19 @@ func (u *UI) execSpeedTest() {
 				}
 			})
 		})
-		if u.win == nil {
+		canceled := tb.userCanceled.Load()
+		if u.win == nil || tb.runGen.Load() != gen {
 			return
 		}
 		u.win.Update(func() {
+			if tb.runGen.Load() != gen {
+				return
+			}
 			tb.busy.Set(false)
 			if err != nil {
 				tb.speedPhase.Set("")
 				tb.speedLiveMbps.Set(0)
-				if ctx.Err() == nil {
+				if !canceled {
 					tb.errMsg.Set(err.Error())
 				}
 				return
@@ -298,6 +372,12 @@ func (u *UI) execSpeedTest() {
 			r := res
 			tb.speedRes.Set(&r)
 			tb.speedPhase.Set("done")
+			if res.ServerName != "" {
+				tb.speedServerName.Set(res.ServerName)
+			}
+			if res.ServerFlag != "" {
+				tb.speedServerFlag.Set(res.ServerFlag)
+			}
 			tb.speedLiveMbps.Set(res.Mbps)
 			tb.speedDownMbps.Set(res.Mbps)
 			tb.speedUpMbps.Set(res.UploadMbps)
@@ -364,16 +444,19 @@ func (u *UI) execToolbox() {
 		tb.output.Set("Preview mode: start FishLine core to run live diagnostics.")
 		return
 	}
-	ctx, cancel := context.WithCancel(context.Background())
-	u.setToolboxCancel(cancel)
+	gen, ctx := u.startToolboxRun()
 
 	go func() {
-		defer u.setToolboxCancel(nil)
+		defer u.finishToolboxRun(gen)
 		res, err := u.app.runToolbox(ctx, req)
-		if u.win == nil {
+		canceled := tb.userCanceled.Load()
+		if u.win == nil || tb.runGen.Load() != gen {
 			return
 		}
 		u.win.Update(func() {
+			if tb.runGen.Load() != gen {
+				return
+			}
 			tb.busy.Set(false)
 			if res.Output != "" {
 				tb.output.Set(res.Output)
@@ -414,7 +497,7 @@ func (u *UI) execToolbox() {
 			if res.Traffic != nil {
 				tb.trafficRes.Set(res.Traffic)
 			}
-			if err != nil && ctx.Err() == nil {
+			if err != nil && !canceled {
 				tb.errMsg.Set(err.Error())
 			}
 		})

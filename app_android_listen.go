@@ -59,6 +59,8 @@ func lockCore(a *App) {
 		return
 	}
 	via := &url.URL{Scheme: "http", User: login, Host: "127.0.0.1:" + strconv.Itoa(l.SelfPort)}
+	viaStr := via.String()
+	a.selfProxyURL.Store(&viaStr)
 	tr := netproxy.Transport().Clone()
 	tr.Proxy = func(req *http.Request) (*url.URL, error) {
 		// A tailnet machine (a subscription on a Headscale box, say) is

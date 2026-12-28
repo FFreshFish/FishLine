@@ -114,17 +114,32 @@ func (a *App) saveAgeSecretKey(secret string) error {
 	})
 }
 
-// toolboxProxyURL returns the local mihomo HTTP proxy URL when the core is
-// running and mixed-port is active, or "" when direct mode should be used.
+// toolboxProxyURL returns the authenticated local Mihomo HTTP proxy URL when
+// the core is running, or "" when direct mode should be used. On Android it
+// uses lockCore's authenticated SelfPort so probes never hit HTTP 407; on
+// Desktop it attaches settings.Authentication credentials when configured.
 func (a *App) toolboxProxyURL() string {
 	if a.core == nil || a.core.Status().State != core.Running {
 		return ""
 	}
-	port := a.settings.Get().MixedPort
+	if p := a.selfProxyURL.Load(); p != nil && *p != "" {
+		return *p
+	}
+	s := a.settings.Get()
+	port := s.MixedPort
 	if port <= 0 {
 		return ""
 	}
-	return "http://127.0.0.1:" + strconv.Itoa(port)
+	u := &url.URL{
+		Scheme: "http",
+		Host:   "127.0.0.1:" + strconv.Itoa(port),
+	}
+	if len(s.Authentication) > 0 {
+		if user, pass, ok := strings.Cut(s.Authentication[0], ":"); ok && user != "" {
+			u.User = url.UserPassword(user, pass)
+		}
+	}
+	return u.String()
 }
 
 // lastTickSnapshot returns the latest recorded traffic tick under a.mu.
