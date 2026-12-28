@@ -1,9 +1,9 @@
 // Package nowindow starts other programs without a console window.
 //
-// fish is a GUI process on Windows and has no console of its own, so
+// fishline is a GUI process on Windows and has no console of its own, so
 // Windows opens a new, visible one for every console program it starts,
 // for as long as that program runs: a window that flashes on screen each
-// time something is probed. Every program fish starts is started through
+// time something is probed. Every program fishline starts is started through
 // this package, which asks Windows not to do that. On the other systems
 // it is os/exec and nothing more.
 //

@@ -13,14 +13,14 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fish/fish/internal/mihomo"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/ruleset"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/mihomo"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/ruleset"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // hitHost resolves to this machine, by the core's own hosts.
-const hitHost = "hit.fish-rule-test.net"
+const hitHost = "hit.fishline-rule-test.net"
 
 func withHitHost(s *settings.Settings) {
 	s.Hosts = []string{hitHost + "=127.0.0.1"}

@@ -9,9 +9,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/mihomo"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/mihomo"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // Why a node's test failed, when that is known: its server's name did not
@@ -85,7 +85,7 @@ func failureKind(t NodeTest, check nameCheck, known bool) string {
 // namesUnresolved says most of a provider's failed nodes failed because
 // their names did not resolve: 80% of them, and at least two, so that one
 // odd node does not make the provider look misconfigured. The nodes whose
-// servers fish doesn't know (FromConfig) never say why, and don't count.
+// servers fishline doesn't know (FromConfig) never say why, and don't count.
 func namesUnresolved(nodes []NodeView, provider string) bool {
 	failed, dns := 0, 0
 	for _, n := range nodes {

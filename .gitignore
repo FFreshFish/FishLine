@@ -6,4 +6,4 @@ mygo_windows_*.syso
 /resources/*-*/bin/
 /resources/geo/
 /resources/licenses/
-/fish
+/fishline

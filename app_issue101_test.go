@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fish/fish/internal/mihomo"
+	"github.com/FishLine/FishLine/internal/mihomo"
 )
 
 // Issue #101: a widely used template (anchors and merge keys, its own
@@ -194,7 +194,7 @@ func TestIssue101FilledIn(t *testing.T) {
 }
 
 // What the reporter saw. The core answers a reload only after it has tried
-// to download every rule set and subscription the config names, and fish
+// to download every rule set and subscription the config names, and fishline
 // took a wait that ran out for a refusal: with this config in use and
 // GitHub out of reach, adding any Provider ended in "内核无法读取这个
 // Provider：Put "http://mihomo/configs?force=true": context deadline

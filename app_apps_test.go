@@ -11,7 +11,7 @@ import (
 )
 
 // TestAppChoices: the editor's applications are those running and those
-// with connections, each once, with connections first; fish itself is not
+// with connections, each once, with connections first; fishline itself is not
 // one. On macOS each is its bundle, helpers and all; the system's own
 // agents and bundles inside a framework are not offered, and of two of one
 // name the installed one is shown. On Linux the system's helpers and the
@@ -23,14 +23,14 @@ func TestAppChoices(t *testing.T) {
 	t.Cleanup(func() { ownApp = own })
 	switch runtime.GOOS {
 	case "darwin":
-		ownApp = "fish.app"
+		ownApp = "fishline.app"
 		cc := "/Users/me/Library/Application Support/Claude/claude-code/2.1.0/claude.app/Contents/MacOS/claude"
 		running = []string{
 			cc,
 			"/Applications/Claude.app/Contents/MacOS/Claude",
 			"/Applications/Claude.app/Contents/Frameworks/Claude Helper.app/Contents/MacOS/Claude Helper",
 			"/Applications/Zed.app/Contents/MacOS/zed",
-			"/Applications/fish.app/Contents/MacOS/fish",
+			"/Applications/fishline.app/Contents/MacOS/fishline",
 			"/System/Library/CoreServices/Dock.app/Contents/MacOS/Dock",
 			"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/Resources/Python.app/Contents/MacOS/Python",
 			"/usr/libexec/trustd",
@@ -41,7 +41,7 @@ func TestAppChoices(t *testing.T) {
 			"/Applications/Telegram.app/Contents/MacOS/Telegram",
 			"/Applications/Claude.app/Contents/Frameworks/Claude Helper.app/Contents/MacOS/Claude Helper",
 			"/Applications/Claude.app/Contents/Frameworks/Claude Helper.app/Contents/MacOS/Claude Helper",
-			"/Applications/fish.app/Contents/Resources/bin/core",
+			"/Applications/fishline.app/Contents/Resources/bin/core",
 			"/usr/bin/curl",
 		}
 		want = []appChoice{
@@ -51,17 +51,17 @@ func TestAppChoices(t *testing.T) {
 			{Name: "Zed.app", Bundle: "/Applications/Zed.app"},
 		}
 	case "windows":
-		ownApp = "fish.exe"
+		ownApp = "fishline.exe"
 		running = []string{`C:\Program Files\Telegram Desktop\Telegram.exe`, `C:\Program Files\Google\Chrome\Application\chrome.exe`}
-		conns = []string{`C:\Program Files\Google\Chrome\Application\chrome.exe`, `C:\Users\me\AppData\Local\Programs\Microsoft VS Code\Code.exe`, `C:\Program Files\fish\fish.exe`, ""}
+		conns = []string{`C:\Program Files\Google\Chrome\Application\chrome.exe`, `C:\Users\me\AppData\Local\Programs\Microsoft VS Code\Code.exe`, `C:\Program Files\fishline\fishline.exe`, ""}
 		want = []appChoice{{Name: "chrome.exe", Conns: 1}, {Name: "Code.exe", Conns: 1}}
 	default:
-		ownApp = "fish"
+		ownApp = "fishline"
 		running = []string{
 			"/usr/bin/telegram-desktop", "/usr/lib/firefox/firefox", "/usr/lib/firefox/firefox", "/usr/bin/bash", "/usr/bin/zsh",
-			"/usr/lib/systemd/systemd", "/usr/libexec/xdg-desktop-portal", "/usr/bin/fish",
+			"/usr/lib/systemd/systemd", "/usr/libexec/xdg-desktop-portal", "/usr/bin/fishline",
 		}
-		conns = []string{"/usr/lib/firefox/firefox", "/usr/bin/curl", "/usr/bin/fish"}
+		conns = []string{"/usr/lib/firefox/firefox", "/usr/bin/curl", "/usr/bin/fishline"}
 		want = []appChoice{{Name: "curl", Conns: 1}, {Name: "firefox", Conns: 1}, {Name: "telegram-desktop"}}
 	}
 	if got := appChoices(running, conns); fmt.Sprint(got) != fmt.Sprint(want) {

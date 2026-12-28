@@ -6,10 +6,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/settings"
-	"github.com/fish/fish/internal/speed"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FishLine/FishLine/internal/speed"
 )
 
 // The nodes of a snapshot are the last one's while nothing they are made of

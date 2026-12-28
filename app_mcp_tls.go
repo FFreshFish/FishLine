@@ -3,17 +3,17 @@ package main
 // TLS for MCP over HTTP, so that the token and what the tools answer can
 // cross a network that is not the user's: a VPS's, an office's. Two ways:
 //
-//	FISH_MCP_TLS_CERT, FISH_MCP_TLS_KEY   a certificate and its key, PEM
+//	FISHLINE_MCP_TLS_CERT, FISHLINE_MCP_TLS_KEY   a certificate and its key, PEM
 //	                      files of the user's own (Let's Encrypt, `tailscale
 //	                      cert`, a company CA). Read again when they change,
 //	                      so that a renewal needs no restart.
-//	FISH_MCP_TLS=on      without those: a self-signed certificate, made on
+//	FISHLINE_MCP_TLS=on      without those: a self-signed certificate, made on
 //	                      the first start and kept in the data folder
 //	                      (mcp-tls.pem, the key with it, this user's only).
-//	                      Clients trust that one certificate (`fish mcp
+//	                      Clients trust that one certificate (`fishline mcp
 //	                      cert` prints it) or check its fingerprint, which
-//	                      `fish mcp token` prints.
-//	FISH_MCP_TLS_HOSTS   the names and addresses clients use to reach it,
+//	                      `fishline mcp token` prints.
+//	FISHLINE_MCP_TLS_HOSTS   the names and addresses clients use to reach it,
 //	                      separated by commas or spaces, besides the ones the
 //	                      certificate is made for anyway (localhost, the
 //	                      machine's name and addresses). A client that
@@ -43,14 +43,14 @@ import (
 	"sync"
 	"time"
 
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 const (
-	mcpTLSEnv      = "FISH_MCP_TLS"
-	mcpTLSCertEnv  = "FISH_MCP_TLS_CERT"
-	mcpTLSKeyEnv   = "FISH_MCP_TLS_KEY"
-	mcpTLSHostsEnv = "FISH_MCP_TLS_HOSTS"
+	mcpTLSEnv      = "FISHLINE_MCP_TLS"
+	mcpTLSCertEnv  = "FISHLINE_MCP_TLS_CERT"
+	mcpTLSKeyEnv   = "FISHLINE_MCP_TLS_KEY"
+	mcpTLSHostsEnv = "FISHLINE_MCP_TLS_HOSTS"
 	// mcpTLSYears is how long a self-signed certificate lasts. It is its
 	// own root, which clients trust by itself, so no browser's limit on
 	// a server certificate's life applies; a new one is a new fingerprint
@@ -95,7 +95,7 @@ func mcpTLSWanted(getenv func(string) string) (on, own bool, err error) {
 
 // mcpHTTPTLS is the endpoint's TLS, nil when it is plain HTTP. A
 // self-signed certificate is made when create is true and there is none
-// yet, or none for the names FISH_MCP_TLS_HOSTS asks.
+// yet, or none for the names FISHLINE_MCP_TLS_HOSTS asks.
 func mcpHTTPTLS(dataDir string, getenv func(string) string, create bool) (*mcpTLS, error) {
 	on, own, err := mcpTLSWanted(getenv)
 	if err != nil || !on {
@@ -112,7 +112,7 @@ func mcpHTTPTLS(dataDir string, getenv func(string) string, create bool) (*mcpTL
 	case err != nil && !errors.Is(err, os.ErrNotExist):
 		return nil, err
 	case !create:
-		return nil, fmt.Errorf("no certificate in %s yet: Fish makes it when it starts with %s=on", path, mcpTLSEnv)
+		return nil, fmt.Errorf("no certificate in %s yet: FishLine makes it when it starts with %s=on", path, mcpTLSEnv)
 	default:
 		if pair, err = makeTLSPair(path, mcpTLSNames(hosts, getenv)); err != nil {
 			return nil, err
@@ -244,7 +244,7 @@ func makeTLSPair(path string, names []string) (tls.Certificate, error) {
 	now := time.Now()
 	tmpl := &x509.Certificate{
 		SerialNumber: serial,
-		Subject:      pkix.Name{CommonName: "fish MCP " + host, Organization: []string{"fish"}},
+		Subject:      pkix.Name{CommonName: "fishline MCP " + host, Organization: []string{"fishline"}},
 		NotBefore:    now.Add(-time.Hour),
 		NotAfter:     now.AddDate(mcpTLSYears, 0, 0),
 		// Its own root: a client that is given it trusts it as a CA.

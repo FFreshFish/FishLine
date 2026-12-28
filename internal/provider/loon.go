@@ -8,12 +8,12 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/fish/fish/internal/i18n"
+	"github.com/FishLine/FishLine/internal/i18n"
 )
 
 // Loon's links (https://nsloon.app/docs/Scheme/), read where a subscription
-// or a rule set is pasted or scanned; Fish registers neither loon:// nor
-// the web address that stands for it. Two of them name something Fish has:
+// or a rule set is pasted or scanned; FishLine registers neither loon:// nor
+// the web address that stands for it. Two of them name something FishLine has:
 // loon://import?nodelist=<subscription> and loon://import?rules=<rule set>.
 // The rest change Loon itself, and only get an answer that says what they
 // are.
@@ -87,7 +87,7 @@ func readLoon(t string) (l loonLink, ok bool, err error) {
 	case len(kinds) == 0:
 		return l, true, loonRefused("")
 	case len(kinds) > 1:
-		return l, true, errors.New(i18n.T("这个 Loon 链接里不止一样东西，Fish 只接收单独的订阅链接或规则链接", "This Loon link holds more than one thing. Fish takes only a subscription link or a rule link on its own"))
+		return l, true, errors.New(i18n.T("这个 Loon 链接里不止一样东西，FishLine 只接收单独的订阅链接或规则链接", "This Loon link holds more than one thing. FishLine takes only a subscription link or a rule link on its own"))
 	case imports[kinds[0]] != "":
 		return l, true, loonRefused(imports[kinds[0]])
 	}
@@ -109,12 +109,12 @@ func readLoon(t string) (l loonLink, ok bool, err error) {
 
 func loonRefused(what string) error {
 	if what == "" {
-		return errors.New(i18n.T("Fish 不支持这个 Loon 链接，只接收 Loon 的订阅链接和规则链接", "Fish doesn't support this Loon link. It takes only Loon's subscription and rule links"))
+		return errors.New(i18n.T("FishLine 不支持这个 Loon 链接，只接收 Loon 的订阅链接和规则链接", "FishLine doesn't support this Loon link. It takes only Loon's subscription and rule links"))
 	}
-	return fmt.Errorf(i18n.T("这是 Loon 的链接，用来%s，Fish 不支持", "This is a Loon link to %s, which Fish doesn't support"), what)
+	return fmt.Errorf(i18n.T("这是 Loon 的链接，用来%s，FishLine 不支持", "This is a Loon link to %s, which FishLine doesn't support"), what)
 }
 
-// loonImports is what loon://import takes that Fish has no use for.
+// loonImports is what loon://import takes that FishLine has no use for.
 func loonImports() map[string]string {
 	return map[string]string{
 		"sub":     i18n.T("导入整份配置", "import a whole configuration"),

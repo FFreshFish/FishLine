@@ -11,7 +11,7 @@ import (
 	"github.com/egoist/mygo/ui"
 	"github.com/egoist/mygo/ui/mobile"
 
-	"github.com/fish/fish/internal/i18n"
+	"github.com/FishLine/FishLine/internal/i18n"
 )
 
 // phoneFilterSheet is the phone's filter: a bottom sheet of accordion

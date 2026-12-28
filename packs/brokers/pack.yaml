@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://fish.dev/packs/schema.json
+# yaml-language-server: $schema=https://fishline.dev/packs/schema.json
 format: 1
 id: brokers
 version: 1.0.0
@@ -9,7 +9,7 @@ notes:
   en: Interactive Brokers, Futu, Tiger, Longbridge and TradingView; fix the group to one node after importing
   ja: Interactive Brokers、Futu、Tiger、Longbridge、TradingView。インポート後、ノードを 1 つに固定するのがおすすめです
   zh-Hant: 盈透、富途、老虎、長橋和 TradingView，匯入後建議在這個組裡固定一個節點
-author: Fish
+author: FishLine
 tags: [finance]
 group:
   names: {zh: 券商与行情, en: Brokers and markets, ja: 証券と相場, zh-Hant: 券商與行情}

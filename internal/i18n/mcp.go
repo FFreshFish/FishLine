@@ -8,10 +8,10 @@ func init() { add(jaMCP, hantMCP) }
 
 var jaMCP = map[string]string{
 	"链接里隐藏的部分已修改":     "リンク内の非表示部分を変更しました",
-	"%s 想修改 Fish：%s": "%s が Fish を変更しようとしています：%s",
+	"%s 想修改 FishLine：%s": "%s が FishLine を変更しようとしています：%s",
 	"拒绝":              "拒否",
 	"这次连接里不再询问":       "この接続では今後確認しない",
-	"Fish 设置为不允许 agent 做变更（设置 > MCP）。请让用户自己修改，或请用户改这项设置。": "Fish はエージェントによる変更を許可しない設定です（設定 > MCP）。ユーザー自身に変更してもらうか、この設定を変えてもらってください。",
+	"FishLine 设置为不允许 agent 做变更（设置 > MCP）。请让用户自己修改，或请用户改这项设置。": "FishLine はエージェントによる変更を許可しない設定です（設定 > MCP）。ユーザー自身に変更してもらうか、この設定を変えてもらってください。",
 	"用户拒绝了这次变更。":           "ユーザーがこの変更を拒否しました。",
 	"顺序调整":                 "順序を変更",
 	"没有这个节点: %s":           "そのノードはありません: %s",
@@ -27,7 +27,7 @@ var jaMCP = map[string]string{
 	"加入白名单":                "ホワイトリストに追加",
 	"移出白名单":                "ホワイトリストから削除",
 	"未知的 agent 变更策略: %s":   "不明なエージェント変更ポリシー: %s",
-	"让 Claude Code 等 agent 通过 MCP 读取并修改 Fish 的配置": "Claude Code などのエージェントが MCP で Fish の構成を読み取り・変更できるようにします",
+	"让 Claude Code 等 agent 通过 MCP 读取并修改 FishLine 的配置": "Claude Code などのエージェントが MCP で FishLine の構成を読み取り・変更できるようにします",
 	"agent 变更时": "エージェントが変更するとき",
 	"读取总是允许；修改时先问你、直接允许，或一律拒绝": "読み取りは常に許可。変更は毎回確認する、そのまま許可する、またはすべて拒否します",
 	"询问":        "確認する",
@@ -35,7 +35,7 @@ var jaMCP = map[string]string{
 	"接入 agent":  "エージェントを接続",
 	"在终端运行这条命令": "ターミナルでこのコマンドを実行します",
 	"其他客户端":     "その他のクライアント",
-	"加到客户端的 MCP 配置里（stdio）；Fish 没开时会自己打开": "クライアントの MCP 設定（stdio）に追加します。Fish が起動していなければ自動で開きます",
+	"加到客户端的 MCP 配置里（stdio）；FishLine 没开时会自己打开": "クライアントの MCP 設定（stdio）に追加します。FishLine が起動していなければ自動で開きます",
 	"服务":           "サーバー",
 	"套接字":          "ソケット",
 	"最近的 agent 变更": "最近のエージェントによる変更",
@@ -43,18 +43,18 @@ var jaMCP = map[string]string{
 	"已应用":          "適用済み",
 	"被拒绝":          "拒否",
 	"复制":           "コピー",
-	// fish mcp token
-	"MCP 的 HTTP 服务没有开启：启动 Fish 时设置 %s=:%s 来开启。\n": "MCP の HTTP サーバーはオフです。Fish を %s=:%s を付けて起動するとオンになります。\n",
+	// fishline mcp token
+	"MCP 的 HTTP 服务没有开启：启动 FishLine 时设置 %s=:%s 来开启。\n": "MCP の HTTP サーバーはオフです。FishLine を %s=:%s を付けて起動するとオンになります。\n",
 	"还没有令牌":               "トークンはまだありません",
 	"其他客户端（MCP 配置 JSON）：": "その他のクライアント（MCP 設定の JSON）：",
 }
 
 var hantMCP = map[string]string{
 	"链接里隐藏的部分已修改":     "連結裡隱藏的部分已修改",
-	"%s 想修改 Fish：%s": "%s 想修改 Fish：%s",
+	"%s 想修改 FishLine：%s": "%s 想修改 FishLine：%s",
 	"拒绝":              "拒絕",
 	"这次连接里不再询问":       "這次連線中不再詢問",
-	"Fish 设置为不允许 agent 做变更（设置 > MCP）。请让用户自己修改，或请用户改这项设置。": "Fish 設定為不允許 agent 進行變更（設定 > MCP）。請讓使用者自行修改，或請使用者更改這項設定。",
+	"FishLine 设置为不允许 agent 做变更（设置 > MCP）。请让用户自己修改，或请用户改这项设置。": "FishLine 設定為不允許 agent 進行變更（設定 > MCP）。請讓使用者自行修改，或請使用者更改這項設定。",
 	"用户拒绝了这次变更。":           "使用者拒絕了這次變更。",
 	"顺序调整":                 "順序調整",
 	"没有这个节点: %s":           "沒有這個節點: %s",
@@ -70,7 +70,7 @@ var hantMCP = map[string]string{
 	"加入白名单":                "加入白名單",
 	"移出白名单":                "移出白名單",
 	"未知的 agent 变更策略: %s":   "未知的 agent 變更策略: %s",
-	"让 Claude Code 等 agent 通过 MCP 读取并修改 Fish 的配置": "讓 Claude Code 等 agent 透過 MCP 讀取並修改 Fish 的設定",
+	"让 Claude Code 等 agent 通过 MCP 读取并修改 FishLine 的配置": "讓 Claude Code 等 agent 透過 MCP 讀取並修改 FishLine 的設定",
 	"agent 变更时": "agent 變更時",
 	"读取总是允许；修改时先问你、直接允许，或一律拒绝": "讀取一律允許；修改時先詢問你、直接允許，或一律拒絕",
 	"询问":        "詢問",
@@ -78,7 +78,7 @@ var hantMCP = map[string]string{
 	"接入 agent":  "連接 agent",
 	"在终端运行这条命令": "在終端機執行這條指令",
 	"其他客户端":     "其他用戶端",
-	"加到客户端的 MCP 配置里（stdio）；Fish 没开时会自己打开": "加到用戶端的 MCP 設定中（stdio）；Fish 沒開啟時會自行開啟",
+	"加到客户端的 MCP 配置里（stdio）；FishLine 没开时会自己打开": "加到用戶端的 MCP 設定中（stdio）；FishLine 沒開啟時會自行開啟",
 	"服务":           "服務",
 	"套接字":          "通訊端",
 	"最近的 agent 变更": "最近的 agent 變更",
@@ -86,8 +86,8 @@ var hantMCP = map[string]string{
 	"已应用":          "已套用",
 	"被拒绝":          "被拒絕",
 	"复制":           "複製",
-	// fish mcp token
-	"MCP 的 HTTP 服务没有开启：启动 Fish 时设置 %s=:%s 来开启。\n": "MCP 的 HTTP 服務沒有開啟：啟動 Fish 時設定 %s=:%s 來開啟。\n",
+	// fishline mcp token
+	"MCP 的 HTTP 服务没有开启：启动 FishLine 时设置 %s=:%s 来开启。\n": "MCP 的 HTTP 服務沒有開啟：啟動 FishLine 時設定 %s=:%s 來開啟。\n",
 	"还没有令牌":               "還沒有權杖",
 	"其他客户端（MCP 配置 JSON）：": "其他用戶端（MCP 設定 JSON）：",
 }

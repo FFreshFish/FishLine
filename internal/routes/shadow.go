@@ -5,7 +5,7 @@ import (
 	"net/netip"
 	"strings"
 
-	"github.com/fish/fish/internal/i18n"
+	"github.com/FishLine/FishLine/internal/i18n"
 )
 
 // Shadow is what takes all of a rule's traffic before the rule is tried:

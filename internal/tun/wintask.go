@@ -11,8 +11,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/fish/fish/internal/brand"
-	"github.com/fish/fish/internal/i18n"
+	"github.com/FishLine/FishLine/internal/brand"
+	"github.com/FishLine/FishLine/internal/i18n"
 )
 
 func markPath(dst string) string { return winDir(dst) + `\installed` }
@@ -68,7 +68,7 @@ func stepText(step string) string {
 	case "dir":
 		return i18n.T("建立安装目录并设置权限", "making the installation's folder and setting its permissions")
 	case "launcher":
-		return i18n.T("替换启动器 fish-tun.exe", "replacing the launcher fish-tun.exe")
+		return i18n.T("替换启动器 fishline-tun.exe", "replacing the launcher fishline-tun.exe")
 	case "core":
 		return i18n.T("替换内核 mihomo.exe", "replacing the core mihomo.exe")
 	case "mark":

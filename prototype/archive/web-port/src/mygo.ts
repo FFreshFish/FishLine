@@ -50,7 +50,7 @@ export interface Core {
   error?: string;
 }
 
-/** Entry is one way traffic enters Fish, as it really is. */
+/** Entry is one way traffic enters FishLine, as it really is. */
 export interface Entry {
   /** Wanted is the user's choice. */
   wanted: boolean;
@@ -191,7 +191,7 @@ export interface Snapshot {
 export type State = "ok" | "degraded" | "error" | "off";
 
 export interface Takeover {
-  /** On is whether Fish takes over traffic at all (not paused and an entry wanted). */
+  /** On is whether FishLine takes over traffic at all (not paused and an entry wanted). */
   on: boolean;
   system: Entry;
   tun: Entry;
@@ -225,21 +225,21 @@ export interface Usage {
 
 // ---- Services ----
 
-/** Fish is the state of the app. */
-export const Fish = {
+/** FishLine is the state of the app. */
+export const FishLine = {
   /** Snapshot returns the whole state; it is also sent on every change. */
   snapshot(): Promise<Snapshot> {
-    return call("Fish.Snapshot");
+    return call("FishLine.Snapshot");
   },
   /** Tick returns the latest live numbers; they are also sent every second. */
   tick(): Promise<Tick> {
-    return call("Fish.Tick");
+    return call("FishLine.Tick");
   },
 } as const;
 
 /** Control changes how traffic is taken over and routed. */
 export const Control = {
-  /** Retake points the system proxy back at Fish after another program changed it. */
+  /** Retake points the system proxy back at FishLine after another program changed it. */
   retake(): Promise<void> {
     return call("Control.Retake");
   },

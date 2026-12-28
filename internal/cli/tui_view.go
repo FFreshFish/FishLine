@@ -6,7 +6,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/fish/fish/internal/i18n"
+	"github.com/FishLine/FishLine/internal/i18n"
 )
 
 const (
@@ -175,9 +175,9 @@ func (t *tui) brand() string {
 	bg := t.accent(true)
 	if bg == "" {
 		if t.c.color {
-			return t.paint(bold, "Fish")
+			return t.paint(bold, "FishLine")
 		}
-		return "Fish"
+		return "FishLine"
 	}
 	var r, g, b int
 	fmt.Sscanf(plain(t.set.Settings["accent"]), "#%02x%02x%02x", &r, &g, &b)
@@ -185,7 +185,7 @@ func (t *tui) brand() string {
 	if (r*299+g*587+b*114)/1000 < 128 {
 		fg = "97"
 	}
-	return t.paint("1;"+fg+";"+bg, " Fish ")
+	return t.paint("1;"+fg+";"+bg, " FishLine ")
 }
 
 var tabNames = []words{{"概览", "Overview"}, {"连接", "Connections"}, {"日志", "Logs"}, {"规则", "Rules"}, {"Provider", "Providers"}, {"设置", "Settings"}}
@@ -424,7 +424,7 @@ func (t *tui) helpLines() []string {
 	}
 	secs := []section{
 		{i18n.T("通用", "Anywhere"), []hint{{"1-6", i18n.T("切换页面", "Go to a page")}, {"Tab", i18n.T("下一页", "Next page")}, {"↑↓", i18n.T("选择", "Move")}, {"PgUp PgDn", i18n.T("翻页", "A page up or down")}}},
-		{"", []hint{{"g G", i18n.T("到头尾", "First or last")}, {"r", i18n.T("刷新", "Refresh")}, {"q", i18n.T("退出，Fish 继续运行", "Quit; Fish keeps running")}}},
+		{"", []hint{{"g G", i18n.T("到头尾", "First or last")}, {"r", i18n.T("刷新", "Refresh")}, {"q", i18n.T("退出，FishLine 继续运行", "Quit; FishLine keeps running")}}},
 	}
 	for i, n := range tabNames {
 		secs = append(secs, section{n.String(), t.pageHints(i, true)})

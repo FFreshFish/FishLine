@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/mihomo"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/mihomo"
 )
 
 // inlineConfig keeps its nodes only in inline proxy-providers, as
@@ -30,7 +30,7 @@ rules:
 `
 
 // A config whose nodes are all in its inline proxy-providers gives them to
-// fish's own routing as its Provider's nodes, and to its own routing,
+// fishline's own routing as its Provider's nodes, and to its own routing,
 // when that is in use, as before: never both at once.
 func TestInlineProviderNodes(t *testing.T) {
 	a, _ := routingApp(t, nil)
@@ -50,7 +50,7 @@ func TestInlineProviderNodes(t *testing.T) {
 		return slices.Sorted(slices.Values(a.provNodes[v.ID]))
 	}
 	if got, want := nodesOf(), []string{"I1" + core.NodeSep + v.ID, "I2" + core.NodeSep + v.ID}; !slices.Equal(got, want) {
-		t.Fatalf("under Fish's routing: %q, want %q", got, want)
+		t.Fatalf("under FishLine's routing: %q, want %q", got, want)
 	}
 
 	if err := a.setImportedRouting(v.ID); err != nil {
@@ -77,6 +77,6 @@ func TestInlineProviderNodes(t *testing.T) {
 		t.Fatal(err)
 	}
 	if got, want := nodesOf(), []string{"I1" + core.NodeSep + v.ID, "I2" + core.NodeSep + v.ID}; !slices.Equal(got, want) {
-		t.Fatalf("back under Fish's routing: %q", got)
+		t.Fatalf("back under FishLine's routing: %q", got)
 	}
 }

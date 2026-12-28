@@ -198,15 +198,15 @@ func TestInstallStepKeepsCurrentCopy(t *testing.T) {
 	}
 }
 
-// With FISH_TUN_REAL naming a directory, the real thing: a copy that
+// With FISHLINE_TUN_REAL naming a directory, the real thing: a copy that
 // root owns and setcap has marked (as installStep's commands leave it)
 // counts as installed, and one of them alone does not. The directory must
 // hold "caps" (root's, with fileCaps), "plain" (root's, no rights) and
 // "user" (the user's).
 func TestInstalledReal(t *testing.T) {
-	dir := os.Getenv("FISH_TUN_REAL")
+	dir := os.Getenv("FISHLINE_TUN_REAL")
 	if dir == "" {
-		t.Skip("FISH_TUN_REAL is not set")
+		t.Skip("FISHLINE_TUN_REAL is not set")
 	}
 	if !Installed(filepath.Join(dir, "caps")) {
 		t.Error("root's copy with capabilities doesn't count as installed")
@@ -300,7 +300,7 @@ func TestRuleApplies(t *testing.T) {
 func TestNeedsRule(t *testing.T) {
 	rules := ruleMachine(t)
 	dst := filepath.Join(t.TempDir(), "mihomo")
-	rule := filepath.Join(rules, "49-fish-tun-1000.rules")
+	rule := filepath.Join(rules, "49-fishline-tun-1000.rules")
 	want := dnsRule("reeza", "Meta")
 	write := func(path, text string) {
 		t.Helper()
@@ -324,7 +324,7 @@ func TestNeedsRule(t *testing.T) {
 		t.Error("a rule changed by hand went unnoticed")
 	}
 	write(rule, want)
-	SetDevice("fish0")
+	SetDevice("fishline0")
 	if !NeedsRule(dst) {
 		t.Error("another device than the rule names")
 	}
@@ -356,7 +356,7 @@ func TestNeedsRule(t *testing.T) {
 	}
 
 	ruleLook = func(string) (string, error) { return "", exec.ErrNotFound }
-	SetDevice("fish0")
+	SetDevice("fishline0")
 	if NeedsRule(dst) {
 		t.Error("asked where no rule applies")
 	}
@@ -371,8 +371,8 @@ func TestUninstall(t *testing.T) {
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		t.Fatal(err)
 	}
-	dst, rule := filepath.Join(dir, "mihomo"), filepath.Join(rules, "49-fish-tun-1000.rules")
-	other := filepath.Join(rules, "49-fish-tun-1001.rules")
+	dst, rule := filepath.Join(dir, "mihomo"), filepath.Join(rules, "49-fishline-tun-1000.rules")
+	other := filepath.Join(rules, "49-fishline-tun-1001.rules")
 	mark := ruleMarkPath(dst)
 	want := dnsRule("reeza", "Meta")
 	put := func(paths ...string) {
@@ -473,7 +473,7 @@ func TestInstallStepWithRule(t *testing.T) {
 		t.Fatal(err)
 	}
 	got := script([]Step{st, {"/bin/true ", "/x"}})
-	rule := filepath.Join(rules, "49-fish-tun-1000.rules")
+	rule := filepath.Join(rules, "49-fishline-tun-1000.rules")
 	if i, j, k := strings.Index(got, shellQuote(dst)), strings.Index(got, shellQuote(rule)), strings.Index(got, shellQuote(ruleMarkPath(dst))); !(0 < i && i < j && j < k) {
 		t.Errorf("order:\n%s", got)
 	}
@@ -514,7 +514,7 @@ func TestInstallStepWithRule(t *testing.T) {
 		t.Errorf("rule %q, mark %q, needs %v", a, b, NeedsRule(dst))
 	}
 	// A directory that refuses the rule: the mark is left all the same.
-	SetDevice("fish0")
+	SetDevice("fishline0")
 	st2, err := ruleStep(tmp, dst)
 	if err != nil {
 		t.Fatal(err)
@@ -527,7 +527,7 @@ func TestInstallStepWithRule(t *testing.T) {
 	if err := run(st2); err != nil {
 		t.Fatalf("a refused rule failed the step: %v", err)
 	}
-	if b, _ := os.ReadFile(ruleMarkPath(dst)); string(b) != dnsRule("reeza", "fish0")+refusedNote || NeedsRule(dst) {
+	if b, _ := os.ReadFile(ruleMarkPath(dst)); string(b) != dnsRule("reeza", "fishline0")+refusedNote || NeedsRule(dst) {
 		t.Errorf("a refused rule: mark %q, needs %v", b, NeedsRule(dst))
 	}
 
@@ -567,8 +567,8 @@ func TestLinkDNS(t *testing.T) {
 		asked = dev
 		return "Link 9 (" + dev + "):\n", nil
 	}
-	SetDevice("fish0")
-	if p, k := LinkDNS(context.Background()); p || !k || asked != "fish0" {
+	SetDevice("fishline0")
+	if p, k := LinkDNS(context.Background()); p || !k || asked != "fishline0" {
 		t.Errorf("pointed %v, known %v, asked %q", p, k, asked)
 	}
 	linkDNSRun = func(context.Context, string) (string, error) { return "", errors.New("Failed to resolve interface") }

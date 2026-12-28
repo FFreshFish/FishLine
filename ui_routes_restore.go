@@ -7,9 +7,9 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // restoreChoice is one way to bring back a deleted group, as the
@@ -62,7 +62,7 @@ func restoreKey(cs []restoreChoice) string {
 	return b.String()
 }
 
-// restoreChoicesNow are the choices while Fish's own routing is in use;
+// restoreChoicesNow are the choices while FishLine's own routing is in use;
 // none with an imported config's.
 func (u *UI) restoreChoicesNow() []restoreChoice {
 	if u.imported() {

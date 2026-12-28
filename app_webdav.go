@@ -12,7 +12,7 @@ package main
 //
 // The server's address, the account and its password live in webdav.json
 // in the data folder, for the user alone to read. Two operations at once
-// would race on latest.fish, so they are serialized.
+// would race on latest.fishline, so they are serialized.
 
 import (
 	"crypto/sha256"
@@ -31,11 +31,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/fish/fish/internal/backup"
-	"github.com/fish/fish/internal/configmerge"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/settings"
-	"github.com/fish/fish/internal/webdav"
+	"github.com/FishLine/FishLine/internal/backup"
+	"github.com/FishLine/FishLine/internal/configmerge"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FishLine/FishLine/internal/webdav"
 )
 
 // webdavConfig is where the configuration is backed up.
@@ -54,13 +54,13 @@ type webdavConfig struct {
 
 const (
 	webdavFile    = "webdav.json"
-	webdavLatest  = "latest.fish"
+	webdavLatest  = "latest.fishline"
 	webdavTimeout = 90 * time.Second
 	webdavMaxBody = 160 << 20 // the most a backup file may be
 )
 
 // webdavOp serializes backups and restores: two at once could overwrite
-// latest.fish in the wrong order, or snapshot while an import runs.
+// latest.fishline in the wrong order, or snapshot while an import runs.
 var webdavOp sync.Mutex
 
 func (a *App) webdavPath() string { return filepath.Join(a.dataDir, webdavFile) }
@@ -228,7 +228,7 @@ func (a *App) webdavBackupWith(c webdavConfig) (string, error) {
 	if err := webdavPut(cl, c, name, data); err != nil {
 		return "", err
 	}
-	// latest.fish last: only once the timestamped copy is safely up.
+	// latest.fishline last: only once the timestamped copy is safely up.
 	if err := webdavPut(cl, c, webdavLatest, data); err != nil {
 		return "", err
 	}
@@ -241,13 +241,13 @@ func (a *App) webdavBackupWith(c webdavConfig) (string, error) {
 const stampLayout = "20060102-150405.000000000"
 
 // stampName is the name of the timestamped copy made at t.
-func stampName(t time.Time) string { return "fish-" + t.Format(stampLayout) + "." + backup.Ext }
+func stampName(t time.Time) string { return "fishline-" + t.Format(stampLayout) + "." + backup.Ext }
 
 // isStampName says n is a timestamped copy's name, exactly as stampName
 // writes it: other files in the folder, even ones named a little like it,
 // are the user's and never deleted.
 func isStampName(n string) bool {
-	mid, ok := strings.CutPrefix(n, "fish-")
+	mid, ok := strings.CutPrefix(n, "fishline-")
 	if !ok {
 		return false
 	}
@@ -325,7 +325,7 @@ func (a *App) webdavRestoreMode(mode configmerge.Mode) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	f, err := os.CreateTemp("", "fish-webdav-*."+backup.Ext) // 0600
+	f, err := os.CreateTemp("", "fishline-webdav-*."+backup.Ext) // 0600
 	if err != nil {
 		return "", err
 	}

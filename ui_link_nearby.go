@@ -1,10 +1,10 @@
 package main
 
-// A Fish's code opened from outside: the phone's camera (or WeChat)
-// scans the QR code another Fish shows on its 附近的 Fish page, a
-// https://fish.dev/s#<address> link (nearby.Link), and Android opens
-// Fish with it (mygo.json's android.appLinks). As in the Flutter app
-// (nearbyOpenLink), Fish asks who is there, then asks before sending
+// A FishLine's code opened from outside: the phone's camera (or WeChat)
+// scans the QR code another FishLine shows on its 附近的 FishLine page, a
+// https://fishline.dev/s#<address> link (nearby.Link), and Android opens
+// FishLine with it (mygo.json's android.appLinks). As in the Flutter app
+// (nearbyOpenLink), FishLine asks who is there, then asks before sending
 // this configuration to it.
 
 import (
@@ -14,11 +14,11 @@ import (
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/nearby"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/nearby"
 )
 
-// nearbyLinkAsk is the Fish a code named, waiting for the person.
+// nearbyLinkAsk is the FishLine a code named, waiting for the person.
 type nearbyLinkAsk struct {
 	open *ui.Signal[bool]
 	// asked counts the codes asked about: the dialog's content is made
@@ -31,12 +31,12 @@ func newNearbyLinkAsk() nearbyLinkAsk {
 	return nearbyLinkAsk{open: ui.NewSignal(false), asked: ui.NewSignal(0)}
 }
 
-// nearbyHello asks the Fish at an address who it is; tests replace it.
+// nearbyHello asks the FishLine at an address who it is; tests replace it.
 var nearbyHello = nearby.Hello
 
-// openNearbyLink asks the Fish at addr who it is, then whether to send it
+// openNearbyLink asks the FishLine at addr who it is, then whether to send it
 // this configuration. Any web page can open such a link, so nothing is
-// sent until confirmed; a Fish that doesn't answer is a toast, as in the
+// sent until confirmed; a FishLine that doesn't answer is a toast, as in the
 // Flutter app.
 func (u *UI) openNearbyLink(addr string) {
 	go func() {
@@ -45,7 +45,7 @@ func (u *UI) openNearbyLink(addr string) {
 	}()
 }
 
-// nearbyLinkHello is the answer of the Fish a code named. Main thread.
+// nearbyLinkHello is the answer of the FishLine a code named. Main thread.
 func (u *UI) nearbyLinkHello(d nearby.Device, err error) {
 	if err != nil {
 		u.setToast(err.Error())
@@ -65,7 +65,7 @@ func (u *UI) nearbyLinkDialog(p *pal) {
 	})
 }
 
-// nearbyLinkAsked is nearbyLinkDialog's content for the Fish to.
+// nearbyLinkAsked is nearbyLinkDialog's content for the FishLine to.
 func (u *UI) nearbyLinkAsked(p *pal, panel ui.Element, to nearby.Device) {
 	k := &u.nearLink
 	dialogBox(panel, p, 420, func() {

@@ -12,13 +12,13 @@ import (
 	"github.com/egoist/mygo"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/brand"
-	brandlogo "github.com/fish/fish/internal/brand/logo"
-	"github.com/fish/fish/internal/i18n"
+	"github.com/FishLine/FishLine/internal/brand"
+	brandlogo "github.com/FishLine/FishLine/internal/brand/logo"
+	"github.com/FishLine/FishLine/internal/i18n"
 )
 
 // The menu bar (L0 of docs/product-ia.md): a template icon, bright when
-// Fish has taken over and faint when it has not; nothing beside it, unless
+// FishLine has taken over and faint when it has not; nothing beside it, unless
 // the user asks for the rates there (Settings.TraySpeed): then they stand
 // beside the icon as text, where the platform has text beside an icon
 // (macOS, and the Linux panels that show an indicator's label), and in the
@@ -166,7 +166,7 @@ func (a *App) trayTick() {
 	if tray != nil {
 		a.traySpeed(tray)
 		// The taskbar follows the Windows mode, which the user can switch
-		// while fish runs: redraw the icon in the ink it now needs.
+		// while fishline runs: redraw the icon in the ink it now needs.
 		if runtime.GOOS == "windows" {
 			trayOn.Lock()
 			on, set, lines := trayOn.on, trayOn.set, trayOn.lines
@@ -361,13 +361,13 @@ func (a *App) trayMenu(s Snapshot) *mygo.Menu {
 	}
 	items = append(items,
 		mygo.Separator(),
-		&mygo.MenuItem{Label: i18n.T("打开 Fish", "Open Fish"), Accelerator: "CmdOrCtrl+O", Click: func(*mygo.MenuItem, *mygo.Window) { a.showWindow() }},
+		&mygo.MenuItem{Label: i18n.T("打开 FishLine", "Open FishLine"), Accelerator: "CmdOrCtrl+O", Click: func(*mygo.MenuItem, *mygo.Window) { a.showWindow() }},
 		&mygo.MenuItem{Label: i18n.T("设置…", "Settings…"), Accelerator: "CmdOrCtrl+,", Click: func(*mygo.MenuItem, *mygo.Window) {
 			if u := a.interfaceUp(); u != nil {
 				u.openSettings()
 			}
 		}},
-		&mygo.MenuItem{Role: mygo.RoleQuit, Label: i18n.T("退出 Fish", "Quit Fish")},
+		&mygo.MenuItem{Role: mygo.RoleQuit, Label: i18n.T("退出 FishLine", "Quit FishLine")},
 	)
 	return mygo.NewMenu(items)
 }
@@ -498,7 +498,7 @@ func trayWhite(goos string, taskbarLight bool) bool {
 	}
 }
 
-// trayIcon draws the 36×36 px tray icon from the embedded pixel-art Fish logo:
+// trayIcon draws the 36×36 px tray icon from the embedded pixel-art FishLine logo:
 // monochrome template silhouette on macOS, full-color pixel art elsewhere.
 func trayIcon(on, white bool) []byte {
 	return brandlogo.TrayPNG(36, on, runtime.GOOS == "darwin", white)

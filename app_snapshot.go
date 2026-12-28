@@ -1,6 +1,6 @@
 package main
 
-// Extracted from app.go (lines 3119-4141) during Fish architecture modularization.
+// Extracted from app.go (lines 3119-4141) during FishLine architecture modularization.
 
 import (
 	"cmp"
@@ -18,16 +18,16 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/geo"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/locate"
-	"github.com/fish/fish/internal/mihomo"
-	"github.com/fish/fish/internal/monitor"
-	"github.com/fish/fish/internal/provider"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/settings"
-	"github.com/fish/fish/internal/speed"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/geo"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/locate"
+	"github.com/FishLine/FishLine/internal/mihomo"
+	"github.com/FishLine/FishLine/internal/monitor"
+	"github.com/FishLine/FishLine/internal/provider"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FishLine/FishLine/internal/speed"
 )
 
 // ---- Activity ----
@@ -44,7 +44,7 @@ func (a *App) routeOfGroup(group, rule string) string {
 	}
 	if im := a.belowNow(); im != nil && group != "" {
 		if _, ok := im.GroupOf(group); ok {
-			return routes.Default // the config below took it: no rule of fish's did
+			return routes.Default // the config below took it: no rule of fishline's did
 		}
 	}
 	if group != "DIRECT" {
@@ -66,7 +66,7 @@ func (a *App) routeOfGroup(group, rule string) string {
 	return ""
 }
 
-// display is a node's name without Fish's provider marker.
+// display is a node's name without FishLine's provider marker.
 func display(node string) string {
 	if i := strings.Index(node, core.NodeSep); i >= 0 {
 		return node[:i]
@@ -450,7 +450,7 @@ func (a *App) emit() {
 		shown := a.ui != nil || a.tray != nil
 		a.mu.Unlock()
 		if !shown {
-			// `fish daemon`: what asks for a snapshot there makes its own.
+			// `fishline daemon`: what asks for a snapshot there makes its own.
 			a.views.rest()
 			return
 		}
@@ -534,7 +534,7 @@ func (a *App) snapshot() Snapshot {
 		case sys.Ours:
 			// A takeover that works, with less than was asked: say so.
 			tk.System.Status, tk.System.Detail = "on", written.Note()
-		case proxyErr != "": // fish's own failure, whatever the system has
+		case proxyErr != "": // fishline's own failure, whatever the system has
 			tk.System.Status, tk.System.Detail = "error", proxyErr
 		case sys.On:
 			tk.System.Status, tk.System.Detail = "hijacked", fmt.Sprintf(i18n.T("现在指向 %s:%d", "Now points at %s:%d"), sys.Host, sys.Port)
@@ -803,7 +803,7 @@ func (a *App) judgeAll(on bool, s settings.Settings, cs core.Status, tk Takeover
 		add(StateError, is)
 	}
 	if tk.System.Status == "hijacked" {
-		add(StateError, &Issue{Level: "error", Text: i18n.T("系统代理被其他程序改掉了", "Another program changed the system proxy"), Detail: i18n.T("网页流量现在没有经过 Fish。", "Web traffic isn't going through Fish now."), Action: "retake", Label: i18n.T("重新接管", "Take over again")})
+		add(StateError, &Issue{Level: "error", Text: i18n.T("系统代理被其他程序改掉了", "Another program changed the system proxy"), Detail: i18n.T("网页流量现在没有经过 FishLine。", "Web traffic isn't going through FishLine now."), Action: "retake", Label: i18n.T("重新接管", "Take over again")})
 	}
 	if is := lockIssue(tk.Lock); is != nil {
 		if is.Level == "error" {
@@ -912,11 +912,11 @@ speed:
 	}
 	// The takeover works, so the light stays green; the user's list does not.
 	if tk.System.Status == "on" && tk.System.Detail != "" {
-		add(StateOK, &Issue{Level: "warn", Text: tk.System.Detail, Detail: i18n.T("被拒绝的内容在日志和 fish status --json 的 takeover.written 里。", "What was refused is in the log and in takeover.written of fish status --json.")})
+		add(StateOK, &Issue{Level: "warn", Text: tk.System.Detail, Detail: i18n.T("被拒绝的内容在日志和 fishline status --json 的 takeover.written 里。", "What was refused is in the log and in takeover.written of fishline status --json.")})
 	}
 	// Nothing is wrong yet, so the light stays green.
 	if s.Tun && a.tunStale.Load() {
-		add(StateOK, &Issue{Level: "warn", Text: i18n.T("TUN 内核需要更新", "The TUN core needs updating"), Detail: i18n.T("Fish 升级后带了新内核，TUN 还在用旧的。授权一次就能换上，网络会中断几秒。", "This version of Fish has a newer core and TUN still runs the old one. One authorization replaces it; the network drops for a few seconds."), Action: "tun-update", Label: i18n.T("更新", "Update")})
+		add(StateOK, &Issue{Level: "warn", Text: i18n.T("TUN 内核需要更新", "The TUN core needs updating"), Detail: i18n.T("FishLine 升级后带了新内核，TUN 还在用旧的。授权一次就能换上，网络会中断几秒。", "This version of FishLine has a newer core and TUN still runs the old one. One authorization replaces it; the network drops for a few seconds."), Action: "tun-update", Label: i18n.T("更新", "Update")})
 	}
 	if is := a.tunDNSIssue(s, cs, tk); is != nil {
 		add(StateOK, is)

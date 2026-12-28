@@ -18,14 +18,14 @@ import (
 // memLimit again (#407, #490). It runs in a process of its own, as the
 // limit is the process's.
 func TestLiveHeapPastLimitKeepsGCQuiet(t *testing.T) {
-	if os.Getenv("FISH_TEST_MEMLIMIT") == "" {
+	if os.Getenv("FISHLINE_TEST_MEMLIMIT") == "" {
 		cmd := exec.Command(os.Args[0], "-test.run=^TestLiveHeapPastLimitKeepsGCQuiet$", "-test.v")
 		for _, v := range os.Environ() {
 			if !strings.HasPrefix(v, "GOMEMLIMIT=") && !strings.HasPrefix(v, "GOGC=") {
 				cmd.Env = append(cmd.Env, v)
 			}
 		}
-		cmd.Env = append(cmd.Env, "FISH_TEST_MEMLIMIT=1")
+		cmd.Env = append(cmd.Env, "FISHLINE_TEST_MEMLIMIT=1")
 		out, err := cmd.CombinedOutput()
 		t.Logf("%s", out)
 		if err != nil {

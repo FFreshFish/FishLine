@@ -5,18 +5,18 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fish/fish/internal/nearby"
-	"github.com/fish/fish/internal/provider"
+	"github.com/FishLine/FishLine/internal/nearby"
+	"github.com/FishLine/FishLine/internal/provider"
 )
 
-// The links Android opens Fish with: a Fish's code (the camera scanned
+// The links Android opens FishLine with: a FishLine's code (the camera scanned
 // it) goes to the nearby send, not to the subscription dialog, which
 // would refuse it as a link it can't open.
 func TestOpenedLinkDispatch(t *testing.T) {
 	for raw, want := range map[string]string{
-		"https://fish.dev/s#192.168.1.60:7901": "192.168.1.60:7901",
-		"https://fish.dev/s#[fe80::1]:7901":    "[fe80::1]:7901",
-		"fish://send#10.0.0.2:40000":           "10.0.0.2:40000",
+		"https://fishline.dev/s#192.168.1.60:7901": "192.168.1.60:7901",
+		"https://fishline.dev/s#[fe80::1]:7901":    "[fe80::1]:7901",
+		"fishline://send#10.0.0.2:40000":           "10.0.0.2:40000",
 	} {
 		addr, ok := nearby.ParseLink(raw)
 		if !ok || addr != want {
@@ -29,17 +29,17 @@ func TestOpenedLinkDispatch(t *testing.T) {
 			t.Errorf("%s taken as a subscription link", raw)
 		}
 	}
-	// What the app link's filter lets through but is no Fish's code: a
+	// What the app link's filter lets through but is no FishLine's code: a
 	// public address, no port. It falls to the subscription dialog, which
 	// says it can't open it.
-	for _, raw := range []string{"https://fish.dev/s#8.8.8.8:7901", "https://fish.dev/s#192.168.1.2", "https://fish.dev/s"} {
+	for _, raw := range []string{"https://fishline.dev/s#8.8.8.8:7901", "https://fishline.dev/s#192.168.1.2", "https://fishline.dev/s"} {
 		if _, ok := nearby.ParseLink(raw); ok {
-			t.Errorf("%s taken as a Fish's code", raw)
+			t.Errorf("%s taken as a FishLine's code", raw)
 		}
 	}
 }
 
-// A code's Fish answered: the dialog names it and sends nothing until
+// A code's FishLine answered: the dialog names it and sends nothing until
 // 发送; 取消 sends nothing.
 func TestNearbyLinkAsksBeforeSending(t *testing.T) {
 	u := snapUI()
@@ -47,7 +47,7 @@ func TestNearbyLinkAsksBeforeSending(t *testing.T) {
 	tt := dialogParts(u.nearbyLinkDialog)
 	tt.Advance(time.Second)
 	if !hasTextPart(tt, "把配置发给 客厅的电视？") || !hasTextPart(tt, "192.168.1.60:7901") {
-		t.Fatalf("the dialog doesn't name the Fish: %q", tt.Texts())
+		t.Fatalf("the dialog doesn't name the FishLine: %q", tt.Texts())
 	}
 	if u.near.sending.Peek() != nil {
 		t.Fatal("sent before it was confirmed")
@@ -61,11 +61,11 @@ func TestNearbyLinkAsksBeforeSending(t *testing.T) {
 	}
 
 	// Another code, while the dialog's window is still there: it asks
-	// about the new Fish.
+	// about the new FishLine.
 	u.nearbyLinkHello(nearby.Device{Name: "书房的 Mac", Kind: nearby.KindMac, Addr: "192.168.1.61:7901"}, nil)
 	tt.Advance(time.Second)
 	if !hasTextPart(tt, "把配置发给 书房的 Mac？") {
-		t.Fatalf("the second code's dialog doesn't name its Fish: %q", tt.Texts())
+		t.Fatalf("the second code's dialog doesn't name its FishLine: %q", tt.Texts())
 	}
 	if err := tt.Click("发送"); err != nil {
 		t.Fatalf("%v: %q", err, tt.Texts())
@@ -77,12 +77,12 @@ func TestNearbyLinkAsksBeforeSending(t *testing.T) {
 	noUntracked(t, tt)
 }
 
-// A code whose Fish doesn't answer says why, with no dialog.
+// A code whose FishLine doesn't answer says why, with no dialog.
 func TestNearbyLinkNoAnswer(t *testing.T) {
 	u := snapUI()
 	u.nearbyLinkHello(nearby.Device{}, errors.New("192.168.1.60:7901 没有回应"))
 	if u.nearLink.open.Peek() {
-		t.Error("a dialog opened for a Fish that didn't answer")
+		t.Error("a dialog opened for a FishLine that didn't answer")
 	}
 	if got := u.set.toasts.Peek(); len(got) != 1 {
 		t.Errorf("toasts %q", got)

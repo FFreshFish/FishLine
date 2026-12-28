@@ -1,8 +1,8 @@
 # The Sponsor button on the repository's page. Uncomment the platforms
-# fish takes money through, with the account names on them; with every
+# fishline takes money through, with the account names on them; with every
 # line commented out, GitHub shows no button.
 #
 # github: [21stware]                 # GitHub Sponsors, once the account is enrolled
-# open_collective: fish
-# ko_fi: fish
-# custom: ["https://fish.dev/sponsor"]  # up to four links of your own
+# open_collective: fishline
+# ko_fi: fishline
+# custom: ["https://fishline.dev/sponsor"]  # up to four links of your own

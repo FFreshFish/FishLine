@@ -10,11 +10,11 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/geo"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/mihomo"
-	"github.com/fish/fish/internal/provider"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/geo"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/mihomo"
+	"github.com/FishLine/FishLine/internal/provider"
 )
 
 // compositeFixture is the providers page with a composite node: a home

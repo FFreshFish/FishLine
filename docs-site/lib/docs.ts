@@ -21,7 +21,7 @@ import { SECTIONS } from '@/pages';
 import { LANGS, type Lang, url, REPO, other } from './i18n';
 
 /** The repository; next build runs in docs-site/. */
-export const ROOT = path.resolve(process.env.FISH_ROOT ?? path.join(process.cwd(), '..'));
+export const ROOT = path.resolve(process.env.FISHLINE_ROOT ?? path.join(process.cwd(), '..'));
 
 export const PAGES = SECTIONS.flatMap((section) => section.pages.map((p) => ({ ...p, section })));
 

@@ -4,7 +4,7 @@ import (
 	"net/netip"
 	"strings"
 
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 // DeviceRoute is a device of the gateway's LAN all of whose traffic goes

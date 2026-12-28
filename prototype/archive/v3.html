@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<title>Fish · L0 菜单栏 + L1 首屏</title>
+<title>FishLine · L0 菜单栏 + L1 首屏</title>
 <style>
 /* ------------------------------------------------------------------
    Tokens. Color has two jobs only:
@@ -201,9 +201,9 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 <body>
 <div class="stage" id="stage">
   <div class="menubar">
-    <b></b><b>Fish</b><span>文件</span><span>编辑</span><span>显示</span><span>窗口</span><span>帮助</span>
+    <b></b><b>FishLine</b><span>文件</span><span>编辑</span><span>显示</span><span>窗口</span><span>帮助</span>
     <div class="right">
-      <button class="mb-item" id="mb" title="Fish"></button>
+      <button class="mb-item" id="mb" title="FishLine"></button>
       <span>Wi-Fi</span><span class="num">11月7日 周六 19:42</span>
     </div>
   </div>
@@ -227,7 +227,7 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
     <div class="row"><span>模式</span><div class="seg" id="d-mode"></div></div>
     <div class="row"><span>外观</span><div class="seg" id="d-theme"></div></div>
     <div class="row"><span>菜单栏面板 (L0)</span><div class="seg" id="d-l0"></div></div>
-    <p>切换总状态，看同一套界面在四种状态下怎么变化：正常时安静，降级 / 异常时只多出一条说明和一个动作。点菜单栏里的 Fish 图标也能打开或收起 L0。</p>
+    <p>切换总状态，看同一套界面在四种状态下怎么变化：正常时安静，降级 / 异常时只多出一条说明和一个动作。点菜单栏里的 FishLine 图标也能打开或收起 L0。</p>
   </div>
 </div>
 
@@ -277,7 +277,7 @@ function view() {
     word: { ok: "正常", degraded: "降级", error: "异常", off: "未接管" }[S.state],
     issue: {
       degraded: { text: "「开发」的东京 01 连续 3 次超时，已自动换到大阪 01。", act: "查看" },
-      error: { text: "系统代理被其他程序改掉了，网页流量现在没有经过 Fish。", act: "重新接管" },
+      error: { text: "系统代理被其他程序改掉了，网页流量现在没有经过 FishLine。", act: "重新接管" },
     }[S.state],
     entries: [
       { name: "系统代理", v: off ? "未使用" : S.state === "error" ? "已被改动" : "生效中", cls: off ? "" : S.state === "error" ? "bad" : "ok" },
@@ -303,7 +303,7 @@ function renderL1() {
   const modeTag = S.mode === "rule" || v.off ? "" :
     `<span class="tag">${S.mode === "global" ? "全局模式" : "直连模式"}<button data-mode="rule">恢复规则</button></span>`;
   const exitLine = v.off
-    ? `<span>流量直接连接互联网，不经过 Fish</span>`
+    ? `<span>流量直接连接互联网，不经过 FishLine</span>`
     : S.mode === "direct"
     ? `<span>所有流量直接连接，规则暂停</span>`
     : `<span class="flag">🇭🇰</span><span>经香港出口</span><span class="sep">·</span><span class="num">103.152.x.12</span><span class="sep">·</span><span>HKBN</span>`;
@@ -437,7 +437,7 @@ function renderL0() {
     <div class="l0-head">
       <span class="dot ${S.state}"></span>
       <div class="st"><b>${v.word}${S.mode !== "rule" && !v.off ? `<span class="muted" style="font-weight:500">· ${S.mode === "global" ? "全局" : "直连"}模式</span>` : ""}</b>
-        <small>${v.off ? "流量不经过 Fish" : "🇭🇰 经香港出口 · 103.152.x.12"}</small></div>
+        <small>${v.off ? "流量不经过 FishLine" : "🇭🇰 经香港出口 · 103.152.x.12"}</small></div>
       <button class="switch sm ${v.off ? "" : "on"}" data-takeover></button>
     </div>
     ${v.issue ? `<div class="l0-issue ${S.state === "error" ? "bad" : "warn"}" style="background:color-mix(in srgb, var(--${S.state === "error" ? "bad" : "warn"}) 12%, transparent)"><span>${v.issue.text}</span><span class="a">${v.issue.act}</span></div>` : ""}
@@ -462,7 +462,7 @@ function renderL0() {
     <hr>
     <div class="l0-mode"><span>模式</span><div class="seg">${[["rule", "规则"], ["global", "全局"], ["direct", "直连"]].map(([id, l]) => `<button class="${S.mode === id ? "on" : ""}" data-mode="${id}">${l}</button>`).join("")}</div></div>
     <hr>
-    <button class="l0-cmd"><span>打开 Fish</span><kbd>⌘O</kbd></button>
+    <button class="l0-cmd"><span>打开 FishLine</span><kbd>⌘O</kbd></button>
     <button class="l0-cmd"><span>设置…</span><kbd>⌘,</kbd></button>
     <button class="l0-cmd"><span>退出</span><kbd>⌘Q</kbd></button>`;
 }

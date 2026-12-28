@@ -12,7 +12,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/fish/fish/internal/mihomo"
+	"github.com/FishLine/FishLine/internal/mihomo"
 )
 
 const (
@@ -94,11 +94,11 @@ const unnamedAfter = 5
 // concurrent use.
 type Monitor struct {
 	// SkipGroup names a proxy group whose connections and failed dials are
-	// the app's own (Fish's location probe), not the user's: they are not
+	// the app's own (FishLine's location probe), not the user's: they are not
 	// tracked. Set it before Run.
 	SkipGroup string
 	// Processed names the listener by which the connections come back that
-	// the core sent through Fish's own part (请求处理), and ProcessVia
+	// the core sent through FishLine's own part (请求处理), and ProcessVia
 	// begins the names of the outbounds they left by, before the group the
 	// rules chose. Such a connection is there twice: it shows as the app
 	// made it, with the way the second one took, and counts once. Set them
@@ -352,7 +352,7 @@ func (m *Monitor) countNamed(mc mihomo.Connection, mine func(netip.Addr) bool) {
 		return
 	}
 	md := mc.Metadata
-	if strings.HasPrefix(md.InboundName, "fish-port-") {
+	if strings.HasPrefix(md.InboundName, "fishline-port-") {
 		return // core.ExtraPortListener: the core doesn't look these up
 	}
 	src, err := netip.ParseAddr(md.SourceIP)

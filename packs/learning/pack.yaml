@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://fish.dev/packs/schema.json
+# yaml-language-server: $schema=https://fishline.dev/packs/schema.json
 format: 1
 id: learning
 version: 1.0.0
@@ -9,7 +9,7 @@ notes:
   en: Coursera, edX, Udemy, Khan Academy, Duolingo and more
   ja: Coursera、edX、Udemy、カーンアカデミー、Duolingo など
   zh-Hant: Coursera、edX、Udemy、可汗學院、多鄰國等
-author: Fish
+author: FishLine
 tags: [education]
 group:
   names: {zh: 在线学习, en: Online courses, ja: オンライン学習, zh-Hant: 線上學習}

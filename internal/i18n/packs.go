@@ -1,6 +1,6 @@
 package i18n
 
-// The strings of service packs and group packs (fish pack), kept apart
+// The strings of service packs and group packs (fishline pack), kept apart
 // from the main tables so that work on other parts merges cleanly.
 
 func init() { add(jaPacks, hantPacks) }

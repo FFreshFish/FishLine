@@ -6,7 +6,7 @@ import (
 	"time"
 
 	"github.com/egoist/mygo"
-	"github.com/fish/fish/internal/droidtv"
+	"github.com/FishLine/FishLine/internal/droidtv"
 )
 
 // On a TV the remote drives the app: its arrows move the focus to the

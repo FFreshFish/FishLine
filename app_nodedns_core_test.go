@@ -17,13 +17,13 @@ import (
 
 	"github.com/miekg/dns"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // nameServer is a name server on a port of its own that answers names, by
-// name and type ("v4.fish.test. A"), and says any other does not exist.
+// name and type ("v4.fishline.test. A"), and says any other does not exist.
 // While silent it answers nothing.
 func nameServer(t *testing.T, names map[string]string) (addr string, silent *atomic.Bool) {
 	t.Helper()
@@ -133,11 +133,11 @@ func nodeErrors(t *testing.T, prepare func(*settings.Settings), servers ...strin
 // answer and the system's does. The core can't find the nodes, whatever
 // the system knows, so their names are the cause.
 func TestCoreNodeNamesUpstreamSilent(t *testing.T) {
-	system, _ := nameServer(t, map[string]string{"a.fish.test. A": "127.0.0.1", "b.fish.test. A": "127.0.0.1"})
+	system, _ := nameServer(t, map[string]string{"a.fishline.test. A": "127.0.0.1", "b.fishline.test. A": "127.0.0.1"})
 	upstream, silent := nameServer(t, nil)
 	silent.Store(true)
 	systemDNS(t, system)
-	got, pv := nodeErrors(t, func(s *settings.Settings) { s.Nameservers = []string{upstream} }, "a.fish.test", "b.fish.test")
+	got, pv := nodeErrors(t, func(s *settings.Settings) { s.Nameservers = []string{upstream} }, "a.fishline.test", "b.fishline.test")
 	for n, why := range got {
 		if why != failDNS {
 			t.Errorf("%s failed for %q, want %q", n, why, failDNS)
@@ -155,16 +155,16 @@ func TestCoreNodeNamesUpstreamSilent(t *testing.T) {
 // server.
 func TestCoreNodeNamesUpstreamAnswers(t *testing.T) {
 	system, _ := nameServer(t, nil)
-	upstream, _ := nameServer(t, map[string]string{"v4.fish.test. A": "127.0.0.1", "v6.fish.test. AAAA": "::1"})
+	upstream, _ := nameServer(t, map[string]string{"v4.fishline.test. A": "127.0.0.1", "v6.fishline.test. AAAA": "::1"})
 	systemDNS(t, system)
-	servers := []string{"v4.fish.test", "v6.fish.test", "a.hosts.fish.test", "127.0.0.1"}
+	servers := []string{"v4.fishline.test", "v6.fishline.test", "a.hosts.fishline.test", "127.0.0.1"}
 	for i := range 16 { // enough for the provider to say so: 80% of its nodes
-		servers = append(servers, fmt.Sprintf("none%d.fish.test", i))
+		servers = append(servers, fmt.Sprintf("none%d.fishline.test", i))
 	}
 	got, pv := nodeErrors(t, func(s *settings.Settings) {
 		s.Nameservers = []string{upstream}
 		s.IPv6 = core.IPv6On
-		s.Hosts = []string{"+.hosts.fish.test=127.0.0.1"}
+		s.Hosts = []string{"+.hosts.fishline.test=127.0.0.1"}
 	}, servers...)
 	for n, why := range got {
 		want := failTCP
@@ -186,9 +186,9 @@ func TestCoreNodeNamesUpstreamAnswers(t *testing.T) {
 // set.
 func TestCoreNodeNamesOwnServers(t *testing.T) {
 	upstream, _ := nameServer(t, nil)
-	own, _ := nameServer(t, map[string]string{"a.fish.test. A": "127.0.0.1"})
+	own, _ := nameServer(t, map[string]string{"a.fishline.test. A": "127.0.0.1"})
 	a, _ := routingApp(t, func(s *settings.Settings) { s.DevOff, s.Nameservers = true, []string{upstream} })
-	const host = "a.fish.test"
+	const host = "a.fishline.test"
 	lookUp := func() (nameCheck, bool) {
 		t.Helper()
 		done, started := a.names.start(host)
@@ -212,7 +212,7 @@ func TestCoreNodeNamesOwnServers(t *testing.T) {
 	for name, set := range map[string]func(*settings.Settings){
 		"servers": func(s *settings.Settings) { s.ProxyNameservers = []string{own} },
 		"policy": func(s *settings.Settings) {
-			s.ProxyNameservers, s.ProxyNameserverPolicy = nil, []string{"+.fish.test=" + own}
+			s.ProxyNameservers, s.ProxyNameserverPolicy = nil, []string{"+.fishline.test=" + own}
 		},
 	} {
 		if err := a.updateSettings(set); err != nil {

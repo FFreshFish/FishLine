@@ -8,8 +8,8 @@ import (
 	"testing"
 )
 
-// TestPackCheck: fish pack check prints a pack's findings without a
-// running fish, and fails on an error; --gallery is the stricter check.
+// TestPackCheck: fishline pack check prints a pack's findings without a
+// running fishline, and fails on an error; --gallery is the stricter check.
 func TestPackCheck(t *testing.T) {
 	dir := t.TempDir()
 	write := func(name, body string) string {

@@ -8,7 +8,7 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 func TestHotkeyOf(t *testing.T) {
@@ -42,7 +42,7 @@ func TestHotkeyLabel(t *testing.T) {
 		{"windows", "Ctrl+Alt+B", "Ctrl+Alt+B"},
 		{"windows", "Super+Shift+B", "Shift+Win+B"},
 		{"linux", "Super+F1", "Super+F1"},
-		{"linux", "CmdOrCtrl++", "+"}, // not what fish writes; at least no panic
+		{"linux", "CmdOrCtrl++", "+"}, // not what fishline writes; at least no panic
 		{"linux", "", ""},
 	} {
 		if got := hotkeyLabelOn(c.goos, c.acc); got != c.want {

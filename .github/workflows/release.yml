@@ -18,13 +18,13 @@
 #   ANDROID_KEY_PASSWORD
 #   PACKAGES_GPG_PRIVATE_KEY     armored, no passphrase; signs the rpms and the
 #                                APT and DNF repositories
-#   PACKAGES_DEPLOY_KEY          SSH deploy key with write access to fish/packages
+#   PACKAGES_DEPLOY_KEY          SSH deploy key with write access to FishLine/packages
 #   HOMEBREW_TAP_DEPLOY_KEY      the same for 21stware/homebrew-tap
-#   AUR_SSH_PRIVATE_KEY          of the AUR account that maintains fish-bin
+#   AUR_SSH_PRIVATE_KEY          of the AUR account that maintains fishline-bin
 #   MYGO_UPDATER_PRIVATE_KEY     contents of mygo-update.key (mygo keygen)
 #
 # After the release, one job each updates the APT and DNF repositories on the
-# Pages site of fish/packages, the Homebrew tap, the MCP Registry
+# Pages site of FishLine/packages, the Homebrew tap, the MCP Registry
 # (mcp-registry.yml, which needs no secret), the AUR, winget and Scoop. They
 # are separate so that one failing leaves the others done and can be re-run
 # alone.
@@ -39,7 +39,7 @@
 #                                when the account has no fork
 #   SCOOP_BUCKET_DEPLOY_KEY      SSH deploy key with write access to
 #                                21stware/scoop-bucket, which holds
-#                                bucket/fish.json
+#                                bucket/fishline.json
 # winget offers a version once winget-pkgs has reviewed and merged its pull
 # request (scripts/render-winget.sh); re-running the job opens another. Scoop
 # offers it as soon as the bucket has it (scripts/render-scoop.sh).
@@ -49,10 +49,10 @@
 # release carries. It is the secret half of updates.publicKey in mygo.json.
 #
 # The Docker image (Dockerfile, docs/docker.md) is pushed to
-# ghcr.io/fish/fish with the workflow's own token once the release is
+# ghcr.io/FishLine/FishLine with the workflow's own token once the release is
 # published, for amd64, arm64 and armv7, by docker.yml, which checks that
 # anyone can pull it. It goes to Docker Hub as well when the repository
-# variable DOCKERHUB_IMAGE names a repository there (such as fish/fish)
+# variable DOCKERHUB_IMAGE names a repository there (such as FishLine/FishLine)
 # and these secrets are set:
 #   DOCKERHUB_USERNAME           the account, or the organization's bot
 #   DOCKERHUB_TOKEN              an access token with read, write and delete
@@ -218,9 +218,9 @@ jobs:
           name: macos-${{ matrix.arch }}
           if-no-files-found: error
           path: |
-            build/darwin-${{ matrix.arch }}/fish-*.dmg
-            build/darwin-${{ matrix.arch }}/fish-*-darwin-*.tar.gz
-            build/darwin-${{ matrix.arch }}/fish-*.delta
+            build/darwin-${{ matrix.arch }}/fishline-*.dmg
+            build/darwin-${{ matrix.arch }}/fishline-*-darwin-*.tar.gz
+            build/darwin-${{ matrix.arch }}/fishline-*.delta
             build/darwin-${{ matrix.arch }}/update-darwin-*.json
             dist/mihomo-*-source.tar.gz
 
@@ -265,23 +265,23 @@ jobs:
           DIR: build/linux-${{ matrix.goarch }}
         run: |
           go install github.com/goreleaser/nfpm/v2/cmd/nfpm@v2.48.0
-          ./scripts/add-deb-postrm.sh "$DIR"/fish_*.deb
-          ./scripts/build-rpm.sh "$DIR"/fish_*.deb "$DIR"
+          ./scripts/add-deb-postrm.sh "$DIR"/fishline_*.deb
+          ./scripts/build-rpm.sh "$DIR"/fishline_*.deb "$DIR"
 
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.goos }}-${{ matrix.goarch }}
           if-no-files-found: error
           path: |
-            build/*/fish-setup-*.exe
+            build/*/fishline-setup-*.exe
             build/*/install.ps1
             build/linux-amd64/install.sh
-            build/*/fish-*-linux-*.tar.gz
-            build/*/fish-*-windows-*.tar.gz
-            build/*/fish-*.delta
+            build/*/fishline-*-linux-*.tar.gz
+            build/*/fishline-*-windows-*.tar.gz
+            build/*/fishline-*.delta
             build/*/update-*.json
-            build/*/fish_*.deb
-            build/*/fish-*.rpm
+            build/*/fishline_*.deb
+            build/*/fishline-*.rpm
 
   android:
     needs: check
@@ -327,13 +327,13 @@ jobs:
       # (major*10000 + minor*100 + patch, 414 for 0.4.14) would be refused as
       # a downgrade: major*1000000 + minor*10000 + patch*100 is above both and
       # keeps growing. The package is set here and not in mygo.json, so that
-      # development builds stay dev.fish.app beside an installed release.
+      # development builds stay dev.fishline.app beside an installed release.
       - name: Make the build the release's Android app
         run: |
           IFS=. read -r major minor patch <<<"${VERSION%%-*}"
           code=$((major * 1000000 + minor * 10000 + patch * 100))
           jq --argjson code "$code" \
-            '.android += {identifier: "com.fish.app", versionCode: $code}' mygo.json >"$RUNNER_TEMP/mygo.json"
+            '.android += {identifier: "com.fishline.app", versionCode: $code}' mygo.json >"$RUNNER_TEMP/mygo.json"
           mv "$RUNNER_TEMP/mygo.json" mygo.json
 
       - name: Install the release key
@@ -356,16 +356,16 @@ jobs:
           # The arm64 one keeps the name the app's update check and the site look for.
           mkdir -p dist
           go tool mygo build -platform android/arm64 .
-          mv "build/android/fish-$VERSION.apk" "dist/fish-$VERSION-android-arm64.apk"
+          mv "build/android/fishline-$VERSION.apk" "dist/fishline-$VERSION-android-arm64.apk"
           go tool mygo build -platform android/arm .
-          mv "build/android/fish-$VERSION.apk" "dist/fish-$VERSION-android-armv7.apk"
+          mv "build/android/fishline-$VERSION.apk" "dist/fishline-$VERSION-android-armv7.apk"
 
       - name: Check that it updates the Flutter app
         run: |
           aapt="$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)"
           for apk in dist/*.apk; do
             "$aapt" dump badging "$apk" | head -1 | tee /dev/stderr |
-              grep -q "package: name='com.fish.app' versionCode='[0-9]\{5,\}'"
+              grep -q "package: name='com.fishline.app' versionCode='[0-9]\{5,\}'"
             # And that it carries the core's notices and the geo data.
             for f in licenses/mihomo/LICENSE licenses/mihomo/SOURCE.txt geo/GeoSite.dat geo/GeoIP.dat; do
               unzip -l "$apk" | grep -q "assets/resources/$f" || { echo "$apk has no $f" >&2; exit 1; }
@@ -376,7 +376,7 @@ jobs:
         with:
           name: android
           if-no-files-found: error
-          path: dist/fish-*-android-*.apk
+          path: dist/fishline-*-android-*.apk
 
   ios:
     if: github.event_name != 'push'
@@ -426,7 +426,7 @@ jobs:
       - name: Make the build the release's iOS app
         run: |
           jq --arg build "$GITHUB_RUN_NUMBER" \
-            '.ios += {distribution: "unsigned", buildNumber: $build, extensions: [{path: "build/tunnel/device/PacketTunnel.appex"}, {path: "build/widget/device/FishWidget.appex"}]}' \
+            '.ios += {distribution: "unsigned", buildNumber: $build, extensions: [{path: "build/tunnel/device/PacketTunnel.appex"}, {path: "build/widget/device/FishLineWidget.appex"}]}' \
             mygo.json >"$RUNNER_TEMP/mygo.json"
           mv "$RUNNER_TEMP/mygo.json" mygo.json
 
@@ -434,18 +434,18 @@ jobs:
         run: |
           go tool mygo build -platform ios .
           mkdir -p dist
-          mv "build/ios-arm64/fish-$VERSION.ipa" "dist/fish-$VERSION-ios-unsigned.ipa"
+          mv "build/ios-arm64/fishline-$VERSION.ipa" "dist/fishline-$VERSION-ios-unsigned.ipa"
 
       # Its App ID, its tunnel's and its widgets', of Willingforce LLC's team.
       - name: Check the app's IDs and files
         run: |
-          ipa="dist/fish-$VERSION-ios-unsigned.ipa"
+          ipa="dist/fishline-$VERSION-ios-unsigned.ipa"
           x="$RUNNER_TEMP/ipa"
           unzip -q "$ipa" -d "$x"
           app="$(ls -d "$x"/Payload/*.app)"
-          test "$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")" = com.fish.app
-          test "$(plutil -extract CFBundleIdentifier raw "$app/PlugIns/PacketTunnel.appex/Info.plist")" = com.fish.app.tunnel
-          test "$(plutil -extract CFBundleIdentifier raw "$app/PlugIns/FishWidget.appex/Info.plist")" = com.fish.app.widget
+          test "$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")" = com.fishline.app
+          test "$(plutil -extract CFBundleIdentifier raw "$app/PlugIns/PacketTunnel.appex/Info.plist")" = com.fishline.app.tunnel
+          test "$(plutil -extract CFBundleIdentifier raw "$app/PlugIns/FishLineWidget.appex/Info.plist")" = com.fishline.app.widget
           for f in licenses/mihomo/LICENSE geo/GeoSite.dat geo/GeoIP.dat; do
             test -e "$app/$f" || { echo "$ipa has no $f" >&2; exit 1; }
           done
@@ -454,7 +454,7 @@ jobs:
         with:
           name: ios
           if-no-files-found: error
-          path: dist/fish-*-ios-unsigned.ipa
+          path: dist/fishline-*-ios-unsigned.ipa
 
   publish:
     if: github.event_name == 'push'
@@ -483,7 +483,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
-        run: gh release create "$TAG" dist/* --verify-tag --generate-notes --title "fish $TAG"
+        run: gh release create "$TAG" dist/* --verify-tag --generate-notes --title "fishline $TAG"
 
   docker:
     # After the release on a tag, so that the image never names a version
@@ -524,7 +524,7 @@ jobs:
         run: gh release download "$TAG" --pattern '*.deb' --pattern '*.rpm' --dir incoming
 
       - name: Check out the current repositories
-        run: git clone --depth 1 --branch gh-pages git@github.com:fish/packages.git pkgsite
+        run: git clone --depth 1 --branch gh-pages git@github.com:FishLine/packages.git pkgsite
 
       - name: Add the release
         env:
@@ -541,7 +541,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout --orphan publish
           git add -A
-          git commit -m "fish $TAG"
+          git commit -m "fishline $TAG"
           git push --force origin publish:gh-pages
 
   homebrew:
@@ -564,18 +564,18 @@ jobs:
           VERSION: ${{ needs.publish.outputs.version }}
         run: |
           gh release download "$TAG" --pattern SHA256SUMS
-          sum() { awk -v f="fish-$VERSION-$1.dmg" '$2 == f { print $1 }' SHA256SUMS; }
+          sum() { awk -v f="fishline-$VERSION-$1.dmg" '$2 == f { print $1 }' SHA256SUMS; }
           arm64="$(sum arm64)"
           amd64="$(sum amd64)"
           test -n "$arm64" && test -n "$amd64"
           git clone git@github.com:21stware/homebrew-tap.git tap
           mkdir -p tap/Casks
-          ./scripts/render-cask.sh "$VERSION" "$arm64" "$amd64" >tap/Casks/fish.rb
+          ./scripts/render-cask.sh "$VERSION" "$arm64" "$amd64" >tap/Casks/fishline.rb
           cd tap
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Casks/fish.rb
-          git diff --cached --quiet || { git commit -m "fish $VERSION" && git push origin HEAD:main; }
+          git add Casks/fishline.rb
+          git diff --cached --quiet || { git commit -m "fishline $VERSION" && git push origin HEAD:main; }
 
   mcp-registry:
     needs: publish
@@ -604,7 +604,7 @@ jobs:
           printf '%s\n' "$AUR_SSH_PRIVATE_KEY" > ~/.ssh/aur
           chmod 600 ~/.ssh/aur
 
-      - name: Update fish-bin
+      - name: Update fishline-bin
         env:
           GH_TOKEN: ${{ github.token }}
           GIT_SSH_COMMAND: ssh -i ~/.ssh/aur -o IdentitiesOnly=yes
@@ -612,17 +612,17 @@ jobs:
           VERSION: ${{ needs.publish.outputs.version }}
         run: |
           gh release download "$TAG" --pattern SHA256SUMS
-          sum() { awk -v f="fish_${VERSION}_$1.deb" '$2 == f { print $1 }' SHA256SUMS; }
+          sum() { awk -v f="fishline_${VERSION}_$1.deb" '$2 == f { print $1 }' SHA256SUMS; }
           amd64="$(sum amd64)"
           arm64="$(sum arm64)"
           test -n "$amd64" && test -n "$arm64"
-          git clone ssh://aur@aur.archlinux.org/fish-bin.git aur
+          git clone ssh://aur@aur.archlinux.org/fishline-bin.git aur
           ./scripts/render-aur.sh "$VERSION" "$amd64" "$arm64" aur
           cd aur
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add PKGBUILD .SRCINFO fish-bin.install
-          git diff --cached --quiet || { git commit -m "fish $VERSION" && git push origin HEAD:master; }
+          git add PKGBUILD .SRCINFO fishline-bin.install
+          git diff --cached --quiet || { git commit -m "fishline $VERSION" && git push origin HEAD:master; }
 
   winget:
     if: vars.WINGET_ENABLED == 'true'
@@ -647,19 +647,19 @@ jobs:
           VERSION: ${{ needs.publish.outputs.version }}
         run: |
           gh release download "$TAG" --pattern SHA256SUMS
-          sum() { awk -v f="fish-setup-$VERSION-$1.exe" '$2 == f { print $1 }' SHA256SUMS; }
+          sum() { awk -v f="fishline-setup-$VERSION-$1.exe" '$2 == f { print $1 }' SHA256SUMS; }
           amd64="$(sum amd64)"
           arm64="$(sum arm64)"
           test -n "$amd64" && test -n "$arm64"
           date="$(gh release view "$TAG" --json publishedAt --jq .publishedAt | cut -c1-10)"
           ./scripts/render-winget.sh "$VERSION" "$amd64" "$arm64" winget "$date"
           # winget-pkgs titles the first pull request of a package apart.
-          if gh api repos/microsoft/winget-pkgs/contents/manifests/2/fish/fish --silent 2>/dev/null; then
+          if gh api repos/microsoft/winget-pkgs/contents/manifests/2/FishLine/FishLine --silent 2>/dev/null; then
             kind="New version"
           else
             kind="New package"
           fi
-          echo "title=$kind: 21stware.fish version $VERSION" >> "$GITHUB_OUTPUT"
+          echo "title=$kind: 21stware.fishline version $VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Submit them to microsoft/winget-pkgs
         env:
@@ -693,19 +693,19 @@ jobs:
           VERSION: ${{ needs.publish.outputs.version }}
         run: |
           gh release download "$TAG" --pattern SHA256SUMS
-          sum() { awk -v f="fish-$VERSION-windows-$1.tar.gz" '$2 == f { print $1 }' SHA256SUMS; }
+          sum() { awk -v f="fishline-$VERSION-windows-$1.tar.gz" '$2 == f { print $1 }' SHA256SUMS; }
           amd64="$(sum amd64)"
           arm64="$(sum arm64)"
           test -n "$amd64" && test -n "$arm64"
           git clone git@github.com:21stware/scoop-bucket.git bucket
           mkdir -p bucket/bucket
-          ./scripts/render-scoop.sh "$VERSION" "$amd64" "$arm64" >bucket/bucket/fish.json
+          ./scripts/render-scoop.sh "$VERSION" "$amd64" "$arm64" >bucket/bucket/fishline.json
           cd bucket
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add bucket/fish.json
+          git add bucket/fishline.json
           # To the branch the bucket was made with: BucketTemplate's is master.
-          git diff --cached --quiet || { git commit -m "fish $VERSION" && git push origin HEAD; }
+          git diff --cached --quiet || { git commit -m "fishline $VERSION" && git push origin HEAD; }
 
   timing:
     if: ${{ !cancelled() }}

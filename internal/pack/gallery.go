@@ -4,7 +4,7 @@ package pack
 // gallery is (docs/skin-format.md, "The gallery"): packs/<id>/pack.yaml in
 // the repository, checked on every pull request; on main, CI writes
 // index.json listing each with its file's hash, signs it with the release
-// key, and publishes it, the files and the schema under fish.dev/packs/.
+// key, and publishes it, the files and the schema under fishline.dev/packs/.
 // The app trusts only an index that key signed, and a file only when its
 // hash is the index's: a pack from the gallery is signed from end to end,
 // apart from the rule sets it links to, which the confirmation lists.
@@ -26,10 +26,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/fish/fish/internal/brand"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/skingallery"
+	"github.com/FishLine/FishLine/internal/brand"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/skingallery"
 )
 
 // IndexFormat is the version of index.json this package reads and writes.
@@ -155,7 +155,7 @@ func BuildIndex(root string, now time.Time) (*Build, error) {
 			fs = append(Findings{{Path: "id", Msg: fmt.Sprintf("%q, but the folder is %s: name the folder as the id", p.ID, d.Name())}}, fs...)
 		}
 		if _, taken := routes.ShippedAs(d.Name()); taken {
-			fs = append(Findings{{Path: "id", Msg: fmt.Sprintf("%q is a route group or service Fish ships: choose another id", d.Name())}}, fs...)
+			fs = append(Findings{{Path: "id", Msg: fmt.Sprintf("%q is a route group or service FishLine ships: choose another id", d.Name())}}, fs...)
 		}
 		if fs.Errors() > 0 {
 			bad = append(bad, fmt.Sprintf("%s:\n  %s", d.Name(), strings.ReplaceAll(fs.Err().Error(), "\n", "\n  ")))
@@ -223,8 +223,8 @@ var ErrSignature = errors.New("the pack index is not signed with the release key
 // ErrHash is a download that isn't what the signed index says.
 var ErrHash = errors.New("the download does not match the signed index")
 
-// ErrTooNew is a pack that needs a newer Fish.
-var ErrTooNew = errors.New("needs a newer Fish")
+// ErrTooNew is a pack that needs a newer FishLine.
+var ErrTooNew = errors.New("needs a newer FishLine")
 
 // Verify checks sig, the text of index.json.sig, against index.
 func Verify(pub ed25519.PublicKey, index []byte, sig string) error {
@@ -335,7 +335,7 @@ func (g *Catalog) Index(ctx context.Context, fresh bool) (*Index, error) {
 		return nil, fmt.Errorf("the pack index: %w", err)
 	}
 	if idx.Format > IndexFormat {
-		return nil, errors.New(i18n.T("服务包库的格式比这个版本的 Fish 新，请更新 Fish", "The gallery is newer than this version of Fish reads: update Fish"))
+		return nil, errors.New(i18n.T("服务包库的格式比这个版本的 FishLine 新，请更新 FishLine", "The gallery is newer than this version of FishLine reads: update FishLine"))
 	}
 	idx.Packs = slices.DeleteFunc(idx.Packs, func(e Entry) bool { return !idRe.MatchString(e.ID) })
 	g.mu.Lock()

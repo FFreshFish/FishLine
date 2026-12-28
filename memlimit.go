@@ -17,8 +17,32 @@ import (
 // it (followLive).
 const (
 	memLimit    = 96 << 20
+	lowMemLimit = 64 << 20
 	defaultGOGC = 50
+	lowMemGOGC  = 30
 )
+
+// applyLowMemoryMode switches between FishLine's standard and aggressive
+// low-footprint GC/heap caps for long-running desktop & mobile residency.
+func applyLowMemoryMode(on bool) {
+	if os.Getenv("GOMEMLIMIT") == "" {
+		if on {
+			debug.SetMemoryLimit(lowMemLimit)
+		} else {
+			debug.SetMemoryLimit(memLimit)
+		}
+	}
+	if os.Getenv("GOGC") == "" {
+		if on {
+			debug.SetGCPercent(lowMemGOGC)
+		} else {
+			debug.SetGCPercent(defaultGOGC)
+		}
+	}
+	if on {
+		trimProcessMemory()
+	}
+}
 
 // limitMemory sets memLimit and defaultGOGC unless the user's environment
 // asks for something else.

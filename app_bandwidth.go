@@ -10,9 +10,9 @@ import (
 	"sort"
 	"time"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/settings"
-	"github.com/fish/fish/internal/speed"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FishLine/FishLine/internal/speed"
 )
 
 // bandwidthNodes is how many of a route's nodes a download test takes: the

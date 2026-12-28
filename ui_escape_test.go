@@ -7,7 +7,7 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // escape presses Escape and lets the frame after it settle.

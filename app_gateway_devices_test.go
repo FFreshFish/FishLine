@@ -7,10 +7,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fish/fish/internal/dhcp"
-	"github.com/fish/fish/internal/gateway"
-	"github.com/fish/fish/internal/mcp"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/dhcp"
+	"github.com/FishLine/FishLine/internal/gateway"
+	"github.com/FishLine/FishLine/internal/mcp"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 var (
@@ -21,7 +21,7 @@ var (
 func addr(s string) netip.Addr { return netip.MustParseAddr(s) }
 
 // A device's route goes with the device: to where its hardware address is
-// seen now, a lease of fish's first; it waits while another device has
+// seen now, a lease of fishline's first; it waits while another device has
 // its address; one known by its address alone learns its hardware address.
 func TestDevicesFollowed(t *testing.T) {
 	list := []settings.GatewayDevice{

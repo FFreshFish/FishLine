@@ -21,8 +21,8 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/geo"
-	"github.com/fish/fish/internal/i18n"
+	"github.com/FishLine/FishLine/internal/geo"
+	"github.com/FishLine/FishLine/internal/i18n"
 )
 
 // youTrace, if set, sees where you are drawn on the map in each frame, and

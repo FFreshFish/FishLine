@@ -44,7 +44,7 @@ How the desktop draws:
 
 Tooling:
 
-- `fish skin render --surface app` and `app-map` draw the real main window wearing the pack. They are the gallery's covers. `fish skin key` gives a preview cache key, built from the pack's files and `skinpack.EngineVersion`. See Tooling below.
+- `fishline skin render --surface app` and `app-map` draw the real main window wearing the pack. They are the gallery's covers. `fishline skin key` gives a preview cache key, built from the pack's files and `skinpack.EngineVersion`. See Tooling below.
 
 Pack changes:
 
@@ -53,7 +53,7 @@ Pack changes:
 ## Goals and limits
 
 - **Declarative only.** A pack never runs code: no scripts, no shaders, no network, no fonts of its own. What it draws is built from the shapes below, and the engines draw them. A pack from the gallery is therefore as safe as an image.
-- **Written by agents.** The format is plain JSON with a schema (`skins/schema.json`). Shapes use SVG path syntax that models already write well. Numbers can be fixed, random per instance (`rand`), or twinkling (`twinkle`), with no general expression language. `fish skin check` and `fish skin render` give an agent the loop it needs: validate, render a PNG, look, edit.
+- **Written by agents.** The format is plain JSON with a schema (`skins/schema.json`). Shapes use SVG path syntax that models already write well. Numbers can be fixed, random per instance (`rand`), or twinkling (`twinkle`), with no general expression language. `fishline skin check` and `fishline skin render` give an agent the loop it needs: validate, render a PNG, look, edit.
 - **Same picture on both platforms.** A pack that renders on one engine renders on the other. A feature an engine lacks is an engine bug, not a pack choice. Visual equivalence is judged by screenshots, not by pixels.
 - **Cheap.** Layers that don't move are baked into a bitmap once per size (today's `bake`). Moving layers are separate and repaint only themselves. The checker enforces budgets (below).
 
@@ -64,8 +64,8 @@ Pack changes:
   "format": 1,                 // this spec's version; engines refuse a higher one
   "id": "christmas",           // [a-z0-9-], 2-32 chars, equal to the folder's name
   "version": "1.2.0",          // the pack's own semver; the gallery updates by it
-  "minApp": "0.5.0",           // oldest Fish that draws it right
-  "author": "Fish",
+  "minApp": "0.5.0",           // oldest FishLine that draws it right
+  "author": "FishLine",
   "license": "MIT",
   "names": { "zh": "圣诞", "en": "Christmas", "ja": "クリスマス", "zh-Hant": "聖誕" },
   "notes": { "zh": "…", "en": "…", "ja": "…", "zh-Hant": "…" },
@@ -101,7 +101,7 @@ Pack changes:
 }
 ```
 
-Face presets name what `skins.go` defines today: `sans`, `mono`, `plex`, `jost`, `serif`, `din`, `futura`, `rounded`, `didot`. Anything else is a comma-separated family list, as CSS writes it. It must end in a generic family (`serif`, `sans-serif`, `monospace`, `system-ui`), and the checker warns when no face in it is one the platforms are known to have. Only faces already on the system or bundled with Fish can be used.
+Face presets name what `skins.go` defines today: `sans`, `mono`, `plex`, `jost`, `serif`, `din`, `futura`, `rounded`, `didot`. Anything else is a comma-separated family list, as CSS writes it. It must end in a generic family (`serif`, `sans-serif`, `monospace`, `system-ui`), and the checker warns when no face in it is one the platforms are known to have. Only faces already on the system or bundled with FishLine can be used.
 
 ### colors
 
@@ -391,12 +391,12 @@ The words on them keep the palette's colors: `onAccent` on a primary button, `in
 
 ## Tooling (for agents and people)
 
-- `fish skin check <dir>`: validates the schema, contrast and budgets, and that every `$` reference, symbol and image exists. Its output is one line per finding, `path.to.field: message`.
-- `fish skin render <dir> [--surface app|app-map|window|map|card|adorn] [--appearance light|dark] [--size 1280x800] [--scale 2] [--time 3.2] [--phase 5] [--lang zh|zh-Hant|en|ja] [--only <id>] -o out.png`: draws without the app running, with the real engine on a CPU painter. Its output is the image an agent looks at.
+- `fishline skin check <dir>`: validates the schema, contrast and budgets, and that every `$` reference, symbol and image exists. Its output is one line per finding, `path.to.field: message`.
+- `fishline skin render <dir> [--surface app|app-map|window|map|card|adorn] [--appearance light|dark] [--size 1280x800] [--scale 2] [--time 3.2] [--phase 5] [--lang zh|zh-Hant|en|ja] [--only <id>] -o out.png`: draws without the app running, with the real engine on a CPU painter. Its output is the image an agent looks at.
   - `app` is the app's main window wearing the pack, over the demo state the website's screenshots show: the Today board, in `--lang`. `app-map` is the same window with the map open, and its scene. The pack is registered for this one render, as if installed, in place of a built-in pack of the same id. No settings are read or written. Adornments show on their controls, and whatever moves is held at `--time` and `--phase`. **`app` and `app-map`, light and dark, at the default 1280×800 and 2×, are the gallery's covers.**
   - `window`, `map`, `card` and `adorn` draw one surface's layers alone, on its paper (`adorn` on sample controls), for authors. `--only` applies to these.
-- `fish skin key <dir>`: the key of a pack's previews, `<sha256>-e<EngineVersion>`. The sha256 covers each of the pack's files, path and contents, in path order. `skinpack.EngineVersion` goes up whenever the same pack would draw differently, so CI can skip rendering packs whose key it has already rendered.
-- `fish skin new <id> [--from paper]`: starts a pack.
+- `fishline skin key <dir>`: the key of a pack's previews, `<sha256>-e<EngineVersion>`. The sha256 covers each of the pack's files, path and contents, in path order. `skinpack.EngineVersion` goes up whenever the same pack would draw differently, so CI can skip rendering packs whose key it has already rendered.
+- `fishline skin new <id> [--from paper]`: starts a pack.
 - In the app, Settings → 皮肤 → 从文件夹载入: watches a folder and redraws on every save (development only).
 
 `skins/AGENTS.md` walks an agent through that loop and lists common mistakes.
@@ -404,11 +404,11 @@ The words on them keep the palette's colors: `onAccent` on a primary button, `in
 ## The gallery
 
 - **Source:** this repository's `skins/`. Contributions are pull requests. CI runs `check`, renders light and dark previews of each surface, and puts them in the PR.
-- **Publishing:** on merge to `main`, CI builds `skins/index.json` (id, version, minApp, names, notes, tags, preview URLs, each file's sha256) and the packs as zips. It signs the index with the release key and publishes both to `fish.dev/skins/`. The site's gallery page is built from the same index.
+- **Publishing:** on merge to `main`, CI builds `skins/index.json` (id, version, minApp, names, notes, tags, preview URLs, each file's sha256) and the packs as zips. It signs the index with the release key and publishes both to `fishline.dev/skins/`. The site's gallery page is built from the same index.
 - **In the app:** Settings → 外观 → 皮肤 has two lists of cards. 皮肤库 is the index with its thumbnails: a press on a card downloads the skin, and the next press puts it on. 我的皮肤 is what is on the device, to put on, update (a newer `version`) or delete; it needs no network, and the page opens on it once there is more than `paper`. A download fetches the zip, checks its hash against the signed index, runs the same checks as `check`, and unpacks it into `<config>/skins/<id>/`. A pack whose `minApp` is newer than the app is shown, but can't be downloaded. A TV has both lists in one row. iOS leaves out the packs named after others' works (`skinsNotOnIOS`), which the App Store doesn't take.
 - **Thumbnails:** `thumb-<light|dark>-<zh|zh-Hant|en|ja>.png`, 512×320, are the covers for the app's list, about 75 KB each. The site shows the full-size covers.
-- **The user's own:** `fish skin use <dir>` (or an agent's `use_skin`) runs the same checks and copies the pack into `<config>/my-skins/<id>/`. It has no signature and needs none: the user put it there, and a pack is data. Its id may not be a built-in's or an installed pack's, a gallery download never replaces it, and the gallery offers it no updates. `<config>/my-skins/before.json` is the look `fish skin back` returns to.
-- **Submitting:** `fish skin submit <id|dir>` (`internal/skinsubmit`) makes the pull request through the user's `gh` and GitHub's API, on a `skin/<id>` branch of their fork, touching only `skins/<id>/`. The user confirms each one, whatever the policy for agents. The gallery asks more than `check` does: an author, a license, names and notes in `zh` and `en`, a tag, and a `version` higher than the published one.
+- **The user's own:** `fishline skin use <dir>` (or an agent's `use_skin`) runs the same checks and copies the pack into `<config>/my-skins/<id>/`. It has no signature and needs none: the user put it there, and a pack is data. Its id may not be a built-in's or an installed pack's, a gallery download never replaces it, and the gallery offers it no updates. `<config>/my-skins/before.json` is the look `fishline skin back` returns to.
+- **Submitting:** `fishline skin submit <id|dir>` (`internal/skinsubmit`) makes the pull request through the user's `gh` and GitHub's API, on a `skin/<id>` branch of their fork, touching only `skins/<id>/`. The user confirms each one, whatever the policy for agents. The gallery asks more than `check` does: an author, a license, names and notes in `zh` and `en`, a tag, and a `version` higher than the published one.
 - **Built in:** `paper`, so the first run and offline use work. The selected skin, if it is removed or fails to load, falls back to `paper`. The packs that were built in up to 0.5.11 stay with whoever wears one (`skin_former.go`); a configuration imported from another device brings its skin from the gallery.
 - **Mobile:** the same index and zips. The phone reads the same `skin.json`.
 

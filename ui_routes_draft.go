@@ -30,9 +30,9 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // policyDraft is the unapplied changes to one group's nodes: its policy

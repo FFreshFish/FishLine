@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fish 设计系统</title>
+<title>FishLine 设计系统</title>
 <!--
-  这份页面是 Fish 界面的规范，实现在 ui_design.go、ui_controls.go、ui_table.go、ui_list.go。
+  这份页面是 FishLine 界面的规范，实现在 ui_design.go、ui_controls.go、ui_table.go、ui_list.go。
   组件的真实样子：go run . design（ui_design_page.go）。
   下面 tokens 块里的每个值都由 ui_design_test.go 和 Go 的常量逐个比对：
   改数值时两边一起改，再运行 go test -run Design .
@@ -178,8 +178,8 @@ li { margin: 4px 0; }
 </nav>
 <main>
 <header>
-  <h1>Fish 设计系统</h1>
-  <p>Fish 各平台界面共用的颜色、文字、尺寸和组件规范。页面里的样例用 HTML 画出，应用里的界面由 MyGo 按同一组数值绘制。</p>
+  <h1>FishLine 设计系统</h1>
+  <p>FishLine 各平台界面共用的颜色、文字、尺寸和组件规范。页面里的样例用 HTML 画出，应用里的界面由 MyGo 按同一组数值绘制。</p>
   <p>数值以本页为准，测试会检查代码与本页一致。产品逻辑和信息分层见 <code>docs/product-ia.md</code>，皮肤格式见 <code>docs/skin-format.md</code>。</p>
 </header>
 
@@ -371,7 +371,7 @@ li { margin: 4px 0; }
 <section id="containers">
   <h2>容器</h2>
   <div class="demo top">
-    <div class="card"><div><b>Docker</b><span>daemon.json</span><button class="btn" type="button">启用</button></div><div><b>Git</b><span>已指向 Fish</span><button class="btn" type="button">撤销</button></div></div>
+    <div class="card"><div><b>Docker</b><span>daemon.json</span><button class="btn" type="button">启用</button></div><div><b>Git</b><span>已指向 FishLine</span><button class="btn" type="button">撤销</button></div></div>
     <div class="pop"><div>延迟</div><div>名称</div><div>下载速度</div></div>
     <div><div class="kicker" style="margin-bottom:8px">本月用量</div><div class="meter"><i style="width:62%"></i></div></div>
   </div>

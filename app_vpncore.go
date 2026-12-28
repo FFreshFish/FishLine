@@ -3,8 +3,8 @@ package main
 import (
 	"log"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/settings"
 	"gopkg.in/yaml.v3"
 )
 

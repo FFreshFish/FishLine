@@ -12,10 +12,10 @@ import (
 	"net/netip"
 	"time"
 
-	"github.com/fish/fish/internal/gateway"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/settings"
-	"github.com/fish/fish/internal/tun"
+	"github.com/FishLine/FishLine/internal/gateway"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FishLine/FishLine/internal/tun"
 )
 
 // osGateway is the system the gateway changes. Tests replace it, so that
@@ -45,7 +45,7 @@ type gwProbe struct {
 // gatewayPrompt is what the administrator dialog says when it is shown
 // for the gateway, with or without TUN's installation.
 func gatewayPrompt() string {
-	return i18n.T("Fish 需要授权以启用网关模式（只需一次）", "Fish needs authorization to turn on gateway mode (only once)")
+	return i18n.T("FishLine 需要授权以启用网关模式（只需一次）", "FishLine needs authorization to turn on gateway mode (only once)")
 }
 
 // gatewayOn is whether the gateway should be in effect: wanted, and TUN

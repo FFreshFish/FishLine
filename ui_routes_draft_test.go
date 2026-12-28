@@ -8,8 +8,8 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // draftFixture is the 路由组 page on AI 服务's strategy. applies counts the

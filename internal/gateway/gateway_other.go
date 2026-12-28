@@ -6,12 +6,12 @@ import (
 	"errors"
 	"time"
 
-	"github.com/fish/fish/internal/tun"
+	"github.com/FishLine/FishLine/internal/tun"
 )
 
 var errUnsupported = errors.New("not supported")
 
-// OS is this system's: one fish has no gateway for only reads the
+// OS is this system's: one fishline has no gateway for only reads the
 // network.
 func OS() System { return other{} }
 

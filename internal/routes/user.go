@@ -13,7 +13,7 @@ import (
 	"golang.org/x/net/idna"
 	"golang.org/x/net/publicsuffix"
 
-	"github.com/fish/fish/internal/i18n"
+	"github.com/FishLine/FishLine/internal/i18n"
 )
 
 // UserRule is a rule people add: what it matches and the route it sends
@@ -548,7 +548,7 @@ func geoHeld(kind, name string) int {
 }
 
 // parseGeo reads the name of a GeoSite or GeoIP list: in lower case, as the
-// core looks them up, but a country's code in capitals, as Fish's own
+// core looks them up, but a country's code in capitals, as FishLine's own
 // rules name them (GEOIP,CN), so that the same rule reads the same. check
 // says whether the list must be in the data.
 func parseGeo(kind, s string, check bool) (string, error) {

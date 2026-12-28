@@ -17,8 +17,8 @@ import (
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 // The states of a node, as the table's filter names them.
@@ -146,7 +146,7 @@ type provNode struct {
 
 // ticks says whether the row can be taken out of use: a composite node is
 // the one its provider has, which 删除 takes, and a node of the config's own
-// proxy-providers isn't fish's to leave out.
+// proxy-providers isn't fishline's to leave out.
 func (r provNode) ticks() bool { return !r.n.Composite && !r.n.FromConfig }
 
 func provCC(n NodeView) string { return countryCode(nodeFlag(n)) }
@@ -509,6 +509,7 @@ func (u *UI) provTable(p *pal, cur *ui.Memo[ProviderView]) {
 			})
 		})
 		ui.Spacer()
+		u.nodeViewToggle(p, "prov-card-view")
 		if !ui.Untrack(provTight) {
 			ui.Text(i18n.T("分组方式", "Group by")).Style(s.FontSize(textMeta), s.TextColor(p.mute), s.NoWrap(true))
 		}
@@ -551,26 +552,30 @@ func (u *UI) provTable(p *pal, cur *ui.Memo[ProviderView]) {
 	listItems := ui.NewMemoFunc(func() []provListRow {
 		return provListRows(cur.Get(), len(tab.rows.Get()), len(tab.shown.Get()), tab.items.Get())
 	}, nil)
-	ui.List(listItems, func(r provListRow) string { return r.id }, func(r provListRow, _ ui.ListRow) {
-		switch r.kind {
-		case 1:
-			ui.Text(r.msg).Style(s.FontSize(textMeta), s.TextColor(p.mute), s.Padding(10, 4))
-		case 2:
-			ui.Row().Key("more").Style(s.Gap(12), s.Padding(7, 4), s.BorderColor(p.hair2), ruleB(p)).Children(func() {
-				ui.Box().Style(s.Width(18))
-				ui.Textf(i18n.T("还有 %d 个节点…", "%d more nodes…"), r.more).Style(s.FontSize(textMeta), s.TextColor(p.mute))
-			})
-		case 3:
-			ui.Textf(i18n.T("慢或不稳：延迟 %d ms 以上，或最近 12 次里失败 3 次以上。取消勾选的节点不再使用：路由组不会选它，订阅更新后仍保持，也不再测速。", "Slow or unsteady: %d ms or more, or 3 failures in the last 12. An unticked node is not in use: route groups don't pick it, it stays so when the subscription updates, and it isn't tested."), provSlowMs).Key("note").
-				Style(s.FontSize(textMeta), s.LineHeight(leadText), s.TextColor(p.mute), s.Padding(10, 4, 0, 4))
-		default:
-			if r.it.head {
-				u.provGroupRow(p, r.it.group, r.it.key, r.it.members)
-				return
+	ui.Show(func() bool { return u.shownSettings().NodeCardView }, func() {
+		u.provNodeCards(p, tab.items, side)
+	}, func() {
+		ui.List(listItems, func(r provListRow) string { return r.id }, func(r provListRow, _ ui.ListRow) {
+			switch r.kind {
+			case 1:
+				ui.Text(r.msg).Style(s.FontSize(textMeta), s.TextColor(p.mute), s.Padding(10, 4))
+			case 2:
+				ui.Row().Key("more").Style(s.Gap(12), s.Padding(7, 4), s.BorderColor(p.hair2), ruleB(p)).Children(func() {
+					ui.Box().Style(s.Width(18))
+					ui.Textf(i18n.T("还有 %d 个节点…", "%d more nodes…"), r.more).Style(s.FontSize(textMeta), s.TextColor(p.mute))
+				})
+			case 3:
+				ui.Textf(i18n.T("慢或不稳：延迟 %d ms 以上，或最近 12 次里失败 3 次以上。取消勾选的节点不再使用：路由组不会选它，订阅更新后仍保持，也不再测速。", "Slow or unsteady: %d ms or more, or 3 failures in the last 12. An unticked node is not in use: route groups don't pick it, it stays so when the subscription updates, and it isn't tested."), provSlowMs).Key("note").
+					Style(s.FontSize(textMeta), s.LineHeight(leadText), s.TextColor(p.mute), s.Padding(10, 4, 0, 4))
+			default:
+				if r.it.head {
+					u.provGroupRow(p, r.it.group, r.it.key, r.it.members)
+					return
+				}
+				u.provNodeRow(p, r.it.r, r.it.group)
 			}
-			u.provNodeRow(p, r.it.r, r.it.group)
-		}
-	}).EstimatedRowHeight(32).Style(s.Grow(1), s.Basis(0), s.MinHeight(0), s.Padding(0, side, 18, side)).Key("rows")
+		}).EstimatedRowHeight(32).Style(s.Grow(1), s.Basis(0), s.MinHeight(0), s.Padding(0, side, 18, side)).Key("rows")
+	})
 }
 
 // provListRow is a row of the nodes' list, on the desktop and on a phone:
@@ -893,8 +898,10 @@ func (u *UI) provGroupRow(p *pal, group, key string, members []provNode) {
 // tests, ping, delay and the routes using it; group is the grouping it is
 // shown in, "" none.
 func (u *UI) provNodeRow(p *pal, r provNode, group string) {
+	c := ui.Current()
 	n := r.n
-	row := tableRowRule(ui.Row().Key(n.Name).Style(s.Gap(12), s.Padding(tableRowY, 4), s.Align(s.Center)), p)
+	row := tableRowRule(ui.Row().Key(n.Name).Style(s.Gap(12), s.Padding(tableRowY, 4), s.Align(s.Center)), p).
+		ContextMenu(func(m *ui.Menu) { u.nodeContextMenu(c, m, routes.Default, n) })
 	// What is on screen is tested by itself: the rows in view say so.
 	if !r.hidden {
 		ui.Show(row.InView(ui.InViewOptions{}).Get, func() {

@@ -87,8 +87,8 @@ func TestLinuxInstallerReleaseAsset(t *testing.T) {
 		job := filepath.Join(root, arch)
 		build := filepath.Join(job, "build", "linux-"+arch)
 		write(filepath.Join(build, "install.sh"), installer)
-		write(filepath.Join(build, "fish-0.3.0-linux-"+arch+".tar.gz"), "archive fixture")
-		write(filepath.Join(build, "fish-0.3.0-1."+arch+".rpm"), "rpm fixture")
+		write(filepath.Join(build, "fishline-0.3.0-linux-"+arch+".tar.gz"), "archive fixture")
+		write(filepath.Join(build, "fishline-0.3.0-1."+arch+".rpm"), "rpm fixture")
 		for _, pattern := range patterns {
 			matches, err := filepath.Glob(filepath.Join(job, pattern))
 			if err != nil {
@@ -162,7 +162,7 @@ func TestWindowsPackageManifests(t *testing.T) {
 		}
 		t.Errorf("%s: the desktop jobs upload no file of that name", url)
 	}
-	download := "https://github.com/fish/fish/releases/download/v" + app.Version + "/"
+	download := "https://github.com/FishLine/FishLine/releases/download/v" + app.Version + "/"
 	sums := map[string]string{"amd64": strings.Repeat("0a", 32), "arm64": strings.Repeat("b1", 32)}
 
 	t.Run("winget", func(t *testing.T) {
@@ -208,7 +208,7 @@ func TestWindowsPackageManifests(t *testing.T) {
 		for _, e := range entries {
 			names = append(names, e.Name())
 		}
-		want := []string{"fish.fish.installer.yaml", "fish.fish.locale.en-US.yaml", "fish.fish.locale.zh-CN.yaml", "fish.fish.yaml"}
+		want := []string{"FishLine.FishLine.installer.yaml", "FishLine.FishLine.locale.en-US.yaml", "FishLine.FishLine.locale.zh-CN.yaml", "FishLine.FishLine.yaml"}
 		if !slices.Equal(names, want) {
 			t.Fatalf("render-winget wrote %q, not %q", names, want)
 		}
@@ -222,21 +222,21 @@ func TestWindowsPackageManifests(t *testing.T) {
 			if err := yaml.Unmarshal(data, &m); err != nil {
 				t.Fatalf("%s: %v", name, err)
 			}
-			if m.PackageIdentifier != "fish.fish" || m.PackageVersion != app.Version || m.ManifestVersion == "" {
+			if m.PackageIdentifier != "FishLine.FishLine" || m.PackageVersion != app.Version || m.ManifestVersion == "" {
 				t.Errorf("%s is of %s %s, manifest version %q", name, m.PackageIdentifier, m.PackageVersion, m.ManifestVersion)
 			}
 			manifests[name] = m
 		}
-		version := manifests["fish.fish.yaml"]
+		version := manifests["FishLine.FishLine.yaml"]
 		for name, m := range manifests {
 			if m.ManifestVersion != version.ManifestVersion {
 				t.Errorf("%s has manifest version %s, the version manifest %s", name, m.ManifestVersion, version.ManifestVersion)
 			}
 		}
 		if version.ManifestType != "version" {
-			t.Errorf("fish.fish.yaml is a manifest of type %q", version.ManifestType)
+			t.Errorf("FishLine.FishLine.yaml is a manifest of type %q", version.ManifestType)
 		}
-		locale, ok := manifests["fish.fish.locale."+version.DefaultLocale+".yaml"]
+		locale, ok := manifests["FishLine.FishLine.locale."+version.DefaultLocale+".yaml"]
 		if !ok || locale.ManifestType != "defaultLocale" || locale.PackageLocale != version.DefaultLocale {
 			t.Errorf("the default locale %q has no defaultLocale manifest", version.DefaultLocale)
 		}
@@ -249,7 +249,7 @@ func TestWindowsPackageManifests(t *testing.T) {
 			t.Errorf("copyright %q is not LICENSE's notice %q", locale.Copyright, notice)
 		}
 
-		installer := manifests["fish.fish.installer.yaml"]
+		installer := manifests["FishLine.FishLine.installer.yaml"]
 		if installer.ManifestType != "installer" || installer.InstallerType != "nullsoft" || installer.Scope != "user" {
 			t.Errorf("installer manifest of type %q, for a %q installer in scope %q", installer.ManifestType, installer.InstallerType, installer.Scope)
 		}
@@ -334,7 +334,7 @@ func TestWindowsPackageManifests(t *testing.T) {
 		if want := [][]string{{app.Name + ".exe", app.Name}}; !slices.EqualFunc(m.Shortcuts, want, slices.Equal) {
 			t.Errorf("shortcuts %q, not %q", m.Shortcuts, want)
 		}
-		if m.Checkver.Github != "https://github.com/fish/fish" {
+		if m.Checkver.Github != "https://github.com/FishLine/FishLine" {
 			t.Errorf("checkver looks at %q", m.Checkver.Github)
 		}
 	})
@@ -368,9 +368,9 @@ func TestMacOSParallelMatrixAndReleaseScript(t *testing.T) {
 		t.Errorf("macos upload artifact name is %q, want macos-${{ matrix.arch }}", uploadName)
 	}
 	for _, want := range []string{
-		"build/darwin-${{ matrix.arch }}/fish-*.dmg",
-		"build/darwin-${{ matrix.arch }}/fish-*-darwin-*.tar.gz",
-		"build/darwin-${{ matrix.arch }}/fish-*.delta",
+		"build/darwin-${{ matrix.arch }}/fishline-*.dmg",
+		"build/darwin-${{ matrix.arch }}/fishline-*-darwin-*.tar.gz",
+		"build/darwin-${{ matrix.arch }}/fishline-*.delta",
 		"build/darwin-${{ matrix.arch }}/update-darwin-*.json",
 		"dist/mihomo-*-source.tar.gz",
 	} {
@@ -395,9 +395,9 @@ func TestMacOSParallelMatrixAndReleaseScript(t *testing.T) {
 			for _, arch := range []string{"arm64", "amd64"} {
 				job := filepath.Join(root, "job-"+arch)
 				build := filepath.Join(job, "build", "darwin-"+arch)
-				write(filepath.Join("job-"+arch, "build", "darwin-"+arch, "fish-0.4.13-"+arch+".dmg"), "dmg-"+arch, 0o644)
-				write(filepath.Join("job-"+arch, "build", "darwin-"+arch, "fish-0.4.13-darwin-"+arch+".tar.gz"), "tgz-"+arch, 0o644)
-				write(filepath.Join("job-"+arch, "build", "darwin-"+arch, "fish-0.4.12-to-0.4.13-darwin-"+arch+".delta"), "delta-"+arch, 0o644)
+				write(filepath.Join("job-"+arch, "build", "darwin-"+arch, "fishline-0.4.13-"+arch+".dmg"), "dmg-"+arch, 0o644)
+				write(filepath.Join("job-"+arch, "build", "darwin-"+arch, "fishline-0.4.13-darwin-"+arch+".tar.gz"), "tgz-"+arch, 0o644)
+				write(filepath.Join("job-"+arch, "build", "darwin-"+arch, "fishline-0.4.12-to-0.4.13-darwin-"+arch+".delta"), "delta-"+arch, 0o644)
 				write(filepath.Join("job-"+arch, "build", "darwin-"+arch, "update-darwin-"+arch+".json"), "update-"+arch, 0o644)
 				if arch == "arm64" {
 					write(filepath.Join("job-"+arch, "dist", "mihomo-v1.19.33-source.tar.gz"), "mihomo-src", 0o644)
@@ -418,7 +418,7 @@ func TestMacOSParallelMatrixAndReleaseScript(t *testing.T) {
 					}
 				}
 			}
-			write(filepath.Join("release", "linux-amd64", "fish-0.4.13-1.x86_64.rpm"), "rpm", 0o644)
+			write(filepath.Join("release", "linux-amd64", "fishline-0.4.13-1.x86_64.rpm"), "rpm", 0o644)
 			write("bin/gpg", "#!/bin/sh\ncase \"$*\" in *--list-secret-keys*) printf 'fpr:::::::::TESTKEY:\\n';; *) cat >/dev/null;; esac\n", 0o755)
 			write("bin/gpgconf", "#!/bin/sh\nexit 0\n", 0o755)
 			write("bin/rpmsign", "#!/bin/sh\nexit 0\n", 0o755)
@@ -429,12 +429,12 @@ func TestMacOSParallelMatrixAndReleaseScript(t *testing.T) {
 				t.Fatalf("prepare-release: %v\n%s", err, output)
 			}
 			for _, name := range []string{
-				"fish-0.4.13-arm64.dmg",
-				"fish-0.4.13-amd64.dmg",
-				"fish-0.4.13-darwin-arm64.tar.gz",
-				"fish-0.4.13-darwin-amd64.tar.gz",
-				"fish-0.4.12-to-0.4.13-darwin-arm64.delta",
-				"fish-0.4.12-to-0.4.13-darwin-amd64.delta",
+				"fishline-0.4.13-arm64.dmg",
+				"fishline-0.4.13-amd64.dmg",
+				"fishline-0.4.13-darwin-arm64.tar.gz",
+				"fishline-0.4.13-darwin-amd64.tar.gz",
+				"fishline-0.4.12-to-0.4.13-darwin-arm64.delta",
+				"fishline-0.4.12-to-0.4.13-darwin-amd64.delta",
 				"update-darwin-arm64.json",
 				"update-darwin-amd64.json",
 				"mihomo-v1.19.33-source.tar.gz",
@@ -483,14 +483,14 @@ echo "go $*" >> %q
 for p in arm64 amd64; do
   case "$*" in
     *"darwin/$p"*)
-      mkdir -p "build/darwin-$p/fish.app/Contents/Resources/bin"
-      printf "bin" > "build/darwin-$p/fish.app/Contents/Resources/bin/dev.fish.app.core.bin"
-      printf "dmg" > "build/darwin-$p/fish-0.4.13-$p.dmg"
+      mkdir -p "build/darwin-$p/fishline.app/Contents/Resources/bin"
+      printf "bin" > "build/darwin-$p/fishline.app/Contents/Resources/bin/dev.fishline.app.core.bin"
+      printf "dmg" > "build/darwin-$p/fishline-0.4.13-$p.dmg"
       ;;
   esac
 done
 `, logFile), 0o755)
-			write("bin/codesign", "#!/bin/sh\necho 'Identifier=dev.fish.app.core' >&2\ncase \"$*\" in *--entitlements*) echo '[Key] com.apple.security.cs.allow-unsigned-executable-memory';; esac\n", 0o755)
+			write("bin/codesign", "#!/bin/sh\necho 'Identifier=dev.fishline.app.core' >&2\ncase \"$*\" in *--entitlements*) echo '[Key] com.apple.security.cs.allow-unsigned-executable-memory';; esac\n", 0o755)
 			write("bin/lipo", `#!/bin/sh
 case "$2" in
   *darwin-amd64*) echo x86_64 ;;

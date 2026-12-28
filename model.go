@@ -1,10 +1,10 @@
 package main
 
-// Type aliases re-exporting Fish's pure view-model contracts from
+// Type aliases re-exporting FishLine's pure view-model contracts from
 // internal/model so package main UI and app code share the exact same types
 // with zero duplication. New packages should import internal/model directly.
 
-import "github.com/fish/fish/internal/model"
+import "github.com/FishLine/FishLine/internal/model"
 
 type State = model.State
 

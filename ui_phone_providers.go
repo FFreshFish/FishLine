@@ -16,7 +16,7 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/i18n"
+	"github.com/FishLine/FishLine/internal/i18n"
 )
 
 func init() {
@@ -862,7 +862,7 @@ func (u *UI) provPhoneEnabled(p *pal, pv ProviderView) {
 			return
 		}
 		if !on && pv.Routing.InUse {
-			u.toast(i18n.T("这份配置的路由已停用，现在用的是 Fish 路由。重新启用后恢复", "This config's routing has stopped and Fish's is in use. It comes back when you enable the Provider"))
+			u.toast(i18n.T("这份配置的路由已停用，现在用的是 FishLine 路由。重新启用后恢复", "This config's routing has stopped and FishLine's is in use. It comes back when you enable the Provider"))
 		}
 		if u.app != nil {
 			u.do(func() error { return u.app.setProviderEnabled(id, on) })

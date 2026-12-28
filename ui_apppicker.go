@@ -10,8 +10,8 @@ import (
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 // appPicker is what the rule editor offers for a rule of kind 应用: the

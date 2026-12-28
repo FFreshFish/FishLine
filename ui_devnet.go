@@ -11,9 +11,9 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/devnet"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/devnet"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 func (u *UI) devnetSection(p *pal, s settings.Settings) {
@@ -40,7 +40,7 @@ func (u *UI) devnetSection(p *pal, s settings.Settings) {
 				case ts.AcceptDNS:
 					return i18n.T("Tailscale 接管着系统 DNS（Use Tailscale DNS）", "Tailscale is taking over system DNS (Use Tailscale DNS)")
 				case ts.DNSKnown:
-					return i18n.T("未接管系统 DNS，MagicDNS 由 Fish 经 Tailscale 网卡解析", "System DNS untouched; Fish routes MagicDNS lookups through Tailscale")
+					return i18n.T("未接管系统 DNS，MagicDNS 由 FishLine 经 Tailscale 网卡解析", "System DNS untouched; FishLine routes MagicDNS lookups through Tailscale")
 				}
 				return i18n.T("读不到 Tailscale 的 DNS 设置", "Tailscale's DNS settings can't be read")
 			}, func() string { return tailscaleMagicDNSWord(dev().Env.Tailscale) })

@@ -8,7 +8,7 @@ import (
 	"testing"
 )
 
-// A node the user removes stays out of what fish reads of a subscription,
+// A node the user removes stays out of what fishline reads of a subscription,
 // through its updates and a restart, and comes back when restored (#160).
 func TestHiddenNodesSurviveUpdates(t *testing.T) {
 	body := "proxies:\n  - {name: a, type: ss, server: a.example, port: 1}\n  - {name: b, type: ss, server: b.example, port: 1}\n"

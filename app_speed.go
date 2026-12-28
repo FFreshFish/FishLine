@@ -8,16 +8,16 @@ import (
 	"slices"
 	"time"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/gateway"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/mihomo"
-	"github.com/fish/fish/internal/nodedns"
-	"github.com/fish/fish/internal/ping"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/settings"
-	"github.com/fish/fish/internal/speed"
-	"github.com/fish/fish/internal/tun"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/gateway"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/mihomo"
+	"github.com/FishLine/FishLine/internal/nodedns"
+	"github.com/FishLine/FishLine/internal/ping"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FishLine/FishLine/internal/speed"
+	"github.com/FishLine/FishLine/internal/tun"
 )
 
 const (

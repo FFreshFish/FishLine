@@ -10,9 +10,9 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // routesFixture is the routes cell open on its first group's rules.
@@ -464,13 +464,13 @@ func TestTesterMainlandException(t *testing.T) {
 			t.Cleanup(func() { routes.GeoLists, routes.GeoHolds = old, oldHolds })
 			routes.GeoLists = func(kind string) ([]string, bool) { return c.lists, kind == routes.KindGeo }
 			routes.GeoHolds = func(kind, list, host, ip string) (bool, bool) {
-				return kind == routes.KindGeo && slices.Contains(c.lists, list) && host == "www.blocked.fish-test.dev", true
+				return kind == routes.KindGeo && slices.Contains(c.lists, list) && host == "www.blocked.fishline-test.dev", true
 			}
 			u := routesFixture(t)
 			u.page.Set("activity")
 			tt := ui.NewTester(u.view, 1060, 1500)
 			tt.Advance(time.Second)
-			typeInto(t, tt, "测试地址", "www.blocked.fish-test.dev")
+			typeInto(t, tt, "测试地址", "www.blocked.fishline-test.dev")
 			v := u.route(c.route)
 			see, ok := tt.AccessByRole(ui.RoleButton, "查看 "+v.Name+"："+u.exitWord(v))
 			if !ok {

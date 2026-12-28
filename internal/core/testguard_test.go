@@ -13,14 +13,14 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 // TestCoreEndsWithTestProcess: a core a test starts the usual way ends with
 // the test process, even one that is killed outright and runs no cleanup.
 // A test process here starts a core, says its pid, and is killed.
 func TestCoreEndsWithTestProcess(t *testing.T) {
-	if os.Getenv("FISH_CORE_CHILD") == "1" {
+	if os.Getenv("FISHLINE_CORE_CHILD") == "1" {
 		startAndHang(t)
 		return
 	}
@@ -34,7 +34,7 @@ func TestCoreEndsWithTestProcess(t *testing.T) {
 	}
 	defer os.RemoveAll(dir)
 	cmd := exec.Command(os.Args[0], "-test.run=^TestCoreEndsWithTestProcess$", "-test.count=1", "-test.v")
-	cmd.Env = append(os.Environ(), "FISH_CORE_CHILD=1", "FISH_CORE="+bin, "FISH_CORE_DIR="+dir)
+	cmd.Env = append(os.Environ(), "FISHLINE_CORE_CHILD=1", "FISHLINE_CORE="+bin, "FISHLINE_CORE_DIR="+dir)
 	out, err := cmd.StdoutPipe()
 	if err != nil {
 		t.Fatal(err)
@@ -84,7 +84,7 @@ func TestCoreEndsWithTestProcess(t *testing.T) {
 // said, then nothing until the process is killed.
 func startAndHang(t *testing.T) {
 	bin := coreBin(t)
-	dir := filepath.Join(os.Getenv("FISH_CORE_DIR"), "core")
+	dir := filepath.Join(os.Getenv("FISHLINE_CORE_DIR"), "core")
 	m, err := New(bin, dir)
 	if err != nil {
 		t.Fatal(err)

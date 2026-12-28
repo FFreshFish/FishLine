@@ -19,8 +19,8 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	brandlogo "github.com/fish/fish/internal/brand/logo"
-	"github.com/fish/fish/internal/geo"
+	brandlogo "github.com/FishLine/FishLine/internal/brand/logo"
+	"github.com/FishLine/FishLine/internal/geo"
 )
 
 const (
@@ -115,7 +115,7 @@ func inSlabs(dots []setupDot) {
 	}
 }
 
-// logoGrains samples opaque pixels from the embedded Fish pixel-art logo into
+// logoGrains samples opaque pixels from the embedded FishLine pixel-art logo into
 // evenly distributed dots inside a 200×200 coordinate box for the setup map.
 var logoGrains = sync.OnceValue(func() []setupDot {
 	src, err := brandlogo.Image()

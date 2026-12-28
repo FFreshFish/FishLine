@@ -1,21 +1,21 @@
 # Known limits
 
-This page lists what Fish can't do yet, what each platform lacks, and how far each has been tested. How each system does things underneath is in [platform parity](../platform-parity.md).
+This page lists what FishLine can't do yet, what each platform lacks, and how far each has been tested. How each system does things underneath is in [platform parity](../platform-parity.md).
 
 ## What each platform lacks
 
 | Feature | Where it is missing |
 | --- | --- |
-| Gateway mode | Android. On Windows it is manual only: Fish doesn't hand out the LAN's addresses there, so each device is pointed at the computer by hand, and what a device sends to an address it didn't get from the gateway's DNS goes to the router, past Fish; see [gateway mode](../gateway.md#windows) |
+| Gateway mode | Android. On Windows it is manual only: FishLine doesn't hand out the LAN's addresses there, so each device is pointed at the computer by hand, and what a device sends to an address it didn't get from the gateway's DNS goes to the router, past FishLine; see [gateway mode](../gateway.md#windows) |
 | Developer tools (terminal, Git, Docker) | Windows, Android. On Windows, Download sources (npm, pip, Go, Cargo) work and the rest isn't shown. On Linux, Docker means Colima only; the system's own dockerd isn't supported yet |
 | [Request handling](requests.md) | Android, Apple TV. On an iPhone or iPad it is bought separately |
-| The VPN on Apple TV | It is bought separately there, once, as "Fish for Apple TV". Adding nodes and looking at the pages needs no purchase |
+| The VPN on Apple TV | It is bought separately there, once, as "FishLine for Apple TV". Adding nodes and looking at the pages needs no purchase |
 | Download test | The command line has no download test you start yourself; see [Download test](routes.md#download-test) |
-| MCP server, command line and `fish daemon` | Android |
+| MCP server, command line and `fishline daemon` | Android |
 | Scanning QR codes with the camera | Windows, Linux. Scanning the screen and reading a picture file do the same meanwhile |
 | Scanning QR codes on the screen | Android. On Linux it needs one of grim, spectacle, gnome-screenshot, maim, scrot or ImageMagick |
 | Routing by app ("App" rules) | Android 8 and 9: the system gives no way to ask which app owns a connection. Such a rule brought over from a computer is kept and shown and can be deleted, but doesn't match |
-| Apps that skip Fish (exclusion list) | Only on Android. Computers have none |
+| Apps that skip FishLine (exclusion list) | Only on Android. Computers have none |
 
 Android has no mode that proxies only chosen apps either.
 
@@ -26,40 +26,40 @@ Android has no mode that proxies only chosen apps either.
 - **Windows**: cross-compiled and checked on other systems, where the logic that needs no Windows API is also tested. **Nothing has run on Windows on our side**; how it behaves on a real machine is known from users' reports.
 - **iOS**: not released.
 
-If you run into a problem, [open an issue](https://github.com/fish/fish/issues) with your system and its version.
+If you run into a problem, [open an issue](https://github.com/FishLine/FishLine/issues) with your system and its version.
 
 ## The system proxy on Linux
 
-On Linux, Fish picks the system-proxy backend by availability, not by desktop name: if `gsettings` exists and `org.gnome.system.proxy` is readable (GNOME, Cinnamon, MATE, Budgie share it, and **Hyprland sessions such as Omarchy usually carry it through an indirect dependency**), Fish sets GNOME's; in a Plasma session it sets KDE's. Desktops with neither (sway, Xfce without GSettings and the like) have no setting to write; Fish says so and points at TUN. Applications can also connect to the mixed port themselves (7899 by default), or the terminal can get proxy environment variables from Developer tools. A writable backend does not mean applications follow it: when only a few apps need the proxy, pointing them at the mixed port explicitly is often easier than turning on TUN.
+On Linux, FishLine picks the system-proxy backend by availability, not by desktop name: if `gsettings` exists and `org.gnome.system.proxy` is readable (GNOME, Cinnamon, MATE, Budgie share it, and **Hyprland sessions such as Omarchy usually carry it through an indirect dependency**), FishLine sets GNOME's; in a Plasma session it sets KDE's. Desktops with neither (sway, Xfce without GSettings and the like) have no setting to write; FishLine says so and points at TUN. Applications can also connect to the mixed port themselves (7899 by default), or the terminal can get proxy environment variables from Developer tools. A writable backend does not mean applications follow it: when only a few apps need the proxy, pointing them at the mixed port explicitly is often easier than turning on TUN.
 
-With TUN on, on a Linux without systemd-resolved, Fish doesn't change the system's DNS: `/etc/resolv.conf` belongs to root and is often managed by another program. If it names a server TUN leaves out (such as the router), the system's lookups go around TUN, and rules by domain don't apply to traffic that doesn't use the proxy port; Fish says so in its status.
+With TUN on, on a Linux without systemd-resolved, FishLine doesn't change the system's DNS: `/etc/resolv.conf` belongs to root and is often managed by another program. If it names a server TUN leaves out (such as the router), the system's lookups go around TUN, and rules by domain don't apply to traffic that doesn't use the proxy port; FishLine says so in its status.
 
 ## TUN's authorization
 
-- **macOS**: the first time TUN is turned on, the system's dialog asks for an administrator once. After an update of Fish that changes the core, it asks once more.
-- **Linux**: the first time, polkit (`pkexec`) asks once. Fish installs no polkit policy of its own, so the dialog only shows a generic line about running `/bin/sh`, without saying what for. After an update of Fish that changes the core, it asks once more. With systemd-resolved it also leaves a polkit rule; polkit older than 0.106 doesn't read such rules, and then every start of TUN brings three password dialogs.
-- **Windows**: every start of TUN's core shows a User Account Control (UAC) prompt, including starting Fish with TUN on, after a crash and after an update. Turning TUN off and on while it runs doesn't ask again. The reason: running a program as administrator without asking means registering a scheduled task, which Windows Defender blocks in a program without a code signature.
-  - While the prompt waits, the network through Fish waits with it. Unanswered for about two minutes, Windows takes it as a refusal; Fish then runs its core without TUN and says so on the TUN entry.
-  - Nobody at the desktop means nobody to answer the prompt, so `fish daemon` run over SSH on Windows has no TUN.
+- **macOS**: the first time TUN is turned on, the system's dialog asks for an administrator once. After an update of FishLine that changes the core, it asks once more.
+- **Linux**: the first time, polkit (`pkexec`) asks once. FishLine installs no polkit policy of its own, so the dialog only shows a generic line about running `/bin/sh`, without saying what for. After an update of FishLine that changes the core, it asks once more. With systemd-resolved it also leaves a polkit rule; polkit older than 0.106 doesn't read such rules, and then every start of TUN brings three password dialogs.
+- **Windows**: every start of TUN's core shows a User Account Control (UAC) prompt, including starting FishLine with TUN on, after a crash and after an update. Turning TUN off and on while it runs doesn't ask again. The reason: running a program as administrator without asking means registering a scheduled task, which Windows Defender blocks in a program without a code signature.
+  - While the prompt waits, the network through FishLine waits with it. Unanswered for about two minutes, Windows takes it as a refusal; FishLine then runs its core without TUN and says so on the TUN entry.
+  - Nobody at the desktop means nobody to answer the prompt, so `fishline daemon` run over SSH on Windows has no TUN.
 
 See [Takeover, TUN and the exit lock](takeover.md).
 
 ## What an imported config doesn't bring
 
-When you import a complete Clash or mihomo config with route groups and rules of its own and choose to route by it, Fish uses its nodes, route groups and rules, and the node providers (`proxy-providers`), rule sets (`rule-providers`) and sub-rules (`sub-rules`) they use.
+When you import a complete Clash or mihomo config with route groups and rules of its own and choose to route by it, FishLine uses its nodes, route groups and rules, and the node providers (`proxy-providers`), rule sets (`rule-providers`) and sub-rules (`sub-rules`) they use.
 
-**Not used**: `dns`, `hosts`, `sniffer`, `tun`, `listeners`, `tunnels`, `mixed-port`, `port`, `socks-port`, `redir-port`, `tproxy-port`. These follow Fish's own settings; the route groups page lists the ones the config has switched on. Settings such as its log level, external controller and secret aren't used either. On a computer, you can choose to copy the config's DNS servers and a few related entries into Settings › DNS.
+**Not used**: `dns`, `hosts`, `sniffer`, `tun`, `listeners`, `tunnels`, `mixed-port`, `port`, `socks-port`, `redir-port`, `tproxy-port`. These follow FishLine's own settings; the route groups page lists the ones the config has switched on. Settings such as its log level, external controller and secret aren't used either. On a computer, you can choose to copy the config's DNS servers and a few related entries into Settings › DNS.
 
 **Configs that are refused**, with the reason shown:
 
 - a `relay` route group: the core no longer supports it; use `dialer-proxy` on the nodes instead (see [Proxy chains](chain.md#dialer-proxy-in-your-own-config))
 - route groups but no rules; a route group with no members; a route group or rule that names a node, route group, provider, rule set or sub-rule that isn't there; a `filter` or `exclude-filter` that isn't a valid regular expression
-- a node or route group with no name, or named `FISH-PROBE` (a name Fish uses itself)
+- a node or route group with no name, or named `FISHLINE-PROBE` (a name FishLine uses itself)
 - a node provider or rule set whose type isn't `http`, `inline` or `file`
 
-**Local files**: the file paths a config names are never read, since they mean something only on the machine the config was written on. A `type: file` node provider works once you add a local file Provider of the same name in Fish; a `type: file` rule set can't be read, so use a link or inline content. Where an `http` one is downloaded to is Fish's choice, not the config's `path`.
+**Local files**: the file paths a config names are never read, since they mean something only on the machine the config was written on. A `type: file` node provider works once you add a local file Provider of the same name in FishLine; a `type: file` rule set can't be read, so use a link or inline content. Where an `http` one is downloaded to is FishLine's choice, not the config's `path`.
 
-**With Overwrite, when a config brings its own rules**: your own rules and rule sets are paused, and come back when you return to Fish's routing; new route groups, rule changes and testing an address aren't available; to keep them, choose [Merge](providers.md#merge). Nodes you remove from the config's Provider also leave its route groups, and rules that send traffic straight to one block it instead.
+**With Overwrite, when a config brings its own rules**: your own rules and rule sets are paused, and come back when you return to FishLine's routing; new route groups, rule changes and testing an address aren't available; to keep them, choose [Merge](providers.md#merge). Nodes you remove from the config's Provider also leave its route groups, and rules that send traffic straight to one block it instead.
 
 ## Proxy chains
 

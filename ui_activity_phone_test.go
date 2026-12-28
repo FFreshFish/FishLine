@@ -281,7 +281,7 @@ func actPhoneSettle(tt *ui.Tester) {
 }
 
 // TestActivityPhoneDockLooks: the dock in a light and a dark window, live
-// and paused, for the eye (FISH_SHOTS); the button is 44 tall either way
+// and paused, for the eye (FISHLINE_SHOTS); the button is 44 tall either way
 // and the search's glass 19.
 func TestActivityPhoneDockLooks(t *testing.T) {
 	for _, dark := range []bool{false, true} {

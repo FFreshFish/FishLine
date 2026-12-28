@@ -2,7 +2,7 @@
 
 ## Coming from another Clash client
 
-From Clash Verge Rev, Mihomo Party, FlClash, ClashX Meta or Clash for Windows: add the same subscription link under Providers, or import the config file. When a subscription or a file is a complete config with route groups and rules of its own, Fish asks whether to route by them or only use its nodes.
+From Clash Verge Rev, Mihomo Party, FlClash, ClashX Meta or Clash for Windows: add the same subscription link under Providers, or import the config file. When a subscription or a file is a complete config with route groups and rules of its own, FishLine asks whether to route by them or only use its nodes.
 
 Only one client should take over the system proxy or TUN at a time, so quit the old one first.
 
@@ -12,7 +12,7 @@ Those of the mihomo core: Shadowsocks, ShadowsocksR, VMess, VLESS (with Reality)
 
 ## Does it work with Tailscale, WireGuard or a company VPN?
 
-Yes. On a computer, keep their clients running: the networks of mesh networks and VPNs and the DNS split for them are found by themselves and stay off the proxy nodes. Android has one VPN at a time, so Tailscale goes by Fish's built-in node and WireGuard is imported as a node. See [Mesh networks and VPNs](headscale.md).
+Yes. On a computer, keep their clients running: the networks of mesh networks and VPNs and the DNS split for them are found by themselves and stay off the proxy nodes. Android has one VPN at a time, so Tailscale goes by FishLine's built-in node and WireGuard is imported as a node. See [Mesh networks and VPNs](headscale.md).
 
 ## The fastest node can't open ChatGPT or Claude
 
@@ -28,7 +28,7 @@ They don't read the system proxy. Turn on TUN, or on macOS and Linux set them up
 
 ## Windows Store apps lose the network with the system proxy on
 
-Store, Mail, Xbox and other UWP apps run in a sandbox that Windows keeps from connecting to the computer itself, which is where the system proxy points. Under Settings › Inbound › System proxy, Let UWP apps use the proxy adds them all to Windows' loopback exemptions; Windows may ask for an administrator. Undo there takes away only the ones Fish added. TUN doesn't have this problem: [System proxy or TUN](takeover.md#system-proxy-or-tun).
+Store, Mail, Xbox and other UWP apps run in a sandbox that Windows keeps from connecting to the computer itself, which is where the system proxy points. Under Settings › Inbound › System proxy, Let UWP apps use the proxy adds them all to Windows' loopback exemptions; Windows may ask for an administrator. Undo there takes away only the ones FishLine added. TUN doesn't have this problem: [System proxy or TUN](takeover.md#system-proxy-or-tun).
 
 ## Is the order of route groups the order of the rules?
 
@@ -38,7 +38,7 @@ To send one program (an AI agent, say) out by a node of its own: make a group fo
 
 ## Latency only shows while another proxy app is running
 
-With the other app off, every node times out; with it on, they all have a latency. Usually Fish can't reach its DNS servers without a proxy, so it can't look up the nodes' names:
+With the other app off, every node times out; with it on, they all have a latency. Usually FishLine can't reach its DNS servers without a proxy, so it can't look up the nodes' names:
 
 1. Update to 0.5.2 or later. 0.5.0 and 0.5.1 used Cloudflare's and Google's DoH by default, which often can't be reached directly from mainland China. Updating puts `doh.pub` and `dns.alidns.com` back if you hadn't changed them.
 2. Under Settings › DNS, check that Upstream servers are ones this network reaches without a proxy. If you chose `cloudflare-dns.com` or `dns.google` there yourself, change them. While a Provider is marked Node names not resolved, hover over the mark to see whether the DNS servers gave no answer or the names weren't found.
@@ -46,9 +46,9 @@ With the other app off, every node times out; with it on, they all have a latenc
 
 ## My provider resolves its nodes with its own DoH, and its nodes keep going red together
 
-Fish resolves node names with `doh.pub` and `dns.alidns.com` by default. Some providers' node names resolve properly only through the provider's own DoH; through public DNS every node goes down for a while and then comes back. Under Settings › DNS, add a line to Policy for node names with the domain of that provider's nodes and its DoH, as `+.example.com=https://dns.example/dns-query`. Only those nodes are then resolved by it: your other providers' nodes, and every other lookup, stay as they are. If you'd rather have every node resolved by the provider's DoH, put it in Servers for node names instead, on its own: listed beside a public server, the public server's "no such name" often answers first and wins.
+FishLine resolves node names with `doh.pub` and `dns.alidns.com` by default. Some providers' node names resolve properly only through the provider's own DoH; through public DNS every node goes down for a while and then comes back. Under Settings › DNS, add a line to Policy for node names with the domain of that provider's nodes and its DoH, as `+.example.com=https://dns.example/dns-query`. Only those nodes are then resolved by it: your other providers' nodes, and every other lookup, stay as they are. If you'd rather have every node resolved by the provider's DoH, put it in Servers for node names instead, on its own: listed beside a public server, the public server's "no such name" often answers first and wins.
 
-When the subscription is a full config with a `dns:` section, you can also route by its own groups and click Copy its DNS into settings…, which copies its DNS servers, nameserver policies (for node names too) and hosts into Fish's settings once.
+When the subscription is a full config with a `dns:` section, you can also route by its own groups and click Copy its DNS into settings…, which copies its DNS servers, nameserver policies (for node names too) and hosts into FishLine's settings once.
 
 ## Send sites with IPv6 to nodes that only have IPv6, and the rest to other nodes
 
@@ -66,9 +66,9 @@ Sites with an IPv6 address go to this group, and the route groups below it take 
 - Test an address doesn't look names up, so it says "Depends on DNS result" or shows the fallback for these sites. See where they really go in the [log](activity.md#log).
 - Enhanced mode must be fake-ip. With redir-host, apps get no address for these sites and can't open them.
 
-## The same node is slower in Fish than in FlClash
+## The same node is slower in FishLine than in FlClash
 
-Both run the same mihomo core; what differs is the settings each gives it. Fish's IPv6 is Auto by default (on while the network really reaches IPv6), and TCP concurrent is on: together, the core dials a node's IPv4 and IPv6 addresses at once and keeps whichever connects first. So the same node may go over IPv6 in Fish and always over IPv4 in a client with IPv6 off, and the two paths can differ a lot in speed.
+Both run the same mihomo core; what differs is the settings each gives it. FishLine's IPv6 is Auto by default (on while the network really reaches IPv6), and TCP concurrent is on: together, the core dials a node's IPv4 and IPv6 addresses at once and keeps whichever connects first. So the same node may go over IPv6 in FishLine and always over IPv4 in a client with IPv6 off, and the two paths can differ a lot in speed.
 
 To compare:
 
@@ -82,7 +82,7 @@ A delay test is a single request through the node to a test site (such as the de
 
 - For each group on a **fixed node**, one request to its main test site every Test interval (300 seconds by default).
 - While traffic passes through a provider's nodes, the core checks that provider's nodes every Health check interval (600 seconds by default); with no traffic it doesn't.
-- When the core loads a config (Fish starting, a setting that changes the config), it tests each provider's nodes once.
+- When the core loads a config (FishLine starting, a setting that changes the config), it tests each provider's nodes once.
 - While the window or the menu bar panel is open, only the nodes it shows whose results are out of date are tested.
 
 Only Test all tests every node, at most 8 requests at a time. What really uses data is the [download test](routes.md#download-test): up to 50 MB a node, and up to 20 MB a node each round when Fastest chooses by download speed.
@@ -91,32 +91,32 @@ There is no switch to turn tests off. To test less, raise Test interval and Heal
 
 ## Adding a config fails: "The core can't read this Provider"
 
-That is how versions before 0.4.1 put it. While a full config's own routing was in use, the core first downloaded the config's rule sets directly; when they couldn't be downloaded, loading took so long that Fish took the wait for a refusal and removed the provider just added. Since 0.4.1 that no longer happens: update first.
+That is how versions before 0.4.1 put it. While a full config's own routing was in use, the core first downloaded the config's rule sets directly; when they couldn't be downloaded, loading took so long that FishLine took the wait for a refusal and removed the provider just added. Since 0.4.1 that no longer happens: update first.
 
 When adding fails now, the message is "Not added: with this Provider, the core refuses the new config." followed by the core's reason, or "This config has no nodes at all" (templates from the web often have the subscription line commented out). Deal with the reason; see [When something goes wrong](troubleshooting.md#subscriptions-and-providers).
 
 ## No network after turning the proxy and TUN off
 
-When takeover goes off, Fish puts the system proxy back as it was before and undoes TUN's change of the DNS. If the computer was shut down or Fish was killed while takeover was on, that didn't happen; Fish keeps the system proxy settings from before the takeover, and puts them back when you next open Fish and turn takeover off. If there is still no network, quit Fish completely (Quit in the tray or menu bar), then check:
+When takeover goes off, FishLine puts the system proxy back as it was before and undoes TUN's change of the DNS. If the computer was shut down or FishLine was killed while takeover was on, that didn't happen; FishLine keeps the system proxy settings from before the takeover, and puts them back when you next open FishLine and turn takeover off. If there is still no network, quit FishLine completely (Quit in the tray or menu bar), then check:
 
 - **The system proxy**: whether the system's proxy settings still point at `127.0.0.1:7899` (on Windows, Settings › Network & internet › Proxy). If so, turn it off by hand.
-- **DNS**: whether the network adapter's DNS servers are still an address like `198.18.x.x` or the `1.0.0.1` Fish set. Set them back to automatic and flush the DNS cache (`ipconfig /flushdns` on Windows).
+- **DNS**: whether the network adapter's DNS servers are still an address like `198.18.x.x` or the `1.0.0.1` FishLine set. Set them back to automatic and flush the DNS cache (`ipconfig /flushdns` on Windows).
 - **Leftover processes**: whether Task Manager or Activity Monitor still shows a process with `mihomo` in its name.
 
 If that doesn't do it, restart the computer. If it happens every time, [open an issue](troubleshooting.md#what-to-attach-to-an-issue) with what you found.
 
 ## With a company VPN on, some sites that go direct fail once TUN is on
 
-A company VPN client often needs to see a name being resolved to take over the connections to the company network. With TUN on, programs get a fake address from Fish (fake-ip) and the core does the resolving itself, so the company VPN doesn't recognize the connections. Under Settings › DNS, add those domains to Fake-IP filter (such as `+.corp.example`), and put `system` in Servers for direct connections, so that they get real addresses, resolved by the system.
+A company VPN client often needs to see a name being resolved to take over the connections to the company network. With TUN on, programs get a fake address from FishLine (fake-ip) and the core does the resolving itself, so the company VPN doesn't recognize the connections. Under Settings › DNS, add those domains to Fake-IP filter (such as `+.corp.example`), and put `system` in Servers for direct connections, so that they get real addresses, resolved by the system.
 
-## Does Fish collect any data?
+## Does FishLine collect any data?
 
-No. It has no telemetry, no analytics and no account. Subscription links, nodes and settings stay in Fish's data folder on your device, and nothing about them or your traffic is sent to the project. Updates are checked against this repository's releases. The [privacy policy](privacy.md) lists whom Fish connects to.
+No. It has no telemetry, no analytics and no account. Subscription links, nodes and settings stay in FishLine's data folder on your device, and nothing about them or your traffic is sent to the project. Updates are checked against this repository's releases. The [privacy policy](privacy.md) lists whom FishLine connects to.
 
-## Is Fish open source?
+## Is FishLine open source?
 
-Its source is public, and you can read it and build it. Its license, the [PolyForm Noncommercial License 1.0.0](../../LICENSE), is not an OSI open-source license, though: Fish is free for personal and other noncommercial use, and commercial use, such as work for a company, needs a [commercial license](../../README.md#license).
+Its source is public, and you can read it and build it. Its license, the [PolyForm Noncommercial License 1.0.0](../../LICENSE), is not an OSI open-source license, though: FishLine is free for personal and other noncommercial use, and commercial use, such as work for a company, needs a [commercial license](../../README.md#license).
 
 ## Where do I ask?
 
-First look for the message you see in [When something goes wrong](troubleshooting.md). To ask, use [Telegram](https://t.me/+BI3KVgBn7SE3YjVh), or [open an issue](https://github.com/fish/fish/issues) on GitHub.
+First look for the message you see in [When something goes wrong](troubleshooting.md). To ask, use [Telegram](https://t.me/+BI3KVgBn7SE3YjVh), or [open an issue](https://github.com/FishLine/FishLine/issues) on GitHub.

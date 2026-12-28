@@ -1,6 +1,6 @@
 # Packs
 
-Each folder here is a pack for Fish's routing: a `pack.yaml` that adds a service (its sites, rule sets and apps) or a route group with several services. They are published to the pack gallery at `fish.dev/packs/`, and the app lists them under Route groups → ＋ Import service pack (服务包库 / Gallery). The app checks the index's signature and the file's hash before it shows the confirmation, and nothing is added until the user confirms it there.
+Each folder here is a pack for FishLine's routing: a `pack.yaml` that adds a service (its sites, rule sets and apps) or a route group with several services. They are published to the pack gallery at `fishline.dev/packs/`, and the app lists them under Route groups → ＋ Import service pack (服务包库 / Gallery). The app checks the index's signature and the file's hash before it shows the confirmation, and nothing is added until the user confirms it there.
 
 A pack is data. It never holds nodes, DNS servers, ports or scripts, and it can't change anything outside the routing it adds.
 
@@ -10,7 +10,7 @@ A pack is data. It never holds nodes, DNS servers, ports or scripts, and it can'
 2. Start the file with the schema line, so that your editor checks it as you type:
 
    ```yaml
-   # yaml-language-server: $schema=https://fish.dev/packs/schema.json
+   # yaml-language-server: $schema=https://fishline.dev/packs/schema.json
    format: 1
    id: notion
    version: 1.0.0
@@ -25,14 +25,14 @@ A pack is data. It never holds nodes, DNS servers, ports or scripts, and it can'
    ```
 
    [`docs/pack-format.md`](../docs/pack-format.md) is the whole format; [`schema.json`](../internal/pack/schema.json) describes every field.
-3. Check it: `fish pack check --gallery packs/<id>/pack.yaml`, or for every pack, `go run ./internal/pack/cmd/packindex -check`.
+3. Check it: `fishline pack check --gallery packs/<id>/pack.yaml`, or for every pack, `go run ./internal/pack/cmd/packindex -check`.
 4. Open a pull request. CI checks the pack and writes in its summary what it adds: sites, apps, and where its rule sets come from. Once merged, it is in the gallery.
 
 Raise `version` whenever you change a published pack: installed copies update to a higher version only, and only the rules change; the group, the exit and what the user changed stay theirs. An app the new version adds waits until the user agrees to it.
 
 ## What the gallery takes
 
-- Not what comes with Fish: the AI, Streaming, Dev and Direct groups and their services are listed in the gallery from the app's own code (`internal/routes/services.go`), and their ids are taken.
+- Not what comes with FishLine: the AI, Streaming, Dev and Direct groups and their services are listed in the gallery from the app's own code (`internal/routes/services.go`), and their ids are taken.
 - A service's own sites and apps. A list of everything in one country (`geo:cn`, `geoip:CN`) or a keyword shorter than 4 characters is refused: it takes traffic that isn't the service's.
 - Apps only when they are the service's own. A browser or a general-purpose program carries every product's traffic, and the confirmation warns about it.
 - Rule sets over https, from a source that is maintained. The confirmation lists their hosts.

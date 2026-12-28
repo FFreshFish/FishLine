@@ -2,7 +2,7 @@
 
 ## Name
 
-Fish - 网络流量路由
+FishLine - 网络流量路由
 
 ## Subtitle
 
@@ -18,15 +18,15 @@ Fish - 网络流量路由
 
 ## Description
 
-Fish 按规则分配 iPhone 和 iPad 上的流量，规则看得懂，也改得了。每类流量走自己的节点，或者直接连接。
+FishLine 按规则分配 iPhone 和 iPad 上的流量，规则看得懂，也改得了。每类流量走自己的节点，或者直接连接。
 
-Fish 是客户端，不提供服务器，也不出售 VPN 服务：你需要有自己的订阅或节点。
+FishLine 是客户端，不提供服务器，也不出售 VPN 服务：你需要有自己的订阅或节点。
 
 路由组
 • AI 助手、流媒体、开发等流量各自成组，每组用自己的节点
 • 节点可以自己选，也可以自动用最快的
 • 按域名、关键字、IP 段、GeoSite 和 GeoIP 列表添加规则，还能测试一个地址会走哪里
-• 锁定出口：Fish 开启时，如果没有可用的节点，这一组的流量会被拦下，不会直接连出去
+• 锁定出口：FishLine 开启时，如果没有可用的节点，这一组的流量会被拦下，不会直接连出去
 • 局域网始终直接连接
 
 看得见流量去向
@@ -48,36 +48,36 @@ Fish 是客户端，不提供服务器，也不出售 VPN 服务：你需要有�
 隐私
 • 没有账号，没有统计，没有广告
 • 订阅、规则和日志只留在你的设备上
-• 可以备份到文件或你自己的 WebDAV 服务器，也可以把设置发给附近另一台装了 Fish 的设备
+• 可以备份到文件或你自己的 WebDAV 服务器，也可以把设置发给附近另一台装了 FishLine 的设备
 
-Fish 通过系统的 VPN 功能在设备上分配流量。VPN 扩展基于 mihomo 内核，按 GPL-3.0 开源，源码在 github.com/fish/fish。
+FishLine 通过系统的 VPN 功能在设备上分配流量。VPN 扩展基于 mihomo 内核，按 GPL-3.0 开源，源码在 github.com/FishLine/FishLine。
 
-隐私政策：https://fish.dev/docs/privacy/
-帮助：https://fish.dev/docs/support/
+隐私政策：https://fishline.dev/docs/privacy/
+帮助：https://fishline.dev/docs/support/
 
 ## Description, added for Apple TV
 
 Apple TV 版开始销售后，加到上面介绍的最后一部分之前；在那之前不加。
 
 APPLE TV
-• Apple TV 上也能用 Fish，全部用 Siri Remote 操作
-• Apple TV 上的 VPN 需要单独购买「Fish for Apple TV」，一次付费，在你的任意一台设备上买都行
+• Apple TV 上也能用 FishLine，全部用 Siri Remote 操作
+• Apple TV 上的 VPN 需要单独购买「FishLine for Apple TV」，一次付费，在你的任意一台设备上买都行
 
 ## Description, on Apple TV
 
-Fish 按规则分配 Apple TV 上的流量，规则看得懂，也改得了。每类流量走自己的节点，或者直接连接。
+FishLine 按规则分配 Apple TV 上的流量，规则看得懂，也改得了。每类流量走自己的节点，或者直接连接。
 
-Fish 是客户端，不提供服务器，也不出售 VPN 服务：你需要有自己的订阅或节点。
+FishLine 是客户端，不提供服务器，也不出售 VPN 服务：你需要有自己的订阅或节点。
 
 Apple TV 上的 VPN 需要单独购买
-• 开启 VPN 需要「Fish for Apple TV」，这是一次付费的 App 内购买项目，iPhone 和 iPad 版的 Fish 不包含它
-• 可以在 Apple TV 上买，也可以用同一个 Apple 账户在 iPhone 或 iPad 的 Fish 里买
+• 开启 VPN 需要「FishLine for Apple TV」，这是一次付费的 App 内购买项目，iPhone 和 iPad 版的 FishLine 不包含它
+• 可以在 Apple TV 上买，也可以用同一个 Apple 账户在 iPhone 或 iPad 的 FishLine 里买
 • 添加节点、看各个页面不用买
 
 路由组
 • AI 助手、流媒体、开发等流量各自成组，每组用自己的节点
 • 节点可以自己选，也可以自动用最快的
-• 锁定出口：Fish 开启时，如果没有可用的节点，这一组的流量会被拦下，不会直接连出去
+• 锁定出口：FishLine 开启时，如果没有可用的节点，这一组的流量会被拦下，不会直接连出去
 • 局域网始终直接连接
 
 看得见流量去向
@@ -94,10 +94,10 @@ Apple TV 上的 VPN 需要单独购买
 • 没有账号，没有统计，没有广告
 • 订阅、规则和日志只留在你的设备上
 
-Fish 通过系统的 VPN 功能在设备上分配流量。VPN 扩展基于 mihomo 内核，按 GPL-3.0 开源，源码在 github.com/fish/fish。
+FishLine 通过系统的 VPN 功能在设备上分配流量。VPN 扩展基于 mihomo 内核，按 GPL-3.0 开源，源码在 github.com/FishLine/FishLine。
 
-隐私政策：https://fish.dev/docs/privacy/
-帮助：https://fish.dev/docs/support/
+隐私政策：https://fishline.dev/docs/privacy/
+帮助：https://fishline.dev/docs/support/
 
 ## In-app purchases
 
@@ -105,5 +105,5 @@ Fish 通过系统的 VPN 功能在设备上分配流量。VPN 扩展基于 mihom
 
 | 商品 | 名字 | 说明 |
 |---|---|---|
-| com.fish.app.manager | Fish: Central Network Manager | 查看和改写你选中的网站的请求 |
-| com.fish.app.tv | Fish for Apple TV | 在 Apple TV 上开启 VPN |
+| com.fishline.app.manager | FishLine: Central Network Manager | 查看和改写你选中的网站的请求 |
+| com.fishline.app.tv | FishLine for Apple TV | 在 Apple TV 上开启 VPN |

@@ -14,7 +14,7 @@ func TestShellOf(t *testing.T) {
 	for _, c := range []struct{ goos, env, want string }{
 		{"darwin", "/bin/bash", "zsh"}, {"darwin", "", "zsh"},
 		{"linux", "/usr/bin/zsh", "zsh"}, {"linux", "/bin/bash", "bash"}, {"linux", "", "bash"}, {"linux", "/bin/sh", "bash"},
-		{"linux", "/usr/bin/fish", ""}, {"linux", "/usr/bin/nu", ""},
+		{"linux", "/usr/bin/fishline", ""}, {"linux", "/usr/bin/nu", ""},
 	} {
 		if got := shellOf(c.goos, c.env); got != c.want {
 			t.Errorf("%s with SHELL=%q: %q, want %q", c.goos, c.env, got, c.want)
@@ -53,14 +53,14 @@ func TestBashBlock(t *testing.T) {
 	if !strings.HasPrefix(text, "alias ll='ls -l'\n") || !strings.Contains(text, "(exec 3<>/dev/tcp/127.0.0.1/7899) 2>/dev/null") || strings.Contains(text, "nc ") {
 		t.Fatalf(".bashrc:\n%s", text)
 	}
-	if tool := o.readShell(context.Background()); tool.State != On || tool.Source != SourceFish || tool.Port != 7899 {
+	if tool := o.readShell(context.Background()); tool.State != On || tool.Source != SourceFishLine || tool.Port != 7899 {
 		t.Errorf("read back: %+v", tool)
 	}
 	o.Port = 7900
 	if tool := o.readShell(context.Background()); tool.State != Stale {
 		t.Errorf("after the port moved: %+v", tool)
 	}
-	// The user moves to zsh: the block in .bashrc is still fish's to undo.
+	// The user moves to zsh: the block in .bashrc is still fishline's to undo.
 	o.Shell = "zsh"
 	if changed, err := Undo(o, Shell); err != nil || !changed {
 		t.Fatalf("undo: %v, %v", changed, err)
@@ -121,9 +121,9 @@ func TestSSHBlockNetcats(t *testing.T) {
 	if err := Apply(o, Shell); err == nil {
 		t.Error("zsh's block written with no netcat")
 	}
-	o.Shell = "fish"
+	o.Shell = "fishline"
 	if o.shellRel() != "" {
-		t.Errorf("a file for fish: %q", o.shellRel())
+		t.Errorf("a file __KEEP_FOR_FISHLINE__: %q", o.shellRel())
 	}
 	o.Shell = ""
 	if tool := (Options{Home: o.Home, Shell: "none-such"}).readShell(context.Background()); tool.State != Unknown || tool.File != "" {

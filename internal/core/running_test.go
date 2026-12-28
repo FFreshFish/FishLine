@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 // iOS's tunnel may run the core already when the app starts it: Control
@@ -19,7 +19,7 @@ import (
 // waited 15 s, took the core for one that did not start and turned the VPN
 // off.
 func TestSpawnTakesCoreThatRuns(t *testing.T) {
-	dir, err := os.MkdirTemp("", "fish") // short enough for a unix socket
+	dir, err := os.MkdirTemp("", "fishline") // short enough for a unix socket
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -64,7 +64,7 @@ func TestSpawnTakesCoreThatRuns(t *testing.T) {
 // loads this run's, and forwards for it.
 func TestSpawnTakesRealCoreThatRuns(t *testing.T) {
 	bin := coreBin(t)
-	dir, err := os.MkdirTemp("", "fish")
+	dir, err := os.MkdirTemp("", "fishline")
 	if err != nil {
 		t.Fatal(err)
 	}

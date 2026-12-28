@@ -1,6 +1,6 @@
 package main
 
-// Extracted from app.go (lines 1641-2599) during Fish architecture modularization.
+// Extracted from app.go (lines 1641-2599) during FishLine architecture modularization.
 
 import (
 	"cmp"
@@ -19,15 +19,15 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/locate"
-	"github.com/fish/fish/internal/mihomo"
-	"github.com/fish/fish/internal/provider"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/settings"
-	"github.com/fish/fish/internal/speed"
-	"github.com/fish/fish/internal/tun"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/locate"
+	"github.com/FishLine/FishLine/internal/mihomo"
+	"github.com/FishLine/FishLine/internal/provider"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FishLine/FishLine/internal/speed"
+	"github.com/FishLine/FishLine/internal/tun"
 )
 
 // ---- Pending (loading states) ----
@@ -353,7 +353,7 @@ func (a *App) setMode(mode string) error {
 
 // retake points the system proxy back at the core, on the user's word.
 // What the system has now is another program's, so a copy already on disk
-// stays: that is what the user had before fish.
+// stays: that is what the user had before fishline.
 func (a *App) retake() error {
 	done := a.begin("retake")
 	defer done()
@@ -375,19 +375,19 @@ func (a *App) pointBack() error {
 // updateSettings changes the core's options from the 设置 page: it checks
 // them, saves them and reloads the core. The system proxy follows a new
 // port or bypass list. On a failure nothing is kept.
-// migrateData brings the data of the app's old name, Fish, to dir, the
-// first time it runs as fish ("Fish Dev" to "fish Dev" in development):
+// migrateData brings the data of the app's old name, FishLine, to dir, the
+// first time it runs as fishline ("FishLine Dev" to "fishline Dev" in development):
 // the settings, providers, stats and the core with its root copy for TUN.
 // Renames keep the copy's setuid. What dir has already stays.
 func migrateData(dir string) {
 	base := filepath.Base(dir)
-	if !strings.HasPrefix(base, "fish") {
+	if !strings.HasPrefix(base, "fishline") {
 		return
 	}
 	if _, err := os.Stat(filepath.Join(dir, "settings.json")); err == nil {
 		return // moved before, or new data of its own
 	}
-	old := filepath.Join(filepath.Dir(dir), "Fish"+strings.TrimPrefix(base, "fish"))
+	old := filepath.Join(filepath.Dir(dir), "FishLine"+strings.TrimPrefix(base, "fishline"))
 	ents, err := os.ReadDir(old)
 	if err != nil {
 		return
@@ -421,6 +421,9 @@ func appOnly(old, next settings.Settings) bool {
 	next.SubscriptionViaProxy = old.SubscriptionViaProxy
 	next.MCPPolicy = old.MCPPolicy                  // the MCP server's, not the core's
 	next.WebDAVKeepBackups = old.WebDAVKeepBackups  // the WebDAV backup's
+	next.NodeCardView = old.NodeCardView            // UI display style only
+	next.AgeSecretKeys = old.AgeSecretKeys          // subscription decryption keys, applied via providers.SetAgeKeys
+	next.LowMemoryMode, next.SmartAutoStop, next.AutoStopMinutes = old.LowMemoryMode, old.SmartAutoStop, old.AutoStopMinutes
 	if routingCoreSame(old.Routing, next.Routing) { // a strategy is a selector's position
 		next.Routing = old.Routing
 	}
@@ -478,9 +481,9 @@ func (a *App) updateSettingsAnd(fn func(*settings.Settings), reapply bool) error
 			continue // the core's already: it moves between listeners on reload
 		}
 		if p == a.probePort {
-			return fmt.Errorf(i18n.T("端口 %d 已被 Fish 自己占用", "Port %d is taken by Fish itself"), p)
+			return fmt.Errorf(i18n.T("端口 %d 已被 FishLine 自己占用", "Port %d is taken by FishLine itself"), p)
 		}
-		a.nearbyYield(p) // 附近的 Fish listens anywhere: the core's port comes first
+		a.nearbyYield(p) // 附近的 FishLine listens anywhere: the core's port comes first
 		l, err := net.Listen("tcp", fmt.Sprintf("127.0.0.1:%d", p))
 		if err != nil {
 			return fmt.Errorf(i18n.T("端口 %d 被其他程序占用", "Port %d is taken by another program"), p)
@@ -524,6 +527,12 @@ func (a *App) updateSettingsAnd(fn func(*settings.Settings), reapply bool) error
 	}
 	if next.SubscriptionUserAgent != old.SubscriptionUserAgent {
 		a.providers.SetUserAgent(next.SubscriptionUserAgent)
+	}
+	if !slices.Equal(next.AgeSecretKeys, old.AgeSecretKeys) {
+		a.providers.SetAgeKeys(next.AgeSecretKeys)
+	}
+	if next.LowMemoryMode != old.LowMemoryMode {
+		applyLowMemoryMode(next.LowMemoryMode)
 	}
 	i18n.Set(next.Language)
 	if appearanceOf(next) != appearanceOf(old) && !a.headless {
@@ -574,7 +583,7 @@ func (a *App) updateSettingsAnd(fn func(*settings.Settings), reapply bool) error
 	return nil
 }
 
-// resetSettings puts the core's options back to Fish's defaults.
+// resetSettings puts the core's options back to FishLine's defaults.
 func (a *App) resetSettings() error {
 	return a.updateSettings((*settings.Settings).ResetCore)
 }
@@ -608,7 +617,7 @@ func (a *App) flushDNS() error {
 	})
 }
 
-// setOpenAtLogin makes Fish a login item of the user, or not.
+// setOpenAtLogin makes FishLine a login item of the user, or not.
 func (a *App) setOpenAtLogin(on bool) error {
 	if err := mygo.App.SetOpenAtLogin(on); err != nil {
 		return err
@@ -778,7 +787,7 @@ func (a *App) testProviderOn(ctx context.Context, id, route string) error {
 		}
 		list[i] = speed.Target{Node: n, URL: url}
 	}
-	var pinged []string // a ping needs the server, which only fish's sources say
+	var pinged []string // a ping needs the server, which only fishline's sources say
 	for _, n := range nodes {
 		if providerOf(n) != "" {
 			pinged = append(pinged, n)

@@ -10,9 +10,9 @@ import (
 
 	"github.com/egoist/mygo/style"
 
-	"github.com/fish/fish/internal/droidscan"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/provider"
+	"github.com/FishLine/FishLine/internal/droidscan"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/provider"
 )
 
 var (
@@ -66,7 +66,7 @@ func (u *UI) provScanned(text string, err error) {
 			u.provQR(u.app.qrImageFile)
 		}
 	case errors.Is(err, droidscan.ErrNoCamera):
-		u.scanToast(i18n.T("扫码要用相机：在系统设置里允许 Fish 使用相机", "Scanning needs the camera: allow Fish to use it in the system's settings"))
+		u.scanToast(i18n.T("扫码要用相机：在系统设置里允许 FishLine 使用相机", "Scanning needs the camera: allow FishLine to use it in the system's settings"))
 	case err != nil:
 		u.scanToast(err.Error())
 	case text == "":
@@ -97,7 +97,7 @@ func scanLook() droidscan.Look {
 		TorchOff:      i18n.T("关闭手电筒", "Torch off"),
 		Picture:       i18n.T("从相册选择", "From photos"),
 		NeedCamera:    i18n.T("需要相机权限", "The camera is needed"),
-		NeedCameraWhy: i18n.T("扫码要用相机。请在系统设置的权限里允许 Fish 使用相机。", "Scanning needs the camera: allow Fish to use it in the system's settings, under Permissions."),
+		NeedCameraWhy: i18n.T("扫码要用相机。请在系统设置的权限里允许 FishLine 使用相机。", "Scanning needs the camera: allow FishLine to use it in the system's settings, under Permissions."),
 		Settings:      i18n.T("去设置", "Open settings"),
 		Cancel:        i18n.T("取消", "Cancel"),
 	}

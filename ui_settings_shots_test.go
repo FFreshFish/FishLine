@@ -10,18 +10,18 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // TestSettingsShots draws every settings section on each platform, to look
 // the settings over before and after a change: the desktop's window, a
 // phone upright and on its side, a tablet's page and a TV, in a few skins
-// light and dark. Only with FISH_SETTINGS_SHOTS naming a directory;
-// FISH_SETTINGS_SKINS narrows the skins (comma separated ids).
+// light and dark. Only with FISHLINE_SETTINGS_SHOTS naming a directory;
+// FISHLINE_SETTINGS_SKINS narrows the skins (comma separated ids).
 func TestSettingsShots(t *testing.T) {
-	dir := os.Getenv("FISH_SETTINGS_SHOTS")
+	dir := os.Getenv("FISHLINE_SETTINGS_SHOTS")
 	if dir == "" {
-		t.Skip("FISH_SETTINGS_SHOTS not set")
+		t.Skip("FISHLINE_SETTINGS_SHOTS not set")
 	}
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		t.Fatal(err)
@@ -30,7 +30,7 @@ func TestSettingsShots(t *testing.T) {
 		skin string
 		dark bool
 	}{{"paper", false}, {"paper", true}, {"phosphor", true}, {"shanshui", false}, {"riso", false}, {"obsidian", true}}
-	if only := os.Getenv("FISH_SETTINGS_SKINS"); only != "" {
+	if only := os.Getenv("FISHLINE_SETTINGS_SKINS"); only != "" {
 		looks = looks[:0]
 		for _, id := range strings.Split(only, ",") {
 			looks = append(looks, struct {

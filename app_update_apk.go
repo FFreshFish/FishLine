@@ -1,6 +1,6 @@
 package main
 
-// Updating fish on Android. mygo's updater replaces an installed app on the
+// Updating fishline on Android. mygo's updater replaces an installed app on the
 // desktop and has nothing for a phone, where only the system installs an
 // APK. As the Flutter app did (mobile/bridge/update.go, state.dart), the app
 // asks the project's releases now and then whether there is a newer one and,
@@ -30,7 +30,7 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/fish/fish/internal/i18n"
+	"github.com/FishLine/FishLine/internal/i18n"
 )
 
 // platformUpdate, when set, makes osUpdate this platform's: updateLoop
@@ -47,7 +47,7 @@ func init() {
 // newest release that is neither a draft nor a prerelease, and unlike
 // GitHub's API it is not counted against the address asking, which with a
 // shared node is soon used up.
-var apkReleasesURL = "https://github.com/fish/fish/releases"
+var apkReleasesURL = "https://github.com/FishLine/FishLine/releases"
 
 const (
 	// apkCheckTimeout is the most one way out is given to answer.
@@ -74,7 +74,7 @@ func apkArch(goarch string) string {
 
 // apkURL is the release's APK for goarch, as the release workflow names it.
 func apkURL(releases, tag, goarch string) string {
-	return releases + "/download/" + tag + "/fish-" + strings.TrimPrefix(tag, "v") + "-android-" + apkArch(goarch) + ".apk"
+	return releases + "/download/" + tag + "/fishline-" + strings.TrimPrefix(tag, "v") + "-android-" + apkArch(goarch) + ".apk"
 }
 
 // apkUpdate is what the last check found.
@@ -175,7 +175,7 @@ func (a *App) useAPKUpdates() {
 }
 
 // apkClients are the ways out to try in turn: the app's own client, which
-// goes through the core while it runs (its fish-self listener, with the
+// goes through the core while it runs (its fishline-self listener, with the
 // login only the app has: app_android_listen.go), the app being outside its
 // own VPN and GitHub often out of reach without a node; then directly.
 func (a *App) apkClients() []*http.Client {

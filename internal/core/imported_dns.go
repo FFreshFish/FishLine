@@ -27,7 +27,7 @@ type DNSFill struct {
 	FakeIPFilter          []string // fake-ip-filter
 	Hosts                 []string // hosts, as "domain=ip"
 	// Skipped are the entries left out, as the config writes them: those
-	// Options cannot hold, or that would stop working with fish's own
+	// Options cannot hold, or that would stop working with fishline's own
 	// routing.
 	Skipped []string
 }

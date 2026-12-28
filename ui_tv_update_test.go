@@ -87,7 +87,7 @@ func TestTVUpdateRemote(t *testing.T) {
 	}
 	tt.Key(0, ui.KeyEnter)
 	remoteRun(tt, 300*time.Millisecond)
-	u.app = a // after 附近的 Fish, which would search with it
+	u.app = a // after 附近的 FishLine, which would search with it
 	press("检查更新")
 	wait(updateAvailable, anyView)
 	press(updateStartLabel())

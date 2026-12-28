@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://fish.dev/packs/schema.json
+# yaml-language-server: $schema=https://fishline.dev/packs/schema.json
 format: 1
 id: games
 version: 1.0.0
@@ -9,7 +9,7 @@ notes:
   en: Stores, sign-in and communities of Steam, Epic, PlayStation, Xbox, Nintendo and more; download hosts in mainland China are left out
   ja: Steam、Epic、PlayStation、Xbox、任天堂などのストア、ログイン、コミュニティ。中国本土のダウンロード先は含みません
   zh-Hant: Steam、Epic、PlayStation、Xbox、任天堂等的商店、登入和社群，中國大陸的下載位址不包括在內
-author: Fish
+author: FishLine
 tags: [games]
 group:
   names: {zh: 游戏平台, en: Games, ja: ゲーム, zh-Hant: 遊戲平台}

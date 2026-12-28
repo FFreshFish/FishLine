@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 // field encodes a protocol buffer field: bytes for wire type 2, a varint

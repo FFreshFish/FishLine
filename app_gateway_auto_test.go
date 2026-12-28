@@ -12,10 +12,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fish/fish/internal/dhcp"
-	"github.com/fish/fish/internal/gateway"
-	"github.com/fish/fish/internal/monitor"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/dhcp"
+	"github.com/FishLine/FishLine/internal/gateway"
+	"github.com/FishLine/FishLine/internal/monitor"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // No test of this package sends a packet to the LAN it runs on: the probe
@@ -372,9 +372,9 @@ func TestGatewayAutoNeedsFixedAddress(t *testing.T) {
 	}
 }
 
-// A check that begins before fish's own server runs and ends after it
+// A check that begins before fishline's own server runs and ends after it
 // started hears that server too: it is not reported as another one. An
-// answer from this computer while fish does not serve is another
+// answer from this computer while fishline does not serve is another
 // program's server, and is reported.
 func TestCheckLeavesOutOwnServer(t *testing.T) {
 	a, l, _ := autoApp(t)
@@ -383,14 +383,14 @@ func TestCheckLeavesOutOwnServer(t *testing.T) {
 	// Another program on this computer hands out addresses.
 	l.set(func(l *lanFake) { l.others = []netip.Addr{self} })
 	if others, err := a.checkDHCP(); err != nil || len(others) != 1 || others[0] != self {
-		t.Fatalf("a server on this computer that is not Fish's: %v, %v", others, err)
+		t.Fatalf("a server on this computer that is not FishLine's: %v, %v", others, err)
 	}
 	if err := a.setGatewayAuto(true); err == nil || !strings.Contains(err.Error(), self.String()) {
 		t.Fatalf("turned on beside it: %v", err)
 	}
 	l.set(func(l *lanFake) { l.others = nil })
 
-	// fish's own starts while a check listens, and answers it: the check
+	// fishline's own starts while a check listens, and answers it: the check
 	// began after the one that cleared the LAN ended, before the server ran.
 	if err := a.setGatewayAuto(true); err != nil {
 		t.Fatal(err)
@@ -417,7 +417,7 @@ func TestCheckLeavesOutOwnServer(t *testing.T) {
 		t.Fatal("the server did not start during the check")
 	}
 	if err != nil || len(others) != 0 {
-		t.Fatalf("Fish's own server reported as another: %v, %v", others, err)
+		t.Fatalf("FishLine's own server reported as another: %v, %v", others, err)
 	}
 	if v := a.autoView(a.settings.Get(), true); v.Status != "on" || len(v.Servers) != 0 {
 		t.Fatalf("view: %+v", v)
@@ -561,7 +561,7 @@ func TestGatewayAutoViewAndServerDoNotDeadlock(t *testing.T) {
 	}
 }
 
-// Devices: one that has connections is there, by hand unless fish leased
+// Devices: one that has connections is there, by hand unless fishline leased
 // its address; silent for long enough it is gone, and both are recorded.
 func TestDevices(t *testing.T) {
 	d := &devices{}

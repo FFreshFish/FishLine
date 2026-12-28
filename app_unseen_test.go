@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fish/fish/internal/mcp"
+	"github.com/FishLine/FishLine/internal/mcp"
 )
 
 // The loop reads the core at each turn while someone looks or something

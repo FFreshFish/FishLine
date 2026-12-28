@@ -12,7 +12,7 @@ This page goes through the desktop Settings window in order: what each setting d
 
 ## General
 
-Fish's own preferences; the core doesn't see them.
+FishLine's own preferences; the core doesn't see them.
 
 | Setting | What it does | Default |
 | --- | --- | --- |
@@ -26,12 +26,12 @@ Fish's own preferences; the core doesn't see them.
 | Appearance | System, Light or Dark. Some skins are dark only or light only, and then this row just says so | System |
 | Borders | The lines between the home board's blocks: Straight, or Twisted like the logo's | Straight |
 | Theme color | The color of buttons, switches and what is selected. Pick Lime, Indigo, Coral, Teal, Pink or Ink, or type `#RRGGBB` in the box beside them; an empty box is Ink | Lime |
-| Open at login | Open Fish when you log in. It is the system's login item, so a change made in the system's settings shows here too | Off |
-| Global shortcut | Press it anywhere to show or hide Fish's window. Click "Click to record", then press the keys, holding ⌘, ⌃ or ⌥ (Ctrl, Alt or Win/Super on Windows and Linux); Esc cancels, × clears it. If another app has the keys, a message says so and nothing is saved | None |
+| Open at login | Open FishLine when you log in. It is the system's login item, so a change made in the system's settings shows here too | Off |
+| Global shortcut | Press it anywhere to show or hide FishLine's window. Click "Click to record", then press the keys, holding ⌘, ⌃ or ⌥ (Ctrl, Alt or Win/Super on Windows and Linux); Esc cancels, × clears it. If another app has the keys, a message says so and nothing is saved | None |
 | Start hidden | When opened at login, stay in the menu bar without a window | Off |
 | Show network speed in the menu bar | While taken over, the live download and upload rates stand beside the icon. On Windows it is "Show network speed on the tray icon", shown when you hover the icon; on Linux "Show network speed beside the tray icon", which some desktops' panels don't show | Off |
 | Show the speed on two lines | macOS only: upload on top and download below, which takes less room in the menu bar. Needs the setting above | Off |
-| Lightweight mode | A few seconds after the window closes, let the whole interface go instead of only hiding it, so Fish uses less memory in the background. The menu bar or tray icon, the core, the command line and MCP keep running. Opening it loads the interface again, on the home page; anything typed and not saved is gone. Nothing is let go while the settings window or the menu bar panel is open. This machine's own setting | Off |
+| Lightweight mode | A few seconds after the window closes, let the whole interface go instead of only hiding it, so FishLine uses less memory in the background. The menu bar or tray icon, the core, the command line and MCP keep running. Opening it loads the interface again, on the home page; anything typed and not saved is gone. Nothing is let go while the settings window or the menu bar panel is open. This machine's own setting | Off |
 
 ## Inbound
 
@@ -49,8 +49,8 @@ Ports are between 1 and 65535 (the HTTP and SOCKS ports may be 0), and no two ma
 
 | Setting | What it does | mihomo | Default |
 | --- | --- | --- | --- |
-| Gateway mode | Phones, TVs and consoles use this Mac as their gateway and follow Fish's rules. Turns TUN on too. On macOS, Linux and Windows (manual only on Windows); see [gateway mode](../gateway.md) | — | Off |
-| Allow LAN connections | Devices on the same network can use Fish as their proxy. Once on, the row gives the address they connect to | `allow-lan` | Off |
+| Gateway mode | Phones, TVs and consoles use this Mac as their gateway and follow FishLine's rules. Turns TUN on too. On macOS, Linux and Windows (manual only on Windows); see [gateway mode](../gateway.md) | — | Off |
+| Allow LAN connections | Devices on the same network can use FishLine as their proxy. Once on, the row gives the address they connect to | `allow-lan` | Off |
 | Allowed addresses | Only devices in these networks may connect, as `192.168.0.0/16`; this computer always may. Written to the config only while LAN connections are allowed | `lan-allowed-ips` | `0.0.0.0/0`, `::/0` (any address) |
 | Authentication | One `user:password` per entry; LAN devices sign in first, this Mac never does | `authentication`, with this machine's addresses in `skip-auth-prefixes` | Empty |
 
@@ -61,7 +61,7 @@ When you allow LAN connections, narrow the allowed addresses to your own network
 | Setting | What it does | Default |
 | --- | --- | --- |
 | Bypass | Domains and networks the system proxy skips. This is the system proxy's setting and isn't written to mihomo's config | `localhost`, `127.0.0.1`, `*.local`, `169.254/16`, `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `timestamp.apple.com` |
-| Let UWP apps use the proxy | Windows only. The Store, Mail, Xbox and other UWP apps can't reach a proxy on this computer by default; Allow all adds them all to Windows' loopback exemptions, which may take an administrator, and Undo removes only the ones Fish added | — |
+| Let UWP apps use the proxy | Windows only. The Store, Mail, Xbox and other UWP apps can't reach a proxy on this computer by default; Allow all adds them all to Windows' loopback exemptions, which may take an administrator, and Undo removes only the ones FishLine added | — |
 
 While [developer networks](#developer-networks) are on, their addresses are added to the system proxy's bypass list too; you don't need to write them here.
 
@@ -82,7 +82,7 @@ How mihomo itself behaves.
 ### IPv6
 
 - **Off**: IPv4 only. DNS returns no IPv6 addresses, and TUN doesn't take IPv6.
-- **Auto**: on only while the current network really has IPv6. Fish checks whether the network has a public IPv6 address and whether IPv6 reaches the internet, and the row says whether it is on or off now, and why. It follows you as you change networks.
+- **Auto**: on only while the current network really has IPv6. FishLine checks whether the network has a public IPv6 address and whether IPv6 reaches the internet, and the row says whether it is on or off now, and why. It follows you as you change networks.
 - **On**: always resolve and connect to IPv6 addresses. On a network without IPv6, some sites may fail.
 
 Auto is the one to keep. While a route group has the exit lock and TUN is on, TUN takes IPv6 traffic even with IPv6 off, and routes it by the rules as it does IPv4, so that an app that finds an IPv6 address by itself can't go around the lock (DNS still returns no IPv6 addresses). See [exit lock](takeover.md#exit-lock).
@@ -109,17 +109,17 @@ When a rule matches by app (such as the app rules under Settings › Rules), the
 | Test URL | Used for provider health checks, and as the main target of Other and of groups you made unless you changed their test sites. Other groups set theirs in their node list; see [test sites](routes.md#test-sites) | the provider's `health-check.url` | `http://cp.cloudflare.com/generate_204` |
 | Download test file | The file Downloads fetches through each node. It should be big enough to take a few seconds; your usual download source works too. Empty uses the default. See [download test](routes.md#download-test) | — | `https://speed.cloudflare.com/__down?bytes=50000000` |
 | Subscription User-Agent | The client identity sent when downloading subscriptions. Some services use it to allow access | — | `clash.meta/v1.19.35` |
-| Download subscriptions through Fish | Adding and updating subscriptions, by hand or automatically, goes through the mixed port, even with takeover off. See below the table. Not on Android and iOS | — | Off |
+| Download subscriptions through FishLine | Adding and updating subscriptions, by hand or automatically, goes through the mixed port, even with takeover off. See below the table. Not on Android and iOS | — | Off |
 | Test interval | How often Auto tests every node, 10 to 86400 seconds | the url-test groups' `interval` | 300 s |
 | Tolerance | How much faster another node must be before Auto switches, 0 to 5000 ms | the url-test groups' `tolerance` | 30 ms |
 | Health check interval | How often providers check that their nodes work, 10 to 86400 seconds | the provider's `health-check.interval` | 600 s |
 
 With many nodes and Auto switching back and forth, raise the tolerance; with a subscription billed by traffic, lengthen the two intervals.
 
-Download subscriptions through Fish is for subscription addresses that can't be reached directly:
+Download subscriptions through FishLine is for subscription addresses that can't be reached directly:
 
 - Where the download goes is up to the current mode and rules, as for other traffic. In rule mode the subscription's domain has to match a rule that uses a node, or fall to Other while Other uses one; in direct mode it still goes direct.
-- When the core isn't running, there is no working node yet, or the download doesn't get through the proxy, Fish does what it does with this off: it follows the system's proxy settings, or connects directly. So the first subscription can be added, and one whose nodes have all expired can be updated. A status from the subscription's server, such as `403` or `404`, is not tried again.
+- When the core isn't running, there is no working node yet, or the download doesn't get through the proxy, FishLine does what it does with this off: it follows the system's proxy settings, or connects directly. So the first subscription can be added, and one whose nodes have all expired can be updated. A status from the subscription's server, such as `403` or `404`, is not tried again.
 - With takeover off while a route group has the [exit lock](takeover.md#exit-lock), the core sends all other traffic direct, and this setting has no effect.
 
 ## DNS
@@ -166,7 +166,7 @@ Each set of servers has one job:
 - **Servers for node names** only resolve the nodes' own addresses. Fill them in when your provider's node names are poisoned upstream, or when Respect rules is on: that sends DNS queries through the proxy, and a node has to be resolved before it can be reached, so that one lookup can't go through the proxy.
 - **Policy for node names** gives the nodes under some domains servers of their own and leaves every other node as it is. Use it when one provider's node names resolve only through its own DoH: `+.example.com=https://dns.example/dns-query` sends that provider's nodes to its DoH, and your other providers' nodes are not asked of it. Nodes the policy doesn't match go to the servers for node names, or to the upstream servers when those are empty.
 - The **Ping** of a node follows both: it pings the address these servers give for the node, which is the one the core connects to. On Windows with TUN on, it still pings the address the upstream servers give.
-- **Servers for direct connections** resolve the names that the rules send direct. On a company network, some sites are only reachable at the addresses its own DNS gives: write `system`. While TUN is on, Fish changes the system's DNS for a while (see Take over system DNS below), and `system` still means the network's own DNS.
+- **Servers for direct connections** resolve the names that the rules send direct. On a company network, some sites are only reachable at the addresses its own DNS gives: write `system`. While TUN is on, FishLine changes the system's DNS for a while (see Take over system DNS below), and `system` still means the network's own DNS.
 
 ### Hosts
 
@@ -183,7 +183,7 @@ See the requests and responses of the sites you pick, and change them by rules; 
 
 | Setting | What it does | Default |
 | --- | --- | --- |
-| Handle requests | Connections to the sites below go through Fish's own handling first, then by the rules | Off |
+| Handle requests | Connections to the sites below go through FishLine's own handling first, then by the rules | Off |
 | Handle these sites | The domains to handle, each with its subdomains. Every other site skips this and is never decrypted | None |
 | Certificate | What decrypting HTTPS takes. You confirm installing it and can delete it at any time. It is on this device only | None |
 | Rewrite rules | Change addresses, headers and bodies, redirect the app, answer from here, or block; they run from top to bottom | None |
@@ -230,9 +230,9 @@ With it on, the system can no longer send traffic around TUN by another interfac
 
 ### Take over system DNS
 
-Some systems send DNS queries straight to the router, past TUN, and then Fish can't tell which domain a program wants. This setting brings the queries into TUN. It only acts while TUN is on and DNS hijack isn't empty:
+Some systems send DNS queries straight to the router, past TUN, and then FishLine can't tell which domain a program wants. This setting brings the queries into TUN. It only acts while TUN is on and DNS hijack isn't empty:
 
-- **macOS**: while TUN is on, every network service's DNS is set to a public address such as `1.0.0.1`, so that queries enter TUN; they are put back when TUN goes off or Fish quits. The old settings are kept on disk, so after a crash the next start puts them back.
+- **macOS**: while TUN is on, every network service's DNS is set to a public address such as `1.0.0.1`, so that queries enter TUN; they are put back when TUN goes off or FishLine quits. The old settings are kept on disk, so after a crash the next start puts them back.
 - **Windows**: while TUN is on, the firewall stops queries to other DNS servers (as the router's); the rules go when the core stops. It turns on strict route with it.
 
 With it off, the system's DNS settings are left as they are.
@@ -246,7 +246,7 @@ Keeps local development, the LAN, containers, Tailscale and company VPNs clear o
 | Setting | What it does | Default |
 | --- | --- | --- |
 | Keep developer networks direct | The main switch. Off, none of the scenarios below applies | On |
-| Networks on this Mac | Read only: the Tailscale Fish found (checked every 20 seconds), other VPNs' networks, and the split DNS domains | — |
+| Networks on this Mac | Read only: the Tailscale FishLine found (checked every 20 seconds), other VPNs' networks, and the split DNS domains | — |
 | Scenarios | One switch per scenario; see the table below | All on |
 | My internal networks | Your company's domain suffixes or networks, as `corp.example` or `10.8.0.0/16`; used by the system proxy, DNS, rules and TUN alike | Empty |
 | Terminal proxy, Turn off the terminal proxy | Two commands to copy: paste the first into a terminal so command-line tools use the proxy while internal addresses skip it; paste the second into the same terminal to stop | — |
@@ -279,24 +279,24 @@ The default links are on a CDN reachable without a proxy, so the first download 
 
 ## Controller
 
-A controller for web dashboards such as metacubexd and yacd. Fish's own controller is a separate one, and nothing here changes it.
+A controller for web dashboards such as metacubexd and yacd. FishLine's own controller is a separate one, and nothing here changes it.
 
 | Setting | What it does | mihomo | Default |
 | --- | --- | --- | --- |
 | Address | As `127.0.0.1:9090`; empty is off. `0.0.0.0` lets the LAN control it too, so set a secret | `external-controller` | Empty (off) |
 | Secret | What dashboards enter to connect; no spaces | `secret` | Empty |
 
-The port can't be one of the inbound ports. Once in a while Fish's own controller runs on TCP for a run; the page then says so, and these two don't apply.
+The port can't be one of the inbound ports. Once in a while FishLine's own controller runs on TCP for a run; the page then says so, and these two don't apply.
 
 ## MCP
 
-Let agents such as Claude Code read and change Fish's configuration over MCP.
+Let agents such as Claude Code read and change FishLine's configuration over MCP.
 
 | Setting | What it does | Default |
 | --- | --- | --- |
 | When an agent makes a change | Reading is always allowed; a change Asks you first, is Always allowed, or Don't allow refuses it | Ask |
-| Claude Code | Run this command in a terminal to add Fish to Claude Code | — |
-| Other clients | A JSON entry for the client's MCP config (stdio); Fish opens itself when it isn't running | — |
+| Claude Code | Run this command in a terminal to add FishLine to Claude Code | — |
+| Other clients | A JSON entry for the client's MCP config (stdio); FishLine opens itself when it isn't running | — |
 
 Below them are the MCP server's state, its socket's path, and recent agent changes: when, the outcome (Applied, Denied, Failed), and which client changed what.
 
@@ -306,7 +306,7 @@ Back up the settings, Providers, rules and rule sets to a local file or your own
 
 ### What a backup holds
 
-A backup is one `.fish` file with the settings, the Providers (with subscription links and nodes), the rules and the rule sets they use. **This machine's own settings are left out**, and an import never replaces them: the takeover and the gateway, the mixed port and the HTTP and SOCKS ports, LAN connections (allowed addresses, authentication), the outbound interface, the TUN device's name, developer networks, the controller, the MCP change policy, the Tailscale node, the global shortcut and skin motion. The WebDAV server, its password and the number of backups to keep stay on this machine too.
+A backup is one `.fishline` file with the settings, the Providers (with subscription links and nodes), the rules and the rule sets they use. **This machine's own settings are left out**, and an import never replaces them: the takeover and the gateway, the mixed port and the HTTP and SOCKS ports, LAN connections (allowed addresses, authentication), the outbound interface, the TUN device's name, developer networks, the controller, the MCP change policy, the Tailscale node, the global shortcut and skin motion. The WebDAV server, its password and the number of backups to keep stay on this machine too.
 
 ### Local file
 
@@ -317,9 +317,9 @@ A backup is one `.fish` file with the settings, the Providers (with subscription
 | Import configuration (merge) | Adds only the Providers this machine lacks; nothing here is replaced or deleted, and the settings and rule sets stay |
 | Import configuration (overwrite) | Replaces this machine's Providers, rules and rule sets, and the other settings that travel, with the file's; this machine's own settings stay. Afterwards Undo last import appears here |
 
-**Merge or overwrite**: if you already use Fish and only want another machine's subscriptions added, merge. On a new machine or after a reinstall, when it should be just as it was, overwrite. Before an overwrite, Fish saves the configuration as it is, and Undo last import goes back to it.
+**Merge or overwrite**: if you already use FishLine and only want another machine's subscriptions added, merge. On a new machine or after a reinstall, when it should be just as it was, overwrite. Before an overwrite, FishLine saves the configuration as it is, and Undo last import goes back to it.
 
-**The configuration file password**: the file is encrypted with AES, with a key derived from the password. Fish doesn't keep the password; without it, the file can't be opened. Importing an encrypted file with no password filled in asks you to fill it in first.
+**The configuration file password**: the file is encrypted with AES, with a key derived from the password. FishLine doesn't keep the password; without it, the file can't be opened. Importing an encrypted file with no password filled in asks you to fill it in first.
 
 ### WebDAV
 
@@ -334,40 +334,40 @@ A backup is one `.fish` file with the settings, the Providers (with subscription
 | Auto-backup interval | 0 to 720 hours; 0 or empty means only when you click |
 | Backups to keep | How many timestamped copies stay on the server; older ones are deleted after each upload. Empty keeps 20, 0 keeps them all |
 | Save WebDAV settings | The fields above take effect only once saved |
-| Back up to WebDAV | Upload the configuration as `latest.fish`, plus a timestamped copy |
-| Restore from WebDAV (merge), Restore from WebDAV (overwrite) | Download `latest.fish` and import it as the two local imports do; an overwrite can be undone as well |
+| Back up to WebDAV | Upload the configuration as `latest.fishline`, plus a timestamped copy |
+| Restore from WebDAV (merge), Restore from WebDAV (overwrite) | Download `latest.fishline` and import it as the two local imports do; an overwrite can be undone as well |
 
-Each backup uploads the timestamped copy (`fish-<date>-<time>….fish`) first and updates `latest.fish` only after it; then the oldest timestamped copies beyond "Backups to keep" are deleted. `latest.fish` and other files in the folder are never deleted, and a copy that can't be deleted doesn't fail the backup. When the server's `latest.fish` already holds the configuration as it is, nothing is uploaded and Fish says "Nothing changed: the server already holds this configuration".
+Each backup uploads the timestamped copy (`fishline-<date>-<time>….fishline`) first and updates `latest.fishline` only after it; then the oldest timestamped copies beyond "Backups to keep" are deleted. `latest.fishline` and other files in the folder are never deleted, and a copy that can't be deleted doesn't fail the backup. When the server's `latest.fishline` already holds the configuration as it is, nothing is uploaded and FishLine says "Nothing changed: the server already holds this configuration".
 
-**Auto-backup**: with an interval set and saved, Fish backs up that often while it runs. The first run is one interval after Fish starts; a failed run waits the interval again. An unchanged configuration isn't uploaded here either.
+**Auto-backup**: with an interval set and saved, FishLine backs up that often while it runs. The first run is one interval after FishLine starts; a failed run waits the interval again. An unchanged configuration isn't uploaded here either.
 
 ## About
 
 | Item | What it does |
 | --- | --- |
-| Versions | Fish's version, the core's version and state, the running config's path, and the license notes for mihomo, the font and the GeoLite2 data |
+| Versions | FishLine's version, the core's version and state, the running config's path, and the license notes for mihomo, the font and the GeoLite2 data |
 | Project | Opens GitHub or this user guide |
 | Software update | Check for updates; when there is a new version, download and install it, and Restart now when it is ready. What's new shows the changelog. A development build, or a copy a package manager installed, can't update itself |
-| Running config | Show in Finder (Explorer, the file manager) the config file Fish writes and mihomo runs on |
-| Fish for Apple TV | On an iPhone, an iPad and an Apple TV only: buy or restore the VPN on Apple TV, paid once, for every device with the same Apple Account |
-| Restore defaults | The core's options go back to Fish's defaults; see below |
+| Running config | Show in Finder (Explorer, the file manager) the config file FishLine writes and mihomo runs on |
+| FishLine for Apple TV | On an iPhone, an iPad and an Apple TV only: buy or restore the VPN on Apple TV, paid once, for every device with the same Apple Account |
+| Restore defaults | The core's options go back to FishLine's defaults; see below |
 
 Restore defaults resets: everything on the Core, DNS, Sniffing, TUN (but Take over system DNS), Developer networks and GeoData pages, the system proxy's bypass list, Block STUN under TUN on the home page, and every route group's test sites. What stays: the takeover, the gateway and the mode; the mixed, HTTP and SOCKS ports; LAN connections (allowed addresses, authentication); the controller; MCP; and the General page. Route groups, rules and Providers aren't touched.
 
-The running config is written by Fish from the settings; an edit made to it by hand is overwritten the next time settings are applied.
+The running config is written by FishLine from the settings; an edit made to it by hand is overwritten the next time settings are applied.
 
 ## Android
 
 On Android the settings are the Settings tab; on a tablet, or a phone turned on its side, the Settings item of the rail on the left. At the top is Takeover, the VPN switch. Below it come the desktop's pages, in the same groups and order, with these differences:
 
 - **Common** has one more page, **Background & VPN**:
-  - Unrestricted battery use: whether Android's battery optimization applies to Fish; Open asks the system to lift it.
+  - Unrestricted battery use: whether Android's battery optimization applies to FishLine; Open asks the system to lift it.
   - Allow starting in the background: on phones whose maker adds its own manager of background apps; Open goes there.
-  - Always-on VPN: opens the system's VPN settings, where Fish can be made the always-on VPN, which the system brings back when it stops.
+  - Always-on VPN: opens the system's VPN settings, where FishLine can be made the always-on VPN, which the system brings back when it stops.
   - Restore the VPN after a restart: on by default. If the VPN was on when the phone turned off, it connects again after the phone starts.
-  - Hide from recent apps: Fish doesn't show when switching apps.
-  - Apps that skip Fish: these apps go online directly, outside the VPN, where no rule reaches them. A change applies the next time the VPN connects; while it is on, the VPN reconnects at once. See [Android](android.md#apps-that-skip-fish).
-- **Devices & data** has one more page, **Tailscale**: Fish's own Tailscale node; see [Mesh networks and VPNs](headscale.md#on-android).
+  - Hide from recent apps: FishLine doesn't show when switching apps.
+  - Apps that skip FishLine: these apps go online directly, outside the VPN, where no rule reaches them. A change applies the next time the VPN connects; while it is on, the VPN reconnects at once. See [Android](android.md#apps-that-skip-fishline).
+- **Devices & data** has one more page, **Tailscale**: FishLine's own Tailscale node; see [Mesh networks and VPNs](headscale.md#on-android).
 - **General** has Language, and under Notification, Show network speed in the notification (on by default). There is no Open at login, Start hidden, Lightweight mode or global shortcut.
 - **Inbound**: there is no gateway mode. On a phone, Allow LAN connections always comes with a login: turning it on adds a user name and password under Authentication and shows them; without one, the phone doesn't share.
 - There is no **MCP** page.

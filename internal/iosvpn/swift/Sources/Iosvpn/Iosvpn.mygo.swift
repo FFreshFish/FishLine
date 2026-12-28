@@ -55,7 +55,7 @@ public protocol VPN: AnyObject {
     /// them show it.
     func setWidget(state: String)
     /// FlutterPrefs is the choices the Flutter app kept in the app's
-    /// UserDefaults (fish.prefs: the look, 断线后自动接管), a JSON object of
+    /// UserDefaults (fishline.prefs: the look, 断线后自动接管), a JSON object of
     /// strings; "" when it kept none, or they were forgotten.
     func flutterPrefs() -> String
     /// ForgetFlutterPrefs removes them, once the settings have them.

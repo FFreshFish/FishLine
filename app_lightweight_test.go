@@ -14,13 +14,13 @@ import (
 	"github.com/egoist/mygo"
 	"github.com/egoist/mygo/apptest"
 
-	"github.com/fish/fish/internal/settings"
-	"github.com/fish/fish/internal/sysproxy"
+	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FishLine/FishLine/internal/sysproxy"
 )
 
 // onDeskEnv marks a run of this test binary inside a MyGo app on a fake
 // desktop, where windows are real to the app and nothing is on the screen.
-const onDeskEnv = "FISH_TEST_DESK"
+const onDeskEnv = "FISHLINE_TEST_DESK"
 
 // TestMain runs the tests as ever, or, in the process onDesk starts, inside
 // the app: the other tests run without a main loop, as they expect.
@@ -208,7 +208,7 @@ func TestLightweightReleases(t *testing.T) {
 		{"the shortcut", func() { held["Ctrl+Alt+B"]() }},
 		{"a second start", func() { a.onSecondInstance(nil, "") }},
 		{"opened again from Finder", func() { a.onReopen(false) }},
-		{"a link", func() { a.onOpenURL("fish://add-provider?url=https%3A%2F%2Fexample.com%2Fs") }},
+		{"a link", func() { a.onOpenURL("fishline://add-provider?url=https%3A%2F%2Fexample.com%2Fs") }},
 	} {
 		mygo.RunOnMain(c.open)
 		opened(t, a, c.how)

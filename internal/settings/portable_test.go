@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 // machineKeys are the settings an exported configuration leaves out and an
@@ -24,13 +24,14 @@ var machineKeys = []string{
 	"webdavKeepBackups", "lightweight",
 	"vpnExcluded", "hideFromRecents", "noBootStart", "noNotifySpeed", "vpnOnDemand",
 	"processingOn",
+	"ageSecretKeys", "lowMemoryMode", "smartAutoStop", "autoStopMinutes",
 }
 
 // portableKeys are the settings that travel. A new setting belongs in one
 // of the two lists, and takeMachine must agree: TestEveryKeyIsClassified
 // fails until it does.
 var portableKeys = []string{
-	"language", "accent", "appearance", "borders", "skin", "heroRoute",
+	"language", "accent", "appearance", "borders", "skin", "heroRoute", "nodeCardView", "managedRouting",
 	"mode", "bypass", "logLevel", "testUrl", "downloadUrl", "subscriptionUserAgent", "subscriptionViaProxy",
 	"routeTargets", "rules", "routing", "importedRouting", "importedTestUrls", "commonRegions",
 	"startHidden", "traySpeed", "traySpeedTwoLines",

@@ -1,6 +1,6 @@
 package pack
 
-// The route groups and services Fish ships are in the gallery too
+// The route groups and services FishLine ships are in the gallery too
 // (routes.Shipped), beside the packs. They have no file there: every copy
 // has them, and what one opens is its own. Their address is their card on
 // the gallery's page, which a version from before this can't import as a
@@ -10,20 +10,20 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 // ShippedSince is the first version that opens ShippedLink.
 const ShippedSince = "0.5.9"
 
 // ShippedLink is the address in the gallery of the route group or service
-// Fish ships as id.
+// FishLine ships as id.
 func (g *Catalog) ShippedLink(id string) string {
 	return strings.TrimSuffix(g.indexURL(), "index.json") + "#" + id
 }
 
-// Shipped is the route group or service Fish ships that link is the
+// Shipped is the route group or service FishLine ships that link is the
 // address of (ShippedLink).
 func (g *Catalog) Shipped(link string) (routes.Stock, bool) {
 	link = strings.TrimSpace(link)

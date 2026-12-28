@@ -9,7 +9,7 @@ import (
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // TestAccent: text on the accent is its own hue, dark or light as reads

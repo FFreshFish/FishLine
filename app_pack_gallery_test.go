@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fish/fish/internal/pack"
+	"github.com/FishLine/FishLine/internal/pack"
 )
 
 // gallerySite serves a gallery built from packs (id → pack.yaml) and

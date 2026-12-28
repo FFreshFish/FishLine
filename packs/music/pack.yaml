@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://fish.dev/packs/schema.json
+# yaml-language-server: $schema=https://fishline.dev/packs/schema.json
 format: 1
 id: music
 version: 1.0.0
@@ -9,7 +9,7 @@ notes:
   en: TIDAL, SoundCloud, Deezer, KKBOX and more; Spotify is in the built-in Streaming
   ja: TIDAL、SoundCloud、Deezer、KKBOX など。Spotify は内蔵の「ストリーミング」にあります
   zh-Hant: TIDAL、SoundCloud、Deezer、KKBOX 等；Spotify 在內建的「串流媒體」裡
-author: Fish
+author: FishLine
 tags: [music]
 group:
   names: {zh: 音乐, en: Music, ja: 音楽, zh-Hant: 音樂}

@@ -1,6 +1,6 @@
 package main
 
-// Extracted from ui_home.go (lines 1704-2929) during Fish architecture modularization.
+// Extracted from ui_home.go (lines 1704-2929) during FishLine architecture modularization.
 
 import (
 	"cmp"
@@ -13,9 +13,9 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // ---- Hero: the exit ----

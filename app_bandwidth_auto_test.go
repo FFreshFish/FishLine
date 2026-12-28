@@ -7,12 +7,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/locate"
-	"github.com/fish/fish/internal/mihomo"
-	"github.com/fish/fish/internal/provider"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/locate"
+	"github.com/FishLine/FishLine/internal/mihomo"
+	"github.com/FishLine/FishLine/internal/provider"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // The fastest download is chosen; the node chosen before stays while it

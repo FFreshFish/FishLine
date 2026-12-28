@@ -6,12 +6,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/fish/fish/internal/i18n"
+	"github.com/FishLine/FishLine/internal/i18n"
 )
 
-// fish bar: a line for a status bar (waybar, polybar, i3blocks and the
+// fishline bar: a line for a status bar (waybar, polybar, i3blocks and the
 // like) every second, with the speeds now, and what is behind them in the
-// tooltip. It goes on until the bar stops reading, and waits through fish
+// tooltip. It goes on until the bar stops reading, and waits through fishline
 // not running or restarting, so the bar's module is started once.
 //
 // waybar reads a JSON object a line (a custom module with "return-type":
@@ -57,7 +57,7 @@ func runBar(c *Ctx) error {
 }
 
 // barClass is the takeover in a word: on, off, paused, or stopped when
-// fish isn't running.
+// fishline isn't running.
 func barClass(st status, running bool) string {
 	tk := st.Takeover
 	switch {
@@ -80,7 +80,7 @@ func barSpeeds(st status) string {
 // mode and the takeover, each route's node, and today's traffic.
 func barTooltip(st status) []string {
 	_, word, _ := stateCell(st)
-	head := "Fish · " + word
+	head := "FishLine · " + word
 	if st.Issue != nil && st.Issue.Text != "" {
 		head += ": " + st.Issue.Text
 	}
@@ -107,7 +107,7 @@ func barTooltip(st status) []string {
 // barLine is one line for the bar, in its format.
 func barLine(st status, running bool, format string) string {
 	class := barClass(st, running)
-	text, tooltip := "Fish", []string{i18n.T("Fish 没在运行", "Fish isn't running")}
+	text, tooltip := "FishLine", []string{i18n.T("FishLine 没在运行", "FishLine isn't running")}
 	if running {
 		text, tooltip = barSpeeds(st), barTooltip(st)
 	}

@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/fish/fish/internal/pack"
+	"github.com/FishLine/FishLine/internal/pack"
 )
 
 // contentsFile is what the gallery's page, site/packs/packs.js, reads beside
@@ -58,7 +58,7 @@ func contents(b *pack.Build) ([]byte, error) {
 	return append(j, '\n'), nil
 }
 
-// shippedFile is the route groups and services Fish ships
+// shippedFile is the route groups and services FishLine ships
 // (pack.ShippedEntries), which the page lists with the packs. Unsigned and
 // for the page alone, as contentsFile is: the app opens its own.
 const shippedFile = "shipped.json"

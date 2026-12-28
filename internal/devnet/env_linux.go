@@ -6,7 +6,7 @@ import (
 	"os/exec"
 	"time"
 
-	"github.com/fish/fish/internal/netif"
+	"github.com/FishLine/FishLine/internal/netif"
 )
 
 // osDetect reads the routes of every table with iproute2, and the DNS

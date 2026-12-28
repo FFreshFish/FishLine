@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds fish for release: mygo builds the app and the disk image and signs
+# Builds fishline for release: mygo builds the app and the disk image and signs
 # them with the Developer ID in mygo.json; this script then notarizes the
 # disk image and staples the ticket to it and to the app.
 #
@@ -57,10 +57,10 @@ for ARCH in "${ARCHS[@]}"; do
 	# its signing identifier has a dot in it; codesign makes it of the file's
 	# name (core.BinName). Rules by application depend on it, so a build where
 	# it came out otherwise is not released.
-	CORE="$DIR/fish.app/Contents/Resources/bin/dev.fish.app.core.bin"
+	CORE="$DIR/fishline.app/Contents/Resources/bin/dev.fishline.app.core.bin"
 	CORE_ID="$(codesign -d -v "$CORE" 2>&1 | sed -n 's/^Identifier=//p')"
-	if [ "$CORE_ID" != dev.fish.app.core ]; then
-		echo "the core is signed as '$CORE_ID', not dev.fish.app.core: $CORE" >&2
+	if [ "$CORE_ID" != dev.fishline.app.core ]; then
+		echo "the core is signed as '$CORE_ID', not dev.fishline.app.core: $CORE" >&2
 		exit 1
 	fi
 	# EasyTier in the core is killed by macOS without this
@@ -91,7 +91,7 @@ for ARCH in "${ARCHS[@]}"; do
 
 	t_staple="$(date +%s)"
 	xcrun stapler staple "$DMG"
-	xcrun stapler staple "$DIR/fish.app"
+	xcrun stapler staple "$DIR/fishline.app"
 	spctl -a -t open --context context:primary-signature "$DMG"
 	staple_secs="$(( $(date +%s) - t_staple ))"
 

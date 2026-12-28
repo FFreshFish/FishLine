@@ -8,14 +8,14 @@
 #
 #   scripts/skin-previews.sh <out> [id ...]     # no ids: every pack in skins/
 #
-# With internal/skinpack in the tree, `fish skin render` draws each pack
+# With internal/skinpack in the tree, `fishline skin render` draws each pack
 # with the real engine (docs/skin-format.md, "Tooling"). Until then the app
 # draws the packs it already has built in (christmas, paper) through its own
 # UI (TestSkinPreviews), as app-light/app-dark only, and the others get no
 # preview: the gallery shows their accent instead.
 #
 # SKIN_PREVIEW_CACHE=<dir> keeps each pack's previews with their key, the
-# pack's files and the engine that draws them (`fish skin key`), and renders
+# pack's files and the engine that draws them (`fishline skin key`), and renders
 # only packs whose key changed; the rest are copied from the cache.
 # SKIN_PREVIEW_FORCE="id ..." renders those even when their key is cached.
 # SKIN_PREVIEW_ONLY_RENDERED=1 leaves cached packs out of <out>. Either way
@@ -38,12 +38,12 @@ cache=${SKIN_PREVIEW_CACHE:-}
 
 engine=yes
 [ -d internal/skinpack ] || engine=
-bin=${TMPDIR:-/tmp}/fish-skin-previews
+bin=${TMPDIR:-/tmp}/fishline-skin-previews
 if [ -n "$engine" ]; then
   CGO_ENABLED=0 go build -o "$bin" .
 else
   echo "skin-previews: internal/skinpack is not in this tree; drawing the built-in packs with the app" >&2
-  # No `fish skin key` yet: the app's own code, everything but skins/,
+  # No `fishline skin key` yet: the app's own code, everything but skins/,
   # stands in for the engine version.
   ui=$(git ls-tree HEAD | grep -v '	skins$' | git mktree 2>/dev/null || echo none)
 fi
@@ -82,7 +82,7 @@ render() {
     done
   else
     tmp=$(mktemp -d)
-    FISH_SKIN_PREVIEWS="$tmp" FISH_SKIN_PREVIEW_IDS="$1" CGO_ENABLED=0 \
+    FISHLINE_SKIN_PREVIEWS="$tmp" FISHLINE_SKIN_PREVIEW_IDS="$1" CGO_ENABLED=0 \
       go test -count=1 -run '^TestSkinPreviews$' -v . | grep -E 'wrote|not drawn' || true
     if [ -d "$tmp/previews/$1" ]; then cp "$tmp/previews/$1"/*.png "$2/" 2>/dev/null || true; fi
     rm -rf "$tmp"

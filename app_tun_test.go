@@ -10,11 +10,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/monitor"
-	"github.com/fish/fish/internal/settings"
-	"github.com/fish/fish/internal/tun"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/monitor"
+	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FishLine/FishLine/internal/tun"
 )
 
 func TestTunNeedsInstall(t *testing.T) {
@@ -372,7 +372,7 @@ func TestTunInstallIsNoted(t *testing.T) {
 		t.Errorf("dismissed: %v, logged %q", err, last())
 	}
 	osTun.install = func(string, string) error { return errors.New("stopped at the task: ERROR: Unspecified error") }
-	if err := a.installTun(); err == nil || last() != "fish: tun: stopped at the task: ERROR: Unspecified error" {
+	if err := a.installTun(); err == nil || last() != "fishline: tun: stopped at the task: ERROR: Unspecified error" {
 		t.Errorf("failed: %v, logged %q", err, last())
 	}
 	before := len(a.mon.Logs(0))
@@ -598,7 +598,7 @@ func TestTunWithoutDNSRuleIsANotice(t *testing.T) {
 }
 
 // TestTunDNSRuleNotAskedWhereRefused: where polkit's directory refused
-// the rule the installation says it needs none (tun.NeedsRule), and fish
+// the rule the installation says it needs none (tun.NeedsRule), and fishline
 // does not ask at every start.
 func TestTunDNSRuleNotAskedWhereRefused(t *testing.T) {
 	saved := osTun
@@ -645,7 +645,7 @@ func TestTunStackFirewallNote(t *testing.T) {
 
 // While Windows' prompt for TUN's elevated start waits, the TUN entry says
 // so, and stops saying so once it is answered; an app with no window
-// (fish daemon) gives the prompt no owner.
+// (fishline daemon) gives the prompt no owner.
 func TestTunPromptIsShown(t *testing.T) {
 	a, _, _ := mcpApp(t)
 	if a.snapshot().Takeover.Tun.Asking {

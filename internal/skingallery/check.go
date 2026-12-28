@@ -57,7 +57,7 @@ type Meta struct {
 	Dark    json.RawMessage   `json:"dark"`
 }
 
-// Finding is one problem with a pack, as `fish skin check` writes it:
+// Finding is one problem with a pack, as `fishline skin check` writes it:
 // path.to.field: message.
 type Finding struct {
 	Path, Message string

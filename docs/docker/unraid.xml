@@ -1,23 +1,23 @@
 <?xml version="1.0"?>
 <!--
-  fish on Unraid's Docker page: a proxy for the LAN, as docker/compose.yaml
+  fishline on Unraid's Docker page: a proxy for the LAN, as docker/compose.yaml
   sets it up. See ../docker.md, NAS.
 -->
 <Container version="2">
-  <Name>fish</Name>
-  <Repository>ghcr.io/fish/fish</Repository>
-  <Registry>https://github.com/orgs/fish/packages/container/package/fish</Registry>
+  <Name>fishline</Name>
+  <Repository>ghcr.io/FishLine/FishLine</Repository>
+  <Registry>https://github.com/orgs/FishLine/packages/container/package/fishline</Registry>
   <Network>bridge</Network>
   <Privileged>false</Privileged>
-  <Support>https://github.com/fish/fish/issues</Support>
-  <Project>https://fish.dev</Project>
-  <ReadMe>https://github.com/fish/fish/blob/main/docs/docker.md</ReadMe>
-  <Overview>fish without a window: a mihomo (Clash Meta) proxy for the LAN, with routes, a terminal interface and MCP for agents. Point programs at http://[server]:7899 (HTTP and SOCKS5 on one port). The interface is "docker exec -it fish fish tui" in Unraid's terminal; the image has no shell, so Console opens nothing.</Overview>
+  <Support>https://github.com/FishLine/FishLine/issues</Support>
+  <Project>https://fishline.dev</Project>
+  <ReadMe>https://github.com/FishLine/FishLine/blob/main/docs/docker.md</ReadMe>
+  <Overview>fishline without a window: a mihomo (Clash Meta) proxy for the LAN, with routes, a terminal interface and MCP for agents. Point programs at http://[server]:7899 (HTTP and SOCKS5 on one port). The interface is "docker exec -it fishline fishline tui" in Unraid's terminal; the image has no shell, so Console opens nothing.</Overview>
   <Category>Network:Proxy</Category>
-  <TemplateURL>https://raw.githubusercontent.com/fish/fish/main/docs/docker/unraid.xml</TemplateURL>
-  <Icon>https://fish.dev/icon.png</Icon>
+  <TemplateURL>https://raw.githubusercontent.com/FishLine/FishLine/main/docs/docker/unraid.xml</TemplateURL>
+  <Icon>https://fishline.dev/icon.png</Icon>
   <Config Name="Proxy port" Target="7899" Default="7899" Mode="tcp" Description="HTTP and SOCKS5 on one port." Type="Port" Display="always" Required="true" Mask="false">7899</Config>
-  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/fish" Mode="rw" Description="Settings, Providers, rules and statistics." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/fish</Config>
-  <Config Name="Subscription" Target="FISH_SUBSCRIPTION" Default="" Description="Subscription URLs or node links, separated by commas. Each that no Provider has yet is added when the container starts." Type="Variable" Display="always" Required="false" Mask="true"/>
-  <Config Name="Allowed clients" Target="FISH_LAN_ALLOWED_IPS" Default="" Description="Who may use the proxy, as CIDRs separated by commas. Empty leaves the setting as it is, which starts as private addresses." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/fishline" Mode="rw" Description="Settings, Providers, rules and statistics." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/fishline</Config>
+  <Config Name="Subscription" Target="FISHLINE_SUBSCRIPTION" Default="" Description="Subscription URLs or node links, separated by commas. Each that no Provider has yet is added when the container starts." Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="Allowed clients" Target="FISHLINE_LAN_ALLOWED_IPS" Default="" Description="Who may use the proxy, as CIDRs separated by commas. Empty leaves the setting as it is, which starts as private addresses." Type="Variable" Display="advanced" Required="false" Mask="false"/>
 </Container>

@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://fish.dev/packs/schema.json
+# yaml-language-server: $schema=https://fishline.dev/packs/schema.json
 format: 1
 id: payments
 version: 1.0.0
@@ -9,7 +9,7 @@ notes:
   en: PayPal, Wise, Revolut, Stripe and Payoneer. Changing region often can trigger checks, so fix the group to one node after importing
   ja: PayPal、Wise、Revolut、Stripe、Payoneer。地域が頻繁に変わると確認を求められることがあるため、インポート後、ノードを 1 つに固定するのがおすすめです
   zh-Hant: PayPal、Wise、Revolut、Stripe 和 Payoneer。頻繁換地區可能觸發安全驗證，匯入後建議在這個組裡固定一個節點
-author: Fish
+author: FishLine
 tags: [finance]
 group:
   names: {zh: 支付与汇款, en: Payments and transfers, ja: 決済と送金, zh-Hant: 支付與匯款}

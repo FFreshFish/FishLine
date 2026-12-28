@@ -8,7 +8,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 // appsInDirectory returns executable applications below dir, once each and

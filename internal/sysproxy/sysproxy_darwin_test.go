@@ -30,8 +30,8 @@ func TestParseBypass(t *testing.T) {
 // TestRestoreSteps: only what differs is written, and proxies go off
 // before anything else. Pure: nothing here runs networksetup.
 func TestRestoreSteps(t *testing.T) {
-	fish := Endpoint{On: true, Host: "127.0.0.1", Port: 7899}
-	ours := Service{Web: fish, Secure: fish, Socks: fish, Bypass: []string{"*.local"}}
+	fishline := Endpoint{On: true, Host: "127.0.0.1", Port: 7899}
+	ours := Service{Web: fishline, Secure: fishline, Socks: fishline, Bypass: []string{"*.local"}}
 	named := func(name string, s Service) Service { s.Name = name; return s }
 	corp := Endpoint{On: true, Host: "proxy.corp", Port: 8080}
 	idle := Endpoint{Host: "old.corp", Port: 3128}
@@ -65,8 +65,8 @@ func TestRestoreSteps(t *testing.T) {
 			list:  []string{"A", "B"},
 			saved: []Service{{Name: "A", Web: corp, Bypass: []string{"*.local"}}, {Name: "B", Web: idle, Bypass: nil}},
 			cur: []Service{
-				{Name: "A", Web: fish, Secure: Endpoint{}, Socks: Endpoint{}, Bypass: []string{"x"}},
-				{Name: "B", Web: fish},
+				{Name: "A", Web: fishline, Secure: Endpoint{}, Socks: Endpoint{}, Bypass: []string{"x"}},
+				{Name: "B", Web: fishline},
 			},
 			want: [][]string{
 				{"-setwebproxy", "B", "old.corp", "3128"},

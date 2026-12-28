@@ -38,10 +38,10 @@ func TestConfigCommands(t *testing.T) {
 		return p, nil
 	}}
 	reset := func() { got, asked, *calls = nil, nil, nil }
-	abs, _ := filepath.Abs("c.fish")
+	abs, _ := filepath.Abs("c.fishline")
 
 	// No password: the file is plain, and the command says so.
-	code, out, errOut := run(t, env, "config", "export", "c.fish")
+	code, out, errOut := run(t, env, "config", "export", "c.fishline")
 	if code != 0 || len(got) != 1 || got[0]["path"] != abs || got[0]["password"] != "" || len(asked) != 0 {
 		t.Fatalf("export: %d %v %q", code, got, errOut)
 	}
@@ -52,17 +52,17 @@ func TestConfigCommands(t *testing.T) {
 	// --password asks twice, and the two must agree.
 	reset()
 	typed = []string{"pw", "pw"}
-	if code, _, errOut = run(t, env, "config", "export", "c.fish", "--password"); code != 0 || len(asked) != 2 || got[0]["password"] != "pw" || strings.Contains(errOut, "not encrypted") {
+	if code, _, errOut = run(t, env, "config", "export", "c.fishline", "--password"); code != 0 || len(asked) != 2 || got[0]["password"] != "pw" || strings.Contains(errOut, "not encrypted") {
 		t.Fatalf("export --password: %d %v %v %q", code, got, asked, errOut)
 	}
 	reset()
 	typed = []string{"pw", "pv"}
-	if code, _, _ = run(t, env, "config", "export", "c.fish", "-p"); code == 0 || len(got) != 0 {
+	if code, _, _ = run(t, env, "config", "export", "c.fishline", "-p"); code == 0 || len(got) != 0 {
 		t.Fatalf("passwords that differ: %d %v", code, got)
 	}
 	reset()
 	typed = []string{"", ""}
-	if code, _, _ = run(t, env, "config", "export", "c.fish", "-p"); code == 0 || len(got) != 0 {
+	if code, _, _ = run(t, env, "config", "export", "c.fishline", "-p"); code == 0 || len(got) != 0 {
 		t.Fatalf("an empty password: %d %v", code, got)
 	}
 
@@ -75,27 +75,27 @@ func TestConfigCommands(t *testing.T) {
 		}
 		return ""
 	}
-	if code, _, _ = run(t, withPW, "config", "export", "c.fish"); code != 0 || got[0]["password"] != "envpw" || len(asked) != 0 {
+	if code, _, _ = run(t, withPW, "config", "export", "c.fishline"); code != 0 || got[0]["password"] != "envpw" || len(asked) != 0 {
 		t.Fatalf("export with %s: %d %v", passwordEnv, code, got)
 	}
 
 	// Import: a plain file is not asked about; a sealed one once.
 	reset()
-	if code, out, _ = run(t, env, "config", "import", "c.fish"); code != 0 || len(got) != 1 || got[0]["path"] != abs || len(asked) != 0 || !strings.Contains(out, "Imported") {
+	if code, out, _ = run(t, env, "config", "import", "c.fishline"); code != 0 || len(got) != 1 || got[0]["path"] != abs || len(asked) != 0 || !strings.Contains(out, "Imported") {
 		t.Fatalf("import: %d %v %q", code, got, out)
 	}
 	reset()
 	needs, typed = "pw", []string{"pw"}
-	if code, out, _ = run(t, env, "config", "import", "c.fish"); code != 0 || len(got) != 2 || len(asked) != 1 || got[1]["password"] != "pw" || !strings.Contains(out, "Imported") {
+	if code, out, _ = run(t, env, "config", "import", "c.fishline"); code != 0 || len(got) != 2 || len(asked) != 1 || got[1]["password"] != "pw" || !strings.Contains(out, "Imported") {
 		t.Fatalf("import of a sealed file: %d %v %v", code, got, asked)
 	}
 	reset()
 	typed = []string{"wrong"}
-	if code, _, errOut = run(t, env, "config", "import", "c.fish"); code == 0 || len(got) != 2 || !strings.Contains(errOut, "Wrong password") {
+	if code, _, errOut = run(t, env, "config", "import", "c.fishline"); code == 0 || len(got) != 2 || !strings.Contains(errOut, "Wrong password") {
 		t.Fatalf("a wrong password: %d %v %q", code, got, errOut)
 	}
 	reset()
-	if code, _, errOut = run(t, withPW, "config", "import", "c.fish"); code == 0 || len(got) != 1 || len(asked) != 0 || !strings.Contains(errOut, "Wrong password") {
+	if code, _, errOut = run(t, withPW, "config", "import", "c.fishline"); code == 0 || len(got) != 1 || len(asked) != 0 || !strings.Contains(errOut, "Wrong password") {
 		t.Fatalf("a wrong password from the environment: %d %v %q", code, got, errOut)
 	}
 
@@ -106,7 +106,7 @@ func TestConfigCommands(t *testing.T) {
 		t.Fatalf("undo: %d %v %q", code, got, out)
 	}
 	reset()
-	for _, args := range [][]string{{"config", "import"}, {"config", "import", "c.fish", "--undo"}, {"config", "export"}} {
+	for _, args := range [][]string{{"config", "import"}, {"config", "import", "c.fishline", "--undo"}, {"config", "export"}} {
 		if code, _, _ = run(t, env, args...); code == 0 || len(got) != 0 {
 			t.Errorf("%v: %d %v", args, code, got)
 		}

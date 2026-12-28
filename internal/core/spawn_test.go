@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 // outside is a core started as Windows' task starts it: not through the
@@ -31,7 +31,7 @@ func (o *outside) Stop()       { o.stops.Add(1); interrupt(o.cmd) }
 // child is: its status follows it, and its log comes from the controller.
 func TestSpawnedCore(t *testing.T) {
 	bin := coreBin(t)
-	dir, err := os.MkdirTemp("", "fish")
+	dir, err := os.MkdirTemp("", "fishline")
 	if err != nil {
 		t.Fatal(err)
 	}

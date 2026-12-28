@@ -22,23 +22,23 @@ import (
 	"github.com/egoist/mygo/netproxy"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/asn"
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/gateway"
-	"github.com/fish/fish/internal/geodata"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/locate"
-	"github.com/fish/fish/internal/mihomo"
-	"github.com/fish/fish/internal/monitor"
-	"github.com/fish/fish/internal/pack"
-	"github.com/fish/fish/internal/procinfo"
-	"github.com/fish/fish/internal/provider"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/ruleset"
-	"github.com/fish/fish/internal/settings"
-	"github.com/fish/fish/internal/speed"
-	"github.com/fish/fish/internal/sysproxy"
-	"github.com/fish/fish/internal/tun"
+	"github.com/FishLine/FishLine/internal/asn"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/gateway"
+	"github.com/FishLine/FishLine/internal/geodata"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/locate"
+	"github.com/FishLine/FishLine/internal/mihomo"
+	"github.com/FishLine/FishLine/internal/monitor"
+	"github.com/FishLine/FishLine/internal/pack"
+	"github.com/FishLine/FishLine/internal/procinfo"
+	"github.com/FishLine/FishLine/internal/provider"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/ruleset"
+	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FishLine/FishLine/internal/speed"
+	"github.com/FishLine/FishLine/internal/sysproxy"
+	"github.com/FishLine/FishLine/internal/tun"
 )
 
 // App ties the core, the stores, the monitors and the window together.
@@ -94,9 +94,9 @@ type App struct {
 	// Mac asking for an administrator: the status then offers the
 	// authorization in place of another try (issue 189).
 	proxyAdmin, dnsAdmin atomic.Bool
-	// clash is whether clash:// links come to Fish (app_clashlinks.go).
+	// clash is whether clash:// links come to FishLine (app_clashlinks.go).
 	clash clashLinks
-	// openAtLogin is whether Fish is a login item, as last read.
+	// openAtLogin is whether FishLine is a login item, as last read.
 	openAtLogin bool
 	// loginNeedsAdmin: Windows won't start it at login, for the program is
 	// marked to run as administrator (login_layers.go).
@@ -211,7 +211,7 @@ type App struct {
 	tunDNS     tunDNSProbe
 	tunDNSBusy bool
 	upd        updateState
-	// headless: no window, tray or main thread's loop (`fish daemon`,
+	// headless: no window, tray or main thread's loop (`fishline daemon`,
 	// app_daemon.go). stop ends such a run.
 	headless bool
 	stop     chan struct{}
@@ -257,6 +257,8 @@ func newApp() (*App, error) {
 		return nil, err
 	}
 	ps.SetUserAgent(st.Get().SubscriptionUserAgent)
+	ps.SetAgeKeys(st.Get().AgeSecretKeys)
+	applyLowMemoryMode(st.Get().LowMemoryMode)
 	sets, err := ruleset.Open(storeDir(data, "rulesets", runtime.GOOS))
 	if err != nil {
 		return nil, err
@@ -375,10 +377,10 @@ func storeDir(data, name, goos string) string {
 	return old
 }
 
-// bundledCore finds mihomo: $FISH_CORE, else the file core.BinName in bin
+// bundledCore finds mihomo: $FISHLINE_CORE, else the file core.BinName in bin
 // among the resources.
 func bundledCore() string {
-	if p := os.Getenv("FISH_CORE"); p != "" {
+	if p := os.Getenv("FISHLINE_CORE"); p != "" {
 		return p
 	}
 	if p := platformCore(); p != "" {
@@ -523,7 +525,7 @@ func (a *App) openWindow(hidden bool) {
 	u.setup.on.Set(len(u.snap.Peek().Providers) == 0)
 	u.tick.Set(a.tick())
 	win := mygo.NewWindow(mygo.WindowOptions{
-		Title: "Fish", Width: 1060, Height: 760, MinWidth: 960, MinHeight: 660,
+		Title: "FishLine", Width: 1060, Height: 760, MinWidth: 960, MinHeight: 660,
 		TitleBarStyle: mygo.TitleBarHidden, StateKey: "main",
 		// The title bar is then as tall as the controls plus twice Y, and
 		// they sit in its middle: with 14pt buttons, 50, as ui.go's
@@ -535,12 +537,12 @@ func (a *App) openWindow(hidden bool) {
 		TitleBarHeight:  50,
 		BackgroundColor: "light-dark(#f6f4ef, #171615)",
 		Content:         ui.View(u.view),
-		// Opened at login, Fish can stay in the menu bar.
+		// Opened at login, FishLine can stay in the menu bar.
 		Hidden: hidden,
 	})
 	u.win = win
 	skinsUI.Store(u)
-	// Files dropped on the window: a .fish backup (with its password, if it
+	// Files dropped on the window: a .fishline backup (with its password, if it
 	// has one) or a Clash config / node list.
 	win.OnFileDrop(func(e *mygo.FileDropEvent) {
 		if u := a.uiRef(); u != nil {
@@ -554,12 +556,12 @@ func (a *App) openWindow(hidden bool) {
 		a.mu.Lock()
 		q := a.quitting
 		a.mu.Unlock()
-		if !q { // closing keeps Fish in the menu bar
+		if !q { // closing keeps FishLine in the menu bar
 			e.PreventDefault()
 			win.Hide()
 		}
 	})
-	// The Dock icon is there while a window is: hidden, Fish lives in
+	// The Dock icon is there while a window is: hidden, FishLine lives in
 	// the menu bar alone.
 	win.OnShow(func() { a.winShown.Store(true); a.cancelTrayTrim(); a.mon.Wake(); a.syncDock(); go a.catchUp() })
 	win.OnHide(func() { a.winShown.Store(false); a.armTrayTrim(); a.syncDock() })
@@ -574,7 +576,7 @@ func (a *App) openWindow(hidden bool) {
 }
 
 // trayTrimAfter is how long all desktop windows stay hidden in the tray
-// before Fish drops baked skin canvases and trims OS memory. Runs shortly
+// before FishLine drops baked skin canvases and trims OS memory. Runs shortly
 // after MyGo's hidden GPU/atlas reclaim (5 s) so freed buffers are returned
 // together in one pass.
 var trayTrimAfter = 6 * time.Second
@@ -706,7 +708,7 @@ func (a *App) showMainWindow(win promptWindow, dock, focus func()) {
 	focus()
 }
 
-// onSecondInstance runs when fish is started again while it runs: the
+// onSecondInstance runs when fishline is started again while it runs: the
 // window is most likely hidden, and that start was to get it back. On the
 // main thread. An app on its way out stays hidden.
 func (a *App) onSecondInstance([]string, string) {
@@ -716,7 +718,7 @@ func (a *App) onSecondInstance([]string, string) {
 	a.showWindow()
 }
 
-// onReopen is how macOS starts fish again while it runs: Finder, Launchpad
+// onReopen is how macOS starts fishline again while it runs: Finder, Launchpad
 // and `open` ask the running app to reopen instead of starting a second
 // one, so onSecondInstance never hears of it. visible says whether a window
 // of the app is on the screen: with one there, or on its way out, the app
@@ -777,7 +779,7 @@ type nodeLists struct {
 	of     map[string]mihomo.ProxyProvider // nil before the first, and when they are to be made again
 	im     *core.Imported
 	source string
-	alone  bool // the source's routing, not under fish's
+	alone  bool // the source's routing, not under fishline's
 }
 
 func (l nodeLists) same(w nodeLists) bool {
@@ -955,7 +957,7 @@ func (a *App) look(readCore bool) {
 					if im != nil && slices.Contains(im.ProviderNames(), name) { // the nodes of a source's own provider count as its
 						id, ok = source, true
 						if !now.alone && core.Inline(im.ProxyProviders[name]) {
-							// Listed already, as fish's provider has them: only
+							// Listed already, as fishline's provider has them: only
 							// their tests are for the config's groups.
 							for _, n := range p.Proxies {
 								known[n.Name] = n

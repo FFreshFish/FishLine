@@ -20,13 +20,13 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/fish/fish/internal/backup"
-	"github.com/fish/fish/internal/configmerge"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/pack"
-	"github.com/fish/fish/internal/provider"
-	"github.com/fish/fish/internal/ruleset"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/backup"
+	"github.com/FishLine/FishLine/internal/configmerge"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/pack"
+	"github.com/FishLine/FishLine/internal/provider"
+	"github.com/FishLine/FishLine/internal/ruleset"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // undoImportPath is where the configuration as it was before the last
@@ -286,11 +286,11 @@ func (a *App) undoImport() error {
 
 // exportName is what an exported file is called unless the user says.
 func exportName(now time.Time) string {
-	return "fish-" + now.Format("2006-01-02") + "." + backup.Ext
+	return "fishline-" + now.Format("2006-01-02") + "." + backup.Ext
 }
 
 var configFilter = func() []mygo.FileFilter {
-	return []mygo.FileFilter{{Name: i18n.T("Fish 配置", "Fish configuration"), Extensions: []string{backup.Ext}}}
+	return []mygo.FileFilter{{Name: i18n.T("FishLine 配置", "FishLine configuration"), Extensions: []string{backup.Ext}}}
 }
 
 // exportConfigDialog asks where, and exports there. It is "" when the user

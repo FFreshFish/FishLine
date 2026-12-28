@@ -6,7 +6,7 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 // A file as a version with route groups saved it: the user's groups, their

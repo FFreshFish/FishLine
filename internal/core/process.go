@@ -12,20 +12,20 @@ import (
 
 	"golang.org/x/net/idna"
 
-	"github.com/fish/fish/internal/brand"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/process"
+	"github.com/FishLine/FishLine/internal/brand"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/process"
 )
 
 // Processing (处理, docs/product-ia.md §10): the connections of the sites
-// the user picked go through Fish's own part, package process, before they
+// the user picked go through FishLine's own part, package process, before they
 // leave. The core does no such thing itself, so the config makes a detour of
 // it, by names that are the core's alone to see:
 //
-//	an app ─▶ core: the rules say "AI" ─▶ outbound fish-process@AI (SOCKS5)
+//	an app ─▶ core: the rules say "AI" ─▶ outbound fishline-process@AI (SOCKS5)
 //	       ─▶ package process, which reads and changes the requests
-//	       ─▶ listener fish-processed, as the user of "AI" ─▶ AI
+//	       ─▶ listener fishline-processed, as the user of "AI" ─▶ AI
 //
 // The way out is chosen the first time, while the core still knows the app
 // and the device; the second time the user name says it. So every rule, the

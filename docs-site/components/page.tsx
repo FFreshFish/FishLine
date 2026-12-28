@@ -59,7 +59,7 @@ export function metadata(lang: Lang) {
       },
       openGraph: {
         type: 'article',
-        siteName: 'fish',
+        siteName: 'fishline',
         title,
         description: p.description,
         url: canonical,

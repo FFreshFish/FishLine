@@ -1,5 +1,5 @@
 // Package skinsubmit publishes a skin pack on this computer as a pull
-// request to Fish's repository, without cloning it: the files go up
+// request to FishLine's repository, without cloning it: the files go up
 // through GitHub's API, by the user's own signed-in gh.
 package skinsubmit
 
@@ -18,8 +18,8 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/fish/fish/internal/brand"
-	"github.com/fish/fish/internal/skingallery"
+	"github.com/FishLine/FishLine/internal/brand"
+	"github.com/FishLine/FishLine/internal/skingallery"
 )
 
 // Repo is the repository the gallery is built from.
@@ -545,7 +545,7 @@ func (s *submitter) body() string {
 
 Only files in %s change. CI posts previews of the skin here.
 
-Made with `+"`fish skin submit`"+` in Fish %s.
+Made with `+"`fishline skin submit`"+` in FishLine %s.
 `, code(s.m.Notes["en"]), code(s.m.ID), code(s.m.Version), code(s.m.Author), code(s.m.License),
 		code("skins/"+s.m.ID+"/"), inert(s.o.AppVersion))
 }

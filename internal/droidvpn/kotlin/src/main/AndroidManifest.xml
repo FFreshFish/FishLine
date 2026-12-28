@@ -9,14 +9,14 @@
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>
     <application>
         <activity
-            android:name="com.github.fish.fish.internal.droidvpn.PrepareActivity"
+            android:name="com.github.fishline.fishline.internal.droidvpn.PrepareActivity"
             android:exported="false"
             android:excludeFromRecents="true"
             android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
         <!-- A tap on the Quick Settings tile. With no affinity it has a task of
              its own, and does not bring the app's window to the front. -->
         <activity
-            android:name="com.github.fish.fish.internal.droidvpn.TileAction"
+            android:name="com.github.fishline.fishline.internal.droidvpn.TileAction"
             android:exported="false"
             android:excludeFromRecents="true"
             android:process=":vpn"
@@ -24,7 +24,7 @@
             android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
         <!-- A long press on the Quick Settings tile opens the app, not its App info. -->
         <activity
-            android:name="com.github.fish.fish.internal.droidvpn.TilePreferences"
+            android:name="com.github.fishline.fishline.internal.droidvpn.TilePreferences"
             android:exported="true"
             android:excludeFromRecents="true"
             android:theme="@android:style/Theme.Translucent.NoTitleBar">
@@ -37,10 +37,10 @@
              phone's cleaner ends the large main process, traffic keeps
              flowing. They reach the main one through LinkService (Link.kt). -->
         <service
-            android:name="com.github.fish.fish.internal.droidvpn.LinkService"
+            android:name="com.github.fishline.fishline.internal.droidvpn.LinkService"
             android:exported="false"/>
         <service
-            android:name="com.github.fish.fish.internal.droidvpn.TunService"
+            android:name="com.github.fishline.fishline.internal.droidvpn.TunService"
             android:exported="false"
             android:process=":vpn"
             android:foregroundServiceType="specialUse"
@@ -53,7 +53,7 @@
                 android:value="vpn"/>
         </service>
         <receiver
-            android:name="com.github.fish.fish.internal.droidvpn.BootReceiver"
+            android:name="com.github.fishline.fishline.internal.droidvpn.BootReceiver"
             android:exported="true"
             android:process=":vpn">
             <intent-filter>
@@ -64,11 +64,11 @@
         <!-- The tile under the Flutter app's name: Quick Settings keeps a
              tile by its component, and drops one whose class vanished. -->
         <service
-            android:name="com.fish.app.FishTileService"
+            android:name="com.fishline.app.FishLineTileService"
             android:exported="true"
             android:process=":vpn"
-            android:icon="@drawable/ic_stat_fish"
-            android:label="Fish"
+            android:icon="@drawable/ic_stat_fishline"
+            android:label="FishLine"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE"/>

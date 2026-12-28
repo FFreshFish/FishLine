@@ -9,9 +9,9 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/gateway"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/gateway"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // gatewayFixture is a UI with the gateway on (manual) and two devices

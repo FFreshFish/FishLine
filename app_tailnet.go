@@ -2,7 +2,7 @@ package main
 
 // The core's own Tailscale (settings.Tailnet), on Android: a node of the
 // tailnet inside the core (tsnet), for the phone that can't run the
-// Tailscale app beside fish, since Android lets one app at a time be the
+// Tailscale app beside fishline, since Android lets one app at a time be the
 // VPN. Ported from the Flutter app's bridge (mobile/bridge/tailnet.go):
 // the same hostname, state folder and log lines, so that a node the
 // Flutter app logged in (its state moved to <data>/core/tailscale) goes on
@@ -20,10 +20,10 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/devnet"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/devnet"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // canTailnet is whether the node is the app's to run: Android alone. A
@@ -36,7 +36,7 @@ const tailnetProbe = "http://100.100.100.100/"
 
 // tailnetHostname names the phone on the tailnet when the user hasn't: Go
 // on Android can't read the name the phone was given. The Flutter app's.
-const tailnetHostname = "fish-android"
+const tailnetHostname = "fishline-android"
 
 // tailnetLines is how many of the core's [Tailscale] lines are kept.
 const tailnetLines = 200

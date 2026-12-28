@@ -8,8 +8,8 @@
 #
 # And the pack gallery, 服务包库 (docs/pack-format.md §6): packs/<id>/pack.yaml as files/<id>-<version>.yaml,
 # packs/index.json with each file's sha256, its .sig under the same key, and schema.json, the $id packs name.
-# The page at fish.dev/packs/ is site/packs/; contents.json, unsigned, is what it shows of each pack,
-# and shipped.json, unsigned too, the route groups and services that come with Fish.
+# The page at fishline.dev/packs/ is site/packs/; contents.json, unsigned, is what it shows of each pack,
+# and shipped.json, unsigned too, the route groups and services that come with FishLine.
 name: Pages
 
 on:
@@ -50,7 +50,7 @@ jobs:
         with:
           go-version-file: go.mod
 
-      # Each pack's previews are kept with their key, `fish skin key` (the
+      # Each pack's previews are kept with their key, `fishline skin key` (the
       # pack's files and skinpack.EngineVersion): only packs whose key moved
       # since the last publish are rendered. Caches can't be overwritten, so
       # every run saves a new one and restores the latest.
@@ -107,7 +107,7 @@ jobs:
           name: skin-previews
           path: ${{ runner.temp }}/skin-previews
 
-      - name: Skin gallery, signed (fish.dev/skins/index.json, index.json.sig, packs/, previews/)
+      - name: Skin gallery, signed (fishline.dev/skins/index.json, index.json.sig, packs/, previews/)
         env:
           MYGO_UPDATER_PRIVATE_KEY: ${{ secrets.MYGO_UPDATER_PRIVATE_KEY }}
         run: |
@@ -115,7 +115,7 @@ jobs:
           go run ./internal/skingallery/cmd/skinindex -previews "$RUNNER_TEMP/skin-previews" -out build/site/skins
           ls -R build/site/skins
 
-      - name: Pack gallery, signed (fish.dev/packs/index.json, index.json.sig, files/, schema.json, contents.json)
+      - name: Pack gallery, signed (fishline.dev/packs/index.json, index.json.sig, files/, schema.json, contents.json)
         env:
           MYGO_UPDATER_PRIVATE_KEY: ${{ secrets.MYGO_UPDATER_PRIVATE_KEY }}
         run: |

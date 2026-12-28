@@ -16,10 +16,10 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/settings"
-	"github.com/fish/fish/internal/skingallery"
-	"github.com/fish/fish/internal/skinpack"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FishLine/FishLine/internal/skingallery"
+	"github.com/FishLine/FishLine/internal/skinpack"
 )
 
 // downloadFormerSkins has every skin that was built in once here in the
@@ -172,12 +172,12 @@ func TestFormerSkinByName(t *testing.T) {
 // stays.
 func TestImportSkin(t *testing.T) {
 	freshSkins(t)
-	mygo.App.SetName("Fish")
+	mygo.App.SetName("FishLine")
 	i18n.Set("zh")
 	export := func(skin string) string {
 		a, _, _ := cliApp(t)
 		a.settings.Update(func(s *settings.Settings) { s.Skin, s.Accent, s.Borders = skin, "#123456", "twisted" })
-		path := filepath.Join(t.TempDir(), "c.fish")
+		path := filepath.Join(t.TempDir(), "c.fishline")
 		if err := a.exportConfig(path, ""); err != nil {
 			t.Fatal(err)
 		}
@@ -238,7 +238,7 @@ func TestSkinStoreClient(t *testing.T) {
 }
 
 // TestSkinsNotOnIOS: what is named after others' brands is not offered in
-// the App Store's Fish, and each name is a pack of the repository's.
+// the App Store's FishLine, and each name is a pack of the repository's.
 func TestSkinsNotOnIOS(t *testing.T) {
 	for _, id := range skinsNotOnIOS {
 		if !exists(filepath.Join("skins", id, "skin.json")) || !skingallery.ValidID(id) {

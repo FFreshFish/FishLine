@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 func lockedSettings(s settings.Settings) settings.Settings {

@@ -17,9 +17,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fish/fish/internal/devnet"
-	"github.com/fish/fish/internal/geodata"
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/devnet"
+	"github.com/FishLine/FishLine/internal/geodata"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 // siteData is a GeoSite.dat as the core reads it: lists by name, each with

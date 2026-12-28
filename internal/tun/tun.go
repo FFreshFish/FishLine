@@ -21,7 +21,7 @@ import (
 	"path/filepath"
 	"sync/atomic"
 
-	"github.com/fish/fish/internal/i18n"
+	"github.com/FishLine/FishLine/internal/i18n"
 )
 
 // ErrCanceled is returned by Install and Uninstall when the user dismissed
@@ -71,7 +71,7 @@ type Step []string
 // Prompt is what the administrator dialog says for TUN alone, where the
 // system lets the dialog say anything (macOS).
 func Prompt() string {
-	return i18n.T("Fish 需要授权以启用 TUN 模式", "Fish needs authorization to turn on TUN mode")
+	return i18n.T("FishLine 需要授权以启用 TUN 模式", "FishLine needs authorization to turn on TUN mode")
 }
 
 // Install copies src to where dst is installed from, then asks for an
@@ -169,7 +169,7 @@ func copyTemp(src, dir string) (path, sum string, err error) {
 
 // changedMark is what the elevated command says when a staged copy is not
 // what was staged.
-const changedMark = "fish-staged-copy-changed"
+const changedMark = "fishline-staged-copy-changed"
 
 func changedText() string {
 	return i18n.T("待安装的内核在授权期间被其他程序改动了，没有安装。请检查电脑上是否有可疑程序，再重试",

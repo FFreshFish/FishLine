@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Prints the server.json that publishes a release's MCPB bundle to the MCP
-# Registry as io.github.fish/fish (.github/workflows/mcp-registry.yml).
+# Registry as io.github.FishLine/FishLine (.github/workflows/mcp-registry.yml).
 #
-#   scripts/render-server-json.sh 0.4.7 <sha256 of fish-0.4.7.mcpb> >server.json
+#   scripts/render-server-json.sh 0.4.7 <sha256 of fishline-0.4.7.mcpb> >server.json
 set -euo pipefail
 VERSION="$1"
 SHA256="$2"
@@ -10,17 +10,17 @@ SHA256="$2"
 cat <<EOF
 {
   "\$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.fish/fish",
-  "title": "fish",
-  "description": "Read and troubleshoot fish, a mihomo (Clash Meta) proxy client; changes ask you first.",
-  "websiteUrl": "https://fish.dev/en/",
+  "name": "io.github.FishLine/FishLine",
+  "title": "fishline",
+  "description": "Read and troubleshoot fishline, a mihomo (Clash Meta) proxy client; changes ask you first.",
+  "websiteUrl": "https://fishline.dev/en/",
   "repository": {
-    "url": "https://github.com/fish/fish",
+    "url": "https://github.com/FishLine/FishLine",
     "source": "github"
   },
   "icons": [
     {
-      "src": "https://fish.dev/icon.png",
+      "src": "https://fishline.dev/icon.png",
       "mimeType": "image/png",
       "sizes": ["256x256"]
     }
@@ -29,7 +29,7 @@ cat <<EOF
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/fish/fish/releases/download/v$VERSION/fish-$VERSION.mcpb",
+      "identifier": "https://github.com/FishLine/FishLine/releases/download/v$VERSION/fishline-$VERSION.mcpb",
       "fileSha256": "$SHA256",
       "transport": {
         "type": "stdio"

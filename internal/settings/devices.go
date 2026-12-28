@@ -6,14 +6,14 @@ import (
 	"net"
 	"net/netip"
 
-	"github.com/fish/fish/internal/i18n"
+	"github.com/FishLine/FishLine/internal/i18n"
 )
 
 // GatewayDevice is a device of the gateway's LAN with a route of its own:
 // all of its traffic goes to one route group, or it is left out of the
 // gateway. The core knows a device by its address alone. Its hardware
 // address, once known, is what keeps the route with the device when the
-// address changes, and what fish's DHCP (automatic) keeps the address for.
+// address changes, and what fishline's DHCP (automatic) keeps the address for.
 type GatewayDevice struct {
 	// IP is its IPv4 address. "" while the address went to another device
 	// and this one has not been seen since: the route waits for it.
@@ -25,7 +25,7 @@ type GatewayDevice struct {
 	// Route is the id of the route group all its traffic goes to; "" with
 	// Bypass.
 	Route string `json:"route,omitempty"`
-	// Bypass leaves it out of the gateway: fish's DHCP gives it the LAN's
+	// Bypass leaves it out of the gateway: fishline's DHCP gives it the LAN's
 	// router as its router and DNS, and while it still comes through here
 	// (pointed at the gateway by hand) its traffic goes direct.
 	Bypass bool `json:"bypass,omitempty"`

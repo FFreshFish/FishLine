@@ -6,7 +6,7 @@ import (
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/i18n"
+	"github.com/FishLine/FishLine/internal/i18n"
 )
 
 // Sharing with the LAN, in the hero: on the board two switches under
@@ -148,7 +148,7 @@ func (u *UI) gwGuide(p *pal) {
 	})
 }
 
-// gwAutoDialog is 让新设备自动接入: the automatic step, where fish hands
+// gwAutoDialog is 让新设备自动接入: the automatic step, where fishline hands
 // out the LAN's addresses, with every state gatewayAuto has.
 func (u *UI) gwAutoDialog(p *pal) {
 	// Closed with its question unanswered: no answer.
@@ -162,8 +162,8 @@ func (u *UI) gwAutoDialog(p *pal) {
 		panel.Key("gw-auto-dialog")
 		dialogBox(panel, p, 480, func() {
 			dialogTitle(p, i18n.T("让新设备自动接入", "Let new devices join automatically"))
-			ui.Text(i18n.T("由 Fish 给局域网分配地址：新设备连上 Wi‑Fi 就走 Fish，不用一台台设置网关。",
-				"Fish hands out the LAN's addresses: a new device follows Fish as soon as it joins the Wi‑Fi, with no gateway to set on each one.")).Style(s.FontSize(textBody), s.LineHeight(leadText), s.TextColor(p.ink2))
+			ui.Text(i18n.T("由 FishLine 给局域网分配地址：新设备连上 Wi‑Fi 就走 FishLine，不用一台台设置网关。",
+				"FishLine hands out the LAN's addresses: a new device follows FishLine as soon as it joins the Wi‑Fi, with no gateway to set on each one.")).Style(s.FontSize(textBody), s.LineHeight(leadText), s.TextColor(p.ink2))
 			ui.Column().Style(s.Padding(12, 14), s.Radius(p.r(radiusCard)), s.BorderWidth(1), s.BorderColor(p.hair)).Children(func() {
 				u.gatewayAuto(p, u.toast)
 			})

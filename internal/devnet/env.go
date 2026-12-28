@@ -17,8 +17,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/fish/fish/internal/netif"
-	"github.com/fish/fish/internal/nowindow"
+	"github.com/FishLine/FishLine/internal/netif"
+	"github.com/FishLine/FishLine/internal/nowindow"
 )
 
 // Env is what this machine's networks look like now.
@@ -31,7 +31,7 @@ type Env struct {
 	// without systemd-resolved those of /etc/resolv.conf. Under TUN the
 	// core only answers in their place if they route into the TUN device.
 	DefaultDNS []string `json:"defaultDns,omitempty"`
-	// LocalDNS are the network's own servers while fish has the system's
+	// LocalDNS are the network's own servers while fishline has the system's
 	// set to its placeholder (sysdns): the app fills it in, for the names
 	// that are the system's to resolve.
 	LocalDNS []string `json:"localDns,omitempty"`

@@ -66,7 +66,7 @@ func (u *UI) phoneSplash(p *pal) {
 	})
 }
 
-// logoDrawing reveals the pixel-art Fish logo smoothly following frac (0..1).
+// logoDrawing reveals the pixel-art FishLine logo smoothly following frac (0..1).
 func logoDrawing(col style.Color, h float32, frac func() float32) ui.Element {
 	return logoMark(col, h).Style(ui.LiveOpacity(frac))
 }

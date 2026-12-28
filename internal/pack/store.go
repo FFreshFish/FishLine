@@ -27,8 +27,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/robustio"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/robustio"
 )
 
 // UpdateEvery is how often a pack from a link is fetched again: as often

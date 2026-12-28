@@ -14,7 +14,7 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/fish/fish/internal/i18n"
+	"github.com/FishLine/FishLine/internal/i18n"
 )
 
 // FileChange is one file a change rewrites, as it is and as it will be.
@@ -148,7 +148,7 @@ func (o Options) planApply(id string) (Change, error) {
 	case Shell:
 		rel := o.shellRel()
 		if rel == "" {
-			return c, errors.New(i18n.T("Fish 只会接入 zsh 和 bash 的终端环境", "Fish only connects the terminals of zsh and bash"))
+			return c, errors.New(i18n.T("FishLine 只会接入 zsh 和 bash 的终端环境", "FishLine only connects the terminals of zsh and bash"))
 		}
 		if o.netcat() == "" && o.shell() != "bash" {
 			return c, errNoNetcat()
@@ -210,7 +210,7 @@ func (o Options) planUndo(id string) (Change, error) {
 		return c, nil
 	}
 	// Whatever shell is the user's now, a block in the other's file is
-	// fish's too.
+	// fishline's too.
 	rels := map[string][]string{Shell: {shellFile, bashFile}, GitHTTPS: {gitFile}, GitSSH: {sshFile}}[id]
 	if rels == nil {
 		return c, fmt.Errorf("devtools: unknown tool %s", id)

@@ -6,10 +6,10 @@
 // Apple Development certificate (no combination tried on 27.2 passed,
 // #131), and its parent is not an app; the core is
 // started detached (core.startCore) and named (core.BinName) so that a
-// release's is all three, and fish, opened like any app, is all three by
+// release's is all three, and fishline, opened like any app, is all three by
 // itself. The monitor still asks here for the connections the
 // core does not look up, those through a route group's own port, and for
-// any it could not name: a core given by FISH_CORE under another
+// any it could not name: a core given by FISHLINE_CORE under another
 // signature, or the copy TUN runs on that an earlier version made.
 package procinfo
 

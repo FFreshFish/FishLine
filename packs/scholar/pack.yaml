@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://fish.dev/packs/schema.json
+# yaml-language-server: $schema=https://fishline.dev/packs/schema.json
 format: 1
 id: scholar
 version: 1.0.0
@@ -9,7 +9,7 @@ notes:
   en: Google Scholar, arXiv, IEEE, ScienceDirect, Springer and more; what your school opens by IP address needs its own network, not a node
   ja: Google Scholar、arXiv、IEEE、ScienceDirect、Springer など。大学の IP 認証で使うものは学内ネットワークから開いてください
   zh-Hant: Google 學術、arXiv、IEEE、ScienceDirect、Springer 等論文網站；學校按 IP 授權的資料庫要從校園網開啟，不適合走節點
-author: Fish
+author: FishLine
 tags: [research]
 group:
   names: {zh: 学术, en: Research, ja: 学術, zh-Hant: 學術}

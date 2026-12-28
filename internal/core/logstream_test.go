@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fish/fish/internal/mihomo"
-	"github.com/fish/fish/internal/monitor"
+	"github.com/FishLine/FishLine/internal/mihomo"
+	"github.com/FishLine/FishLine/internal/monitor"
 )
 
 // waiting is a core Spawn started that does nothing but wait to be stopped.

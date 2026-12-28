@@ -10,7 +10,7 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 // actUI is the window on the activity page over the fixture's traffic,
@@ -521,7 +521,7 @@ func TestActivityOff(t *testing.T) {
 	u.home.hist.Set(nil)
 	tt := ui.NewTester(u.view, 1060, 760)
 	tt.Advance(time.Second)
-	if !hasTextPart(tt, "流量现在不经过 Fish") || !tt.HasText("0") || !tt.HasText("个活跃连接") {
+	if !hasTextPart(tt, "流量现在不经过 FishLine") || !tt.HasText("0") || !tt.HasText("个活跃连接") {
 		t.Errorf("off lacks its note: %q", tt.Texts())
 	}
 	shot(t, tt, "activity-off")

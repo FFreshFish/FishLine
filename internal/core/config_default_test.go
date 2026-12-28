@@ -16,8 +16,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fish/fish/internal/devnet"
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/devnet"
+	"github.com/FishLine/FishLine/internal/routes"
 	"gopkg.in/yaml.v3"
 )
 
@@ -72,7 +72,7 @@ func goesByIn(t *testing.T, all []routes.Route, users []routes.UserRule, want ma
 	in := devInput("rule", devnet.Overlay{})
 	in.Routes, in.UserRules = all, users
 	in.MixedPort, in.ProbePort, in.FindProcess = port, probe, "off"
-	in.Options.NameserverPolicy = []string{"+.fish-test.dev=" + answerDNS(t)}
+	in.Options.NameserverPolicy = []string{"+.fishline-test.dev=" + answerDNS(t)}
 	if change != nil {
 		change(&in)
 	}
@@ -156,9 +156,9 @@ func goesByIn(t *testing.T, all []routes.Route, users []routes.UserRule, want ma
 // Through the real core: a name no rule matches leaves DIRECT, while one a
 // rule matches still leaves by its group.
 func TestDefaultGoesDirectRuns(t *testing.T) {
-	users := []routes.UserRule{{Kind: routes.KindSuffix, Value: "hit.fish-test.dev", Route: "ai"}}
+	users := []routes.UserRule{{Kind: routes.KindSuffix, Value: "hit.fishline-test.dev", Route: "ai"}}
 	goesBy(t, directDefault(users), users, map[string]string{
-		"miss.fish-test.dev": "match Match using DIRECT", "api.hit.fish-test.dev": "using AI 服务"})
+		"miss.fishline-test.dev": "match Match using DIRECT", "api.hit.fishline-test.dev": "using AI 服务"})
 }
 
 func directGroup(users []routes.UserRule) []routes.Route {
@@ -213,9 +213,9 @@ func TestGroupGoesDirect(t *testing.T) {
 // Through the real core: what the group's rules match leaves DIRECT, by
 // the group's name, and the rest still goes by the default route's group.
 func TestGroupGoesDirectRuns(t *testing.T) {
-	users := []routes.UserRule{{Kind: routes.KindSuffix, Value: "hit.fish-test.dev", Route: "ai"}}
+	users := []routes.UserRule{{Kind: routes.KindSuffix, Value: "hit.fishline-test.dev", Route: "ai"}}
 	goesBy(t, directGroup(users), users, map[string]string{
-		"api.hit.fish-test.dev": "using AI 服务[DIRECT]", "miss.fish-test.dev": "match Match using 默认"})
+		"api.hit.fishline-test.dev": "using AI 服务[DIRECT]", "miss.fishline-test.dev": "match Match using 默认"})
 }
 
 // TestGroupFollowsDefault: a group that follows the default route keeps its

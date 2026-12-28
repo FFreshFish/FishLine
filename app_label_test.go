@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/provider"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/provider"
 )
 
 // A node that is all of a pasted link provider goes by the provider's name,

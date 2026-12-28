@@ -14,11 +14,11 @@ import (
 
 	"golang.org/x/image/draw"
 
-	"github.com/fish/fish/internal/nowindow"
+	"github.com/FishLine/FishLine/internal/nowindow"
 )
 
 // bundleIcon is the icon of a macOS bundle as a PNG at least px wide (the
-// smallest such, else the largest), nil when it has none fish can read:
+// smallest such, else the largest), nil when it has none fishline can read:
 // elsewhere, or an icon file without a PNG in it.
 func bundleIcon(bundle string, px int) []byte {
 	if runtime.GOOS != "darwin" || bundle == "" {
@@ -78,7 +78,7 @@ func pngWidth(b []byte) int {
 	return int(binary.BigEndian.Uint32(b[16:]))
 }
 
-// maxIcon is the largest side of an icon fish decodes. A PNG's header
+// maxIcon is the largest side of an icon fishline decodes. A PNG's header
 // can claim any size, and the decoder allocates what it claims.
 const maxIcon = 1024
 

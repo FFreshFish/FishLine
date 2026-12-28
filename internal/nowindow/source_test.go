@@ -24,9 +24,9 @@ var allowed = map[string]string{
 	// shows.
 	"reveal_windows.go: revealFile": "explorer.exe is a GUI program: no console would flash, but the hide flag makes its window open hidden",
 	"reveal_windows.go: openURL":    "rundll32.exe is a GUI program: no console would flash, and the hide flag could pass on to the browser it starts the way it does to Explorer",
-	// The guard is fish's own program, started detached from any console;
+	// The guard is fishline's own program, started detached from any console;
 	// it asks in a message box, which the hide flag could open hidden.
-	"handover_windows.go: startGuard": "Fish's own program, detached from any console; the hide flag could open the message box it asks in hidden",
+	"handover_windows.go: startGuard": "FishLine's own program, detached from any console; the hide flag could open the message box it asks in hidden",
 }
 
 // starters are the ways os/exec makes a command.
@@ -148,7 +148,7 @@ func moduleRoot(t *testing.T) string {
 }
 
 // buildsForWindows goes by the file's name and its build constraints, for
-// both processors fish is built for.
+// both processors fishline is built for.
 func buildsForWindows(t *testing.T, dir, name string) bool {
 	for _, arch := range []string{"amd64", "arm64"} {
 		ctx := build.Default

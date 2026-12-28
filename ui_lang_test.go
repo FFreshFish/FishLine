@@ -7,7 +7,7 @@ import (
 	"unicode"
 
 	"github.com/egoist/mygo/ui"
-	"github.com/fish/fish/internal/i18n"
+	"github.com/FishLine/FishLine/internal/i18n"
 )
 
 // TestActivityLivesThroughALanguage: the activity page open, with rows and
@@ -129,7 +129,7 @@ func TestPagesLiveThroughALanguage(t *testing.T) {
 }
 
 // TestWindowsFollowTheLanguage: a language chosen while the app runs (in
-// the settings, or `fish settings set language`) shows in the main window
+// the settings, or `fishline settings set language`) shows in the main window
 // and the tray's panel at once, the words made once with them (the tabs,
 // 设置, 路由组, 暂停…) as well as those bound to the state, as on main.
 // What is still Chinese after the change is what a window opened in

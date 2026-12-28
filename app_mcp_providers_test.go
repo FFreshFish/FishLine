@@ -7,9 +7,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/mcp"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/mcp"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // A subscription's URL holds its token: neither the dialog that asks the

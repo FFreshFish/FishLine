@@ -5,12 +5,12 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/pack"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/pack"
 )
 
-// runPackCheck is fish pack check: the findings of a pack file, one a
-// line, errors first. It runs here, with no fish running, and fails when
+// runPackCheck is fishline pack check: the findings of a pack file, one a
+// line, errors first. It runs here, with no fishline running, and fails when
 // there is an error among them.
 func runPackCheck(c *Ctx) error {
 	data, err := os.ReadFile(c.arg(0))

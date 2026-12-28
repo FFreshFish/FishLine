@@ -24,12 +24,12 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/geo"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/provider"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/settings"
-	"github.com/fish/fish/internal/skinpack"
+	"github.com/FishLine/FishLine/internal/geo"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/provider"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FishLine/FishLine/internal/skinpack"
 )
 
 type UI struct {
@@ -77,10 +77,10 @@ type UI struct {
 	shell string             // last shell drawn in window: main, rail, phone, tv, setup
 	// drop is a backup dropped on the window, waiting for its password.
 	drop dropState
-	// link is a fish:// link waiting to be confirmed (ui_link.go).
+	// link is a fishline:// link waiting to be confirmed (ui_link.go).
 	link linkAsk
 	pack packAsk // a service pack asked about (ui_pack_import.go)
-	// nearLink is a Fish's code the camera opened Fish with, waiting
+	// nearLink is a FishLine's code the camera opened FishLine with, waiting
 	// to be confirmed (ui_link_nearby.go).
 	nearLink nearbyLinkAsk
 	toasts   *ui.Signal[[]string]
@@ -99,9 +99,10 @@ type UI struct {
 	set    settingsUI
 	clog   changelogUI
 	panel  panelUI
-	gw     gatewayUI
-	near   nearbyUI
-	phone  phoneUI     // the window at a phone's width (ui_phone_shell.go)
+	gw      gatewayUI
+	near    nearbyUI
+	toolbox toolboxUI   // Bettbox-aligned 12-module toolbox (ui_toolbox.go)
+	phone   phoneUI     // the window at a phone's width (ui_phone_shell.go)
 	demo   atomic.Bool // the debug driver shows the demo state (debug.go)
 }
 
@@ -129,6 +130,7 @@ func newUI(a *App) *UI {
 		clog:        newChangelogUI(),
 		gw:          newGatewayUI(),
 		near:        newNearbyUI(),
+		toolbox:     newToolboxUI(),
 		link:        newLinkAsk(),
 		pack:        newPackAsk(),
 		nearLink:    newNearbyLinkAsk(),
@@ -838,6 +840,7 @@ func (u *UI) shortcuts() {
 		}
 		u.openRoutes("", "")
 	}))
+	ui.Shortcut(ui.Cmd, ui.Key5, page(func() { u.page.Set("toolbox") }))
 	ui.Shortcut(ui.Cmd, ui.KeyV, page(func() {
 		if u.page.Peek() == "providers" || c.FocusTakesText() {
 			return
@@ -917,7 +920,7 @@ func (u *UI) tabletBack() {
 func (u *UI) onPage(pg string) bool {
 	cur := u.page.Get()
 	if pg == "home" {
-		return cur != "activity" && cur != "providers" && cur != "routes" && cur != "settings"
+		return cur != "activity" && cur != "providers" && cur != "routes" && cur != "toolbox" && cur != "settings"
 	}
 	return cur == pg
 }
@@ -967,6 +970,7 @@ func (u *UI) mainPages(p *pal, rail bool) {
 			tab("activity", func() { u.activityPage(p) })
 			tab("providers", func() { u.providersPage(p) })
 			tab("routes", func() { u.routesPage(p) })
+			tab("toolbox", func() { u.toolboxPage(p) })
 			// Only Android's, as wide as a tablet: there the settings are a
 			// page of the window (openSettings).
 			ui.Show(func() bool { return u.onPage("settings") }, func() {
@@ -978,7 +982,7 @@ func (u *UI) mainPages(p *pal, rail bool) {
 	})
 }
 
-// hideWindow puts the main window away: fish stays in the tray.
+// hideWindow puts the main window away: fishline stays in the tray.
 func (u *UI) hideWindow() {
 	u.closes++
 	if u.win != nil {
@@ -1202,25 +1206,24 @@ func (u *UI) openSite(action string) bool {
 	return true
 }
 
-// projectURL is fish's repository: its source, issues and releases.
-const projectURL = "https://github.com/fish/fish"
+// projectURL is FishLine's open-source GitHub repository.
+const projectURL = "https://github.com/FishLine/FishLine"
 
-// docsURL is the user guide at fish.dev: the Chinese one for either
-// Chinese, the English one otherwise.
+// docsURL opens FishLine's README documentation in Chinese or English.
 func docsURL() string {
 	if strings.HasPrefix(i18n.Lang(), "zh") {
-		return "https://fish.dev/docs/"
+		return projectURL + "/blob/main/README.zh-CN.md"
 	}
-	return "https://fish.dev/en/docs/"
+	return projectURL + "#readme"
 }
 
-// privacyURL is the privacy policy's page, docs/guide/privacy.md.
-func privacyURL() string { return docsURL() + "privacy/" }
+// privacyURL opens the zero-telemetry and minimal-permissions section.
+func privacyURL() string { return docsURL() }
 
 // openWeb is openURL, which tests swap out so as not to open a browser.
 var openWeb = openURL
 
-// browse opens one of fish's own websites in the default browser; on an
+// browse opens one of fishline's own websites in the default browser; on an
 // Apple TV, which has none, it shows the address for a phone (tvLinkDialog).
 func (u *UI) browse(url string) {
 	if appleTV {
@@ -1645,9 +1648,9 @@ func (u *UI) providerName(id string) string {
 	return ""
 }
 
-// trafficSeen says whether fish has traffic to show: a connection now, a
+// trafficSeen says whether fishline has traffic to show: a connection now, a
 // recent event, a connection the Log page still lists, or bytes in the
-// history the graph draws. It does not ask whether fish has taken over:
+// history the graph draws. It does not ask whether fishline has taken over:
 // an application pointed at the mixed port passes traffic either way.
 func (u *UI) trafficSeen() bool {
 	return u.tick.Get().Active > 0 || len(u.tick.Get().Events) > 0 || len(u.act.conns.Get()) > 0 || u.home.moved()

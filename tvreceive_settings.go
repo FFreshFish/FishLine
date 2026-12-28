@@ -4,7 +4,7 @@ package main
 // (tvreceive.go): what takes typing, which a remote makes slow. Each form
 // does what the same setting does in the app, through the same calls. The
 // Flutter app's PhoneSettings (mobile/flutter/lib/pages/phone_settings.dart),
-// with its Tailscale and 不走 Fish 的 App sections on Android.
+// with its Tailscale and 不走 FishLine 的 App sections on Android.
 
 import (
 	"context"
@@ -21,12 +21,12 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/provider"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/ruleset"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/provider"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/ruleset"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // phonePanel is the page; a receiver serves one at a time.
@@ -45,7 +45,7 @@ type phoneConfig struct {
 
 func newPhonePanel(a *App) *phonePanel { return &phonePanel{a: a} }
 
-func (pp *phonePanel) title() string { return i18n.T("在手机上设置 Fish", "Set up Fish from a phone") }
+func (pp *phonePanel) title() string { return i18n.T("在手机上设置 FishLine", "Set up FishLine from a phone") }
 
 var he = html.EscapeString
 
@@ -213,7 +213,7 @@ func (pp *phonePanel) ruleSets(open string) string {
 }
 
 // recvAndroid is whether the page has the sections only Android's app has
-// (Tailscale, 不走 Fish 的 App); tests turn it on.
+// (Tailscale, 不走 FishLine 的 App); tests turn it on.
 var recvAndroid = onAndroid
 
 func (pp *phonePanel) tailnet(open string, s settings.Settings) string {
@@ -236,7 +236,7 @@ func (pp *phonePanel) tailnet(open string, s settings.Settings) string {
 	inner := `<label class="check"><input type="checkbox" name="on" value="1"` + on + `>` + he(i18n.T("内置 Tailscale", "Built-in Tailscale")) + `</label>` +
 		// What the page showed, so a stale page doesn't flip the switch back.
 		`<input type="hidden" name="wasOn" value="` + was + `">` +
-		phField("hostname", i18n.T("设备名", "Device name"), t.Hostname, tailnetHostname, "", i18n.T("留空用 fish-android。已登录时改名会同步到 tailnet。", "Empty is fish-android. Renaming while logged in renames it on the tailnet.")) +
+		phField("hostname", i18n.T("设备名", "Device name"), t.Hostname, tailnetHostname, "", i18n.T("留空用 fishline-android。已登录时改名会同步到 tailnet。", "Empty is fishline-android. Renaming while logged in renames it on the tailnet.")) +
 		phField("controlUrl", i18n.T("控制服务器", "Control server"), t.ControlURL, "https://headscale.example.com", "url", i18n.T("留空用 Tailscale 官方的服务器。改了会退出登录。", "Empty is Tailscale's own server. Changing it logs out.")) +
 		phField("domain", i18n.T("MagicDNS 域名", "MagicDNS domain"), t.Domain, "tail.example.com", "", i18n.T("Headscale 配置里的 base_domain", "Headscale's base_domain")) +
 		phField("authKey", "Auth key", "", keyHint, "password", i18n.T("只在第一次登录时用。建议用一次性的 key。", "Used only for the first login. A one-off key is best."))
@@ -260,7 +260,7 @@ func (pp *phonePanel) apps(open string, s settings.Settings) string {
 	}
 	inner := phArea("apps", i18n.T("包名", "Package names"), packagesText(s.VPNExcluded), "com.example.app", 6,
 		i18n.T("一行一个。这些 App 直接联网，不经过 VPN。", "One a line. These apps go online directly, not through the VPN."))
-	return phSection("apps", i18n.T("不走 Fish 的 App", "Apps that skip Fish"), phForm("apps", "apps", inner, i18n.T("保存", "Save")), "", open == "apps")
+	return phSection("apps", i18n.T("不走 FishLine 的 App", "Apps that skip FishLine"), phForm("apps", "apps", inner, i18n.T("保存", "Save")), "", open == "apps")
 }
 
 func (pp *phonePanel) accent(open string, s settings.Settings) string {
@@ -760,7 +760,7 @@ func recvSubnets(form url.Values) []string {
 // Flutter app took them: spaces, lines, commas, 、.
 var recvAppsSplit = regexp.MustCompile(`[\s,，、]+`)
 
-// saveApps saves the list of apps that skip Fish, in place of the one
+// saveApps saves the list of apps that skip FishLine, in place of the one
 // there. Every word must be a package name.
 func (pp *phonePanel) saveApps(form url.Values) (string, bool) {
 	var ids []string
@@ -780,9 +780,9 @@ func (pp *phonePanel) saveApps(form url.Values) (string, bool) {
 		return fmt.Sprintf(i18n.T("没有保存：%s", "Not saved: %s"), err), true
 	}
 	if len(ids) == 0 {
-		return i18n.T("所有 App 都走 Fish", "Every app goes through Fish"), false
+		return i18n.T("所有 App 都走 FishLine", "Every app goes through FishLine"), false
 	}
-	return fmt.Sprintf(i18n.T("已保存，%d 个 App 不走 Fish", "Saved: %d apps skip Fish"), len(ids)), false
+	return fmt.Sprintf(i18n.T("已保存，%d 个 App 不走 FishLine", "Saved: %d apps skip FishLine"), len(ids)), false
 }
 
 // recvShort is a word of the form as a message quotes it: not all of a

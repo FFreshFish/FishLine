@@ -5,7 +5,7 @@ package main
 // pack's service is built as a built-in is (routes.Packs): its apps and
 // sites reach the core as the routing's lines, with the user's rules, and
 // its rule sets are rule sets like any other, in the rule-set store, which
-// the core reads and Fish updates daily. A group pack is several such
+// the core reads and FishLine updates daily. A group pack is several such
 // services and the group they came with. Nothing here is a
 // second way into the core.
 
@@ -22,10 +22,10 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/pack"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/pack"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 

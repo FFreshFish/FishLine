@@ -18,13 +18,13 @@ import (
 	"sync"
 	"time"
 
-	"github.com/fish/fish/internal/geo"
-	"github.com/fish/fish/internal/mihomo"
+	"github.com/FishLine/FishLine/internal/geo"
+	"github.com/FishLine/FishLine/internal/mihomo"
 )
 
 // ProbeGroup is the selector the probe listener is bound to (core.ProbeGroup;
 // repeated here so locate does not depend on core).
-const ProbeGroup = "FISH-PROBE"
+const ProbeGroup = "FISHLINE-PROBE"
 
 // Direct is the node that measures the user's own location.
 const Direct = "DIRECT"
@@ -43,7 +43,7 @@ const (
 	maxAge = 24 * time.Hour
 )
 
-// Result is where a node exits, and how Fish knows.
+// Result is where a node exits, and how FishLine knows.
 type Result struct {
 	Place  *geo.Place `json:"place,omitempty"`
 	Source string     `json:"source"` // "probe", "name", "unknown"
@@ -125,7 +125,7 @@ func (l *Locator) Guess(node, display string) Result {
 }
 
 // Probe measures where node exits; node "DIRECT" measures the user's own
-// location. It points the selector group FISH-PROBE at node, then requests
+// location. It points the selector group FISHLINE-PROBE at node, then requests
 // Cloudflare's trace through the probe listener 127.0.0.1:probePort and maps
 // its loc and colo with geo.FromTrace. Probes run one at a time; results are
 // cached by node and written to the cache file.
@@ -142,7 +142,7 @@ func (l *Locator) Probe(ctx context.Context, c *mihomo.Client, probePort int, no
 	return l.record(node, body)
 }
 
-// Through points the selector group FISH-PROBE at node and runs fn, which
+// Through points the selector group FISHLINE-PROBE at node and runs fn, which
 // may send what it likes through the probe listener 127.0.0.1:probePort
 // (proxy has its address, with the listener's login): it leaves by node.
 // The location probes and fn take turns, so the group stays on node until
@@ -165,7 +165,7 @@ func (l *Locator) Through(ctx context.Context, c *mihomo.Client, probePort int, 
 }
 
 // Hold waits for the probes' turn, as Through does, and keeps it until
-// release is called: for whoever else points FISH-PROBE somewhere.
+// release is called: for whoever else points FISHLINE-PROBE somewhere.
 func (l *Locator) Hold(ctx context.Context) (release func(), err error) {
 	select {
 	case l.slot <- struct{}{}:

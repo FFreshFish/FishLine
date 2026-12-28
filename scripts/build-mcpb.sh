@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Builds the MCPB bundle of fish's MCP server from mcp/, for one version:
+# Builds the MCPB bundle of fishline's MCP server from mcp/, for one version:
 # the manifest with that version, the launcher in mcp/server and the icon.
 # Run it from the repository's root; it needs Node, whose npx fetches the
 # MCPB command line that checks the manifest and packs the bundle.
 #
-#   scripts/build-mcpb.sh 0.4.7 out    # writes out/fish-0.4.7.mcpb
+#   scripts/build-mcpb.sh 0.4.7 out    # writes out/fishline-0.4.7.mcpb
 #
 # Every path stays relative, so that a Windows Node can follow them too.
 set -euo pipefail
@@ -27,4 +27,4 @@ fs.writeFileSync(process.argv[2], JSON.stringify(m, null, 2) + "\n");
 ' "$VERSION" "$stage/manifest.json"
 
 npx --yes "$MCPB" validate "$stage/manifest.json"
-npx --yes "$MCPB" pack "$stage" "$OUT/fish-$VERSION.mcpb"
+npx --yes "$MCPB" pack "$stage" "$OUT/fishline-$VERSION.mcpb"

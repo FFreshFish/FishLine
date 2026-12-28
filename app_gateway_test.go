@@ -6,11 +6,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/gateway"
-	"github.com/fish/fish/internal/monitor"
-	"github.com/fish/fish/internal/settings"
-	"github.com/fish/fish/internal/tun"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/gateway"
+	"github.com/FishLine/FishLine/internal/monitor"
+	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FishLine/FishLine/internal/tun"
 )
 
 // gwFake is a system whose forwarding is a variable. With t set, any

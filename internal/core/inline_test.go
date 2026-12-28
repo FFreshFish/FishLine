@@ -16,13 +16,13 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 // A provider given as a payload (a config whose nodes are in its inline
 // proxy-providers) is an inline provider of the core's, with the suffix,
 // the filters and the health check a file one has, and the core loads its
-// nodes under fish's names.
+// nodes under fishline's names.
 func TestProviderPayload(t *testing.T) {
 	payload := []map[string]any{
 		{"name": "HK 01", "type": "ss", "server": "127.0.0.1", "port": 18001, "cipher": "aes-128-gcm", "password": "x"},

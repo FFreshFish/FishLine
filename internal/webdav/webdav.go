@@ -1,4 +1,4 @@
-// Package webdav is the client fish uses to put a configuration backup on a
+// Package webdav is the client fishline uses to put a configuration backup on a
 // WebDAV server and take it back: MKCOL to make the folder, PUT to upload,
 // GET to download. It knows the requests, not the app, so both the desktop
 // window and the mobile bridge reach a server the same way.
@@ -17,7 +17,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/fish/fish/internal/i18n"
+	"github.com/FishLine/FishLine/internal/i18n"
 )
 
 // Timeout bounds one request. MaxBody is the most a backup file may be.

@@ -1,4 +1,4 @@
-// Fish is a macOS client for the mihomo proxy core.
+// FishLine is a macOS client for the mihomo proxy core.
 package main
 
 import (
@@ -9,9 +9,9 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/fish/fish/internal/cli"
-	"github.com/fish/fish/internal/provider"
-	"github.com/fish/fish/internal/tun"
+	"github.com/FishLine/FishLine/internal/cli"
+	"github.com/FishLine/FishLine/internal/provider"
+	"github.com/FishLine/FishLine/internal/tun"
 )
 
 // platformData moves the data folder before the app opens it: iOS keeps it
@@ -47,11 +47,11 @@ func main() {
 	// A data folder other than the user's default, for every way in.
 	if dir := os.Getenv(dataDirEnv); dir != "" {
 		if err := useDataDir(dir); err != nil {
-			fmt.Fprintln(os.Stderr, "fish:", err)
+			fmt.Fprintln(os.Stderr, "fishline:", err)
 			os.Exit(1)
 		}
 	}
-	// Commands (cli.go): `fish status`, `fish daemon`, `fish mcp`, …
+	// Commands (cli.go): `fishline status`, `fishline daemon`, `fishline mcp`, …
 	// Without one, or with what a launcher passes, the app opens.
 	if !cli.WantsGUI(os.Args[1:]) {
 		os.Exit(runCLI(os.Args[1:]))
@@ -74,17 +74,17 @@ func main() {
 	}
 	mygo.App.OnSecondInstance(app.onSecondInstance)
 	mygo.App.OnActivate(app.onReopen)
-	// fish:// links (ui_link.go): declared in mygo.json, which registers
+	// fishline:// links (ui_link.go): declared in mygo.json, which registers
 	// them on macOS and Linux and in the Windows installer. A Windows copy
 	// that was not installed registers them itself; a development build
 	// never does, so it takes nothing from the release.
 	mygo.App.OnOpenURL(app.onOpenURL)
 	if runtime.GOOS == "windows" && !mygo.IsDev() {
 		if err := mygo.App.RegisterURLScheme(provider.LinkScheme); err != nil {
-			log.Println("link: registering fish://:", err)
+			log.Println("link: registering fishline://:", err)
 		}
 	}
-	// clash:// is Clash clients' in common: mygo.json only says that Fish can
+	// clash:// is Clash clients' in common: mygo.json only says that FishLine can
 	// open it, and the user's word takes it (app_clashlinks.go).
 	if !mygo.IsDev() && desktopServices() {
 		app.clash.sys = osSchemes{}

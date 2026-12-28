@@ -1,25 +1,25 @@
-# fish as a proxy for the LAN: programs anywhere on it use http://<host>:7899
+# fishline as a proxy for the LAN: programs anywhere on it use http://<host>:7899
 # (HTTP and SOCKS5 on one port). See ../docker.md.
 #
 #   docker compose up -d
-#   docker exec -it fish fish tui
+#   docker exec -it fishline fishline tui
 services:
-  fish:
-    image: ghcr.io/fish/fish
-    container_name: fish
+  fishline:
+    image: ghcr.io/FishLine/FishLine
+    container_name: fishline
     restart: unless-stopped
     ports:
       - "7899:7899"
       # MCP for agents on this machine; without 127.0.0.1: it is open to the
-      # LAN, behind the token `docker exec fish fish mcp token` prints.
+      # LAN, behind the token `docker exec fishline fishline mcp token` prints.
       - "127.0.0.1:7900:7900"
     volumes:
-      - fish:/data
+      - fishline:/data
     environment:
       # Added on the first start, and on any start it is missing; more than
       # one: one per line, or separated by commas.
-      FISH_SUBSCRIPTION: https://example.com/your-subscription
+      FISHLINE_SUBSCRIPTION: https://example.com/your-subscription
       TZ: Asia/Shanghai
 
 volumes:
-  fish:
+  fishline:

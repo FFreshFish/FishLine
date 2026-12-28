@@ -10,29 +10,29 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/provider"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/provider"
 )
 
 // fakeSchemes is a system whose apps are known by id; now has clash://.
 type fakeSchemes struct {
 	apps   map[string]string // id → name, installed
 	now    string
-	stays  bool // takes Fish's word and keeps what it had, as Windows does after a choice in its settings
-	sticky bool // a Mac: Fish keeps what no other app takes
+	stays  bool // takes FishLine's word and keeps what it had, as Windows does after a choice in its settings
+	sticky bool // a Mac: FishLine keeps what no other app takes
 	log    []string
 }
 
-const fakeFish = "fish"
+const fakeFishLine = "fishline"
 
 func (f *fakeSchemes) take(s string) error {
 	f.log = append(f.log, "take "+s)
 	if !f.stays {
-		f.now = fakeFish
+		f.now = fakeFishLine
 	}
 	return nil
 }
-func (f *fakeSchemes) ours(string) bool                 { return f.now == fakeFish }
+func (f *fakeSchemes) ours(string) bool                 { return f.now == fakeFishLine }
 func (f *fakeSchemes) handler(string) (id, name string) { return f.now, f.apps[f.now] }
 func (f *fakeSchemes) give(_, id string) error {
 	f.log = append(f.log, "give "+id)
@@ -44,7 +44,7 @@ func (f *fakeSchemes) give(_, id string) error {
 }
 func (f *fakeSchemes) drop(s string) error {
 	f.log = append(f.log, "drop "+s)
-	if f.now != fakeFish {
+	if f.now != fakeFishLine {
 		return nil
 	}
 	if f.sticky {
@@ -89,8 +89,8 @@ func TestClashLinksTakenAndGivenBack(t *testing.T) {
 		{"another app had it", fakeSchemes{apps: map[string]string{"verge": "Clash Verge"}, now: "verge"}, false, "verge"},
 		{"nothing had it", fakeSchemes{}, false, ""},
 		{"what had it is gone", fakeSchemes{apps: map[string]string{"verge": "Clash Verge"}, now: "verge"}, true, ""},
-		{"a Mac with no other app", fakeSchemes{sticky: true}, false, fakeFish},
-		{"a Mac, gone", fakeSchemes{sticky: true, apps: map[string]string{"verge": "Clash Verge"}, now: "verge"}, true, fakeFish},
+		{"a Mac with no other app", fakeSchemes{sticky: true}, false, fakeFishLine},
+		{"a Mac, gone", fakeSchemes{sticky: true, apps: map[string]string{"verge": "Clash Verge"}, now: "verge"}, true, fakeFishLine},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			f := &c.f
@@ -98,7 +98,7 @@ func TestClashLinksTakenAndGivenBack(t *testing.T) {
 			if err := a.setClashLinks(true); err != nil {
 				t.Fatal(err)
 			}
-			if v := a.clash.view(); !v.On() || f.now != fakeFish {
+			if v := a.clash.view(); !v.On() || f.now != fakeFishLine {
 				t.Fatalf("on: %+v, system has %q", v, f.now)
 			}
 			// Turned on again while on: what had it first is remembered.
@@ -112,7 +112,7 @@ func TestClashLinksTakenAndGivenBack(t *testing.T) {
 				t.Fatal(err)
 			}
 			v := a.clash.view()
-			if v.On() || v.Asked || f.now != c.after || v.Ours != (c.after == fakeFish) {
+			if v.On() || v.Asked || f.now != c.after || v.Ours != (c.after == fakeFishLine) {
 				t.Errorf("off: %+v, system has %q, want %q", v, f.now, c.after)
 			}
 		})
@@ -137,7 +137,7 @@ func TestClashLinksLostToAnother(t *testing.T) {
 	if f.now != "x" || len(f.log) > 0 {
 		t.Errorf("taken back unasked: %q", f.log)
 	}
-	if err := a.setClashLinks(true); err != nil || f.now != fakeFish {
+	if err := a.setClashLinks(true); err != nil || f.now != fakeFishLine {
 		t.Errorf("turned on again: %v, system has %q", err, f.now)
 	}
 	if err := a.setClashLinks(false); err != nil || f.now != "x" {
@@ -184,7 +184,7 @@ func TestClashRecordBroken(t *testing.T) {
 	}
 }
 
-// shotDark draws view in the dark, where FISH_SHOTS asks for pictures.
+// shotDark draws view in the dark, where FISHLINE_SHOTS asks for pictures.
 func shotDark(t *testing.T, view func(), w, h float32, name string) {
 	tt := ui.NewTesterWith(view, w, h, ui.TesterOptions{Dark: true})
 	tt.Advance(time.Second)
@@ -239,7 +239,7 @@ func TestClashLinksSetting(t *testing.T) {
 		{"off-sole", ClashLinksView{Can: true, Ours: true}, "不会添加任何东西"},
 		{"on", ClashLinksView{Can: true, Asked: true, Ours: true}, "确认后才添加"},
 		{"lost", ClashLinksView{Can: true, Asked: true, By: "Clash Verge"}, "已被 Clash Verge 接管"},
-		{"lost-unnamed", ClashLinksView{Can: true, Asked: true}, "系统现在不再用 Fish"},
+		{"lost-unnamed", ClashLinksView{Can: true, Asked: true}, "系统现在不再用 FishLine"},
 		{"none", ClashLinksView{}, "这个版本不登记链接"},
 	} {
 		u := snapUI()
@@ -250,7 +250,7 @@ func TestClashLinksSetting(t *testing.T) {
 		if !hasTextPart(tt, c.want) {
 			t.Errorf("%s: %q", c.name, tt.Texts())
 		}
-		sw, ok := tt.AccessByRole(ui.RoleSwitch, "用 Fish 打开 clash:// 链接")
+		sw, ok := tt.AccessByRole(ui.RoleSwitch, "用 FishLine 打开 clash:// 链接")
 		if !ok || sw.Disabled != !c.v.Can {
 			t.Errorf("%s: switch %v %+v", c.name, ok, sw)
 		}
@@ -312,7 +312,7 @@ func TestLoonRuleLinkGoesToImport(t *testing.T) {
 	}
 }
 
-// A clash:// link is read only while the option is on; a fish:// one is
+// A clash:// link is read only while the option is on; a fishline:// one is
 // read as ever, and as strictly.
 func TestReadLink(t *testing.T) {
 	a := clashApp(t, &fakeSchemes{})
@@ -326,7 +326,7 @@ func TestReadLink(t *testing.T) {
 	if l, err := a.readLink(clash); err != nil || !l.Plain || l.Host != "sub.example.com" {
 		t.Errorf("on: %+v, %v", l, err)
 	}
-	for _, in := range []string{"clash://quit", "fish://add-provider?url=" + url.QueryEscape("http://sub.example.com/s"), "loon://import?nodelist=" + url.QueryEscape("https://sub.example.com/s")} {
+	for _, in := range []string{"clash://quit", "fishline://add-provider?url=" + url.QueryEscape("http://sub.example.com/s"), "loon://import?nodelist=" + url.QueryEscape("https://sub.example.com/s")} {
 		if l, err := a.readLink(in); err == nil {
 			t.Errorf("%s: %+v; want it refused", in, l)
 		}

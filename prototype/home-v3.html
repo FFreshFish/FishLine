@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<title>Fish · 主页原型 v3</title>
+<title>FishLine · 主页原型 v3</title>
 <style>
 :root {
   color-scheme: light;
@@ -77,7 +77,7 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 .ghost { position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none; white-space: nowrap; transform-origin: 0 0; }
 .pad { position: absolute; inset: 0; padding: 20px 26px 18px; display: flex; flex-direction: column; }
 
-/* ---------- hero: the control. Is Fish taking traffic, how, and in which mode ---------- */
+/* ---------- hero: the control. Is FishLine taking traffic, how, and in which mode ---------- */
 .ctl .hrow { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 12px; }
 .ctl .hstate { font-size: 42px; font-weight: 800; letter-spacing: -.02em; line-height: 1.08; white-space: nowrap; transition: color .3s; }
 .ctl .hstate.bad { color: var(--signal); }
@@ -389,7 +389,7 @@ const col = (v) => `var(${v})`;
 const R = (id) => ROUTES.find((r) => r.id === id);
 const nodeOf = (r) => (r.node ? NODES[r.node] : null);
 const on = () => S.sys || S.tun;
-// a route carries traffic only when Fish takes it and the mode lets the route through
+// a route carries traffic only when FishLine takes it and the mode lets the route through
 const live = (r) => on() && (S.mode === "rule" || (S.mode === "global" && r.id === "default") || (S.mode === "direct" && r.id === "direct"));
 const isDown = (r) => S.fault && on() && S.mode === "rule" && r.node === "jp01";
 const stateWord = () => (S.busy === "master" ? "正在接管…" : S.err ? "接管失效" : on() ? "正在接管" : "未接管");
@@ -451,7 +451,7 @@ function variantOf(id, box) {
 // ---------- normal views ----------
 function heroNormal() {
   return `<div class="pad ctl">
-    <span class="kicker" data-share="k-hero">FISH</span>
+    <span class="kicker" data-share="k-hero">FISHLINE</span>
     <div class="hrow"><span class="hstate roll" data-share="hstate"></span><button class="bigswitch" data-master title="总开关"></button></div>
     <div class="meth"><button data-tk="sys"><i></i>系统代理</button><button data-tk="tun"><i></i>TUN</button><span class="msub"></span></div>
     <div class="mblock"><div class="seg modeSeg">${Object.entries(MODES).map(([k, [l]]) => `<button data-mode="${k}">${l}</button>`).join("")}<span class="pill"></span></div>
@@ -489,7 +489,7 @@ const methods = () => [S.sys && "系统代理", S.tun && "TUN"].filter(Boolean).
 function summary(id) {
   const [dv, du] = fmt(total() * 1e6);
   switch (id) {
-    case "hero": return { k: "FISH", v: `<span data-share="hstate" style="${S.err ? "color:var(--signal)" : on() ? "" : "color:var(--mute)"}">${stateWord()}</span>${on() ? ` <small>${MODES[S.mode][0]} · ${methods()}</small>` : ""}`, s: "" };
+    case "hero": return { k: "FISHLINE", v: `<span data-share="hstate" style="${S.err ? "color:var(--signal)" : on() ? "" : "color:var(--mute)"}">${stateWord()}</span>${on() ? ` <small>${MODES[S.mode][0]} · ${methods()}</small>` : ""}`, s: "" };
     case "routes": return { k: "每类流量走哪里", v: `5 条路由${ROUTES.some(isDown) ? ` <small style="color:var(--signal)">1 条不通</small>` : ""}${S.mode !== "rule" ? ` <small>${MODES[S.mode][0]}中 · 规则暂停</small>` : ""}`,
       s: ROUTES.map((x) => `<span style="${isDown(x) ? "color:var(--signal)" : ""}">${x.name} → ${x.node ? NODES[x.node].name : "直连"}</span>`).join("　·　"),
       list: ROUTES.map((x) => `<div><i style="background:${col(x.color)}"></i><b style="font-weight:600" data-share="name-${x.id}">${x.name}</b><span style="${isDown(x) ? "color:var(--signal)" : ""}">${x.node ? NODES[x.node].name : "直连"}</span></div>`).join("") };
@@ -537,16 +537,16 @@ document.addEventListener("scroll", (e) => { // the filter bar gets a hairline o
 const X = `<button class="x-btn" data-close title="收起（Esc）">×</button>`;
 function expandedView(id) {
   switch (id) {
-    case "hero": return `<div class="detail">${X}<div class="ph"><span class="kicker" data-share="k-hero">FISH</span>
+    case "hero": return `<div class="detail">${X}<div class="ph"><span class="kicker" data-share="k-hero">FISHLINE</span>
         <h2><span class="xstate" data-share="hstate">${stateWord()}</span><span class="sub">接管方式、模式</span></h2></div>
       <div class="dscroll">
         <div class="sec"><span class="kicker">模式</span><div class="modes" style="margin:0">${Object.entries(MODES).map(([k, [l, d]]) => `<button class="mcard" data-mode="${k}"><b>${l}</b><span>${d}</span></button>`).join("")}</div></div>
         <div class="sec"><span class="kicker">接管方式 · 可以同时开</span>
           <div class="tkc"><div class="th"><b>系统代理</b><small>浏览器和大多数应用 · 推荐</small><button class="switch" data-tk="sys"></button></div>
-            <div class="kv"><span>状态</span><span class="tkst" data-k="sys"></span><span>地址</span><span class="num">HTTP / HTTPS / SOCKS → 127.0.0.1:7899</span><span>自检</span><span>每 2 秒确认系统代理仍指向 Fish，被改掉会提醒</span><span>不走代理</span><span>localhost, 127.0.0.1, *.local, 192.168.0.0/16　<u>编辑</u></span></div></div>
+            <div class="kv"><span>状态</span><span class="tkst" data-k="sys"></span><span>地址</span><span class="num">HTTP / HTTPS / SOCKS → 127.0.0.1:7899</span><span>自检</span><span>每 2 秒确认系统代理仍指向 FishLine，被改掉会提醒</span><span>不走代理</span><span>localhost, 127.0.0.1, *.local, 192.168.0.0/16　<u>编辑</u></span></div></div>
           <div class="tkc"><div class="th"><b>TUN</b><small>所有应用，包括不认系统代理的命令行和游戏</small><button class="switch" data-tk="tun"></button></div>
             <div class="kv"><span>状态</span><span class="tkst" data-k="tun"></span><span>协议栈</span><span>mixed（gVisor + system）</span><span>DNS</span><span>劫持 53 端口 · fake-ip</span><span>首次</span><span>需要在系统弹窗里授权安装辅助服务</span></div></div>
-          <div class="tkc"><div class="th"><b>局域网</b><small>让同一网络里的手机、电视也走 Fish</small><button class="switch" data-lan></button></div>
+          <div class="tkc"><div class="th"><b>局域网</b><small>让同一网络里的手机、电视也走 FishLine</small><button class="switch" data-lan></button></div>
             <div class="kv"><span>端口</span><span class="num">7899 · HTTP 和 SOCKS5</span><span>地址</span><span class="num lanaddr"></span></div></div>
         </div></div></div>`;
     case "routes": return `${X}<div class="xwrap"><div class="xlist"><div class="lh"><span class="kicker" data-share="k-routes">每类流量走哪里</span></div>${narrowRows(S.sub)}</div><div class="detail">${detailHTML(R(S.sub))}</div></div>`;
@@ -655,8 +655,8 @@ function renderHero() {
     : S.mode === "rule" ? `按 67 条规则分到下面 5 条路由 <span style="color:var(--faint)">↓</span>`
     : S.mode === "global" ? `所有流量走 ${n.flag} <b data-share="exit-default">${n.name}</b> <button class="link" data-goroute="default">换 →</button>`
     : `所有流量不经过节点，直接上网`;
-  q(".hfoot").innerHTML = S.err ? `<span class="dot bad"></span>网页流量现在没有经过 Fish<button class="btn danger" data-fix style="margin-left:auto">${S.busy === "fix" ? "正在接管…" : "重新接管"}</button>`
-    : !on() ? `<span class="dot off"></span>所有应用直接上网，流量不经过 Fish`
+  q(".hfoot").innerHTML = S.err ? `<span class="dot bad"></span>网页流量现在没有经过 FishLine<button class="btn danger" data-fix style="margin-left:auto">${S.busy === "fix" ? "正在接管…" : "重新接管"}</button>`
+    : !on() ? `<span class="dot off"></span>所有应用直接上网，流量不经过 FishLine`
     : down ? `<span class="dot bad"></span><b style="color:var(--signal)">${down.name}</b>&nbsp;不通，${down.strat === "fixed" ? "固定节点不会自己换" : "正在换"}<button class="link" data-goroute="${down.id}">去换节点 →</button>`
     : S.mode === "direct" ? `<span class="dot"></span>节点都没在用`
     : `<span class="dot"></span>${S.mode === "rule" ? "5 条路由都通" : "出口正常"} · 今日 2.26 GB`;
@@ -804,7 +804,7 @@ function renderApps() {
     el.querySelector(".an i").style.background = col(r.color);
     const [val, u] = fmt(failing ? 0 : a.bps);
     const sp = el.querySelector(".sp");
-    sp.textContent = failing ? "连不上" : !on() ? "不经过 Fish" : `${val} ${u}`; sp.style.color = failing ? "var(--signal)" : "";
+    sp.textContent = failing ? "连不上" : !on() ? "不经过 FishLine" : `${val} ${u}`; sp.style.color = failing ? "var(--signal)" : "";
     const m = el.querySelector(".meter i");
     if (m) { m.style.width = Math.max(3, Math.sqrt(a.bps / max) * 100) + "%"; m.style.background = col(r.color); }
     el.classList.toggle("dim", !on() || (!!S.hover && S.hover !== a.r && S.mode === "rule"));
@@ -885,7 +885,7 @@ document.addEventListener("click", (e) => {
     if (k === "sys" && S.err) return fix();
     if (S[k]) { S[k] = false; if (!on()) toast("已停止接管 · 所有应用直接上网"); return renderAll(); }
     S.busy = k; renderAll();
-    setTimeout(() => { S.busy = null; S[k] = true; renderAll(); toast(k === "tun" ? "TUN 已开启 · 所有应用都经过 Fish" : "已接管系统代理"); }, 1200);
+    setTimeout(() => { S.busy = null; S[k] = true; renderAll(); toast(k === "tun" ? "TUN 已开启 · 所有应用都经过 FishLine" : "已接管系统代理"); }, 1200);
     return;
   }
   if (d.strat && detailR()) {

@@ -23,8 +23,8 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 func init() {
@@ -555,7 +555,7 @@ func (u *UI) phoneEventsNormal(p *pal) {
 			ui.Dynamic(func() {
 				evs := u.events()
 				if len(evs) == 0 {
-					ui.Text(i18n.T("没有经过 Fish 的流量", "No traffic through Fish")).Style(style.FontSize(phoneTextMeta), style.TextColor(p.mute), style.MaxLines(2))
+					ui.Text(i18n.T("没有经过 FishLine 的流量", "No traffic through FishLine")).Style(style.FontSize(phoneTextMeta), style.TextColor(p.mute), style.MaxLines(2))
 					return
 				}
 				for i, ev := range evs[:min(2, len(evs))] {
@@ -1005,7 +1005,7 @@ func (u *UI) phoneMasterRow(p *pal) {
 			ui.DynamicOn(busy, func(b bool) {
 				shimmer(ui.Text(func() string {
 					if on.Get() {
-						return i18n.T("流量经过 Fish 分流", "Traffic goes through Fish")
+						return i18n.T("流量经过 FishLine 分流", "Traffic goes through FishLine")
 					}
 					return i18n.T("没设代理的应用直接上网", "Apps without a proxy go online directly")
 				}).Style(style.FontSize(phoneTextMeta), style.TextColor(p.mute)), b, p)

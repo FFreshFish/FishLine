@@ -1,13 +1,13 @@
 package cli
 
-// fish gateway device: a route of its own for one device of the gateway.
+// fishline gateway device: a route of its own for one device of the gateway.
 
 import (
 	"encoding/json"
 	"fmt"
 	"strings"
 
-	"github.com/fish/fish/internal/i18n"
+	"github.com/FishLine/FishLine/internal/i18n"
 )
 
 // gatewayDevice is a device as list_devices and set_device_route give it.
@@ -54,9 +54,9 @@ func deviceTitle(d gatewayDevice) string {
 }
 
 // runGatewayDevice shows one device's route, or sets it:
-// fish gateway device <device> [<route>|bypass|rules].
+// fishline gateway device <device> [<route>|bypass|rules].
 func runGatewayDevice(c *Ctx) error {
-	usage := "fish gateway device " + i18n.T("<设备> [<路由组>|bypass|rules]", "<device> [<route group>|bypass|rules]")
+	usage := "fishline gateway device " + i18n.T("<设备> [<路由组>|bypass|rules]", "<device> [<route group>|bypass|rules]")
 	if len(c.args) < 2 {
 		return usagef(c.path, i18n.T("缺少参数：%s", "Missing arguments: %s"), usage)
 	}
@@ -81,7 +81,7 @@ func runGatewayDevice(c *Ctx) error {
 				return nil
 			}
 		}
-		return fmt.Errorf(i18n.T("没有这台设备: %s（用 fish gateway devices 看看有哪些）", "No such device: %s (fish gateway devices lists them)"), who)
+		return fmt.Errorf(i18n.T("没有这台设备: %s（用 fishline gateway devices 看看有哪些）", "No such device: %s (fishline gateway devices lists them)"), who)
 	}
 	var out struct {
 		Device gatewayDevice `json:"device"`

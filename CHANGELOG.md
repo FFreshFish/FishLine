@@ -8,10 +8,15 @@
 
 ## [0.1.0] - 2026-12-28
 
-- Fish 初始版本，基于 [21stware/bowel](https://github.com/21stware/bowel)（`d25e1800`）修改。
-- 全仓库品牌重命名为 **Fish**（Go 模块路径 `github.com/fish/fish`、Bundle ID `dev.fish.app` / `com.fish.app`、URL Scheme `fish://`、环境变量 `FISH_*`、Kotlin/Swift/文档/脚本）。
-- 更换为新的像素风 **Fish** Logo（桌面图标、托盘图标、应用内 Logo、Android 自适应图标与 TV Banner、iOS Widget Symbol）。
-- 架构优化：抽离 `internal/brand`（品牌常量单一来源）、`internal/brand/logo`（内嵌像素风 Logo 与托盘渲染）、`internal/model`（纯视图模型包），并拆解根目录超大文件。
+- FishLine 初始独立发布版本，基于 [21stware/bowel](https://github.com/21stware/bowel)（`d25e1800`）修改，并参考 [appshubcc/Bettbox](https://github.com/appshubcc/Bettbox) 重塑工具箱、加密配置与节点交互体验。
+- 全仓库品牌重命名为 **FishLine**（Go 模块路径 `github.com/FishLine/FishLine`、Bundle ID `dev.fishline.app` / `com.fishline.app`、URL Scheme `fishline://`、环境变量 `FISHLINE_*`、关于页开源仓库信息与中英文 README）。
+- 更换为新的像素风 **FishLine** Logo（桌面图标、托盘图标、应用内 Logo、Android 自适应图标与 TV Banner、iOS Widget Symbol），并完整保留原项目全部皮肤主题（`skins/` 零改动）。
+- 新增 **Age 加密配置保护**（`internal/agecrypt`）：支持 X25519 公私钥与口令加解密，导入/刷新加密订阅自动透明解密，私钥仅存于本机。
+- 强化 **最小权限、无广告、零遥测** 与 **内存/功耗优化**：移除 Android 多余权限；桌面端新增低内存常驻模式（`64 MB` / `GOGC=30`）与 Windows 工作集回收（`K32EmptyWorkingSet`）；Android 端新增 Doze 休眠与空闲自动启停守卫（`PowerGuard.kt`）；默认真连接测速地址改为 `https://www.gstatic.com/generate_204` 并内置 5 组预设。
+- 新增 **配置双重校验与弱网容错**：纯 Go 静态预检 + 直通 Mihomo 内核校验、原子化 `config.lastgood.yaml` 回滚快照、订阅拉取指数退避重试。
+- 新增 **卡片样式节点显示** 与 **右键导出单个节点到剪贴板**（支持标准分享 URI 与干净 Mihomo YAML，覆盖节点抽屉与提供商页面）。
+- 新增 **12 项 Bettbox 工具箱**（网络测速、路由命中诊断、IP 与风险检测、规则/MRS 查询、DNS 查询、NAT/STUN 检测、本机 Ping、路由追踪、iPerf3 测速、Age 加密工具、流媒体解锁检测、流量统计），同时接入主页模板底栏与独立「工具箱」标签页。
+- 架构优化：抽离 `internal/brand`、`internal/brand/logo`、`internal/model`、`internal/agecrypt`、`internal/toolbox`，并按职责拆解根目录超大文件。
 
 ## [Unreleased]
 
@@ -1050,7 +1055,7 @@
 - 可以从链接或本地 .yaml、.list 文件导入规则集，自动更新，并分配到路由组
 - 完整的 Clash 配置可以直接使用它自带的路由组和规则：在提供商页点「使用它们」，更新订阅不会替换
 - 让 Colima、Docker、终端和 Git 等开发者工具走代理，并可一键撤销
-- 菜单栏面板可以复制终端代理命令，支持 zsh、bash 和 fish
+- 菜单栏面板可以复制终端代理命令，支持 zsh、bash 和 fishline
 - 地区筛选优先显示常用地区，其余收进「更多」，常用地区可以增删和排序
 - 修复点击地区和来源标签时误触滚动条的问题
 - IPv6 增加「自动」模式并设为默认：只在当前网络真正有 IPv6 时启用，没有 IPv6 的网络不再因为 IPv6 连不上

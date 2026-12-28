@@ -8,7 +8,7 @@ import (
 
 	"golang.org/x/sys/windows"
 
-	"github.com/fish/fish/internal/tun"
+	"github.com/FishLine/FishLine/internal/tun"
 )
 
 var procGetExtendedUdpTable = windows.NewLazySystemDLL("iphlpapi.dll").NewProc("GetExtendedUdpTable")

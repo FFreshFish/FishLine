@@ -9,7 +9,7 @@ import (
 	"golang.org/x/sys/unix"
 )
 
-// reapOrphans waits for the zombies PID 1 inherits: in a container fish
+// reapOrphans waits for the zombies PID 1 inherits: in a container fishline
 // is PID 1, every process whose parent ended becomes its child, and no
 // one else would wait for one that ends. Its own children are waited for
 // where they are started, at once, so a zombie is taken only once it has

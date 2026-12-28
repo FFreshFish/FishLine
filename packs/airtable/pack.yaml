@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://fish.dev/packs/schema.json
+# yaml-language-server: $schema=https://fishline.dev/packs/schema.json
 format: 1
 id: airtable
 version: 1.0.0
@@ -8,6 +8,6 @@ notes:
   en: Airtable on the web
   ja: Airtable の Web サイト
   zh-Hant: Airtable 的網站
-author: Fish
+author: FishLine
 tags: [work]
 domains: [airtable.com, airtableusercontent.com, airtableblocks.com]

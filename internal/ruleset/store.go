@@ -16,9 +16,9 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/robustio"
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/robustio"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 // UpdateEvery is how often a set from a link is downloaded again.

@@ -6,25 +6,25 @@ import WidgetKit
 @available(iOS 18.0, *)
 struct TakeoverControl: ControlWidget {
     var body: some ControlWidgetConfiguration {
-        StaticControlConfiguration(kind: "com.fish.app.takeover", provider: Provider()) { now in
-            ControlWidgetToggle("Fish", isOn: now.takeover.isOn, action: SetTakeover()) { isOn in
+        StaticControlConfiguration(kind: "com.fishline.app.takeover", provider: Provider()) { now in
+            ControlWidgetToggle("FishLine", isOn: now.takeover.isOn, action: SetTakeover()) { isOn in
                 if now.takeover == .failed, !isOn {
                     // iOS shows no error of a switch: the status is what it
                     // says beside Control Center's top.
-                    label("Didn't start").controlWidgetStatus("The VPN did not start. Open Fish and try again there.")
+                    label("Didn't start").controlWidgetStatus("The VPN did not start. Open FishLine and try again there.")
                 } else {
-                    label(now.takeover == .missing ? "Open Fish first" : isOn ? "Taking over" : "Off")
+                    label(now.takeover == .missing ? "Open FishLine first" : isOn ? "Taking over" : "Off")
                         .controlWidgetActionHint(isOn ? "Turn off" : "Turn on")
                 }
             }
             .tint(now.accent)
         }
         .displayName("Takeover")
-        .description("Turns Fish's VPN on and off.")
+        .description("Turns FishLine's VPN on and off.")
     }
 
     private func label(_ words: LocalizedStringKey) -> some View {
-        Label { Text(words) } icon: { Image("fish") }
+        Label { Text(words) } icon: { Image("fishline") }
     }
 
     struct Now {

@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fish/fish/internal/devnet"
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/devnet"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 // deviceInput is the template with a rule in Block, the dev group locked,
@@ -135,7 +135,7 @@ func TestDeviceRulesAccepted(t *testing.T) {
 	p.MoveGroup(routes.Reject, "dev")
 	id := p.AddRuleSet(users, "dev", "list", "https://x.example/a.yaml")
 	set := filepath.Join(dir, "set.yaml")
-	if err := os.WriteFile(set, []byte("payload:\n  - DOMAIN-SUFFIX,set.fish-test.dev\n"), 0o600); err != nil {
+	if err := os.WriteFile(set, []byte("payload:\n  - DOMAIN-SUFFIX,set.fishline-test.dev\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	in := devInput("rule", devnet.Overlay{})

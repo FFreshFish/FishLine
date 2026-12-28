@@ -18,9 +18,9 @@ import (
 	"github.com/egoist/mygo/transfer"
 	xdraw "golang.org/x/image/draw"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/provider"
-	"github.com/fish/fish/internal/qr"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/provider"
+	"github.com/FishLine/FishLine/internal/qr"
 )
 
 // providerShare is what shares a provider: its subscription URL, or its
@@ -47,7 +47,7 @@ func (a *App) qrScreen(ctx context.Context) (string, []qrSpots, error) {
 	// other systems a capture that failed says so itself.
 	if runtime.GOOS == "darwin" && (errors.Is(err, qr.ErrScreen) || errors.Is(err, qr.ErrNone) && !permissionflow.Allowed(permissionflow.ScreenRecording)) {
 		_ = permissionflow.OpenSettings(permissionflow.ScreenRecording)
-		return "", nil, errors.New(i18n.T("读取屏幕需要「屏幕录制」权限：在系统设置里允许 Fish，重新打开 Fish 后再扫描", "Reading the screen needs Screen Recording: allow Fish in System Settings, reopen Fish, then scan again"))
+		return "", nil, errors.New(i18n.T("读取屏幕需要「屏幕录制」权限：在系统设置里允许 FishLine，重新打开 FishLine 后再扫描", "Reading the screen needs Screen Recording: allow FishLine in System Settings, reopen FishLine, then scan again"))
 	}
 	if errors.Is(err, qr.ErrNone) {
 		return "", nil, errors.New(i18n.T("屏幕上没有找到二维码", "No QR code on the screen"))
@@ -162,7 +162,7 @@ func (a *App) openCamera(ctx context.Context) (*qr.Camera, error) {
 	}
 	if err == nil && st == permissionflow.Denied {
 		_ = permissionflow.OpenSettings(permissionflow.Camera)
-		return nil, errors.New(i18n.T("使用摄像头需要权限：在系统设置里允许 Fish 使用摄像头", "Fish needs the camera: allow it in System Settings"))
+		return nil, errors.New(i18n.T("使用摄像头需要权限：在系统设置里允许 FishLine 使用摄像头", "FishLine needs the camera: allow it in System Settings"))
 	}
 	return qr.OpenCamera()
 }

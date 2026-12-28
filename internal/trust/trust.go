@@ -10,7 +10,7 @@ import (
 	"errors"
 	"time"
 
-	"github.com/fish/fish/internal/i18n"
+	"github.com/FishLine/FishLine/internal/i18n"
 )
 
 // ErrCanceled is the user saying no to the system's question.

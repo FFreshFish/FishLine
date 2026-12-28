@@ -49,7 +49,7 @@ struct Hex: Decodable, Hashable {
     }
 }
 
-/// Whether Fish takes the device's traffic over: its VPN, as the system has
+/// Whether FishLine takes the device's traffic over: its VPN, as the system has
 /// it now, whether the app runs or not.
 enum Takeover {
     case on, connecting, off
@@ -145,15 +145,15 @@ enum TurnError: Error, CustomLocalizedStringResourceConvertible {
 
     var localizedStringResource: LocalizedStringResource {
         switch self {
-        case .notAllowed: "Open Fish and take over there once, to allow its VPN."
-        case .failed: "The VPN did not start. Open Fish and try again there."
+        case .notAllowed: "Open FishLine and take over there once, to allow its VPN."
+        case .failed: "The VPN did not start. Open FishLine and try again there."
         }
     }
 }
 
 /// What the switch in a widget does.
 struct TurnTakeover: AppIntent {
-    static let title: LocalizedStringResource = "Turn Fish on or off"
+    static let title: LocalizedStringResource = "Turn FishLine on or off"
     static let isDiscoverable = false
 
     @Parameter(title: "On")
@@ -171,7 +171,7 @@ struct TurnTakeover: AppIntent {
 /// What the switch in Control Center does.
 @available(iOS 18.0, *)
 struct SetTakeover: SetValueIntent {
-    static let title: LocalizedStringResource = "Turn Fish on or off"
+    static let title: LocalizedStringResource = "Turn FishLine on or off"
     static let isDiscoverable = false
 
     @Parameter(title: "On")

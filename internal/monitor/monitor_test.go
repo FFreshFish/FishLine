@@ -20,8 +20,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/mihomo"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/mihomo"
 )
 
 // Lines as the real core (mihomo v1.19.33) logged them.
@@ -564,7 +564,7 @@ func TestAppName(t *testing.T) {
 // FindProcess, from the client's address; the probe group is skipped.
 func TestFindProcessAndSkip(t *testing.T) {
 	m := New("")
-	m.SkipGroup = "FISH-PROBE"
+	m.SkipGroup = "FISHLINE-PROBE"
 	var asked []string
 	m.FindProcess = func(network string, src netip.AddrPort) string {
 		asked = append(asked, network+" "+src.String())
@@ -578,11 +578,11 @@ func TestFindProcessAndSkip(t *testing.T) {
 	blind := fakeConn("b", 0, 0, now, "DIRECT")
 	blind.Metadata.ProcessPath = ""
 	blind.Metadata.SourceIP, blind.Metadata.SourcePort = "127.0.0.1", "50001"
-	probe := fakeConn("p", 0, 0, now, "香港 01", "FISH-PROBE")
+	probe := fakeConn("p", 0, 0, now, "香港 01", "FISHLINE-PROBE")
 	probe.Metadata.ProcessPath = ""
 	m.apply(mihomo.Snapshot{Connections: []mihomo.Connection{named, blind, probe}}, now)
 	m.addLog(mihomo.Log{Type: "warning", Payload: "[TCP] dial 默认 (match Match/) 127.0.0.1:50002 --> x.com:443 error: i/o timeout"}, now)
-	m.addLog(mihomo.Log{Type: "warning", Payload: "[TCP] dial FISH-PROBE 127.0.0.1:50003 --> www.cloudflare.com:443 error: i/o timeout"}, now)
+	m.addLog(mihomo.Log{Type: "warning", Payload: "[TCP] dial FISHLINE-PROBE 127.0.0.1:50003 --> www.cloudflare.com:443 error: i/o timeout"}, now)
 
 	apps := map[string]string{}
 	for _, c := range m.Conns() {
@@ -598,7 +598,7 @@ func TestFindProcessAndSkip(t *testing.T) {
 
 // TestUnnamed: the core named the program behind none of five connections
 // from this computer, and only then; another device's connections, those
-// through a route group's own port and fish's own lookup don't count, and
+// through a route group's own port and fishline's own lookup don't count, and
 // one named settles it, also after the fifth.
 func TestUnnamed(t *testing.T) {
 	now := time.Now()
@@ -616,7 +616,7 @@ func TestUnnamed(t *testing.T) {
 	}
 
 	m := New("")
-	m.FindProcess = func(string, netip.AddrPort) string { return "/usr/bin/curl" } // fish's own lookup
+	m.FindProcess = func(string, netip.AddrPort) string { return "/usr/bin/curl" } // fishline's own lookup
 	asked := 0
 	m.Mine = func() []netip.Addr { asked++; return []netip.Addr{netip.MustParseAddr("198.18.0.1")} }
 	if poll(m, conn("a1", "127.0.0.1", false), conn("a2", "::1", false), conn("a3", "198.18.0.1", false), conn("a4", "127.0.0.1", false)) {
@@ -630,7 +630,7 @@ func TestUnnamed(t *testing.T) {
 	}
 	port := func(id string) mihomo.Connection {
 		c := conn(id, "127.0.0.1", false)
-		c.Metadata.InboundName = "fish-port-7901"
+		c.Metadata.InboundName = "fishline-port-7901"
 		return c
 	}
 	if poll(m, port("p1"), port("p2"), port("p3")) {
@@ -853,9 +853,9 @@ func TestRunFed(t *testing.T) {
 
 func TestNote(t *testing.T) {
 	m := New("")
-	m.Note("fish: config applied in 14ms")
+	m.Note("fishline: config applied in 14ms")
 	l := m.Logs(0)
-	if len(l) != 1 || l[0].Level != "info" || l[0].Text != "fish: config applied in 14ms" {
+	if len(l) != 1 || l[0].Level != "info" || l[0].Text != "fishline: config applied in 14ms" {
 		t.Fatalf("logs = %+v", l)
 	}
 	var none *Monitor
@@ -930,7 +930,7 @@ func TestLogLevel(t *testing.T) {
 	if !slices.ContainsFunc(m.Conns(), func(c Conn) bool { return c.Status == "blocked" }) {
 		t.Errorf("no refusal at silent: %+v", m.Conns())
 	}
-	m.Note("fish: config applied")
+	m.Note("fishline: config applied")
 	if l := m.Logs(0); len(l) != 0 {
 		t.Errorf("silent kept %v", levels(l))
 	}
@@ -979,17 +979,17 @@ func TestSplit(t *testing.T) {
 // as the app made it, with the way the second half took, and counts once.
 func TestProcessedConnectionsShowOnce(t *testing.T) {
 	m := New("")
-	m.Processed, m.ProcessVia = "fish-processed", "fish-process@"
+	m.Processed, m.ProcessVia = "fishline-processed", "fishline-process@"
 	y, mo, d := time.Now().Date()
 	t0 := time.Date(y, mo, d, 12, 0, 0, 0, time.Local)
 	in := func(down int64) mihomo.Connection {
-		c := fakeConn("in", down, 10, t0, "fish-process@AI")
+		c := fakeConn("in", down, 10, t0, "fishline-process@AI")
 		c.Rule, c.RulePayload = "SubRules", ""
 		return c
 	}
 	out := func(id, host, node string, down int64) mihomo.Connection {
 		c := fakeConn(id, down, 10, t0, node, "AI")
-		c.Metadata.Host, c.Metadata.InboundName = host, "fish-processed"
+		c.Metadata.Host, c.Metadata.InboundName = host, "fishline-processed"
 		c.Metadata.ProcessPath = ""
 		return c
 	}
@@ -1014,7 +1014,7 @@ func TestProcessedConnectionsShowOnce(t *testing.T) {
 		t.Errorf("%+v", got)
 	}
 	// What the reader is told is known is what the core said.
-	if s, ok := m.known([]byte("in")); !ok || !slices.Equal(s.Chains, []string{"fish-process@AI"}) {
+	if s, ok := m.known([]byte("in")); !ok || !slices.Equal(s.Chains, []string{"fishline-process@AI"}) {
 		t.Errorf("%+v %v", s, ok)
 	}
 }

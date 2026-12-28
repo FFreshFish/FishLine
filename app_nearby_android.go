@@ -3,8 +3,8 @@
 package main
 
 import (
-	"github.com/fish/fish/internal/droidnsd"
-	"github.com/fish/fish/internal/nearby"
+	"github.com/FishLine/FishLine/internal/droidnsd"
+	"github.com/FishLine/FishLine/internal/nearby"
 )
 
 // nearbyHostKind is what this Android device is to the others nearby: a TV

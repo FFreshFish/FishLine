@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://fish.dev/packs/schema.json
+# yaml-language-server: $schema=https://fishline.dev/packs/schema.json
 format: 1
 id: canva
 version: 1.0.0
@@ -8,7 +8,7 @@ notes:
   en: Canva on the web and in its apps
   ja: Canva の Web 版とアプリ
   zh-Hant: Canva 的網站和應用程式
-author: Fish
+author: FishLine
 tags: [work, design]
 domains: [canva.com, canvastatus.com]
 apps:

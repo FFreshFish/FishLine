@@ -7,9 +7,9 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/fish/fish/internal/devnet"
-	"github.com/fish/fish/internal/mcp"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/devnet"
+	"github.com/FishLine/FishLine/internal/mcp"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // onTailnet makes the test Android's, where the node is the app's.
@@ -82,7 +82,7 @@ func TestTailnetLines(t *testing.T) {
 	if tnet.take(`level=info msg="[TCP] 1.2.3.4 --> x"`) {
 		t.Error("a line not of the node was taken")
 	}
-	tnet.take(line("info", "tsnet starting with hostname \"fish-android\""))
+	tnet.take(line("info", "tsnet starting with hostname \"fishline-android\""))
 	if st := tnet.status(); st.State != "starting" {
 		t.Errorf("starting: %+v", st)
 	}

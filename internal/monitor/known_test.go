@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fish/fish/internal/mihomo"
+	"github.com/FishLine/FishLine/internal/mihomo"
 )
 
 // A monitor whose poll skips what it knows of a connection ends up with

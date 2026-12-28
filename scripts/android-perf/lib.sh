@@ -2,14 +2,14 @@
 # debug APK: go tool mygo build -debug -platform android/arm .). Source it.
 #   DEVICE  the adb serial
 S=${DEVICE:?DEVICE is the adb serial, as adb devices lists it}
-P=dev.fish.app ACT=com.fish.app.MainActivity F=/data/data/dev.fish.app/files
+P=dev.fishline.app ACT=com.fishline.app.MainActivity F=/data/data/dev.fishline.app/files
 a() { adb -s "$S" "$@"; }
 # launch [NAME=value…] starts the app afresh with frame statistics on.
 launch() {
 	a shell input keyevent KEYCODE_WAKEUP # a TV left alone shows its screen saver, over the app
 	a shell am force-stop $P; a logcat -c
 	local e="MYGO_FRAME_STATS=${STATS:-all}
-FISH_DEBUG_DIR=$F/dbg" x
+FISHLINE_DEBUG_DIR=$F/dbg" x
 	for x in "$@"; do e="$e
 $x"; done
 	a shell "run-as $P mkdir -p files/dbg"

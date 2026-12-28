@@ -7,8 +7,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/nowindow"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/nowindow"
 )
 
 // revealFile shows the file at path in the desktop's file manager. It

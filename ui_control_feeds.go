@@ -1,6 +1,6 @@
 package main
 
-// Extracted from ui_control.go (lines 2075-2730) during Fish architecture modularization.
+// Extracted from ui_control.go (lines 2075-2730) during FishLine architecture modularization.
 
 import (
 	"fmt"
@@ -12,8 +12,8 @@ import (
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 // ---- 流量 ----
@@ -204,7 +204,7 @@ func (u *UI) quietWord(all, one string) func() string {
 }
 
 func (u *UI) noApps() func() string {
-	return u.quietWord(i18n.T("现在没有经过 Fish 的连接", "No connections through Fish right now"), i18n.T("「%s」现在没有连接", "%s has no connections right now"))
+	return u.quietWord(i18n.T("现在没有经过 FishLine 的连接", "No connections through FishLine right now"), i18n.T("「%s」现在没有连接", "%s has no connections right now"))
 }
 
 // watchFoot is a watching cell's last line: how many, and the way to all.

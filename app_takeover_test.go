@@ -6,9 +6,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/mcp"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/mcp"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // A paused entry must reach its setter even when its saved switch is on.
@@ -55,7 +55,7 @@ func TestMCPTakeoverResumesPausedEntry(t *testing.T) {
 }
 
 // Turning a saved entry off while paused still clears it, so a later
-// `fish on` cannot bring back an entry the user explicitly disabled.
+// `fishline on` cannot bring back an entry the user explicitly disabled.
 func TestMCPTakeoverPausedOffClearsEntry(t *testing.T) {
 	for _, entry := range []string{"tun", "systemProxy"} {
 		t.Run(entry, func(t *testing.T) {

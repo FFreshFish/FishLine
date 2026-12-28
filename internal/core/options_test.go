@@ -10,8 +10,8 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/fish/fish/internal/devnet"
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/devnet"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 // everything turns every option on, with the values a user would type.
@@ -123,7 +123,7 @@ func TestEveryOptionPassesCore(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	// The dashboards' controller, unless Fish's own took TCP
+	// The dashboards' controller, unless FishLine's own took TCP
 	// (socket path too long), which then wins (TestOwnTCPControllerWins).
 	controller := []string{"external-controller: 127.0.0.1:19090", "secret: s3cret"}
 	if addr := m.TCPAddr(); addr != "" {
@@ -163,7 +163,7 @@ func TestEveryOptionPassesCore(t *testing.T) {
 	}
 }
 
-// TestOwnTCPControllerWins: when Fish's controller fell back to TCP, the
+// TestOwnTCPControllerWins: when FishLine's controller fell back to TCP, the
 // dashboards' one is left out rather than replacing it.
 func TestOwnTCPControllerWins(t *testing.T) {
 	in := Input{Routes: routes.Template(), Mode: "rule", MixedPort: 7899, ProbePort: 7900, TestURL: "x",
@@ -355,9 +355,9 @@ func TestCheckTunDevice(t *testing.T) {
 		ok         bool
 	}{
 		{"", "darwin", true}, {"utun1024", "darwin", true}, {"tun0", "darwin", false},
-		{"", "linux", true}, {"tun0", "linux", true}, {"fish", "linux", true}, {"utun1024", "linux", true},
+		{"", "linux", true}, {"tun0", "linux", true}, {"fishline", "linux", true}, {"utun1024", "linux", true},
 		{"a-name-of-16-byt", "linux", false}, {"tun 0", "linux", false}, {"a/b", "linux", false}, {"..", "linux", false},
-		{"fish", "windows", true}, {"My Tunnel", "windows", true},
+		{"fishline", "windows", true}, {"My Tunnel", "windows", true},
 	} {
 		if err := checkTunDevice(c.name, c.goos); (err == nil) != c.ok {
 			t.Errorf("%q on %s: %v", c.name, c.goos, err)

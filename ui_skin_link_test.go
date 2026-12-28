@@ -12,14 +12,14 @@ func TestSkinLinkID(t *testing.T) {
 		id  string
 		ok  bool
 	}{
-		{"fish://skin/christmas", "christmas", true},
-		{"fish://skin/christmas/", "christmas", true},
-		{"FISH://Skin/Aurora", "aurora", true},
-		{"fish:skin/sakura", "sakura", true},
-		{"fish://skin", "", true},
-		{"fish://skin/a/b", "", true},
-		{"fish://add-provider?url=https%3A%2F%2Fa.example%2Fs", "", false},
-		{"https://fish.dev/skin/christmas", "", false},
+		{"fishline://skin/christmas", "christmas", true},
+		{"fishline://skin/christmas/", "christmas", true},
+		{"FISHLINE://Skin/Aurora", "aurora", true},
+		{"fishline:skin/sakura", "sakura", true},
+		{"fishline://skin", "", true},
+		{"fishline://skin/a/b", "", true},
+		{"fishline://add-provider?url=https%3A%2F%2Fa.example%2Fs", "", false},
+		{"https://fishline.dev/skin/christmas", "", false},
 	} {
 		id, ok := skinLinkID(c.raw)
 		if id != c.id || ok != c.ok {
@@ -28,7 +28,7 @@ func TestSkinLinkID(t *testing.T) {
 	}
 }
 
-// A fish://skin/<id> link opens the settings on the gallery with that skin
+// A fishline://skin/<id> link opens the settings on the gallery with that skin
 // first. Nothing downloads until it is pressed.
 func TestSkinLinkOpensGallery(t *testing.T) {
 	onlyPaper(t)

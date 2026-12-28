@@ -1,7 +1,7 @@
 package main
 
 // 活动: three sources side by side, each a word of the page's head —
-// 连接, every connection Fish carries; 日志, the core's log; and 设备, who
+// 连接, every connection FishLine carries; 日志, the core's log; and 设备, who
 // uses the gateway, where there can be one. The connections have a filter
 // (ui_activity_filter.go), the result's title with its 断开, and a
 // virtualized table whose rows open into their detail. While the page
@@ -24,8 +24,8 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 const (
@@ -977,14 +977,14 @@ func (u *UI) actTable(p *pal) {
 		})).Children(func() {
 			ui.Show(u.actNothing, func() {
 				// Only when nothing was observed: a connection the first fetch
-				// has yet to list, or traffic a moment ago, went through fish.
+				// has yet to list, or traffic a moment ago, went through fishline.
 				ui.Text(func() string {
 					if u.trafficSeen() {
-						return i18n.T("现在没有经过 Fish 的连接", "No connections through Fish right now")
+						return i18n.T("现在没有经过 FishLine 的连接", "No connections through FishLine right now")
 					}
-					return i18n.T("流量现在不经过 Fish", "Traffic isn’t going through Fish")
+					return i18n.T("流量现在不经过 FishLine", "Traffic isn’t going through FishLine")
 				}).Style(style.FontSize(textSection), style.FontWeight(600), style.TextColor(p.ink2))
-				ui.Text(i18n.T("开启接管后，经过 Fish 的连接会显示在这里。", "Turn on Takeover, and connections through Fish show up here.")).Style(style.FontSize(textBody), style.TextColor(p.mute))
+				ui.Text(i18n.T("开启接管后，经过 FishLine 的连接会显示在这里。", "Turn on Takeover, and connections through FishLine show up here.")).Style(style.FontSize(textBody), style.TextColor(p.mute))
 				btn(p, u.homeTab("去主控开启 →", "Turn on in Control →", "去总控开启 →", "Turn on in Control →")).Style(style.Margin(10, 0, 0, 0)).OnClick(func() { u.page.Set("home") })
 			}, func() {
 				ui.Text(i18n.T("没有符合条件的连接", "No matching connections")).Style(style.FontSize(textBody), style.TextColor(p.mute))
@@ -1616,7 +1616,7 @@ func (u *UI) exportLogs(lines []LogLine) (string, error) {
 	}
 	path, err := u.app.exportFile(mygo.SaveDialogOptions{
 		Parent: u.win, Title: i18n.T("导出日志", "Export log"),
-		DefaultPath: "fish-log-" + time.Now().Format("2006-01-02-150405") + ".log",
+		DefaultPath: "fishline-log-" + time.Now().Format("2006-01-02-150405") + ".log",
 	}, func(path string) error { return os.WriteFile(path, []byte(b.String()), 0o644) })
 	if err != nil || path == "" {
 		return "", err
@@ -1749,7 +1749,7 @@ func (u *UI) actDevSrc() *actSrc {
 		example:  i18n.T("也可以直接在框里输入名字、IP、MAC，或 via:手动", "Or type a name, IP or MAC in the bar, or via:manual"),
 		note: func(f string) string {
 			if f == "via" {
-				return i18n.T("自动：地址由 Fish 分配；手动：在设备上把网关指向这里", "Automatic: Fish gave it its address; manual: pointed here on the device")
+				return i18n.T("自动：地址由 FishLine 分配；手动：在设备上把网关指向这里", "Automatic: FishLine gave it its address; manual: pointed here on the device")
 			}
 			return ""
 		},

@@ -35,7 +35,7 @@ rules:
 `
 
 // TestInlineProxyProviders: a config's inline proxy-providers give its
-// nodes as the core would keep them, so fish's own routing can use them;
+// nodes as the core would keep them, so fishline's own routing can use them;
 // downloaded ones still don't.
 func TestInlineProxyProviders(t *testing.T) {
 	want := []string{"HK 01", "JP 01", "US 01"}

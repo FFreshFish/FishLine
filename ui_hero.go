@@ -8,8 +8,8 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 // The hero is the board's first cell: where traffic leaves now (the exit
@@ -75,7 +75,7 @@ type heroNow struct {
 	mode                   string
 	nodes                  bool // there are nodes
 	imported               bool // the rules are an imported config's
-	byConfig               bool // a group of a config's, with no strategy of fish's
+	byConfig               bool // a group of a config's, with no strategy of fishline's
 	impName                string
 	impRules, ruleCount    int
 	direct, auto, locked   bool
@@ -180,7 +180,7 @@ func (u *UI) heroHeadline(rid string, phone bool) (text string, ex NodeView, ok 
 	return text, ex, ok, bad
 }
 
-// heroStateLine is the line beside FISH: whether fish takes over, and
+// heroStateLine is the line beside FISHLINE: whether fishline takes over, and
 // where the hero's group goes, which a press there changes.
 func (u *UI) heroStateLine(p *pal) ui.Element {
 	say := func(text string, col style.Color) {
@@ -344,7 +344,7 @@ type heroExitLook struct {
 	switching bool
 }
 
-// heroHead is what both the hero's views have on top: FISH and the state,
+// heroHead is what both the hero's views have on top: FISHLINE and the state,
 // the exit with the switch, and the line under it. room is the head's
 // width.
 func (u *UI) heroHead(p *pal, expanded bool, room float32) {
@@ -420,7 +420,7 @@ func (u *UI) heroHead(p *pal, expanded bool, room float32) {
 			case n.switching:
 				shimmer(ui.Text(i18n.T("正在切换并测速…", "Switching and testing…")).Style(style.FontSize(textBody), style.TextColor(p.ink2)), true, p)
 			case n.bad:
-				line(i18n.T("网页流量没有经过 Fish", "Web traffic isn't going through Fish"), p.ink2)
+				line(i18n.T("网页流量没有经过 FishLine", "Web traffic isn't going through FishLine"), p.ink2)
 			case !n.on:
 			case n.ok:
 				ex := u.heroEx(n)
@@ -894,7 +894,7 @@ func (u *UI) heroBoardExit(p *pal, room, h float32) {
 			case n.switching:
 				shimmer(ui.Text(i18n.T("正在切换并测速…", "Switching and testing…")).Style(style.FontSize(textRow), style.TextColor(p.ink2)), true, p)
 			case n.bad:
-				say(i18n.T("网页流量没有经过 Fish", "Web traffic isn't going through Fish"), p.ink2)
+				say(i18n.T("网页流量没有经过 FishLine", "Web traffic isn't going through FishLine"), p.ink2)
 			case !n.on: // the headline says it
 			case n.ok:
 				ex := u.heroEx(n)
@@ -1331,11 +1331,11 @@ func (u *UI) modeCards(p *pal) {
 // each in its own words.
 func vpnAskNote() string {
 	if onIOS {
-		return i18n.T("接管时，Fish 建立一条 VPN，所有应用的流量都经过它分流；第一次接管时，iOS 会问是否允许 Fish 添加 VPN 配置。",
-			"Taking over, Fish sets up a VPN that every app's traffic goes through and is routed by; the first time, iOS asks whether to let Fish add VPN configurations.")
+		return i18n.T("接管时，FishLine 建立一条 VPN，所有应用的流量都经过它分流；第一次接管时，iOS 会问是否允许 FishLine 添加 VPN 配置。",
+			"Taking over, FishLine sets up a VPN that every app's traffic goes through and is routed by; the first time, iOS asks whether to let FishLine add VPN configurations.")
 	}
-	return i18n.T("接管时，Fish 建立一条 VPN，所有应用的流量都经过它分流；第一次接管时，安卓会问是否允许 Fish 建立 VPN 连接。",
-		"Taking over, Fish sets up a VPN that every app's traffic goes through and is routed by; the first time, Android asks whether to let Fish set up a VPN connection.")
+	return i18n.T("接管时，FishLine 建立一条 VPN，所有应用的流量都经过它分流；第一次接管时，安卓会问是否允许 FishLine 建立 VPN 连接。",
+		"Taking over, FishLine sets up a VPN that every app's traffic goes through and is routed by; the first time, Android asks whether to let FishLine set up a VPN connection.")
 }
 
 // phoneVPNSection is what taking over is on a phone: the system's VPN,

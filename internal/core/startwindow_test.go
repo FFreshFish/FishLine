@@ -17,7 +17,7 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 // farFiles serves body at every path once delay has passed, as a
@@ -41,7 +41,7 @@ func farFiles(t *testing.T, delay time.Duration, body string) string {
 func realManager(t *testing.T) *Manager {
 	t.Helper()
 	bin := coreBin(t)
-	dir, err := os.MkdirTemp("", "fish") // short enough for a unix socket
+	dir, err := os.MkdirTemp("", "fishline") // short enough for a unix socket
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -94,7 +94,7 @@ func get(c *http.Client, url string) (string, error) {
 
 // A rule set that still has to come down when the core opens its ports:
 // the core takes connections then and closes them unanswered until it has
-// it. A core Fish calls running carries the first request.
+// it. A core FishLine calls running carries the first request.
 func TestStartedCoreForwards(t *testing.T) {
 	m := realManager(t)
 	web := webServer(t)
@@ -136,7 +136,7 @@ func TestStartLeavesFastestGroupsAlone(t *testing.T) {
 		Routes: routes.Template(), Mode: "rule", MixedPort: mixed, ProbePort: probe, LogLevel: "info", TestURL: web.URL, Controller: m.ControllerFields()}
 	cfg := builtWith(t, in, func(cfg map[string]any) {
 		p := cfg["proxy-providers"].(map[string]any)["p-air"].(map[string]any)
-		// Fish's are files: here one that takes its time to come down,
+		// FishLine's are files: here one that takes its time to come down,
 		// and DIRECT, since a download goes by the rules otherwise, which
 		// would ask the fastest group for its node themselves.
 		p["type"], p["url"], p["path"], p["proxy"] = "http", far, "./air.yaml", "DIRECT"

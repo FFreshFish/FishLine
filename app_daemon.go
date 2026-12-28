@@ -1,11 +1,11 @@
 package main
 
-// `fish daemon`: fish without a window, for servers, SSH and scripts.
+// `fishline daemon`: fishline without a window, for servers, SSH and scripts.
 // The core, the monitors and the two sockets (agents' and the command
 // line's) run as in the app; the window, the menu bar icon, the Dock icon
 // and updating itself do not, since MyGo's loop is never started. It stays
 // in the foreground until it is told to stop (SIGINT, SIGTERM or
-// `fish stop`), which is what systemd, launchd and a Windows service
+// `fishline stop`), which is what systemd, launchd and a Windows service
 // wrapper expect of what they run, and leaves as the app does: the system
 // proxy and the gateway go back, and the core ends.
 
@@ -24,9 +24,9 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/fish/fish/internal/brand"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/tun"
+	"github.com/FishLine/FishLine/internal/brand"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/tun"
 )
 
 // dataDirEnv names a data folder other than the user's default: for a
@@ -46,7 +46,7 @@ func useDataDir(dir string) error {
 	return nil
 }
 
-// running says whether a fish serves the data folder already: this
+// running says whether a fishline serves the data folder already: this
 // version, or one before it where that one served (olderCLISocket).
 func running(data string) bool {
 	for _, p := range []string{cliSocket(data), mcpSocket(data), olderCLISocket(data), olderMCPSocket(data)} {
@@ -67,7 +67,7 @@ func runDaemon([]string) error {
 	if err != nil {
 		return err
 	}
-	already := errors.New(i18n.T("Fish 已经在运行；用 `fish status` 查看，或先 `fish stop`", "Fish is already running; see `fish status`, or `fish stop` it first"))
+	already := errors.New(i18n.T("FishLine 已经在运行；用 `fishline status` 查看，或先 `fishline stop`", "FishLine is already running; see `fishline status`, or `fishline stop` it first"))
 	if running(data) {
 		return already
 	}
@@ -88,20 +88,20 @@ func runDaemon([]string) error {
 	// No window to ask in: an agent's change under "ask" is refused, and
 	// says how the user can let it through.
 	askAgent = func(context.Context, string, string, string) (bool, bool, error) {
-		return false, false, errors.New(i18n.T("Fish 在无窗口模式下运行，没法弹窗询问。请让用户自己执行这条命令，或者请用户在自己的终端里用 `fish settings set mcpPolicy allow` 允许 agent 变更。",
-			"Fish runs without a window and can't ask. Have the user run this command, or have them allow agents' changes at a terminal of their own with `fish settings set mcpPolicy allow`."))
+		return false, false, errors.New(i18n.T("FishLine 在无窗口模式下运行，没法弹窗询问。请让用户自己执行这条命令，或者请用户在自己的终端里用 `fishline settings set mcpPolicy allow` 允许 agent 变更。",
+			"FishLine runs without a window and can't ask. Have the user run this command, or have them allow agents' changes at a terminal of their own with `fishline settings set mcpPolicy allow`."))
 	}
 	a.startContainer() // the environment, and what a container needs: app_container.go
 	a.startHeadless()
-	log.Printf("fish daemon: pid %d, data %s, port %d", os.Getpid(), data, a.settings.Get().MixedPort)
+	log.Printf("fishline daemon: pid %d, data %s, port %d", os.Getpid(), data, a.settings.Get().MixedPort)
 
 	sig := make(chan os.Signal, 2)
 	signal.Notify(sig, os.Interrupt, syscall.SIGTERM)
 	select {
 	case s := <-sig:
-		log.Printf("fish daemon: %v, stopping", s)
+		log.Printf("fishline daemon: %v, stopping", s)
 	case <-a.stop:
-		log.Print("fish daemon: stopping")
+		log.Print("fishline daemon: stopping")
 	}
 	go func() { // a second signal does not wait
 		<-sig
@@ -123,7 +123,7 @@ func (a *App) startHeadless() {
 		if err := a.applyConfig(); err != nil {
 			log.Println("core:", err)
 		}
-		a.addEnvProviders() // FISH_SUBSCRIPTION, once the core serves
+		a.addEnvProviders() // FISHLINE_SUBSCRIPTION, once the core serves
 	}()
 	go a.loop()
 	go a.devLoop()
@@ -131,7 +131,7 @@ func (a *App) startHeadless() {
 	a.startCLI()
 }
 
-// cliVersion is this executable's version, for `fish version`.
+// cliVersion is this executable's version, for `fishline version`.
 func cliVersion() string {
 	if v := mygo.App.Version(); v != "" {
 		return v
@@ -142,7 +142,7 @@ func cliVersion() string {
 // cliLanguage is the language commands speak: the app's own, as saved, so
 // that both say the same words.
 func cliLanguage(data string) string {
-	if l := os.Getenv("FISH_LANG"); i18n.Known(l) {
+	if l := os.Getenv("FISHLINE_LANG"); i18n.Known(l) {
 		return l
 	}
 	return savedLanguage(data)

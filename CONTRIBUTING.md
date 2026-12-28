@@ -1,4 +1,4 @@
-# Contributing to Fish
+# Contributing to FishLine
 
 [简体中文](CONTRIBUTING.zh-CN.md)
 
@@ -30,7 +30,7 @@ A setting in `routes.Policy` or `settings.Settings` is read in several places. W
 - the window, on the desktop, phones, tablets and TVs (`ui_*.go`)
 - the MCP server (`app_mcp*.go`), which agents read and write through
 - the CLI and TUI (`internal/cli`)
-- backup and import (`.fish`, WebDAV)
+- backup and import (`.fishline`, WebDAV)
 
 Don't add a control that does nothing on one platform. If a feature is only on one platform for now, leave the control out there and say so.
 
@@ -38,7 +38,7 @@ Don't add a control that does nothing on one platform. If a feature is only on o
 
 - Desktop text goes through `i18n.T("中文", "English")`, with Japanese and Traditional Chinese added in `internal/i18n`.
 - User-facing changes update `docs/guide/` in both languages, in the same pull request.
-- The product's name, where people read it, is **Fish**: window titles, menus, dialogs, launchers, text and docs. Where a machine reads it, it stays `fish`: the command (`fish status`), package and bundle ids, paths, file extensions (`.fish`), environment variables and protocol values.
+- The product's name, where people read it, is **FishLine**: window titles, menus, dialogs, launchers, text and docs. Where a machine reads it, it stays `fishline`: the command (`fishline status`), package and bundle ids, paths, file extensions (`.fishline`), environment variables and protocol values.
 
 ## Tests
 
@@ -52,7 +52,7 @@ CGO_ENABLED=0 go test ./...
 - In the description, write the commands you ran and their results. "Tests pass" means all of the above passed, not a subset. If a test fails, name it and say whether it also fails on `main` on your machine.
 - If your change makes an existing test fail on purpose, update that test in the same pull request and explain why its old expectation no longer holds. Don't delete or skip it.
 - New behaviour comes with a test that fails without it.
-- Tests and dev builds must not take over the system proxy or TUN of the Fish you use every day. Use the test fakes and the dev port, not 7899.
+- Tests and dev builds must not take over the system proxy or TUN of the FishLine you use every day. Use the test fakes and the dev port, not 7899.
 
 ## Pull requests made with AI
 

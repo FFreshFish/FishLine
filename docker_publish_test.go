@@ -16,13 +16,13 @@ func TestDockerHubOverview(t *testing.T) {
 	if _, err := exec.LookPath("bash"); err != nil {
 		t.Skip("needs bash")
 	}
-	const base = "https://github.com/fish/fish/blob/main/docs/"
+	const base = "https://github.com/FishLine/FishLine/blob/main/docs/"
 	out, err := exec.Command("bash", "scripts/render-dockerhub-readme.sh", "docs/docker.md", base).Output()
 	if err != nil {
 		t.Fatal(err)
 	}
 	overview := string(out)
-	if !strings.HasPrefix(overview, "# fish\n") {
+	if !strings.HasPrefix(overview, "# fishline\n") {
 		t.Errorf("overview starts with %q", strings.SplitN(overview, "\n", 2)[0])
 	}
 	if strings.Contains(overview, "\n# Docker\n") {
@@ -48,7 +48,7 @@ func TestDockerHubOverview(t *testing.T) {
 }
 
 // The Unraid template names what the image has: its ports and volume, and
-// variables that fish reads.
+// variables that fishline reads.
 func TestUnraidTemplate(t *testing.T) {
 	data, err := os.ReadFile("docs/docker/unraid.xml")
 	if err != nil {
@@ -69,10 +69,10 @@ func TestUnraidTemplate(t *testing.T) {
 	if err := xml.Unmarshal(data, &tmpl); err != nil {
 		t.Fatal(err)
 	}
-	if tmpl.Version != "2" || tmpl.Name != "fish" || tmpl.Repository != "ghcr.io/fish/fish" {
+	if tmpl.Version != "2" || tmpl.Name != "fishline" || tmpl.Repository != "ghcr.io/FishLine/FishLine" {
 		t.Errorf("template: version %q, name %q, repository %q", tmpl.Version, tmpl.Name, tmpl.Repository)
 	}
-	if tmpl.TemplateURL != "https://raw.githubusercontent.com/fish/fish/main/docs/docker/unraid.xml" {
+	if tmpl.TemplateURL != "https://raw.githubusercontent.com/FishLine/FishLine/main/docs/docker/unraid.xml" {
 		t.Errorf("TemplateURL %q is not where the template is", tmpl.TemplateURL)
 	}
 	dockerfile, err := os.ReadFile("Dockerfile")

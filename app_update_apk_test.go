@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/fish/fish/internal/i18n"
+	"github.com/FishLine/FishLine/internal/i18n"
 )
 
 func TestAPKUpdateArch(t *testing.T) {
@@ -17,11 +17,11 @@ func TestAPKUpdateArch(t *testing.T) {
 			t.Errorf("apkArch(%q) = %q, want %q", goarch, got, want)
 		}
 	}
-	r := "https://github.com/fish/fish/releases"
-	if got, want := apkURL(r, "v0.4.14", "arm"), r+"/download/v0.4.14/fish-0.4.14-android-armv7.apk"; got != want {
+	r := "https://github.com/FishLine/FishLine/releases"
+	if got, want := apkURL(r, "v0.4.14", "arm"), r+"/download/v0.4.14/fishline-0.4.14-android-armv7.apk"; got != want {
 		t.Errorf("apkURL = %q, want %q", got, want)
 	}
-	if got, want := apkURL(r, "v0.4.14", "arm64"), r+"/download/v0.4.14/fish-0.4.14-android-arm64.apk"; got != want {
+	if got, want := apkURL(r, "v0.4.14", "arm64"), r+"/download/v0.4.14/fishline-0.4.14-android-arm64.apk"; got != want {
 		t.Errorf("apkURL = %q, want %q", got, want)
 	}
 }
@@ -84,11 +84,11 @@ func apkReleasesSized(t *testing.T, tag string, files map[string]int64) *httptes
 
 func TestAPKUpdateLatest(t *testing.T) {
 	ctx := context.Background()
-	srv := apkReleases(t, "v0.4.14", "/releases/download/v0.4.14/fish-0.4.14-android-armv7.apk")
+	srv := apkReleases(t, "v0.4.14", "/releases/download/v0.4.14/fishline-0.4.14-android-armv7.apk")
 	rel := srv.URL + "/releases"
 
 	up, err := latestAPK(ctx, srv.Client(), rel, "0.4.13", "arm")
-	if err != nil || up == nil || up.Version != "0.4.14" || up.URL != rel+"/download/v0.4.14/fish-0.4.14-android-armv7.apk" {
+	if err != nil || up == nil || up.Version != "0.4.14" || up.URL != rel+"/download/v0.4.14/fishline-0.4.14-android-armv7.apk" {
 		t.Fatalf("armv7: %+v, %v", up, err)
 	}
 	// No arm64 file in this release: the release's page.
@@ -114,8 +114,8 @@ func TestAPKUpdateLatest(t *testing.T) {
 func TestAPKUpdatePackage(t *testing.T) {
 	ctx := context.Background()
 	srv := apkReleasesSized(t, "v0.5.1", map[string]int64{
-		"/releases/download/v0.5.1/fish-0.5.1-android-armv7.apk": 40504347,
-		"/releases/download/v0.5.1/fish-0.5.1-android-arm64.apk": -1,
+		"/releases/download/v0.5.1/fishline-0.5.1-android-armv7.apk": 40504347,
+		"/releases/download/v0.5.1/fishline-0.5.1-android-arm64.apk": -1,
 	})
 	rel := srv.URL + "/releases"
 	up, err := latestAPK(ctx, srv.Client(), rel, "0.5.0", "arm")

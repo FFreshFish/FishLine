@@ -10,7 +10,7 @@ import (
 	"syscall"
 	"testing"
 
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 func TestParseWinServer(t *testing.T) {
@@ -126,7 +126,7 @@ func TestWinServiceRoundTrip(t *testing.T) {
 }
 
 func TestWinServiceForget(t *testing.T) {
-	// A snapshot taken while Fish held the proxy restores to none, and
+	// A snapshot taken while FishLine held the proxy restores to none, and
 	// keeps the PAC script the user had.
 	saved := Saved{Services: []Service{winService(winSettings{
 		flags: winDirect | winProxy, server: "127.0.0.1:7899", override: "localhost;<local>", pac: "http://wpad/p.pac",
@@ -246,7 +246,7 @@ func TestWinBypassLength(t *testing.T) {
 	if utf16Len("内网.corp") != 7 || utf16Len("😀") != 2 {
 		t.Error("utf16Len")
 	}
-	// fish's own defaults with a tailnet's networks fit whole.
+	// fishline's own defaults with a tailnet's networks fit whole.
 	got, dropped = winBypass([]string{"localhost", "127.0.0.1", "*.local", "169.254/16", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "100.64.0.0/10", "*.ts.net"})
 	if dropped != nil || !strings.HasSuffix(got, "*.ts.net;<local>") {
 		t.Errorf("the defaults lost %v", dropped)

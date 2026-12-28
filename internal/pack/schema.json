@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://fish.dev/packs/schema.json",
-  "title": "Fish pack (service pack or group pack)",
-  "description": "A pack adds a service to Fish (sites, rule sets and applications, with a recommended exit), or a route group and the services in it. It is data: no nodes, no DNS servers, no ports, no scripts. YAML or JSON. Check with `fish pack check <file>`, and with --gallery for the gallery's stricter rules. Fish's own check also reads each site's syntax, keeps services' ids apart and limits the file to 256 KB.",
+  "$id": "https://fishline.dev/packs/schema.json",
+  "title": "FishLine pack (service pack or group pack)",
+  "description": "A pack adds a service to FishLine (sites, rule sets and applications, with a recommended exit), or a route group and the services in it. It is data: no nodes, no DNS servers, no ports, no scripts. YAML or JSON. Check with `fishline pack check <file>`, and with --gallery for the gallery's stricter rules. FishLine's own check also reads each site's syntax, keeps services' ids apart and limits the file to 256 KB.",
   "type": "object",
   "additionalProperties": false,
   "properties": {
@@ -11,7 +11,7 @@
       "type": "string"
     },
     "format": {
-      "description": "The file format's version: 1. Left out, it is 1. Fish refuses a version it doesn't know.",
+      "description": "The file format's version: 1. Left out, it is 1. FishLine refuses a version it doesn't know.",
       "const": 1
     },
     "id": {
@@ -24,7 +24,7 @@
       "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?$"
     },
     "minApp": {
-      "description": "The oldest Fish that can use the pack.",
+      "description": "The oldest FishLine that can use the pack.",
       "type": "string",
       "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
     },

@@ -1,31 +1,31 @@
 # Docker
 
-The image is `fish daemon` with the mihomo core beside it, for servers, NAS boxes, routers and development machines with no screen. It has no window and no web page: `fish tui` in the container is the interface, the command line does the rest, and agents reach it over MCP. It is built for amd64, arm64 and armv7, is about 40 MB to download, and has no shell or package manager inside.
+The image is `fishline daemon` with the mihomo core beside it, for servers, NAS boxes, routers and development machines with no screen. It has no window and no web page: `fishline tui` in the container is the interface, the command line does the rest, and agents reach it over MCP. It is built for amd64, arm64 and armv7, is about 40 MB to download, and has no shell or package manager inside.
 
 ```bash
-docker run -d --name fish --restart unless-stopped \
-  -p 7899:7899 -v fish:/data \
-  -e FISH_SUBSCRIPTION='https://example.com/your-subscription' \
-  ghcr.io/fish/fish
+docker run -d --name fishline --restart unless-stopped \
+  -p 7899:7899 -v fishline:/data \
+  -e FISHLINE_SUBSCRIPTION='https://example.com/your-subscription' \
+  ghcr.io/FishLine/FishLine
 ```
 
 Then point programs at `http://<host>:7899` (HTTP and SOCKS5 share the port), and open the interface:
 
 ```bash
-docker exec -it fish fish tui
+docker exec -it fishline fishline tui
 ```
 
-`docker exec fish fish status`, `fish nodes`, `fish logs -f` and every other command work the same way: see [cli.md](cli.md). A change, such as `fish route use ai <node>`, takes `-it`: Fish counts a `docker exec` with no terminal as an agent's (see [Agents](#agents-mcp)). A shell alias saves typing and brings the terminal along: `alias fish='docker exec -it fish fish'`.
+`docker exec fishline fishline status`, `fishline nodes`, `fishline logs -f` and every other command work the same way: see [cli.md](cli.md). A change, such as `fishline route use ai <node>`, takes `-it`: FishLine counts a `docker exec` with no terminal as an agent's (see [Agents](#agents-mcp)). A shell alias saves typing and brings the terminal along: `alias fishline='docker exec -it fishline fishline'`.
 
 ## Images
 
 | Tag | What |
 | --- | --- |
-| `ghcr.io/fish/fish:latest` | the latest release |
-| `ghcr.io/fish/fish:0.4` | the latest 0.4.x |
-| `ghcr.io/fish/fish:0.4.9` | one release; 0.4.9 is the first with an image |
+| `ghcr.io/FishLine/FishLine:latest` | the latest release |
+| `ghcr.io/FishLine/FishLine:0.4` | the latest 0.4.x |
+| `ghcr.io/FishLine/FishLine:0.4.9` | one release; 0.4.9 is the first with an image |
 
-The same tags are on Docker Hub as `fish/fish` (`docker pull fish/fish`), the registry that Synology's Container Manager and other NAS interfaces search; every command here takes either name. Both are public: pulling needs no `docker login`.
+The same tags are on Docker Hub as `FishLine/FishLine` (`docker pull FishLine/FishLine`), the registry that Synology's Container Manager and other NAS interfaces search; every command here takes either name. Both are public: pulling needs no `docker login`.
 
 The amd64 image carries mihomo's `v1` build, which runs on every x86-64 CPU, including the Atoms and Celerons of many NAS boxes. Each release pushes the image after the release itself is published; the image does not update itself, so pull a new tag to update (`docker compose pull && docker compose up -d`). The data volume carries over.
 
@@ -35,36 +35,36 @@ The amd64 image carries mihomo's `v1` build, which runs on every x86-64 CPU, inc
 
 ```yaml
 services:
-  fish:
-    image: ghcr.io/fish/fish
-    container_name: fish
+  fishline:
+    image: ghcr.io/FishLine/FishLine
+    container_name: fishline
     restart: unless-stopped
     ports:
       - "7899:7899"
       - "127.0.0.1:7900:7900" # MCP for agents on this machine; drop 127.0.0.1: to open it to the LAN
     volumes:
-      - fish:/data
+      - fishline:/data
     environment:
-      FISH_SUBSCRIPTION: https://example.com/your-subscription
+      FISHLINE_SUBSCRIPTION: https://example.com/your-subscription
       TZ: Asia/Shanghai
 volumes:
-  fish:
+  fishline:
 ```
 
 [docker/compose.tun.yaml](docker/compose.tun.yaml) runs TUN on the host's network, for the host's own traffic or for gateway mode (below).
 
 ## NAS
 
-**Synology** (Container Manager, DSM 7.2 or later). In *Project*, *Create* a project with a folder of its own as its path, create its `docker-compose.yml` in the editor and paste [docker/compose.yaml](docker/compose.yaml), with your subscription in it. Or, without compose: search for `fish/fish` in *Registry* (Docker Hub is its default) and download it, then select it in *Image* and *Run* it, with local port 7899 for the container's 7899, a folder mounted at `/data`, and `FISH_SUBSCRIPTION` and `TZ` in its environment. The image has no shell, so open the interface over SSH: `sudo docker exec -it fish fish tui`.
+**Synology** (Container Manager, DSM 7.2 or later). In *Project*, *Create* a project with a folder of its own as its path, create its `docker-compose.yml` in the editor and paste [docker/compose.yaml](docker/compose.yaml), with your subscription in it. Or, without compose: search for `FishLine/FishLine` in *Registry* (Docker Hub is its default) and download it, then select it in *Image* and *Run* it, with local port 7899 for the container's 7899, a folder mounted at `/data`, and `FISHLINE_SUBSCRIPTION` and `TZ` in its environment. The image has no shell, so open the interface over SSH: `sudo docker exec -it fishline fishline tui`.
 
-**Unraid.** [docker/unraid.xml](docker/unraid.xml) is a template for the Docker page: the proxy port, `/data` in `/mnt/user/appdata/fish`, the subscription and who may use the proxy. Unraid keeps its containers' templates in `/boot/config/plugins/dockerMan/templates-user`; save it there from Unraid's terminal and install it from *Apps*, *Previous Apps* (Community Applications):
+**Unraid.** [docker/unraid.xml](docker/unraid.xml) is a template for the Docker page: the proxy port, `/data` in `/mnt/user/appdata/fishline`, the subscription and who may use the proxy. Unraid keeps its containers' templates in `/boot/config/plugins/dockerMan/templates-user`; save it there from Unraid's terminal and install it from *Apps*, *Previous Apps* (Community Applications):
 
 ```bash
-curl -fsSL -o /boot/config/plugins/dockerMan/templates-user/my-fish.xml \
-  https://raw.githubusercontent.com/fish/fish/main/docs/docker/unraid.xml
+curl -fsSL -o /boot/config/plugins/dockerMan/templates-user/my-fishline.xml \
+  https://raw.githubusercontent.com/FishLine/FishLine/main/docs/docker/unraid.xml
 ```
 
-The interface is `docker exec -it fish fish tui` in Unraid's terminal; the container's *Console* has no shell to open. For MCP from other machines, add port 7900 with *Add another Path, Port, Variable, Label or Device*. For TUN, set *Network Type* to *Host*, add `--cap-add=NET_ADMIN` to *Extra Parameters* (*Advanced View*) and `/dev/net/tun` as a *Device*, and set the variable `FISH_MCP_HTTP` to `127.0.0.1:7900` (on the host's network, 7900 is the server's own port); then see [TUN and gateway mode](#tun-and-gateway-mode).
+The interface is `docker exec -it fishline fishline tui` in Unraid's terminal; the container's *Console* has no shell to open. For MCP from other machines, add port 7900 with *Add another Path, Port, Variable, Label or Device*. For TUN, set *Network Type* to *Host*, add `--cap-add=NET_ADMIN` to *Extra Parameters* (*Advanced View*) and `/dev/net/tun` as a *Device*, and set the variable `FISHLINE_MCP_HTTP` to `127.0.0.1:7900` (on the host's network, 7900 is the server's own port); then see [TUN and gateway mode](#tun-and-gateway-mode).
 
 ## Settings
 
@@ -72,59 +72,59 @@ The container is configured by its environment. The first start seeds the settin
 
 | Variable | What |
 | --- | --- |
-| `FISH_SUBSCRIPTION` | Subscription URLs or node links, one per line or separated by commas. Each that no Provider has yet is added, and retried a few times if the download fails. The log names the Provider's ID and host, never the URL. |
-| `FISH_MIXED_PORT` | The proxy port inside the container (7899). |
-| `FISH_ALLOW_LAN` | `false` to serve only the container itself, as with TUN on the host's network. |
-| `FISH_LAN_ALLOWED_IPS` | Who may use the port, as CIDRs separated by commas or spaces. With `-p`, Docker hands the clients' real addresses to the container, so on a server with a public address, clients on the internet are refused until they are listed here; set `authentication` too (`fish settings set authentication '["user:password"]'`). |
-| `FISH_MCP_HTTP` | Where MCP over HTTP listens (`:7900`); empty turns it off. See [Agents](#agents-mcp). |
-| `FISH_MCP_TOKEN` | The MCP token, instead of the one made on the first start. |
-| `FISH_MCP_TLS` | `on` serves MCP over HTTPS with a self-signed certificate kept in `/data`. |
-| `FISH_MCP_TLS_HOSTS` | The names and addresses clients reach it by, for that certificate. |
-| `FISH_MCP_TLS_CERT`, `FISH_MCP_TLS_KEY` | A certificate and key of your own (PEM files), read again when they change. |
+| `FISHLINE_SUBSCRIPTION` | Subscription URLs or node links, one per line or separated by commas. Each that no Provider has yet is added, and retried a few times if the download fails. The log names the Provider's ID and host, never the URL. |
+| `FISHLINE_MIXED_PORT` | The proxy port inside the container (7899). |
+| `FISHLINE_ALLOW_LAN` | `false` to serve only the container itself, as with TUN on the host's network. |
+| `FISHLINE_LAN_ALLOWED_IPS` | Who may use the port, as CIDRs separated by commas or spaces. With `-p`, Docker hands the clients' real addresses to the container, so on a server with a public address, clients on the internet are refused until they are listed here; set `authentication` too (`fishline settings set authentication '["user:password"]'`). |
+| `FISHLINE_MCP_HTTP` | Where MCP over HTTP listens (`:7900`); empty turns it off. See [Agents](#agents-mcp). |
+| `FISHLINE_MCP_TOKEN` | The MCP token, instead of the one made on the first start. |
+| `FISHLINE_MCP_TLS` | `on` serves MCP over HTTPS with a self-signed certificate kept in `/data`. |
+| `FISHLINE_MCP_TLS_HOSTS` | The names and addresses clients reach it by, for that certificate. |
+| `FISHLINE_MCP_TLS_CERT`, `FISHLINE_MCP_TLS_KEY` | A certificate and key of your own (PEM files), read again when they change. |
 | `TZ` | The time zone of the logs and the statistics' days. |
 
-Everything else is a setting, changed with `fish settings set <key> <value>` (`fish settings list` shows them), in the TUI's settings page, or through an agent: `fish settings set language zh` for Chinese, for one. Settings live in `/data/settings.json`, beside the Providers, the rules and the statistics; keep `/data` on a volume. The container runs as root; `--user` runs it as another user, who needs to own `/data`.
+Everything else is a setting, changed with `fishline settings set <key> <value>` (`fishline settings list` shows them), in the TUI's settings page, or through an agent: `fishline settings set language zh` for Chinese, for one. Settings live in `/data/settings.json`, beside the Providers, the rules and the statistics; keep `/data` on a volume. The container runs as root; `--user` runs it as another user, who needs to own `/data`.
 
 ## TUN and gateway mode
 
 The proxy port needs nothing special. TUN, which takes all traffic of the network it is on, needs the TUN device and the right to configure the network:
 
 ```bash
-docker run -d --name fish --restart unless-stopped \
+docker run -d --name fishline --restart unless-stopped \
   --network host --cap-add NET_ADMIN --device /dev/net/tun \
-  -v fish:/data ghcr.io/fish/fish
-docker exec -it fish fish tun on
+  -v fishline:/data ghcr.io/FishLine/FishLine
+docker exec -it fishline fishline tun on
 ```
 
-On the host's network, TUN takes the host's own traffic, and `fish gateway on` then makes the host a router for the LAN: devices that use its address as their gateway and DNS go through Fish. Gateway mode needs the host's network (it serves the LAN on a physical interface, not on Docker's bridge) and IP forwarding, which Docker turns on on the host already; where it is off, turn it on on the host (`sysctl -w net.ipv4.ip_forward=1`), since `/proc/sys` is read-only in a container. On Docker's bridge network instead, TUN takes the traffic of the container and of containers that share its network (`--network container:fish`), which is a way to send one service through Fish. Without the device or the capability, `fish tun on` says which one is missing. Docker Desktop's host network is its VM's, so on macOS and Windows use the app instead.
+On the host's network, TUN takes the host's own traffic, and `fishline gateway on` then makes the host a router for the LAN: devices that use its address as their gateway and DNS go through FishLine. Gateway mode needs the host's network (it serves the LAN on a physical interface, not on Docker's bridge) and IP forwarding, which Docker turns on on the host already; where it is off, turn it on on the host (`sysctl -w net.ipv4.ip_forward=1`), since `/proc/sys` is read-only in a container. On Docker's bridge network instead, TUN takes the traffic of the container and of containers that share its network (`--network container:fishline`), which is a way to send one service through FishLine. Without the device or the capability, `fishline tun on` says which one is missing. Docker Desktop's host network is its VM's, so on macOS and Windows use the app instead.
 
 ## Agents (MCP)
 
-The image serves MCP over HTTP on port 7900, behind a token that is made on the first start and kept in `/data/mcp-token`. Print it, with the lines that add Fish to an agent:
+The image serves MCP over HTTP on port 7900, behind a token that is made on the first start and kept in `/data/mcp-token`. Print it, with the lines that add FishLine to an agent:
 
 ```bash
-docker exec fish fish mcp token
+docker exec fishline fishline mcp token
 ```
 
 ```bash
-claude mcp add --transport http fish http://<host>:7900/mcp --header "Authorization: Bearer <token>"
+claude mcp add --transport http fishline http://<host>:7900/mcp --header "Authorization: Bearer <token>"
 ```
 
-Other clients take the same URL and header (`"type": "http"`, `"url"`, `"headers"`). `FISH_MCP_TOKEN` sets a token of your own (16 characters or more) instead; an empty `FISH_MCP_HTTP` turns the endpoint off. Without TLS it is plain HTTP and the token travels in the clear: publish 7900 on `127.0.0.1`, a VPN or a private network only, or turn TLS on. `FISH_MCP_TLS=on` makes a self-signed certificate in `/data` (name the host clients use in `FISH_MCP_TLS_HOSTS`, as `nas.lan,192.168.1.5`); `docker exec fish fish mcp token` then prints its fingerprint and the `https://` lines, and `docker exec fish fish mcp cert` the certificate for the agent's machine to trust. `FISH_MCP_TLS_CERT` and `FISH_MCP_TLS_KEY` serve a certificate of your own instead. [mcp-http.md](mcp-http.md) has the clients' side, and how one agent drives several fishs.
+Other clients take the same URL and header (`"type": "http"`, `"url"`, `"headers"`). `FISHLINE_MCP_TOKEN` sets a token of your own (16 characters or more) instead; an empty `FISHLINE_MCP_HTTP` turns the endpoint off. Without TLS it is plain HTTP and the token travels in the clear: publish 7900 on `127.0.0.1`, a VPN or a private network only, or turn TLS on. `FISHLINE_MCP_TLS=on` makes a self-signed certificate in `/data` (name the host clients use in `FISHLINE_MCP_TLS_HOSTS`, as `nas.lan,192.168.1.5`); `docker exec fishline fishline mcp token` then prints its fingerprint and the `https://` lines, and `docker exec fishline fishline mcp cert` the certificate for the agent's machine to trust. `FISHLINE_MCP_TLS_CERT` and `FISHLINE_MCP_TLS_KEY` serve a certificate of your own instead. [mcp-http.md](mcp-http.md) has the clients' side, and how one agent drives several fishlines.
 
-There is no window to ask in, so under the default policy, "ask", an agent can read everything and change nothing. That holds for its `docker exec` too. `docker exec` brings the container's environment, not the caller's, so Fish can't tell an agent's from yours by it, and counts one with no terminal as an agent's: without `-it`, or with `-t` from a shell that has no terminal, as an agent's shell has none (its terminal is then 0×0). Make changes yourself with `docker exec -it`, the alias above, or `fish tui`. A script on the host that changes things through `docker exec` needs the policy at allow. To let agents change things, run `docker exec -it fish fish settings set mcpPolicy allow` yourself and type `allow` when it asks (or choose it on `fish tui`'s settings page). Agents on the same host can also run `docker exec -i fish fish mcp`, the stdio server, which needs no token.
+There is no window to ask in, so under the default policy, "ask", an agent can read everything and change nothing. That holds for its `docker exec` too. `docker exec` brings the container's environment, not the caller's, so FishLine can't tell an agent's from yours by it, and counts one with no terminal as an agent's: without `-it`, or with `-t` from a shell that has no terminal, as an agent's shell has none (its terminal is then 0×0). Make changes yourself with `docker exec -it`, the alias above, or `fishline tui`. A script on the host that changes things through `docker exec` needs the policy at allow. To let agents change things, run `docker exec -it fishline fishline settings set mcpPolicy allow` yourself and type `allow` when it asks (or choose it on `fishline tui`'s settings page). Agents on the same host can also run `docker exec -i fishline fishline mcp`, the stdio server, which needs no token.
 
 ## Health and logs
 
-The image's health check is `fish health`: healthy while the daemon answers, the core runs and its port accepts connections. `fish status` judges the container as a takeover that runs, since its ports carry traffic with or without TUN: its first line and `issue` in `--json` name a core that fails, a port that won't open, or a locked group that refuses every connection for lack of a node. `docker logs fish` has the daemon's log; the core's is `docker exec fish fish logs -f`. `docker stop` stops it cleanly.
+The image's health check is `fishline health`: healthy while the daemon answers, the core runs and its port accepts connections. `fishline status` judges the container as a takeover that runs, since its ports carry traffic with or without TUN: its first line and `issue` in `--json` name a core that fails, a port that won't open, or a locked group that refuses every connection for lack of a node. `docker logs fishline` has the daemon's log; the core's is `docker exec fishline fishline logs -f`. `docker stop` stops it cleanly.
 
 ## Egress for other containers
 
-Other containers, and machines on the LAN, can go out through Fish and pick their exit. There are three ways in:
+Other containers, and machines on the LAN, can go out through FishLine and pick their exit. There are three ways in:
 
 - **The proxy port, 7899.** Traffic goes where the rules send it, as for any client.
-- **A port per route group.** `FISH_EXTRA_PORTS: 7901=ai 7902=media` opens 7901 and 7902, which take HTTP and SOCKS5, UDP included. Everything that comes in by one of them leaves by its group, whatever the rules and the mode say. In a container every extra port is open as 7899 is: to the networks of `FISH_LAN_ALLOWED_IPS` (the private ones at first), and behind `authentication` when that is set. So `-p 7901:7901` reaches it from the LAN, and other containers reach it at `fish:7901`.
-- **TUN, for a container that shares Fish's network** (`network_mode: service:fish`). Every connection it makes goes through Fish, including those of programs that ignore proxy variables, and the rules route them.
+- **A port per route group.** `FISHLINE_EXTRA_PORTS: 7901=ai 7902=media` opens 7901 and 7902, which take HTTP and SOCKS5, UDP included. Everything that comes in by one of them leaves by its group, whatever the rules and the mode say. In a container every extra port is open as 7899 is: to the networks of `FISHLINE_LAN_ALLOWED_IPS` (the private ones at first), and behind `authentication` when that is set. So `-p 7901:7901` reaches it from the LAN, and other containers reach it at `fishline:7901`.
+- **TUN, for a container that shares FishLine's network** (`network_mode: service:fishline`). Every connection it makes goes through FishLine, including those of programs that ignore proxy variables, and the rules route them.
 
 The exit lock is the kill switch. A locked group leaves by one of its nodes or not at all. It never goes direct: not when no node answers, not while the subscription is still downloading, and not when its nodes are gone. What it holds depends on the way in. Through a port of a locked group, it holds everything that comes in by that port. Under TUN, it holds the traffic the rules send to the locked groups. The default route can't be locked, and the direct route goes direct by design (domestic sites and the LAN). A container has no system proxy, so the lock holds the same way whether takeover is on or off.
 
@@ -132,54 +132,54 @@ The environment sets all of this at every start, so a compose file is enough:
 
 | Variable | What |
 | --- | --- |
-| `FISH_EXTRA_PORTS` | The extra ports, as `7901=ai 7902=media` (port=route ID, separated by spaces or commas; `fish routes` lists the IDs) or as the setting's JSON. `none` closes them. |
-| `FISH_LOCK` | The route groups whose exit is locked, by ID (`ai dev`); the others are unlocked. If an entry names no group that can be locked (`default`, `direct` and `reject` can't be), the valid ones are still locked and nothing is unlocked, so a typo never loosens the lock. `none` unlocks them all. |
-| `FISH_TUN` | `true` turns TUN on, as `fish tun on` does. It needs `NET_ADMIN` and `/dev/net/tun`. |
-| `FISH_SETTINGS` | Any other settings, as a JSON object by their keys (`{"sniff": true}`), checked as `fish settings set` checks them. It is applied first, so the variables above win over it. It can't set `mcpPolicy`. |
+| `FISHLINE_EXTRA_PORTS` | The extra ports, as `7901=ai 7902=media` (port=route ID, separated by spaces or commas; `fishline routes` lists the IDs) or as the setting's JSON. `none` closes them. |
+| `FISHLINE_LOCK` | The route groups whose exit is locked, by ID (`ai dev`); the others are unlocked. If an entry names no group that can be locked (`default`, `direct` and `reject` can't be), the valid ones are still locked and nothing is unlocked, so a typo never loosens the lock. `none` unlocks them all. |
+| `FISHLINE_TUN` | `true` turns TUN on, as `fishline tun on` does. It needs `NET_ADMIN` and `/dev/net/tun`. |
+| `FISHLINE_SETTINGS` | Any other settings, as a JSON object by their keys (`{"sniff": true}`), checked as `fishline settings set` checks them. It is applied first, so the variables above win over it. It can't set `mcpPolicy`. |
 
 Each is applied and saved on its own, so one the settings refuse (a port that is taken, say) is logged and leaves the others in place.
 
-### An agent behind Fish
+### An agent behind FishLine
 
-[docker/compose.agent.yaml](docker/compose.agent.yaml) runs an agent, a devcontainer or a CI runner on Fish's network, with TUN on and `ai` and `dev` locked:
+[docker/compose.agent.yaml](docker/compose.agent.yaml) runs an agent, a devcontainer or a CI runner on FishLine's network, with TUN on and `ai` and `dev` locked:
 
 ```yaml
 services:
-  fish:
-    image: ghcr.io/fish/fish
+  fishline:
+    image: ghcr.io/FishLine/FishLine
     cap_add: [NET_ADMIN]
     devices: [/dev/net/tun:/dev/net/tun]
     dns: [1.1.1.1]
-    volumes: [fish:/data]
+    volumes: [fishline:/data]
     environment:
-      FISH_SUBSCRIPTION: https://example.com/your-subscription
-      FISH_TUN: "true"
-      FISH_LOCK: ai dev
-      FISH_SETTINGS: '{"sniff": true}'
+      FISHLINE_SUBSCRIPTION: https://example.com/your-subscription
+      FISHLINE_TUN: "true"
+      FISHLINE_LOCK: ai dev
+      FISHLINE_SETTINGS: '{"sniff": true}'
   agent:
     image: node:22-bookworm
-    network_mode: service:fish
+    network_mode: service:fishline
     depends_on:
-      fish: {condition: service_healthy}
+      fishline: {condition: service_healthy}
 ```
 
-The agent's API calls (`ai`) and its GitHub, npm, PyPI and Docker Hub traffic (`dev`) leave by a node or are refused. `docker exec fish fish logs` shows each connection with the group and node it took.
+The agent's API calls (`ai`) and its GitHub, npm, PyPI and Docker Hub traffic (`dev`) leave by a node or are refused. `docker exec fishline fishline logs` shows each connection with the group and node it took.
 
-The lock goes by the rules, so the rules have to see the names, and two lines see to that. `dns` makes Docker's resolver ask a server through TUN, where Fish answers. Without it the host's resolver answers, and Fish sees only addresses: an API call then matches no rule of `ai` and takes the default route. `sniff` reads the name from the traffic, for programs that resolve names by themselves. Traffic no rule matches takes the default route, which leaves by its node, or directly when it has none. For a container whose every connection must leave by a node, use a port of a locked group on an internal network, as in the next recipe.
+The lock goes by the rules, so the rules have to see the names, and two lines see to that. `dns` makes Docker's resolver ask a server through TUN, where FishLine answers. Without it the host's resolver answers, and FishLine sees only addresses: an API call then matches no rule of `ai` and takes the default route. `sniff` reads the name from the traffic, for programs that resolve names by themselves. Traffic no rule matches takes the default route, which leaves by its node, or directly when it has none. For a container whose every connection must leave by a node, use a port of a locked group on an internal network, as in the next recipe.
 
-A container on Fish's network shares its ports too: the agent reaches Fish's MCP at `http://127.0.0.1:7900/mcp`, with the token `docker exec fish fish mcp token` prints, and any extra port at `127.0.0.1:<port>`.
+A container on FishLine's network shares its ports too: the agent reaches FishLine's MCP at `http://127.0.0.1:7900/mcp`, with the token `docker exec fishline fishline mcp token` prints, and any extra port at `127.0.0.1:<port>`.
 
-### A download client with no way out but Fish
+### A download client with no way out but FishLine
 
-[docker/compose.downloads.yaml](docker/compose.downloads.yaml) puts qBittorrent on an internal network whose only other member is Fish, so it has no route out and no DNS for outside names. Its proxy is Fish's port 7902, which leaves by `media`, locked:
+[docker/compose.downloads.yaml](docker/compose.downloads.yaml) puts qBittorrent on an internal network whose only other member is FishLine, so it has no route out and no DNS for outside names. Its proxy is FishLine's port 7902, which leaves by `media`, locked:
 
 ```yaml
 services:
-  fish:
+  fishline:
     networks: [default, downloads]
     environment:
-      FISH_EXTRA_PORTS: 7902=media
-      FISH_LOCK: media
+      FISHLINE_EXTRA_PORTS: 7902=media
+      FISHLINE_LOCK: media
   qbittorrent:
     image: lscr.io/linuxserver/qbittorrent
     networks: [downloads]
@@ -193,21 +193,21 @@ networks:
     internal: true
 ```
 
-In qBittorrent at `http://<host>:8080` (the first password is in `docker logs qbittorrent`), set Tools → Options → Connection → Proxy server to SOCKS5, host `fish`, port `7902`, with peer connections and hostname lookups through the proxy. Whatever qBittorrent sends around the proxy has nowhere to go. What it sends through the port leaves by `media`'s node or is refused, so a node that goes down, or a subscription that fails, stops the downloads instead of sending them from your own address.
+In qBittorrent at `http://<host>:8080` (the first password is in `docker logs qbittorrent`), set Tools → Options → Connection → Proxy server to SOCKS5, host `fishline`, port `7902`, with peer connections and hostname lookups through the proxy. Whatever qBittorrent sends around the proxy has nowhere to go. What it sends through the port leaves by `media`'s node or is refused, so a node that goes down, or a subscription that fails, stops the downloads instead of sending them from your own address.
 
 An internal network can't publish ports, which is what the reverse proxy is for. qBittorrent wants the same port on both sides: to move it, change `WEBUI_PORT`, the mapping and caddy's two ports together. Any group works in place of `media`, and a group of its own, with its own node, is best. Many providers forbid BitTorrent, so check yours first.
 
 ### A port per container
 
-[docker/compose.ports.yaml](docker/compose.ports.yaml) gives two containers two exits by the usual proxy variables: `assistant` uses `fish:7901` (`ai`) and `downloader` uses `fish:7902` (`media`). Set the variables in both cases, since curl reads `http_proxy` only in lower case; a program that reads neither goes out by itself, and the TUN recipe catches those. The ports are published too, so a machine on the LAN picks its exit the same way, with `http://<host>:7901`. With `FISH_LOCK: ai media`, a port whose group has no node refuses instead of going direct.
+[docker/compose.ports.yaml](docker/compose.ports.yaml) gives two containers two exits by the usual proxy variables: `assistant` uses `fishline:7901` (`ai`) and `downloader` uses `fishline:7902` (`media`). Set the variables in both cases, since curl reads `http_proxy` only in lower case; a program that reads neither goes out by itself, and the TUN recipe catches those. The ports are published too, so a machine on the LAN picks its exit the same way, with `http://<host>:7901`. With `FISHLINE_LOCK: ai media`, a port whose group has no node refuses instead of going direct.
 
-On a Mac or PC the app does the same: `fish settings set extraPorts '[{"port":7901,"route":"ai","lan":true}]'` with Allow LAN on (see [cli.md](cli.md#a-port-per-route-group)).
+On a Mac or PC the app does the same: `fishline settings set extraPorts '[{"port":7901,"route":"ai","lan":true}]'` with Allow LAN on (see [cli.md](cli.md#a-port-per-route-group)).
 
 ## Building it yourself
 
 ```bash
-docker build -t fish .
-docker buildx build --platform linux/amd64,linux/arm64,linux/arm/v7 -t you/fish --push .
+docker build -t fishline .
+docker buildx build --platform linux/amd64,linux/arm64,linux/arm/v7 -t you/fishline --push .
 ```
 
 Every stage that runs a command runs on the build machine and cross-compiles, so a multi-platform build needs no emulation.

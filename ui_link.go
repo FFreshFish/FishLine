@@ -10,12 +10,12 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/nearby"
-	"github.com/fish/fish/internal/provider"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/nearby"
+	"github.com/FishLine/FishLine/internal/provider"
 )
 
-// linkAsk is a fish:// or clash:// link waiting for the user: what it would add, or
+// linkAsk is a fishline:// or clash:// link waiting for the user: what it would add, or
 // why it can't be taken.
 type linkAsk struct {
 	open *ui.Signal[bool]
@@ -30,7 +30,7 @@ type linkAsk struct {
 	add func(ctx context.Context, src string) (ProviderView, error)
 }
 
-// onOpenURL takes a fish:// or clash:// link the system opened Fish with, at launch
+// onOpenURL takes a fishline:// or clash:// link the system opened FishLine with, at launch
 // or while it runs. Any web page can open one, so nothing is added here:
 // the window comes up and asks first. On the main thread.
 func (a *App) onOpenURL(raw string) {
@@ -44,9 +44,9 @@ func (a *App) onOpenURL(raw string) {
 		}
 		return
 	}
-	// A Fish's code, https://fish.dev/s#<address>, the camera scanned.
+	// A FishLine's code, https://fishline.dev/s#<address>, the camera scanned.
 	if addr, ok := nearby.ParseLink(raw); ok {
-		log.Println("link: send to the Fish at", addr)
+		log.Println("link: send to the FishLine at", addr)
 		a.showWindow()
 		if u := a.uiRef(); u != nil {
 			u.openNearbyLink(addr) // ui_link_nearby.go
@@ -69,8 +69,8 @@ func (a *App) onOpenURL(raw string) {
 	}
 }
 
-// readLink reads a fish:// link, or a clash:// one where the user lets
-// Fish take them.
+// readLink reads a fishline:// link, or a clash:// one where the user lets
+// FishLine take them.
 func (a *App) readLink(raw string) (provider.AddLink, error) {
 	switch {
 	case !provider.IsClashLink(raw):
@@ -154,7 +154,7 @@ func (u *UI) linkAsked(p *pal, panel ui.Element, l provider.AddLink, why string)
 		if l.Plain {
 			ui.Text(i18n.T("这个地址是 http，没有加密：途经的网络能看到它，也能改动下载的节点。", "This address is http, so it isn't encrypted: networks on the way can see it and change the nodes you download.")).Style(style.FontSize(textBody), style.FontWeight(600), style.TextColor(p.warn))
 		}
-		ui.Text(i18n.T("网页也能打开这种链接。只在你认得这个来源时添加：添加后 Fish 会下载它的节点，并按设定自动更新。", "Any web page can open such a link. Add it only if you know this source: Fish then downloads its nodes and keeps them updated.")).Style(style.FontSize(textBody), style.TextColor(p.ink2))
+		ui.Text(i18n.T("网页也能打开这种链接。只在你认得这个来源时添加：添加后 FishLine 会下载它的节点，并按设定自动更新。", "Any web page can open such a link. Add it only if you know this source: FishLine then downloads its nodes and keeps them updated.")).Style(style.FontSize(textBody), style.TextColor(p.ink2))
 		dialogFoot(func() {
 			button(p, i18n.T("取消", "Cancel"), ctlPlain, ctlM).Key("link-cancel").OnClick(func() { k.open.Set(false) })
 			pill(p, i18n.T("添加", "Add"), true).Key("link-add").AutoFocus().OnClick(func() {

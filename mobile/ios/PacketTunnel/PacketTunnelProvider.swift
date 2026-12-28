@@ -11,21 +11,21 @@ import os
     import WidgetKit
 #endif
 
-let groupID = "group.com.fish.app"
+let groupID = "group.com.fishline.app"
 
 final class PacketTunnelProvider: NEPacketTunnelProvider {
     private var sampler: DispatchSourceTimer?
     private var pressure: DispatchSourceMemoryPressure?
     private var paths: NWPathMonitor?
     /// What follows belongs to this queue.
-    private let queue = DispatchQueue(label: "com.fish.app.tunnel.state", qos: .utility)
+    private let queue = DispatchQueue(label: "com.fishline.app.tunnel.state", qos: .utility)
     private var peak: UInt64 = 0
     private var ticks = 0
     private var freedAt = Date.distantPast
     private var network: String?
     private var pendingReset: DispatchWorkItem?
     private var sleptAt: Date?
-    private let log = OSLog(subsystem: "com.fish.app.tunnel", category: "tunnel")
+    private let log = OSLog(subsystem: "com.fishline.app.tunnel", category: "tunnel")
 
     /// The core's folder in the App Group: the app's data folder there
     /// (app_ios.go), where its core manager writes config.yaml and keeps the
@@ -34,7 +34,7 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
     private var dir: URL {
         let group = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: groupID)!
         #if os(tvOS)
-            let d = group.appendingPathComponent("Library/Caches/Fish/core")
+            let d = group.appendingPathComponent("Library/Caches/FishLine/core")
         #else
             let d = group.appendingPathComponent("core")
         #endif
@@ -82,7 +82,7 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
             if let error { self.failed("settings", error); completionHandler(error); return }
             guard let fd = Self.tunnelFD() else {
                 self.failed("utun", nil)
-                completionHandler(NSError(domain: "fish", code: 1, userInfo: [NSLocalizedDescriptionKey: "找不到 utun 文件描述符"]))
+                completionHandler(NSError(domain: "fishline", code: 1, userInfo: [NSLocalizedDescriptionKey: "找不到 utun 文件描述符"]))
                 return
             }
             let path = self.dir.path

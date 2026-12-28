@@ -4,11 +4,11 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/fish/fish/internal/backup"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/provider"
-	"github.com/fish/fish/internal/ruleset"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/backup"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/provider"
+	"github.com/FishLine/FishLine/internal/ruleset"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // Summary is what an offer holds, as the receiver is told before answering.

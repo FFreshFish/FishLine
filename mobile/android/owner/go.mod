@@ -1,4 +1,4 @@
-module github.com/fish/fish/mobile/android/owner
+module github.com/FishLine/FishLine/mobile/android/owner
 
 // No newer than mihomo's own go line: the core's build requires this module
 // from mihomo's (build.sh), and a dependency may not ask for a newer Go.

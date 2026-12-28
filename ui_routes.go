@@ -17,12 +17,12 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/devnet"
-	"github.com/fish/fish/internal/geo"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/settings"
-	"github.com/fish/fish/internal/speed"
+	"github.com/FishLine/FishLine/internal/devnet"
+	"github.com/FishLine/FishLine/internal/geo"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FishLine/FishLine/internal/speed"
 )
 
 type routesUI struct {
@@ -1358,10 +1358,10 @@ func (u *UI) ruleRow(p *pal, s routes.Service, l routes.Rule) {
 	if !l.Builtin && l.User(s).Unlisted() {
 		ui.Text(unlistedWord()).Style(style.FontSize(textLabel), style.TextColor(p.signal), style.NoWrap(true), style.NoShrink(true))
 	}
-	// Its app was put on the list of apps that skip Fish after it (vpn_rules.go).
+	// Its app was put on the list of apps that skip FishLine after it (vpn_rules.go).
 	if !l.Builtin {
-		ui.Show(func() bool { return appSkipsFish(l.User(s), excludedApps(u.shownSettings())) }, func() {
-			ui.Text(skipsFishWord()).Style(style.FontSize(textLabel), style.TextColor(p.signal), style.NoShrink(true))
+		ui.Show(func() bool { return appSkipsFishLine(l.User(s), excludedApps(u.shownSettings())) }, func() {
+			ui.Text(skipsFishLineWord()).Style(style.FontSize(textLabel), style.TextColor(p.signal), style.NoShrink(true))
 		})
 	}
 	if routes.Resolvable(l.Kind) {
@@ -1437,8 +1437,8 @@ func (u *UI) ruleEdit(p *pal, s routes.Service, l routes.Rule) {
 		}
 		next := ui.Untrack(func() routes.UserRule { r, _ := parsed(); return r })
 		st.editErr.Set("")
-		if appSkipsFish(next, excludedApps(u.settingsNow())) {
-			st.editErr.Set(skipsFishErr(next.Value).Error())
+		if appSkipsFishLine(next, excludedApps(u.settingsNow())) {
+			st.editErr.Set(skipsFishLineErr(next.Value).Error())
 			return
 		}
 		if next.Mihomo() != old.Mihomo() {

@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<title>Fish · 杂志式首屏</title>
+<title>FishLine · 杂志式首屏</title>
 <style>
 /* ------------------------------------------------------------------
    Editorial system
@@ -229,7 +229,7 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
   <div class="window">
     <header class="mast">
       <div class="lights"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
-      <div class="brand"><span class="logo">Fish</span><span class="issue" id="issue"></span></div>
+      <div class="brand"><span class="logo">FishLine</span><span class="issue" id="issue"></span></div>
       <div class="mast-r">
         <button class="tab" data-page="home">今日</button>
         <button class="tab" data-page="activity">活动</button>
@@ -337,7 +337,7 @@ function render() {
   $("issue").textContent = "2026 年 11 月 7 日 · 周六";
   document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("on", t.dataset.page === S.page));
   $("breaking").innerHTML = S.state === "error"
-    ? `<div class="breaking"><span class="label">异常</span><span>系统代理被其他程序改掉了，网页流量现在没有经过 Fish。</span><button class="act" data-fix>重新接管</button></div>`
+    ? `<div class="breaking"><span class="label">异常</span><span>系统代理被其他程序改掉了，网页流量现在没有经过 FishLine。</span><button class="act" data-fix>重新接管</button></div>`
     : S.state === "degraded"
     ? `<div class="breaking warn"><span class="label">已处理</span><span>「开发」的东京 01 连续 3 次超时，已自动换到大阪 01。</span><button class="act">查看</button></div>`
     : "";
@@ -354,7 +354,7 @@ function home() {
   const headline = off ? "未接管" : S.mode === "direct" ? "直接连接" : ex.name;
   const flag = off || S.mode === "direct" ? "" : `<span class="flag">${PLACES[ex.place].flag}</span>`;
   const deck = off
-    ? `Fish 现在没有接管任何流量，所有应用都<b>直接连接</b>互联网。在下方「接管」里选择一种方式即可开始。`
+    ? `FishLine 现在没有接管任何流量，所有应用都<b>直接连接</b>互联网。在下方「接管」里选择一种方式即可开始。`
     : S.mode === "direct"
     ? `直连模式：所有流量<b>不经过任何节点</b>，规则暂停。适合排查网络问题。`
     : `${PLACES[ex.place].name} · ${ex.proto} · 来自 <b>${ex.prov}</b>。${S.mode === "global" ? "全局模式下，<b>所有流量</b>都从这里出去。" : `没有命中其他规则的流量都从这里出去，约占 <b>${Math.round(r0.share * 100)}%</b>。`}`;
@@ -378,7 +378,7 @@ function home() {
     </div>
     <div class="mapwrap"><canvas id="map"></canvas>
       <div class="map-legend">${ROUTES.filter((r) => !r.direct).map((r) => `<span style="opacity:${active(r.id) ? 1 : .35}">${r.name}<i style="background:var(${r.color})"></i></span>`).join("")}</div>
-      <div class="map-cap">${off ? "未接管：没有流量经过 Fish。" : `<b>从你出发的 ${ROUTES.filter((r) => !r.direct && active(r.id)).length} 条线路</b>，线越粗流量越大；光点是正在传输的数据。`}</div>
+      <div class="map-cap">${off ? "未接管：没有流量经过 FishLine。" : `<b>从你出发的 ${ROUTES.filter((r) => !r.direct && active(r.id)).length} 条线路</b>，线越粗流量越大；光点是正在传输的数据。`}</div>
     </div>
   </section>
 
@@ -430,7 +430,7 @@ function entry(id, word, [cls, text]) {
 
 let tickerItems = [];
 function tickerHTML() {
-  if (!takeoverOn()) return `<div class="tk"><span></span><span class="muted">没有经过 Fish 的流量</span></div>`;
+  if (!takeoverOn()) return `<div class="tk"><span></span><span class="muted">没有经过 FishLine 的流量</span></div>`;
   return tickerItems.slice(0, 5).map(([t, a, b, bad], i) => `<div class="tk ${i === 0 ? "new" : ""} ${bad ? "bad" : ""}"><span class="num">${t}</span><span>${a} <span style="color:var(--mute)">· ${b}</span></span></div>`).join("");
 }
 function pushTicker() {

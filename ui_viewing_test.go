@@ -8,8 +8,8 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/speed"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/speed"
 )
 
 // viewingUI is the fixture with many nodes, every route with a main target

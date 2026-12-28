@@ -70,7 +70,7 @@ func dnsRule(user, dev string) string {
 	ids, _ := json.Marshal(ruleActions)
 	u, _ := json.Marshal(user)
 	d, _ := json.Marshal(dev)
-	return fmt.Sprintf(`// Written by fish for TUN mode: lets this user point systemd-resolved at
+	return fmt.Sprintf(`// Written by fishline for TUN mode: lets this user point systemd-resolved at
 // the TUN device's resolver without a password each time TUN starts.
 // Delete the file to undo it.
 polkit.addRule(function(action, subject) {
@@ -88,7 +88,7 @@ polkit.addRule(function(action, subject) {
 }
 
 func rulePath() string {
-	return filepath.Join(rulesDir, fmt.Sprintf("49-fish-tun-%d.rules", ruleUID()))
+	return filepath.Join(rulesDir, fmt.Sprintf("49-fishline-tun-%d.rules", ruleUID()))
 }
 
 // ruleMarkPath is the rule as it was installed, kept beside the copy:

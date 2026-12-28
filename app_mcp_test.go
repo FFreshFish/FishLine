@@ -11,12 +11,12 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/mcp"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/settings"
-	"github.com/fish/fish/internal/sysproxy"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/mcp"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FishLine/FishLine/internal/sysproxy"
 )
 
 // mcpApp is an App on a data folder of its own, with the system proxy out
@@ -28,7 +28,7 @@ func mcpApp(t *testing.T) (a *App, asks *int, answer *[2]bool) {
 	osProxy.enable = func(string, int, []string) error { t.Error("the test tried to enable the system proxy"); return nil }
 	osProxy.disable = func() error { t.Error("the test tried to disable the system proxy"); return nil }
 	osProxy.snapshot = func() (sysproxy.Saved, error) { return sysproxy.Saved{}, nil }
-	// Off, whatever this machine's proxy is: a fish running here on the
+	// Off, whatever this machine's proxy is: a fishline running here on the
 	// default port would otherwise look like this App's own takeover.
 	osProxy.check = func(int) (sysproxy.Status, error) { return sysproxy.Status{}, nil }
 	osProxy.restore = func(context.Context, sysproxy.Saved) error {
@@ -377,17 +377,17 @@ func TestMCPFreeObjects(t *testing.T) {
 }
 
 func TestMCPCommand(t *testing.T) {
-	if got := mcpClaudeCommand("/Applications/fish.app/Contents/MacOS/fish"); got != "claude mcp add --scope user fish -- /Applications/fish.app/Contents/MacOS/fish mcp" {
+	if got := mcpClaudeCommand("/Applications/fishline.app/Contents/MacOS/fishline"); got != "claude mcp add --scope user fishline -- /Applications/fishline.app/Contents/MacOS/fishline mcp" {
 		t.Errorf("command: %s", got)
 	}
-	if got := shellQuote("/Users/me/My Apps/fish.app/x"); got != "'/Users/me/My Apps/fish.app/x'" {
+	if got := shellQuote("/Users/me/My Apps/fishline.app/x"); got != "'/Users/me/My Apps/fishline.app/x'" {
 		t.Errorf("quoted: %s", got)
 	}
 	var cfg map[string]map[string]struct {
 		Command string
 		Args    []string
 	}
-	if err := json.Unmarshal([]byte(mcpJSON("/x/fish")), &cfg); err != nil || cfg["mcpServers"]["fish"].Command != "/x/fish" || cfg["mcpServers"]["fish"].Args[0] != "mcp" {
+	if err := json.Unmarshal([]byte(mcpJSON("/x/fishline")), &cfg); err != nil || cfg["mcpServers"]["fishline"].Command != "/x/fishline" || cfg["mcpServers"]["fishline"].Args[0] != "mcp" {
 		t.Errorf("json: %v %v", cfg, err)
 	}
 	if p := mcpSocket("/short"); p != filepath.Join("/short", "mcp.sock") {

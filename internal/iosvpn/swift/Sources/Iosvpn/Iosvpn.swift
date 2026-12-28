@@ -7,10 +7,10 @@ import NetworkExtension
 
 /// Where the Flutter app kept its choices, in the app's own UserDefaults
 /// (mobile/flutter/ios/Runner/ShellController.swift).
-let flutterPrefsKey = "fish.prefs"
+let flutterPrefsKey = "fishline.prefs"
 
 /// Where Keep's data is, in the app's own UserDefaults.
-let keptKey = "fish.kept"
+let keptKey = "fishline.kept"
 
 func makeVPN() throws -> any VPN { TunnelVPN() }
 
@@ -24,7 +24,7 @@ final class TunnelVPN: VPN, @unchecked Sendable {
 
     /// The extension's identifier: the app's and ".tunnel", as mygo names it
     /// in the development app too (<app>.dev.tunnel).
-    private var tunnelID: String { (Bundle.main.bundleIdentifier ?? "com.fish.app") + ".tunnel" }
+    private var tunnelID: String { (Bundle.main.bundleIdentifier ?? "com.fishline.app") + ".tunnel" }
 
     func groupDir() -> String {
         #if targetEnvironment(simulator)
@@ -33,7 +33,7 @@ final class TunnelVPN: VPN, @unchecked Sendable {
             guard let group = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: groupID) else { return "" }
             #if os(tvOS)
                 // The tunnel looks there too (PacketTunnelProvider.swift).
-                return group.appendingPathComponent("Library/Caches/Fish").path
+                return group.appendingPathComponent("Library/Caches/FishLine").path
             #else
                 return group.path
             #endif
@@ -55,9 +55,9 @@ final class TunnelVPN: VPN, @unchecked Sendable {
         let m = try await TunnelSwitch.saved() ?? NETunnelProviderManager()
         let proto = m.protocolConfiguration as? NETunnelProviderProtocol ?? NETunnelProviderProtocol()
         proto.providerBundleIdentifier = tunnelID
-        proto.serverAddress = "Fish"
+        proto.serverAddress = "FishLine"
         m.protocolConfiguration = proto
-        m.localizedDescription = "Fish"
+        m.localizedDescription = "FishLine"
         try await TunnelSwitch.ready(m, onDemand: onDemand)
         lock.withLock { manager = m }
         try m.connection.startVPNTunnel()

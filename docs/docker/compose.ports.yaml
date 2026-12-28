@@ -1,23 +1,23 @@
-# One fish, several exits: each container, and each machine on the LAN,
+# One fishline, several exits: each container, and each machine on the LAN,
 # picks its route group by the port it uses. See ../docker.md, "Egress for
 # other containers".
 #
 #   docker compose -f compose.ports.yaml up -d
-#   docker exec -it fish fish route use ai <node>      # each group's node
+#   docker exec -it fishline fishline route use ai <node>      # each group's node
 services:
-  fish:
-    image: ghcr.io/fish/fish
-    container_name: fish
+  fishline:
+    image: ghcr.io/FishLine/FishLine
+    container_name: fishline
     restart: unless-stopped
     ports:
       - "7899:7899" # by the rules
       - "7901:7901" # always by ai
       - "7902:7902" # always by media
     volumes:
-      - fish:/data
+      - fishline:/data
     environment:
-      FISH_SUBSCRIPTION: https://example.com/your-subscription
-      FISH_EXTRA_PORTS: 7901=ai 7902=media
+      FISHLINE_SUBSCRIPTION: https://example.com/your-subscription
+      FISHLINE_EXTRA_PORTS: 7901=ai 7902=media
       TZ: Asia/Shanghai
 
   # Programs read these in either case, some in one only (curl takes
@@ -27,10 +27,10 @@ services:
     image: node:22-bookworm # whatever calls the AI APIs
     command: sleep infinity
     environment:
-      http_proxy: http://fish:7901
-      https_proxy: http://fish:7901
-      HTTP_PROXY: http://fish:7901
-      HTTPS_PROXY: http://fish:7901
+      http_proxy: http://fishline:7901
+      https_proxy: http://fishline:7901
+      HTTP_PROXY: http://fishline:7901
+      HTTPS_PROXY: http://fishline:7901
       no_proxy: localhost,127.0.0.1
       NO_PROXY: localhost,127.0.0.1
 
@@ -38,13 +38,13 @@ services:
     image: curlimages/curl # whatever fetches from the streaming sites
     entrypoint: ["sleep", "infinity"]
     environment:
-      http_proxy: http://fish:7902
-      https_proxy: http://fish:7902
-      HTTP_PROXY: http://fish:7902
-      HTTPS_PROXY: http://fish:7902
-      ALL_PROXY: socks5h://fish:7902 # SOCKS5, for what takes it
+      http_proxy: http://fishline:7902
+      https_proxy: http://fishline:7902
+      HTTP_PROXY: http://fishline:7902
+      HTTPS_PROXY: http://fishline:7902
+      ALL_PROXY: socks5h://fishline:7902 # SOCKS5, for what takes it
       no_proxy: localhost,127.0.0.1
       NO_PROXY: localhost,127.0.0.1
 
 volumes:
-  fish:
+  fishline:

@@ -4,7 +4,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/fish/fish/internal/droidscan"
+	"github.com/FishLine/FishLine/internal/droidscan"
 )
 
 type fakeScanner struct{}

@@ -12,8 +12,8 @@ import (
 	"os"
 	"strings"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/nowindow"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/nowindow"
 )
 
 // Trusted says whether programs of this user take the certificates root
@@ -23,7 +23,7 @@ func Trusted(root, leaf *x509.Certificate, name string) bool { return verified(l
 // Install has the user's programs trust root, for websites alone. macOS
 // asks for the user's password, in a dialog of its own.
 func Install(root *x509.Certificate) error {
-	f, err := os.CreateTemp("", "fish-*.pem")
+	f, err := os.CreateTemp("", "fishline-*.pem")
 	if err != nil {
 		return err
 	}
@@ -40,7 +40,7 @@ func Install(root *x509.Certificate) error {
 
 // Remove takes the trust back, and the certificate out of the keychain.
 func Remove(root *x509.Certificate) error {
-	f, err := os.CreateTemp("", "fish-*.pem")
+	f, err := os.CreateTemp("", "fishline-*.pem")
 	if err != nil {
 		return err
 	}

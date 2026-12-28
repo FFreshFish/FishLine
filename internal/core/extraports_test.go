@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/routes"
 	"gopkg.in/yaml.v3"
 )
 
@@ -52,7 +52,7 @@ func listenersOf(t *testing.T, in Input) map[int]listener {
 	}
 	out := map[int]listener{}
 	for _, l := range cfg.Listeners {
-		if l.Name == "fish-probe" {
+		if l.Name == "fishline-probe" {
 			continue
 		}
 		if l.Type != "mixed" || !l.UDP || l.Name != ExtraPortListener(l.Port) {
@@ -137,9 +137,9 @@ func TestExtraPortsInConfig(t *testing.T) {
 
 // TestExtraPortsOfImportedRouting: under a provider's own routing an extra
 // port goes to the group of that config it names, in every mode, whether or
-// not a rule points at the group. A node, a built-in target, one of fish's
+// not a rule points at the group. A node, a built-in target, one of fishline's
 // route ids and a name that is not there open nothing. A name that is one of
-// fish's route ids and a group of the config as well is open under either
+// fishline's route ids and a group of the config as well is open under either
 // routing, and goes to the group of that name there.
 func TestExtraPortsOfImportedRouting(t *testing.T) {
 	im := mustParse(t, strings.Replace(issue33, "rules:", "  - {name: Tokyo, type: select, proxies: [JP-01]}\n  - {name: media, type: select, proxies: [JP-02]}\nrules:", 1))
@@ -153,7 +153,7 @@ func TestExtraPortsOfImportedRouting(t *testing.T) {
 		}
 		in.Imported = nil
 		if got := extraListeners(t, in); fmt.Sprint(got) != fmt.Sprint(own) {
-			t.Errorf("%s mode, Fish's routing: listeners %v, want %v", mode, got, own)
+			t.Errorf("%s mode, FishLine's routing: listeners %v, want %v", mode, got, own)
 		}
 	}
 }
@@ -193,7 +193,7 @@ func TestExtraPortsValidate(t *testing.T) {
 // and one that another program holds is told as the mixed port's is.
 func TestExtraPortsRealCore(t *testing.T) {
 	bin := coreBin(t)
-	dir, err := os.MkdirTemp("", "fish")
+	dir, err := os.MkdirTemp("", "fishline")
 	if err != nil {
 		t.Fatal(err)
 	}

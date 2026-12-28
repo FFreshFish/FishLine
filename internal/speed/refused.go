@@ -4,7 +4,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/fish/fish/internal/mihomo"
+	"github.com/FishLine/FishLine/internal/mihomo"
 )
 
 // Refusals tells, among the failed tests of a URL, the ones the site

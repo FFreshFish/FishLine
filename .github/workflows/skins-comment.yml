@@ -96,7 +96,7 @@ jobs:
             echo
             ids=$(find "$dir" -mindepth 1 -maxdepth 1 -type d -exec basename {} \; | sort)
             if [ -z "$ids" ]; then
-              echo "No previews: this pull request changes no pack the app can draw yet (\`fish skin render\` arrives with internal/skinpack)."
+              echo "No previews: this pull request changes no pack the app can draw yet (\`fishline skin render\` arrives with internal/skinpack)."
             fi
             for id in $ids; do
               echo "#### \`$id\`"

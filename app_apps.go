@@ -10,13 +10,13 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/fish/fish/internal/droidvpn"
-	"github.com/fish/fish/internal/procinfo"
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/droidvpn"
+	"github.com/FishLine/FishLine/internal/procinfo"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 // appChoice is an application the rule editor offers for a rule of kind
-// 应用: one running now, or with connections through fish lately.
+// 应用: one running now, or with connections through fishline lately.
 type appChoice struct {
 	Label  string // Android launcher label, for display and search only
 	Name   string // as a rule names it (routes.AppOf)
@@ -67,7 +67,7 @@ func (a appChoice) icon() image.Image {
 // connections' (their paths, or names), each once: those with connections
 // first, then by name. A running program is offered only when offered says
 // so; a program with connections is offered whatever it is, since its rule
-// is what was asked for. fish itself is never offered. Of two bundles of
+// is what was asked for. fishline itself is never offered. Of two bundles of
 // the same name, one where apps are installed is shown, by its spelling:
 // Claude Code keeps a claude.app of its own beside /Applications/Claude.app.
 func appChoices(running, connected []string, launcher ...droidvpn.App) []appChoice {
@@ -131,7 +131,7 @@ func bundleOf(p, name string) string {
 	return p[:i+1+len(name)]
 }
 
-// ownApp is fish's own application, as a rule would name it.
+// ownApp is fishline's own application, as a rule would name it.
 var ownApp = func() string {
 	exe, err := os.Executable()
 	if err != nil {

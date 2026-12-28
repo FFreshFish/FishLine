@@ -1,10 +1,10 @@
 package main
 
-// The design page, `fish design`: every shared component as the app draws
+// The design page, `fishline design`: every shared component as the app draws
 // it, live over the demo state, with what it is for and the functions that
 // make it. docs/design/index.html has the tokens' values and the rules;
 // what a component looks like is here, as here it is the component itself.
-// It is for who works on fish, and in Chinese only.
+// It is for who works on fishline, and in Chinese only.
 
 import (
 	"fmt"
@@ -16,7 +16,7 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // designPart is a component on the page: its name, the rules it follows,
@@ -120,7 +120,7 @@ func runDesignPage() error {
 	mygo.App.WhenReady(func() {
 		u := designUI()
 		u.win = mygo.NewWindow(mygo.WindowOptions{
-			Title: "Fish 组件", Width: 1180, Height: 820, MinWidth: 960, MinHeight: 600,
+			Title: "FishLine 组件", Width: 1180, Height: 820, MinWidth: 960, MinHeight: 600,
 			BackgroundColor: "light-dark(#f6f4ef, #171615)", Content: ui.View(u.designView),
 		})
 	})

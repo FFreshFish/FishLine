@@ -11,10 +11,10 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/fish/fish/internal/i18n"
+	"github.com/FishLine/FishLine/internal/i18n"
 )
 
-// client goes straight to the address: never through a proxy, Fish's own
+// client goes straight to the address: never through a proxy, FishLine's own
 // included, which would take the request off the local network. Nor does it
 // follow a redirect, which would carry the configuration to another host.
 var client = &http.Client{
@@ -28,7 +28,7 @@ var client = &http.Client{
 	CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
 }
 
-// Hello asks the Fish at addr who it is. Its Addr is addr.
+// Hello asks the FishLine at addr who it is. Its Addr is addr.
 func Hello(ctx context.Context, addr string) (Device, error) {
 	var d Device
 	if !localHost(addr) {
@@ -49,13 +49,13 @@ func Hello(ctx context.Context, addr string) (Device, error) {
 		return d, unreachable(fmt.Errorf("HTTP %d", resp.StatusCode))
 	}
 	if err := json.NewDecoder(io.LimitReader(resp.Body, 4096)).Decode(&d); err != nil || d.ID == "" {
-		return d, unreachable(errors.New("not a Fish"))
+		return d, unreachable(errors.New("not a FishLine"))
 	}
 	d.Addr = addr
 	return d, nil
 }
 
-// Send offers bundle (internal/backup's encoding, unsealed) to the Fish at
+// Send offers bundle (internal/backup's encoding, unsealed) to the FishLine at
 // addr and waits for its answer, as long as AnswerTimeout and a little.
 // Cancelling ctx withdraws the offer there.
 func Send(ctx context.Context, addr string, from Device, bundle []byte, via string) (Answer, error) {
@@ -95,7 +95,7 @@ func Send(ctx context.Context, addr string, from Device, bundle []byte, via stri
 }
 
 func unreachable(err error) error {
-	return fmt.Errorf(i18n.T("连不上对方的 Fish：%v", "Can't reach that Fish: %v"), err)
+	return fmt.Errorf(i18n.T("连不上对方的 FishLine：%v", "Can't reach that FishLine: %v"), err)
 }
 
 func errNotLocal() error {

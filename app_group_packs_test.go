@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/fish/fish/internal/pack"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/pack"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // groupHit is a group pack whose service hit takes the test's host and
@@ -151,7 +151,7 @@ func TestGroupPackInTheCore(t *testing.T) {
 	}
 
 	// A backup carries all of it.
-	backup := filepath.Join(t.TempDir(), "c.fish")
+	backup := filepath.Join(t.TempDir(), "c.fishline")
 	if err := a.exportConfig(backup, ""); err != nil {
 		t.Fatal(err)
 	}

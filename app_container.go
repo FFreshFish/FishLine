@@ -1,31 +1,31 @@
 package main
 
-// fish in a container: `fish daemon` as the image's command, with the
-// data folder a volume (FISH_DATA_DIR) and the proxy port published. A
+// fishline in a container: `fishline daemon` as the image's command, with the
+// data folder a volume (FISHLINE_DATA_DIR) and the proxy port published. A
 // container has no desktop to set a system proxy on and no one at a
 // window, so its first start seeds settings that serve the proxy to the
 // machines around it, and its environment can say what docker-compose
 // would otherwise need `docker exec` for.
 //
-// The environment `fish daemon` reads, at every start:
+// The environment `fishline daemon` reads, at every start:
 //
-//	FISH_CONTAINER       container mode, for any value but "", 0, false,
+//	FISHLINE_CONTAINER       container mode, for any value but "", 0, false,
 //	                      no or off. The first start (no settings.json in
 //	                      the data folder yet) then seeds: the proxy open
 //	                      to the LAN, from private addresses only
 //	                      (containerLanIPs); no system proxy; no process
 //	                      lookup; the language of LANG, else English. The
 //	                      system proxy is refused with a reason, not
-//	                      tried, and fish reaps the orphans PID 1 inherits.
-//	FISH_SUBSCRIPTION    subscription URLs or node links, separated by
+//	                      tried, and fishline reaps the orphans PID 1 inherits.
+//	FISHLINE_SUBSCRIPTION    subscription URLs or node links, separated by
 //	                      new lines or commas: each that no Provider has
 //	                      yet (by its URL, or by the link) is added, as
-//	                      `fish providers add` does. One whose download
+//	                      `fishline providers add` does. One whose download
 //	                      fails is tried again a few times.
-//	FISH_MIXED_PORT      the mixed port (1-65535).
-//	FISH_ALLOW_LAN       whether other machines may use the proxy (a
-//	                      boolean, as FISH_CONTAINER reads).
-//	FISH_LAN_ALLOWED_IPS the networks they may come from, as CIDRs
+//	FISHLINE_MIXED_PORT      the mixed port (1-65535).
+//	FISHLINE_ALLOW_LAN       whether other machines may use the proxy (a
+//	                      boolean, as FISHLINE_CONTAINER reads).
+//	FISHLINE_LAN_ALLOWED_IPS the networks they may come from, as CIDRs
 //	                      separated by commas or spaces.
 //
 // A setting from the environment is saved, as if set by hand, and wins
@@ -48,15 +48,15 @@ import (
 	"strings"
 	"time"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/mcp"
-	"github.com/fish/fish/internal/provider"
-	"github.com/fish/fish/internal/settings"
-	"github.com/fish/fish/internal/tun"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/mcp"
+	"github.com/FishLine/FishLine/internal/provider"
+	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FishLine/FishLine/internal/tun"
 )
 
-const containerEnv = "FISH_CONTAINER"
+const containerEnv = "FISHLINE_CONTAINER"
 
 // containerLanIPs are who a container's proxy answers at first: the
 // private networks (Docker's bridges are among them, and so is a LAN
@@ -78,7 +78,7 @@ func envBool(v string) (on, ok bool) {
 	return false, false
 }
 
-// inContainer says whether fish runs in container mode.
+// inContainer says whether fishline runs in container mode.
 func inContainer() bool { return isContainer(os.Getenv(containerEnv)) }
 
 func isContainer(v string) bool {
@@ -119,31 +119,31 @@ func seedContainer(st *settings.Store, data string) {
 // each with the line that says it; a value that is not one is a line of
 // its own and no change.
 func envSettings(getenv func(string) string) (changes []func(*settings.Settings), lines []string) {
-	if v := strings.TrimSpace(getenv("FISH_MIXED_PORT")); v != "" {
+	if v := strings.TrimSpace(getenv("FISHLINE_MIXED_PORT")); v != "" {
 		if n, err := strconv.Atoi(v); err == nil && n >= 1 && n <= 65535 {
 			changes = append(changes, func(s *settings.Settings) { s.MixedPort = n })
-			lines = append(lines, "FISH_MIXED_PORT: port "+v)
+			lines = append(lines, "FISHLINE_MIXED_PORT: port "+v)
 		} else {
-			lines = append(lines, "FISH_MIXED_PORT: not a port, ignored: "+v)
+			lines = append(lines, "FISHLINE_MIXED_PORT: not a port, ignored: "+v)
 		}
 	}
-	if v := getenv("FISH_ALLOW_LAN"); strings.TrimSpace(v) != "" {
+	if v := getenv("FISHLINE_ALLOW_LAN"); strings.TrimSpace(v) != "" {
 		if on, ok := envBool(v); ok {
 			changes = append(changes, func(s *settings.Settings) { s.AllowLan = on })
-			lines = append(lines, fmt.Sprintf("FISH_ALLOW_LAN: allowLan %v", on))
+			lines = append(lines, fmt.Sprintf("FISHLINE_ALLOW_LAN: allowLan %v", on))
 		} else {
-			lines = append(lines, "FISH_ALLOW_LAN: not a boolean, ignored: "+v)
+			lines = append(lines, "FISHLINE_ALLOW_LAN: not a boolean, ignored: "+v)
 		}
 	}
-	if v := strings.TrimSpace(getenv("FISH_LAN_ALLOWED_IPS")); v != "" {
+	if v := strings.TrimSpace(getenv("FISHLINE_LAN_ALLOWED_IPS")); v != "" {
 		nets := settings.SplitList(v)
 		o := core.DefaultOptions.Clone()
 		o.LanAllowedIPs = nets
 		if err := o.Validate(); err == nil && len(nets) > 0 {
 			changes = append(changes, func(s *settings.Settings) { s.LanAllowedIPs = slices.Clone(nets) })
-			lines = append(lines, "FISH_LAN_ALLOWED_IPS: "+strings.Join(nets, " "))
+			lines = append(lines, "FISHLINE_LAN_ALLOWED_IPS: "+strings.Join(nets, " "))
 		} else {
-			lines = append(lines, "FISH_LAN_ALLOWED_IPS: ignored: "+fmt.Sprint(err))
+			lines = append(lines, "FISHLINE_LAN_ALLOWED_IPS: ignored: "+fmt.Sprint(err))
 		}
 	}
 	return changes, lines
@@ -189,7 +189,7 @@ func errNoSystemProxy() error {
 	return errors.New(i18n.T("容器里没有系统代理可设：请让程序直接使用代理端口，或用 TUN", "A container has no system proxy to set: point programs at the proxy port, or use TUN"))
 }
 
-// envSources are the entries of FISH_SUBSCRIPTION: split at new lines,
+// envSources are the entries of FISHLINE_SUBSCRIPTION: split at new lines,
 // and at commas where what follows starts a URL or a link, so that a
 // comma inside one (a query's, a node's name) stays.
 func envSources(v string) []string {
@@ -249,9 +249,9 @@ func hasSource(ps []provider.Provider, src string, content func(id string) strin
 // added is tried again: the network may come up after the container.
 var envRetries = []time.Duration{15 * time.Second, time.Minute, 5 * time.Minute}
 
-// addEnvProviders adds FISH_SUBSCRIPTION's sources that are not there.
+// addEnvProviders adds FISHLINE_SUBSCRIPTION's sources that are not there.
 func (a *App) addEnvProviders() {
-	srcs := envSources(os.Getenv("FISH_SUBSCRIPTION"))
+	srcs := envSources(os.Getenv("FISHLINE_SUBSCRIPTION"))
 	for i := 0; len(srcs) > 0; i++ {
 		var left []string
 		for _, src := range srcs {
@@ -277,7 +277,7 @@ func (a *App) addEnvProvider(src string) bool {
 	host := sourceHost(src)
 	kind, err := provider.Detect(src)
 	if err != nil || kind == provider.File {
-		log.Printf("env: FISH_SUBSCRIPTION: an entry (%s) is not a subscription URL or a node link, skipped", host)
+		log.Printf("env: FISHLINE_SUBSCRIPTION: an entry (%s) is not a subscription URL or a node link, skipped", host)
 		return true
 	}
 	content := func(id string) string {
@@ -285,17 +285,17 @@ func (a *App) addEnvProvider(src string) bool {
 		return string(b)
 	}
 	if p, ok := hasSource(a.providers.List(), src, content); ok {
-		log.Printf("env: FISH_SUBSCRIPTION: provider %s (%s) is there already", p.ID, host)
+		log.Printf("env: FISHLINE_SUBSCRIPTION: provider %s (%s) is there already", p.ID, host)
 		return true
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 	defer cancel()
 	v, err := a.addProvider(ctx, src)
 	if err != nil {
-		log.Printf("env: FISH_SUBSCRIPTION: adding %s: %s", host, redact(err, src))
+		log.Printf("env: FISHLINE_SUBSCRIPTION: adding %s: %s", host, redact(err, src))
 		return false
 	}
-	log.Printf("env: FISH_SUBSCRIPTION: added provider %s (%s)", v.ID, host)
+	log.Printf("env: FISHLINE_SUBSCRIPTION: added provider %s (%s)", v.ID, host)
 	return true
 }
 
@@ -316,7 +316,7 @@ func redact(err error, src string) string {
 	return msg
 }
 
-// healthTool answers `fish health`: whether the core runs and its mixed
+// healthTool answers `fishline health`: whether the core runs and its mixed
 // port takes a connection, which is what a container's health check
 // asks. It reads no more than that, to answer at once.
 func (a *App) healthTool() mcp.Tool {

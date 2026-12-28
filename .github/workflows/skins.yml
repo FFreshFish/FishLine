@@ -4,7 +4,7 @@
 # with write access, so it is a separate workflow that never runs the pull
 # request's code, only reads the images this one leaves.
 #
-# Merged to main, the packs are published under fish.dev/skins/ by
+# Merged to main, the packs are published under fishline.dev/skins/ by
 # pages.yml.
 name: Skins
 
@@ -48,17 +48,17 @@ jobs:
       - name: The gallery's own tests (every skins/*/skin.json against the schema among them)
         run: go test ./internal/skingallery/...
 
-      - name: The engine's check, fish skin check
+      - name: The engine's check, fishline skin check
         run: |
           if [ ! -d internal/skinpack ]; then
-            echo "::notice::internal/skinpack is not in this tree yet: fish skin check skipped, the schema and budgets above stand in"
+            echo "::notice::internal/skinpack is not in this tree yet: fishline skin check skipped, the schema and budgets above stand in"
             exit 0
           fi
-          CGO_ENABLED=0 go build -o "$RUNNER_TEMP/fish" .
+          CGO_ENABLED=0 go build -o "$RUNNER_TEMP/fishline" .
           status=0
           for d in skins/*/; do
             echo "== $d"
-            "$RUNNER_TEMP/fish" skin check "$d" || status=1
+            "$RUNNER_TEMP/fishline" skin check "$d" || status=1
           done
           exit $status
 

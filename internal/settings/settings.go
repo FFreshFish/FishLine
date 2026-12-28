@@ -16,9 +16,10 @@ import (
 	"sync"
 	"unicode"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/brand"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 type Settings struct {
@@ -61,12 +62,12 @@ type Settings struct {
 	// Windows TUN's core stops queries to the others with the firewall
 	// (strict-route): settings saved before this existed take them over too.
 	TunKeepDNS bool `json:"tunKeepSystemDns"`
-	// GatewayAuto: with the gateway on, fish hands out the LAN's addresses
+	// GatewayAuto: with the gateway on, fishline hands out the LAN's addresses
 	// itself (DHCP), so that every device uses it without being set up.
 	// Without it devices are pointed at the gateway by hand.
 	GatewayAuto bool `json:"gatewayAuto,omitempty"`
 	// GatewayAutoLAN is the LAN automatic was turned on for (its network,
-	// router and the router's hardware address): fish hands out addresses
+	// router and the router's hardware address): fishline hands out addresses
 	// nowhere else, so a laptop taken to another network offers itself to
 	// nobody there.
 	GatewayAutoLAN string `json:"gatewayAutoLan,omitempty"`
@@ -98,7 +99,7 @@ type Settings struct {
 	Routing routes.Plan `json:"routing,omitzero"`
 	// ImportedRouting is the provider whose own groups and rules are used
 	// in place of Routing and Rules, which are kept for coming back; "" for
-	// Fish's own routing.
+	// FishLine's own routing.
 	ImportedRouting string `json:"importedRouting,omitempty"`
 	// ImportedTestURLs are what groups of a provider's own routing are
 	// tested against where the user chose it: provider id → the group's
@@ -112,7 +113,7 @@ type Settings struct {
 	// It only says what is shown: no group's range depends on it.
 	CommonRegions []string `json:"commonRegions,omitempty"`
 
-	// StartHidden: opened at login, Fish stays in the menu bar.
+	// StartHidden: opened at login, FishLine stays in the menu bar.
 	StartHidden bool `json:"startHidden"`
 	// Lightweight (轻量模式): closing the main window lets the whole
 	// interface go, not only hides it, and opening it makes it anew
@@ -146,15 +147,15 @@ type Settings struct {
 	SubscriptionViaProxy bool `json:"subscriptionViaProxy"`
 
 	// Tailnet is a tailnet the core joins itself, where the Tailscale app
-	// can't run beside fish: Android lets one app at a time be the VPN.
+	// can't run beside fishline: Android lets one app at a time be the VPN.
 	Tailnet Tailnet `json:"tailnet,omitzero"`
 
-	// Nearby is this machine as the other Fishs on its network see it
+	// Nearby is this machine as the other FishLines on its network see it
 	// (internal/nearby): its own, never exported.
 	Nearby Nearby `json:"nearby,omitzero"`
 
 	// Android. VPNExcluded is the packages whose traffic stays out of the
-	// VPN (不走 Fish 的 App). HideFromRecents keeps the app out of the
+	// VPN (不走 FishLine 的 App). HideFromRecents keeps the app out of the
 	// recent apps. NoBootStart leaves the VPN off after a restart, where it
 	// otherwise comes back if it was on. NoNotifySpeed keeps the rates out
 	// of the VPN's notification, which has always shown them: TraySpeed's
@@ -169,16 +170,31 @@ type Settings struct {
 	// VPN is turned on.
 	VPNOnDemand bool `json:"vpnOnDemand,omitempty"`
 
-	// Processing is which sites' requests Fish reads and what it changes in
+	// Processing is which sites' requests FishLine reads and what it changes in
 	// them (请求处理), and ProcessingOn whether it does.
 	Processing   Processing `json:"processing,omitzero"`
 	ProcessingOn bool       `json:"processingOn,omitempty"`
+
+	// FishLine / Bettbox-aligned preferences:
+	// NodeCardView switches route & provider node lists to card grid view.
+	NodeCardView bool `json:"nodeCardView,omitempty"`
+	// ManagedRouting enables out-of-the-box managed routing rules & failover.
+	ManagedRouting bool `json:"managedRouting,omitempty"`
+	// AgeSecretKeys are machine-local Age X25519 secret keys / passphrases
+	// used to transparently decrypt Age-encrypted profiles (never exported).
+	AgeSecretKeys []string `json:"ageSecretKeys,omitempty"`
+	// LowMemoryMode lowers Go heap soft limit and trims OS working set more
+	// aggressively for low-footprint desktop/mobile background residency.
+	LowMemoryMode bool `json:"lowMemoryMode,omitempty"`
+	// SmartAutoStop & AutoStopMinutes enable mobile Doze / idle auto-stop.
+	SmartAutoStop   bool `json:"smartAutoStop,omitempty"`
+	AutoStopMinutes int  `json:"autoStopMinutes,omitempty"`
 
 	// The core's options, the 设置 window's; their keys sit at this level.
 	core.Options
 }
 
-// Nearby is how this Fish shows itself to the others nearby.
+// Nearby is how this FishLine shows itself to the others nearby.
 type Nearby struct {
 	// ID tells this install apart, random and kept; made on first start.
 	ID string `json:"id,omitempty"`
@@ -357,10 +373,15 @@ var Defaults = Settings{
 	MixedPort:             7899,
 	Bypass:                []string{"localhost", "127.0.0.1", "*.local", "169.254/16", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "timestamp.apple.com"},
 	LogLevel:              "info",
-	TestURL:               "http://cp.cloudflare.com/generate_204",
+	TestURL:               brand.DefaultTestURL,
 	DownloadURL:           "https://speed.cloudflare.com/__down?bytes=50000000",
+	ManagedRouting:        true,
+	AutoStopMinutes:       30,
 	Options:               core.DefaultOptions,
 }
+
+// PresetTestURLs are the Bettbox-aligned true-connection test URL presets.
+var PresetTestURLs = brand.PresetTestURLs
 
 // DefaultToggleShortcut is the shortcut that shows the window until one
 // is recorded: ⌘⇧B on the Mac. Elsewhere none, as Ctrl and Win with
@@ -454,7 +475,7 @@ func Decode(b []byte) (Settings, error) {
 }
 
 // takeMachine makes s's settings of the machine those of from: what
-// depends on the computer fish runs on, or decides who reaches it, and so
+// depends on the computer fishline runs on, or decides who reaches it, and so
 // has no business in a configuration carried to another. They are the
 // takeover and the gateway, the ports and the LAN's access, the interface
 // and the TUN device's name, the developer networks, the dashboards'
@@ -484,6 +505,9 @@ func (s *Settings) takeMachine(from Settings) {
 	s.NoNotifySpeed = from.NoNotifySpeed
 	s.VPNOnDemand = from.VPNOnDemand
 	s.ProcessingOn = from.ProcessingOn // it takes this machine's certificate; the sites and the rules travel
+	s.AgeSecretKeys = from.AgeSecretKeys
+	s.LowMemoryMode = from.LowMemoryMode
+	s.SmartAutoStop, s.AutoStopMinutes = from.SmartAutoStop, from.AutoStopMinutes
 }
 
 // Portable is s as it is exported: the settings of the machine are the
@@ -537,6 +561,7 @@ func (s Settings) Clone() Settings {
 	s.CommonRegions = slices.Clone(s.CommonRegions)
 	s.GatewayDevices = slices.Clone(s.GatewayDevices)
 	s.VPNExcluded = slices.Clone(s.VPNExcluded)
+	s.AgeSecretKeys = slices.Clone(s.AgeSecretKeys)
 	s.Processing = s.Processing.Clone()
 	if s.WebDAVKeepBackups != nil {
 		n := *s.WebDAVKeepBackups
@@ -625,8 +650,8 @@ func writeAtomic(path string, b []byte) error {
 	return os.Rename(tmp, path)
 }
 
-// ResetCore puts the core's options back to Fish's defaults. What decides
-// who reaches Fish stays: the takeover, the mode, the ports, the LAN's
+// ResetCore puts the core's options back to FishLine's defaults. What decides
+// who reaches FishLine stays: the takeover, the mode, the ports, the LAN's
 // access and the dashboards' controller; so does the language.
 func (s *Settings) ResetCore() {
 	d := Defaults.Clone()

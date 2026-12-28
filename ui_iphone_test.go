@@ -9,8 +9,8 @@ import (
 	"github.com/egoist/mygo"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // asIOS has what follows run as on an iPhone or an iPad: a phone's system,
@@ -69,10 +69,10 @@ func TestIOSSetupOffersTheVPNAlone(t *testing.T) {
 	if !tt.HasText("个节点已就绪") {
 		t.Fatalf("not at the second step: %q", tt.Texts())
 	}
-	if !tt.HasText("开启 Fish") || !hasTextPart(tt, "所有应用都会通过 Fish 上网") {
+	if !tt.HasText("开启 FishLine") || !hasTextPart(tt, "所有应用都会通过 FishLine 上网") {
 		t.Errorf("the second step does not offer the VPN: %q", tt.Texts())
 	}
-	for _, s := range []string{"系统代理", "开启后，浏览器和大多数应用会通过 Fish 上网。"} {
+	for _, s := range []string{"系统代理", "开启后，浏览器和大多数应用会通过 FishLine 上网。"} {
 		if tt.HasText(s) {
 			t.Errorf("the second step offers %q on an iPhone", s)
 		}
@@ -90,10 +90,10 @@ func TestIOSSetupSaysWhatHappensToData(t *testing.T) {
 	prev := i18n.Lang()
 	t.Cleanup(func() { i18n.Set(prev) })
 	langs := []struct{ lang, says, policy, url string }{
-		{"zh", "Fish 不收集你的数据", "隐私政策", "https://fish.dev/docs/privacy/"},
-		{"zh-Hant", "Fish 不收集你的資料", "隱私權政策", "https://fish.dev/docs/privacy/"},
-		{"en", "Fish collects no data about you", "Privacy policy", "https://fish.dev/en/docs/privacy/"},
-		{"ja", "データを収集せず", "プライバシーポリシー", "https://fish.dev/en/docs/privacy/"},
+		{"zh", "FishLine 不收集你的数据", "隐私政策", "https://fishline.dev/docs/privacy/"},
+		{"zh-Hant", "FishLine 不收集你的資料", "隱私權政策", "https://fishline.dev/docs/privacy/"},
+		{"en", "FishLine collects no data about you", "Privacy policy", "https://fishline.dev/en/docs/privacy/"},
+		{"ja", "データを収集せず", "プライバシーポリシー", "https://fishline.dev/en/docs/privacy/"},
 	}
 	u := setupFixture(t)
 	tt := ui.NewTester(u.view, 1060, 760)

@@ -1,17 +1,17 @@
 <p align="center">
-  <img src="site/icon.png" width="112" alt="Fish">
+  <img src="site/icon.png" width="112" alt="FishLine">
 </p>
 
-<h1 align="center">Fish</h1>
+<h1 align="center">FishLine</h1>
 
 <p align="center">
-Fish; macOS, Windows, Linux ve Android için <a href="https://github.com/MetaCubeX/mihomo">mihomo</a> (Clash Meta) tabanlı bir istemcidir: Electron veya WebView değil, yerel (native) bir uygulamadır.
+FishLine; macOS, Windows, Linux ve Android için <a href="https://github.com/MetaCubeX/mihomo">mihomo</a> (Clash Meta) tabanlı bir istemcidir: Electron veya WebView değil, yerel (native) bir uygulamadır.
 </p>
 
 <p align="center">
-  <a href="https://github.com/fish/fish/releases/latest"><b>İndir</b></a> ·
-  <a href="https://fish.dev/">Web Sitesi</a> ·
-  <a href="https://fish.dev/en/docs/">Belgeler</a> ·
+  <a href="https://github.com/FishLine/FishLine/releases/latest"><b>İndir</b></a> ·
+  <a href="https://fishline.dev/">Web Sitesi</a> ·
+  <a href="https://fishline.dev/en/docs/">Belgeler</a> ·
   <a href="https://t.me/+BI3KVgBn7SE3YjVh">Telegram</a> ·
   <a href="README.md">English</a> ·
   <a href="README.zh-CN.md">简体中文</a>
@@ -21,8 +21,8 @@ Fish; macOS, Windows, Linux ve Android için <a href="https://github.com/MetaCub
 > Bu sayfa topluluk tarafından çevrilmiştir ve 27 Kasım 2026 tarihli İngilizce sürüme dayanır; sonraki değişiklikler buraya yansımamış olabilir. Güncel ve geçerli sürüm için [İngilizce README](README.md)'ye bakın.
 
 <p align="center">
-  <a href="https://github.com/fish/fish/releases/latest"><img src="https://img.shields.io/github/v/release/fish/fish?label=release" alt="Son sürüm"></a>
-  <a href="https://github.com/fish/fish/releases"><img src="https://img.shields.io/github/downloads/fish/fish/total?label=downloads" alt="İndirmeler"></a>
+  <a href="https://github.com/FishLine/FishLine/releases/latest"><img src="https://img.shields.io/github/v/release/FishLine/FishLine?label=release" alt="Son sürüm"></a>
+  <a href="https://github.com/FishLine/FishLine/releases"><img src="https://img.shields.io/github/downloads/FishLine/FishLine/total?label=downloads" alt="İndirmeler"></a>
 </p>
 
 <p align="center">
@@ -32,7 +32,7 @@ Fish; macOS, Windows, Linux ve Android için <a href="https://github.com/MetaCub
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="site/shots/home-en-dark.webp">
-    <img src="site/shots/home-en.webp" width="880" alt="Fish ana penceresi">
+    <img src="site/shots/home-en.webp" width="880" alt="FishLine ana penceresi">
   </picture>
 </p>
 
@@ -43,7 +43,7 @@ Arayüz Go ile geliştirilmiştir ve hem masaüstünde hem Android'de WebView ol
 - **Her amaç için ayrı bir düğüm (node).** Yapay zeka servisleri, yayın akışı, geliştirme ve diğerleri ayrı rotalardır; her birinin kendi düğümü vardır ve elle ya da hıza göre seçilir.
 - **Clash yapılandırmaları olduğu gibi.** Abonelik bağlantıları, düğüm bağlantıları, QR kodları ve kendi gruplarını ve kurallarını koruyabilen tam Clash veya mihomo yapılandırmaları.
 - **Geliştirici makineleri için tasarlandı.** macOS ve Linux'ta Docker, terminal ve Git tek tıkla ayarlanır; npm, pip, Go ve Cargo yansıları (mirror) ölçülür ve değiştirilir; yerel ağ (LAN), Tailscale ve şirket VPN'leri doğrudan geçer.
-- **Bir komut satırı, bir TUI ve bir arka plan hizmeti (daemon).** `fish` çalışan uygulamayı yönetir, betikler için `--json` desteği sunar; `fish tui` SSH üzerinden çalışır; `fish daemon` penceresiz çalışır.
+- **Bir komut satırı, bir TUI ve bir arka plan hizmeti (daemon).** `fishline` çalışan uygulamayı yönetir, betikler için `--json` desteği sunar; `fishline tui` SSH üzerinden çalışır; `fishline daemon` penceresiz çalışır.
 - **Ajanlar için bir MCP sunucusu.** Claude Code ve diğer ajanlar durumu okuyup bağlantı sorunlarını giderir ve bir şeyi değiştirmeden önce size sorar.
 - **Ağ geçidi (Gateway) modu.** Tek bir Mac veya Linux bilgisayar yerel ağdaki (LAN) TV'leri ve konsolları taşır.
 
@@ -52,7 +52,7 @@ Arayüz Go ile geliştirilmiştir ve hem masaüstünde hem Android'de WebView ol
 Ekran görüntüleri macOS'tendir.
 
 ### Rotalar
-Trafiği amaca göre yönlendirin ve çıkış düğümlerini elle veya hıza göre otomatik seçin. Grupların, test sitelerinin ve indirme testinin nasıl çalıştığı: [Rota grupları ve düğümler](https://fish.dev/en/docs/routes/).
+Trafiği amaca göre yönlendirin ve çıkış düğümlerini elle veya hıza göre otomatik seçin. Grupların, test sitelerinin ve indirme testinin nasıl çalıştığı: [Rota grupları ve düğümler](https://fishline.dev/en/docs/routes/).
 
 <img src="site/shots/routes-en.webp" width="880" alt="Rotalar">
 
@@ -67,12 +67,12 @@ Her kaynak için veri kullanımı ve son kullanma tarihi gösterilecek şekilde 
 <img src="site/shots/providers-en.webp" width="880" alt="Sağlayıcılar">
 
 ### Menü çubuğu
-Sistem vekil sunucusu (proxy) devralmasını açıp kapatın, vekil sunucu modlarını değiştirin ve hiçbir kuralın eşleşmediği trafik için düğümü menü çubuğundan ya da Windows ve Linux'ta sistem tepsisinden seçin. Omarchy üzerinde Fish simgesini çubuğun tepsisine sabitleyin, aksi halde tepsi çekmecesinde katlı kalır.
+Sistem vekil sunucusu (proxy) devralmasını açıp kapatın, vekil sunucu modlarını değiştirin ve hiçbir kuralın eşleşmediği trafik için düğümü menü çubuğundan ya da Windows ve Linux'ta sistem tepsisinden seçin. Omarchy üzerinde FishLine simgesini çubuğun tepsisine sabitleyin, aksi halde tepsi çekmecesinde katlı kalır.
 
 <img src="site/shots/panel-en.webp" width="300" alt="Menü çubuğu paneli">
 
 ### Temalar
-Temalar tüm arayüzün görünümünü değiştirir. Ayarlar > Görünüm altındaki [tema galerisinde](https://fish.dev/skins/) bir temaya basınca indirilir, bir daha basınca uygulanır; yirmiden fazla tema var, bazılarını topluluk yaptı.
+Temalar tüm arayüzün görünümünü değiştirir. Ayarlar > Görünüm altındaki [tema galerisinde](https://fishline.dev/skins/) bir temaya basınca indirilir, bir daha basınca uygulanır; yirmiden fazla tema var, bazılarını topluluk yaptı.
 
 <table>
   <tr>
@@ -108,18 +108,18 @@ Temalar tüm arayüzün görünümünü değiştirir. Ayarlar > Görünüm altı
 
 ### Diğer
 - **Özel kurallar**: Belirli alan adlarını, anahtar kelimeleri, IP aralıklarını veya GeoSite ve GeoIP listelerini yönlendirin ve adreslerin nereye gittiğini test edin; mihomo sözdiziminde yapıştırılan bir kural da çalışır; macOS, Windows, Linux ve Android 10 veya üzeri sürümlerde uygulamaya göre de yönlendirme yapabilirsiniz: bir rota grubuna bir App kuralı ekleyin ve o uygulamanın tüm bağlantıları onun üzerinden geçsin.
-- **Hizmet paketleri**: Bir hizmetin ihtiyaç duyduğu her şeyi tek seferde içe aktarın: siteleri, kural kümeleri, uygulamaları ve istediği çıkış. İncelenmiş [paket galerisinden](packs/) (şimdilik Notion, Figma, Slack ve Linear), bir bağlantıdan veya dosyadan ekleyin; siz onaylamadan hiçbir şey eklenmez ve kurallar her gün güncellenir. Bkz. [Service packs](https://fish.dev/en/docs/routes/#service-packs).
-- **QUIC engelleme**: Tek bir rota grubunun QUIC trafiğini (UDP 443) reddedin; siteleri ve uygulamaları aynı düğüm üzerinden TCP'ye döner. Düğüm UDP'yi yavaşlattığında veya düşürdüğünde bu genellikle daha kararlıdır. `fish route quic ai on` aynı işi yapar.
+- **Hizmet paketleri**: Bir hizmetin ihtiyaç duyduğu her şeyi tek seferde içe aktarın: siteleri, kural kümeleri, uygulamaları ve istediği çıkış. İncelenmiş [paket galerisinden](packs/) (şimdilik Notion, Figma, Slack ve Linear), bir bağlantıdan veya dosyadan ekleyin; siz onaylamadan hiçbir şey eklenmez ve kurallar her gün güncellenir. Bkz. [Service packs](https://fishline.dev/en/docs/routes/#service-packs).
+- **QUIC engelleme**: Tek bir rota grubunun QUIC trafiğini (UDP 443) reddedin; siteleri ve uygulamaları aynı düğüm üzerinden TCP'ye döner. Düğüm UDP'yi yavaşlattığında veya düşürdüğünde bu genellikle daha kararlıdır. `fishline route quic ai on` aynı işi yapar.
 - **Ölçülen çıkış konumları**: Cloudflare trace üzerinden gerçek çıkış konumlarını doğrulayın.
 - **Ağ geçidi (Gateway) modu** (macOS, Linux; Windows'ta otomatik adres dağıtımı olmadan): Bu bilgisayarı TV'ler ve konsollar gibi cihazlar için bir LAN ağ geçidine dönüştürün. İnsanlar ve ajanlar için tam kılavuz [docs/gateway.md](docs/gateway.md) dosyasındadır.
 - **TUN** (macOS, Windows, Linux): Sistem vekil sunucusu ayarlarını yok sayan uygulamalardan gelen trafiği yakalayın.
-- **Geliştirici araçları** (macOS, Linux): Docker, terminal ve Git sistem vekil sunucusunu yok sayar. Fish hangilerinin bağlı olmadığını listeler, kendi yapılandırmalarını tek tıkla yazar ve geri aldığınızda temiz bir şekilde kaldırır.
+- **Geliştirici araçları** (macOS, Linux): Docker, terminal ve Git sistem vekil sunucusunu yok sayar. FishLine hangilerinin bağlı olmadığını listeler, kendi yapılandırmalarını tek tıkla yazar ve geri aldığınızda temiz bir şekilde kaldırır.
 - **İndirme kaynakları**: npm, pip, Go ve Cargo için resmi kaynağı ve her yansıyı ölçer ve tek tıkla geçiş yapar. Mevcut kaynak yanıt vermeyi durdurduğunda, tek tıkla yanıt veren en hızlı kaynağa geçirir veya tekrar bir düğüm üzerinden gönderir.
 - **Özel ağlar**: LAN, Tailscale ve şirket VPN'inizdeki adresler genel (global) modda da otomatik olarak doğrudan geçer.
-- **Çıkış kilidi (Exit lock)**: AI gibi bir rota grubunu panodaki sayfasından kilitleyin: trafiği yalnızca bir düğüm üzerinden geçer ve hiçbir düğüm taşıyamadığında doğrudan gönderilmek yerine kesilir; bu kural global, direct modlarında ve devralma kapalıyken de geçerlidir. Fish kapandığında hiçbir şey engellenmez. `fish route lock ai` aynı işi yapar. TUN ile ve TUN olmadan neleri tuttuğu ve Android üzerindeki davranışı: [Devralma, TUN ve çıkış kilidi](https://fish.dev/en/docs/takeover/#exit-lock).
-- **MCP**: Claude Code ve diğer ajanların durumu okuması ve bağlantı sorunlarını gidermesi için yerleşik MCP sunucusu. Varsayılan olarak ayarları değiştirmeden önce size sorar; ajanların sormadan değiştirmesine yalnızca siz izin verebilirsiniz: Ayarlar > MCP'de ya da kendi terminalinizde `fish settings set mcpPolicy allow` ile, onaylamak için `allow` yazarak. Aşağıdaki komut macOS içindir; Windows ve Linux'ta Fish programının yolunu kullanın.
+- **Çıkış kilidi (Exit lock)**: AI gibi bir rota grubunu panodaki sayfasından kilitleyin: trafiği yalnızca bir düğüm üzerinden geçer ve hiçbir düğüm taşıyamadığında doğrudan gönderilmek yerine kesilir; bu kural global, direct modlarında ve devralma kapalıyken de geçerlidir. FishLine kapandığında hiçbir şey engellenmez. `fishline route lock ai` aynı işi yapar. TUN ile ve TUN olmadan neleri tuttuğu ve Android üzerindeki davranışı: [Devralma, TUN ve çıkış kilidi](https://fishline.dev/en/docs/takeover/#exit-lock).
+- **MCP**: Claude Code ve diğer ajanların durumu okuması ve bağlantı sorunlarını gidermesi için yerleşik MCP sunucusu. Varsayılan olarak ayarları değiştirmeden önce size sorar; ajanların sormadan değiştirmesine yalnızca siz izin verebilirsiniz: Ayarlar > MCP'de ya da kendi terminalinizde `fishline settings set mcpPolicy allow` ile, onaylamak için `allow` yazarak. Aşağıdaki komut macOS içindir; Windows ve Linux'ta FishLine programının yolunu kullanın.
   ```bash
-  claude mcp add --scope user fish -- /Applications/fish.app/Contents/MacOS/fish mcp
+  claude mcp add --scope user fishline -- /Applications/fishline.app/Contents/MacOS/fishline mcp
   ```
 - **Ayarlar ve diller**: Aranabilir ayarlar (⌘F); İngilizce, Basitleştirilmiş Çince, Geleneksel Çince ve Japonca; açık ve koyu tema.
 
@@ -128,44 +128,44 @@ Temalar tüm arayüzün görünümünü değiştirir. Ayarlar > Görünüm altı
 macOS, [Homebrew](https://brew.sh) ile:
 
 ```bash
-brew install --cask fish/tap/fish
+brew install --cask FishLine/tap/fishline
 ```
 
 Windows, PowerShell'de:
 
 ```powershell
-irm https://github.com/fish/fish/releases/latest/download/install.ps1 | iex
+irm https://github.com/FishLine/FishLine/releases/latest/download/install.ps1 | iex
 ```
 
-Debian, Ubuntu ve Fedora. Bu işlem imzalı bir paket deposu ekler, böylece `apt` veya `dnf` bundan sonra Fish'ı günceller:
+Debian, Ubuntu ve Fedora. Bu işlem imzalı bir paket deposu ekler, böylece `apt` veya `dnf` bundan sonra FishLine'ı günceller:
 
 ```bash
-curl -fsSL https://fish.github.io/packages/install.sh | sh
+curl -fsSL https://FishLine.github.io/packages/install.sh | sh
 ```
 
-Ekranı olmayan bir sunucu, NAS veya yönlendirici, Docker'da (amd64, arm64, armv7): imaj `ghcr.io/fish/fish`; NAS arayüzlerinin arama yaptığı Docker Hub'da ise `fish/fish`. Ardından `docker exec -it fish fish tui`; TUN, ağ geçidi modu, compose dosyaları, Synology ve Unraid ile ajanlar için MCP [docs/docker.md](docs/docker.md) dosyasındadır:
+Ekranı olmayan bir sunucu, NAS veya yönlendirici, Docker'da (amd64, arm64, armv7): imaj `ghcr.io/FishLine/FishLine`; NAS arayüzlerinin arama yaptığı Docker Hub'da ise `FishLine/FishLine`. Ardından `docker exec -it fishline fishline tui`; TUN, ağ geçidi modu, compose dosyaları, Synology ve Unraid ile ajanlar için MCP [docs/docker.md](docs/docker.md) dosyasındadır:
 
 ```bash
-docker run -d --name fish --restart unless-stopped -p 7899:7899 -v fish:/data \
-  -e FISH_SUBSCRIPTION='<subscription URL>' ghcr.io/fish/fish
+docker run -d --name fishline --restart unless-stopped -p 7899:7899 -v fishline:/data \
+  -e FISHLINE_SUBSCRIPTION='<subscription URL>' ghcr.io/FishLine/FishLine
 ```
 
-Veya platformunuz için dosyayı [Releases](https://github.com/fish/fish/releases/latest) sayfasından indirin:
+Veya platformunuz için dosyayı [Releases](https://github.com/FishLine/FishLine/releases/latest) sayfasından indirin:
 
 | Platform | Dosya | Gereksinim |
 | --- | --- | --- |
-| macOS | `fish-<version>-arm64.dmg`, Intel için `-amd64.dmg` | macOS 13 veya üzeri, Apple silicon veya Intel |
-| Windows | `fish-setup-<version>-amd64.exe` veya `-arm64.exe` | x64 veya Arm64 |
-| Linux | `fish_<version>_<arch>.deb`, `fish-<version>-1.<rpm arch>.rpm` veya `fish-<version>-linux-<arch>.tar.gz` | amd64 veya arm64 |
-| Android | `fish-<version>-android-arm64.apk`, 32 bit TV kutuları için `-armv7.apk` | Android 8.0 veya üzeri, arm64 veya armv7 |
+| macOS | `fishline-<version>-arm64.dmg`, Intel için `-amd64.dmg` | macOS 13 veya üzeri, Apple silicon veya Intel |
+| Windows | `fishline-setup-<version>-amd64.exe` veya `-arm64.exe` | x64 veya Arm64 |
+| Linux | `fishline_<version>_<arch>.deb`, `fishline-<version>-1.<rpm arch>.rpm` veya `fishline-<version>-linux-<arch>.tar.gz` | amd64 veya arm64 |
+| Android | `fishline-<version>-android-arm64.apk`, 32 bit TV kutuları için `-armv7.apk` | Android 8.0 veya üzeri, arm64 veya armv7 |
 
-- **macOS**: Fish'ı Applications klasörüne sürükleyin. Uygulama bir Developer ID ile imzalanmış ve Apple tarafından noter onayından geçirilmiştir.
+- **macOS**: FishLine'ı Applications klasörüne sürükleyin. Uygulama bir Developer ID ile imzalanmış ve Apple tarafından noter onayından geçirilmiştir.
 - **Windows**: Kurulum dosyasını çalıştırın. Kod imzalı değildir, bu nedenle Windows çalıştırmadan önce uyarı verebilir.
-- **Linux**: `.deb` veya `.rpm` paketini kurun. `~/.local` içine kullanıcı kurulumu için aynı sürümden `install.sh` ve `.tar.gz` dosyalarını indirin, ardından arşivi açmadan `sh install.sh fish-<version>-linux-<arch>.tar.gz` komutunu çalıştırın. Bu, yukarıdaki paket deposu betiğinden ayrıdır.
-- **Android**: İstenirse tarayıcınızın uygulama yüklemesine izin vererek APK'yı kurun. Eski bir Fish'ın üzerine kurulur; ayarlar ve sağlayıcılar korunur. Android ilk kez bağlandığınızda VPN izni ister.
+- **Linux**: `.deb` veya `.rpm` paketini kurun. `~/.local` içine kullanıcı kurulumu için aynı sürümden `install.sh` ve `.tar.gz` dosyalarını indirin, ardından arşivi açmadan `sh install.sh fishline-<version>-linux-<arch>.tar.gz` komutunu çalıştırın. Bu, yukarıdaki paket deposu betiğinden ayrıdır.
+- **Android**: İstenirse tarayıcınızın uygulama yüklemesine izin vererek APK'yı kurun. Eski bir FishLine'ın üzerine kurulur; ayarlar ve sağlayıcılar korunur. Android ilk kez bağlandığınızda VPN izni ister.
 - **iOS**: Henüz yayınlanmadı.
 
-Ardından bir sağlayıcı (abonelik URL'si, düğüm bağlantıları veya QR kodu) ekleyin ve devralmayı açın: [Kurulum ve başlangıç](https://fish.dev/en/docs/install/#first-steps).
+Ardından bir sağlayıcı (abonelik URL'si, düğüm bağlantıları veya QR kodu) ekleyin ve devralmayı açın: [Kurulum ve başlangıç](https://fishline.dev/en/docs/install/#first-steps).
 
 Bazı özellikler platforma bağlıdır:
 
@@ -177,48 +177,48 @@ Bazı özellikler platforma bağlıdır:
 | Ekrandaki QR kodlarını tarama | Evet | Evet | Evet | Hayır |
 | Kamera ile QR kodlarını tarama | Evet | Hayır | Hayır | Evet |
 | MCP sunucusu | Evet | Evet | Evet | Hayır |
-| Komut satırı ve `fish daemon` | Evet | Evet | Evet | Hayır |
+| Komut satırı ve `fishline daemon` | Evet | Evet | Evet | Hayır |
 | Uygulamaya göre yönlendirme (kurallar) | Evet | Evet, tarafımızca gerçek bir makinede hiç çalıştırılmadı | Evet | Android 10 veya üzeri |
-| Fish'ı atlayan uygulamalar (hariç tutma listesi) | Yok | Yok | Yok | Evet |
+| FishLine'ı atlayan uygulamalar (hariç tutma listesi) | Yok | Yok | Yok | Evet |
 
-Uygulamaya göre yönlendirme bir rota grubundaki bir kural türüdür (App), Android'deki hariç tutma listesi ise başka bir şeydir: listedeki bir uygulama VPN'i atlar ve hiçbir kural ona ulaşmaz. Her ikisi de [Rota grupları ve düğümler](https://fish.dev/en/docs/routes/#routing-by-app) sayfasında açıklanmıştır.
+Uygulamaya göre yönlendirme bir rota grubundaki bir kural türüdür (App), Android'deki hariç tutma listesi ise başka bir şeydir: listedeki bir uygulama VPN'i atlar ve hiçbir kural ona ulaşmaz. Her ikisi de [Rota grupları ve düğümler](https://fishline.dev/en/docs/routes/#routing-by-app) sayfasında açıklanmıştır.
 
-TUN ilk açtığınızda bir kez yönetici izni ister. Her sistemde ne istediği ve Linux masaüstlerindeki sistem vekil sunucusu [Devralma, TUN ve çıkış kilidi](https://fish.dev/en/docs/takeover/) sayfasında; her sistemin altyapıda neleri barındırdığı ve nelerin eksik olduğu [docs/platform-parity.md](docs/platform-parity.md) dosyasındadır.
+TUN ilk açtığınızda bir kez yönetici izni ister. Her sistemde ne istediği ve Linux masaüstlerindeki sistem vekil sunucusu [Devralma, TUN ve çıkış kilidi](https://fishline.dev/en/docs/takeover/) sayfasında; her sistemin altyapıda neleri barındırdığı ve nelerin eksik olduğu [docs/platform-parity.md](docs/platform-parity.md) dosyasındadır.
 
 ## Sorular
 
-En hızlı düğümün neden ChatGPT'yi açamadığı gibi daha fazlası [belgeler](https://fish.dev/en/docs/faq/) sayfasındadır.
+En hızlı düğümün neden ChatGPT'yi açamadığı gibi daha fazlası [belgeler](https://fishline.dev/en/docs/faq/) sayfasındadır.
 
-**Clash Verge Rev, Mihomo Party, FlClash, ClashX Meta veya Clash for Windows'tan mı geliyorsunuz?** Aynı abonelik bağlantısını Sağlayıcılar (Providers) altına ekleyin veya yapılandırma dosyasını içe aktarın. Bir abonelik veya dosya kendi rota grupları ve kuralları olan tam bir yapılandırma olduğunda, Fish bunlara göre mi yönlendireceğini yoksa yalnızca düğümlerini mi kullanacağını sorar. Sistem vekil sunucusunu veya TUN'u aynı anda yalnızca bir istemci devralmalıdır, bu yüzden önce eski istemciden çıkın.
+**Clash Verge Rev, Mihomo Party, FlClash, ClashX Meta veya Clash for Windows'tan mı geliyorsunuz?** Aynı abonelik bağlantısını Sağlayıcılar (Providers) altına ekleyin veya yapılandırma dosyasını içe aktarın. Bir abonelik veya dosya kendi rota grupları ve kuralları olan tam bir yapılandırma olduğunda, FishLine bunlara göre mi yönlendireceğini yoksa yalnızca düğümlerini mi kullanacağını sorar. Sistem vekil sunucusunu veya TUN'u aynı anda yalnızca bir istemci devralmalıdır, bu yüzden önce eski istemciden çıkın.
 
 **Hangi protokolleri destekliyor?** mihomo çekirdeğinin desteklediklerini: Shadowsocks, ShadowsocksR, VMess, VLESS (Reality ile), Trojan, Hysteria ve Hysteria2, TUIC, WireGuard, AnyTLS, Snell, Mieru, SOCKS5 ve HTTP; bir abonelikten, Clash yapılandırmasından veya `vless://`, `hy2://` ve `trojan://` gibi düğüm bağlantılarından.
 
-**Fish herhangi bir veri topluyor mu?** Hayır. Telemetri, analitik ve hesap yoktur. Abonelik bağlantıları, düğümler ve ayarlar cihazınızdaki Fish veri klasöründe kalır ve bunlar ya da trafiğiniz hakkında projeye hiçbir şey gönderilmez. Güncellemeler bu deponun sürümlerine karşı kontrol edilir.
+**FishLine herhangi bir veri topluyor mu?** Hayır. Telemetri, analitik ve hesap yoktur. Abonelik bağlantıları, düğümler ve ayarlar cihazınızdaki FishLine veri klasöründe kalır ve bunlar ya da trafiğiniz hakkında projeye hiçbir şey gönderilmez. Güncellemeler bu deponun sürümlerine karşı kontrol edilir.
 
-**Fish açık kaynak mı?** Kaynak kodu herkese açıktır; okuyabilir ve derleyebilirsiniz. Ancak lisansı olan [PolyForm Noncommercial License 1.0.0](LICENSE) bir OSI açık kaynak lisansı değildir: Fish kişisel ve diğer ticari olmayan kullanımlar için ücretsizdir; bir şirket için çalışma gibi ticari kullanımlar için [ticari lisans](#lisans) gerekir.
+**FishLine açık kaynak mı?** Kaynak kodu herkese açıktır; okuyabilir ve derleyebilirsiniz. Ancak lisansı olan [PolyForm Noncommercial License 1.0.0](LICENSE) bir OSI açık kaynak lisansı değildir: FishLine kişisel ve diğer ticari olmayan kullanımlar için ücretsizdir; bir şirket için çalışma gibi ticari kullanımlar için [ticari lisans](#lisans) gerekir.
 
 ## Komut satırı
 
-Aynı program, çalışan Fish için bir komut satırıdır. macOS'ta Homebrew ile kurulum `fish` komutunu `PATH` içine ekler; aksi halde yolu `/Applications/fish.app/Contents/MacOS/fish` şeklindedir: `PATH` içine bağlayın (`ln -s /Applications/fish.app/Contents/MacOS/fish /usr/local/bin/fish`) veya tam yolu kullanın. Komut olmadan çalıştırıldığında uygulamayı eskisi gibi açar.
+Aynı program, çalışan FishLine için bir komut satırıdır. macOS'ta Homebrew ile kurulum `fishline` komutunu `PATH` içine ekler; aksi halde yolu `/Applications/fishline.app/Contents/MacOS/fishline` şeklindedir: `PATH` içine bağlayın (`ln -s /Applications/fishline.app/Contents/MacOS/fishline /usr/local/bin/fishline`) veya tam yolu kullanın. Komut olmadan çalıştırıldığında uygulamayı eskisi gibi açar.
 
 ```bash
-fish status                      # the light, mode, takeover, each route's node, traffic
-fish on                          # take over (system proxy); fish off puts it back
-fish mode global                 # rule | global | direct
-fish routes                      # routes and the node each uses
-fish route use ai auto           # choose a route's node, or auto
-fish nodes --test                # nodes with fresh delays
-fish providers add <url|file>    # also: list, update, remove, enable, disable
-fish rules add openai.com ai     # also: list, remove, test <address>
-fish conns --watch               # connections as they open and end
-fish logs -f --level warning     # follow the core's log
-fish settings set logLevel debug # also: list, get
-fish tun on                      # and: fish gateway on
-fish tui                         # all of it on a full screen
-fish bar                         # a line a second for a status bar
+fishline status                      # the light, mode, takeover, each route's node, traffic
+fishline on                          # take over (system proxy); fishline off puts it back
+fishline mode global                 # rule | global | direct
+fishline routes                      # routes and the node each uses
+fishline route use ai auto           # choose a route's node, or auto
+fishline nodes --test                # nodes with fresh delays
+fishline providers add <url|file>    # also: list, update, remove, enable, disable
+fishline rules add openai.com ai     # also: list, remove, test <address>
+fishline conns --watch               # connections as they open and end
+fishline logs -f --level warning     # follow the core's log
+fishline settings set logLevel debug # also: list, get
+fishline tun on                      # and: fishline gateway on
+fishline tui                         # all of it on a full screen
+fishline bar                         # a line a second for a status bar
 ```
 
-Her komutta örnekler içeren `--help` bulunur ve okuma komutları `--json` alır. Tam ekran `fish tui`, waybar ve diğer durum çubukları için `fish bar`, rota grubu başına vekil sunucu portu, çıkış kodları, penceresiz çalışma için `fish daemon` ve ajanların neler yapabileceği [docs/cli.md](docs/cli.md) dosyasındadır.
+Her komutta örnekler içeren `--help` bulunur ve okuma komutları `--json` alır. Tam ekran `fishline tui`, waybar ve diğer durum çubukları için `fishline bar`, rota grubu başına vekil sunucu portu, çıkış kodları, penceresiz çalışma için `fishline daemon` ve ajanların neler yapabileceği [docs/cli.md](docs/cli.md) dosyasındadır.
 
 ## Geliştirme
 
@@ -227,7 +227,7 @@ Go 1.27.3+ gerektirir (`GOTOOLCHAIN=auto` otomatik indirir). Node veya Bun gerek
 ```bash
 ./scripts/fetch-core.sh     # mihomo + GeoSite/GeoIP data into resources/
 go tool mygo dev            # the app, rebuilt on every change
-go tool mygo build          # fish.app and a .dmg, signed but not notarized
+go tool mygo build          # fishline.app and a .dmg, signed but not notarized
 ./scripts/release.sh        # build, notarize and staple: use this for releases
 CGO_ENABLED=0 go test ./... # includes tests that start the real core
 ./scripts/site-shots.sh     # re-render the README's and the website's screenshots (needs cwebp)
@@ -259,10 +259,10 @@ go tool mygo build -platform tvos/simulator .  # the Apple TV app, for its simul
 
 - Nasıl çalıştığı ve kodun nerede olduğu: [docs/architecture.md](docs/architecture.md)
 - Ürünün bilgi mimarisi: [docs/product-ia.md](docs/product-ia.md)
-- Web sitesi statiktir ve `site/` içindedir: sayfalar İngilizce yazılır, Geleneksel Çince, Japonca ve Korece `scripts/site-i18n.json` içindedir. `python3 scripts/build-site.py --no-docs` sayfaları Node.js olmadan `build/site/` içine yazar; `python3 -m http.server -d build/site` ile önizleyin. Belgeleri `docs/guide/` içindeki Markdown dosyalarından (ve `docs/cli*.md`, `docs/gateway.md`) `docs-site/` içindeki Fumadocs uygulamasıyla oluşturulur; sayfaların sırası onun `pages.ts` dosyasındadır: Node.js 22 kuruluyken `python3 scripts/build-site.py` tüm siteyi `build/site/` içine yazar. Değişiklikler `main` dalına ulaştığında yayına girer. Fish'ın nasıl kullanıldığına dair bir değişiklik, aynı pull request içinde her iki dildeki `docs/guide/` sayfasını da günceller.
+- Web sitesi statiktir ve `site/` içindedir: sayfalar İngilizce yazılır, Geleneksel Çince, Japonca ve Korece `scripts/site-i18n.json` içindedir. `python3 scripts/build-site.py --no-docs` sayfaları Node.js olmadan `build/site/` içine yazar; `python3 -m http.server -d build/site` ile önizleyin. Belgeleri `docs/guide/` içindeki Markdown dosyalarından (ve `docs/cli*.md`, `docs/gateway.md`) `docs-site/` içindeki Fumadocs uygulamasıyla oluşturulur; sayfaların sırası onun `pages.ts` dosyasındadır: Node.js 22 kuruluyken `python3 scripts/build-site.py` tüm siteyi `build/site/` içine yazar. Değişiklikler `main` dalına ulaştığında yayına girer. FishLine'ın nasıl kullanıldığına dair bir değişiklik, aynı pull request içinde her iki dildeki `docs/guide/` sayfasını da günceller.
 - Sürüm yayınlamak için `mygo.json` içinde sürümü ayarlayın ve `v0.2.0` gibi eşleşen bir etiket (tag) gönderin. GitHub Actions macOS, Windows, Linux ve Android sürümlerini derler ve tek bir sürüm olarak yayınlar. iOS yalnızca iş akışı elle çalıştırıldığında derlenir ve yayınlanmaz.
 
-Fish eskiden Fish olarak adlandırılıyordu. Go modülü hâlâ `github.com/fish/fish` ve paket kimliği `dev.fish.app` şeklindedir; bu da macOS'in kamera ve ekran kaydı izinlerini korur. İlk açılışta `~/Library/Application Support/Fish` içindeki veriler `…/fish` konumuna taşınır.
+FishLine eskiden FishLine olarak adlandırılıyordu. Go modülü hâlâ `github.com/FishLine/FishLine` ve paket kimliği `dev.fishline.app` şeklindedir; bu da macOS'in kamera ve ekran kaydı izinlerini korur. İlk açılışta `~/Library/Application Support/FishLine` içindeki veriler `…/fishline` konumuna taşınır.
 
 ## Teşekkürler
 
@@ -272,23 +272,23 @@ Fish eskiden Fish olarak adlandırılıyordu. Go modülü hâlâ `github.com/fis
 
 ## Katkıda bulunanlar
 
-<a href="https://github.com/fish/fish/graphs/contributors"><img src="https://contrib.rocks/image?repo=fish/fish" alt="Katkıda bulunanlar"></a>
+<a href="https://github.com/FishLine/FishLine/graphs/contributors"><img src="https://contrib.rocks/image?repo=FishLine/FishLine" alt="Katkıda bulunanlar"></a>
 
 ## Lisans
 
-Fish, yalnızca ticari olmayan kullanıma izin veren [PolyForm Noncommercial License 1.0.0](LICENSE) altında lisanslanmıştır. Ticari lisansları, Fish'ı işleten Willingforce LLC verir: [support@willingforce.com](mailto:support@willingforce.com) adresine yazın veya [bir issue açın](https://github.com/fish/fish/issues).
+FishLine, yalnızca ticari olmayan kullanıma izin veren [PolyForm Noncommercial License 1.0.0](LICENSE) altında lisanslanmıştır. Ticari lisansları, FishLine'ı işleten Willingforce LLC verir: [support@willingforce.com](mailto:support@willingforce.com) adresine yazın veya [bir issue açın](https://github.com/FishLine/FishLine/issues).
 
-Linux dağıtımları, paket depoları ve uygulama mağazaları, bir işletme olup olmadıklarına bakılmaksızın [paketleme istisnası](PACKAGING-EXCEPTION.md) kapsamında Fish'ı kaynaktan derleyip dağıtabilir. Kullanıcıları yine Fish'ı yalnızca ticari olmayan amaçlarla edinir.
+Linux dağıtımları, paket depoları ve uygulama mağazaları, bir işletme olup olmadıklarına bakılmaksızın [paketleme istisnası](PACKAGING-EXCEPTION.md) kapsamında FishLine'ı kaynaktan derleyip dağıtabilir. Kullanıcıları yine FishLine'ı yalnızca ticari olmayan amaçlarla edinir.
 
-Pakete dahil edilen mihomo çekirdeği GPL-3.0 altında kalır. Masaüstü uygulamaları lisansını kaynakları arasında taşır (macOS'ta `Contents/Resources/licenses/mihomo/`), Android uygulaması Ayarlar'da adını belirtir ve her sürüm eşleşen kaynak kodu ekler. Android uygulamasının çekirdeğine Fish'ın kendi kodundan küçük bir bölüm de derlenir: [`mobile/android/owner`](mobile/android/owner); o da GPL-3.0 altındadır. `assets/flags/` içindeki bayrak görselleri ve `resources/fonts/` içindeki yazı tipleri üçüncü taraf dosyalardır ve kendi lisanslarını korurlar.
+Pakete dahil edilen mihomo çekirdeği GPL-3.0 altında kalır. Masaüstü uygulamaları lisansını kaynakları arasında taşır (macOS'ta `Contents/Resources/licenses/mihomo/`), Android uygulaması Ayarlar'da adını belirtir ve her sürüm eşleşen kaynak kodu ekler. Android uygulamasının çekirdeğine FishLine'ın kendi kodundan küçük bir bölüm de derlenir: [`mobile/android/owner`](mobile/android/owner); o da GPL-3.0 altındadır. `assets/flags/` içindeki bayrak görselleri ve `resources/fonts/` içindeki yazı tipleri üçüncü taraf dosyalardır ve kendi lisanslarını korurlar.
 
 iOS uygulamasının VPN tüneli mihomo çekirdeğini bağladığı için o da GPL-3.0 altındadır. Hangi dosyaları kapsadığını [TUNNEL-LICENSE.md](TUNNEL-LICENSE.md) açıklar.
 
 ## Yıldız geçmişi
 
-<a href="https://star-history.com/#fish/fish&Date">
+<a href="https://star-history.com/#FishLine/FishLine&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=fish/fish&type=Date&theme=dark">
-    <img src="https://api.star-history.com/svg?repos=fish/fish&type=Date" width="600" alt="Yıldız geçmişi">
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=FishLine/FishLine&type=Date&theme=dark">
+    <img src="https://api.star-history.com/svg?repos=FishLine/FishLine&type=Date" width="600" alt="Yıldız geçmişi">
   </picture>
 </a>

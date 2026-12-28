@@ -1,11 +1,11 @@
 package main
 
-// Updating fish itself. A running program cannot swap its own code, so an
+// Updating fishline itself. A running program cannot swap its own code, so an
 // update is a new version installed beside this one and a restart into it.
 // They are two steps, as only the restart ends what runs: mygo.Updater
 // downloads the update, checks its signature and puts it in place while
 // this version runs on, and the restart waits for the user, or for the next
-// time fish quits and opens. On macOS the new bundle replaces this one once
+// time fishline quits and opens. On macOS the new bundle replaces this one once
 // the app has exited, however it exits; on Linux and Windows the files are
 // replaced at once, and the next launch is the new version. The restart's
 // quit hands the core over to the new version (app_handover.go), so that

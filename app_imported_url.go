@@ -18,24 +18,24 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/mcp"
-	"github.com/fish/fish/internal/mihomo"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/settings"
-	"github.com/fish/fish/internal/speed"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/mcp"
+	"github.com/FishLine/FishLine/internal/mihomo"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FishLine/FishLine/internal/speed"
 )
 
 // groupOfRoute is the group of the config in use that route r is, "" when
-// it is none: a route of fish's, or a rule that names a node.
+// it is none: a route of fishline's, or a rule that names a node.
 func (a *App) groupOfRoute(s settings.Settings, r routes.Route) string {
 	im := a.sourceRouting(s)
 	if im == nil {
 		return ""
 	}
 	name := routes.Group(r)
-	if s.ImportedRouting == "" { // under fish's, only what takes the rest is
+	if s.ImportedRouting == "" { // under fishline's, only what takes the rest is
 		if r.Below == "" {
 			return ""
 		}

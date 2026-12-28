@@ -9,19 +9,19 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/locate"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/locate"
 )
 
 // TestPrivateNodesNotLocated: a node whose config lets it reach a private
 // network only is asked for no exit IP (#730), wherever the config has it:
 // its own nodes, or a proxy-provider that is inline, a local file or
-// downloaded, by the names its own groups use and by fish's.
+// downloaded, by the names its own groups use and by fishline's.
 func TestPrivateNodesNotLocated(t *testing.T) {
 	a, _ := routingApp(t, nil)
 	ctx := context.Background()
 	mesh := func(name, more string) string {
-		return `{name: ` + name + `, type: easytier, network-name: fish-test, network-secret: x, ipv4: 10.144.0.9/24, peers: ["tcp://127.0.0.1:1"]` + more + `}`
+		return `{name: ` + name + `, type: easytier, network-name: fishline-test, network-secret: x, ipv4: 10.144.0.9/24, peers: ["tcp://127.0.0.1:1"]` + more + `}`
 	}
 	web := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 		_, _ = io.WriteString(w, "proxies:\n  - "+mesh("Web", "")+"\n  - "+mesh("WebExit", ", exit-nodes: [10.144.0.1]")+"\n")

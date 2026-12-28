@@ -6,8 +6,8 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // quicTitle is 拦下 QUIC's name, as the switch is labelled.
@@ -62,7 +62,7 @@ func TestRouteQUICOption(t *testing.T) {
 	noUntracked(t, tt)
 }
 
-// TestRouteQUICImported: a config's own routing has no 拦下 QUIC: Fish's
+// TestRouteQUICImported: a config's own routing has no 拦下 QUIC: FishLine's
 // group options don't apply there.
 func TestRouteQUICImported(t *testing.T) {
 	u := importedFixture(t)

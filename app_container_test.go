@@ -9,12 +9,12 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/fish/fish/internal/cli"
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/provider"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/cli"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/provider"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/settings"
 	"gopkg.in/yaml.v3"
 )
 
@@ -81,7 +81,7 @@ func TestContainerSeed(t *testing.T) {
 }
 
 func TestEnvSettings(t *testing.T) {
-	env := map[string]string{"FISH_MIXED_PORT": "7890", "FISH_ALLOW_LAN": "false", "FISH_LAN_ALLOWED_IPS": "10.0.0.0/8, 192.168.1.0/24"}
+	env := map[string]string{"FISHLINE_MIXED_PORT": "7890", "FISHLINE_ALLOW_LAN": "false", "FISHLINE_LAN_ALLOWED_IPS": "10.0.0.0/8, 192.168.1.0/24"}
 	changes, lines := envSettings(func(k string) string { return env[k] })
 	s := settings.Defaults.Clone()
 	for _, c := range changes {
@@ -90,7 +90,7 @@ func TestEnvSettings(t *testing.T) {
 	if s.MixedPort != 7890 || s.AllowLan || !slices.Equal(s.LanAllowedIPs, []string{"10.0.0.0/8", "192.168.1.0/24"}) || len(lines) != 3 {
 		t.Errorf("port %d allowLan %v ips %v lines %q", s.MixedPort, s.AllowLan, s.LanAllowedIPs, lines)
 	}
-	env = map[string]string{"FISH_MIXED_PORT": "70000", "FISH_ALLOW_LAN": "maybe", "FISH_LAN_ALLOWED_IPS": "10.0.0.1"}
+	env = map[string]string{"FISHLINE_MIXED_PORT": "70000", "FISHLINE_ALLOW_LAN": "maybe", "FISHLINE_LAN_ALLOWED_IPS": "10.0.0.1"}
 	changes, lines = envSettings(func(k string) string { return env[k] })
 	if len(changes) != 0 || len(lines) != 3 {
 		t.Errorf("bad values: %d changes, lines %q", len(changes), lines)
@@ -188,7 +188,7 @@ func TestHealthText(t *testing.T) {
 // TestContainerExec: in a container every command comes through `docker
 // exec`, which leaves an agent's environment behind, so a command is the
 // user's only with a person's terminal behind it, as `docker exec -it`
-// gives. Without one (an agent's `docker exec fish fish …`, or its retry
+// gives. Without one (an agent's `docker exec fishline fishline …`, or its retry
 // with -t, whose terminal is 0×0) it reads freely and its changes follow
 // the policy, as an agent's do.
 func TestContainerExec(t *testing.T) {
@@ -220,7 +220,7 @@ func TestContainerExec(t *testing.T) {
 	if ch := agentChanges(); len(ch) == 0 || ch[0].Outcome != "denied" {
 		t.Errorf("the refusal is not listed: %+v", ch)
 	}
-	if code, _, errOut := run("", "config", "export", t.TempDir()+"/x.fish"); code != cli.ExitFail || !strings.Contains(errOut, "Only the user can export") || !strings.Contains(errOut, "docker exec -it") {
+	if code, _, errOut := run("", "config", "export", t.TempDir()+"/x.fishline"); code != cli.ExitFail || !strings.Contains(errOut, "Only the user can export") || !strings.Contains(errOut, "docker exec -it") {
 		t.Errorf("an unattended export: %d %q", code, errOut)
 	}
 	setPolicy(t, a, "ask") // the daemon refuses; here the stand-in says no
@@ -265,8 +265,8 @@ func TestContainerExec(t *testing.T) {
 	}
 }
 
-// TestHealthCommand: `fish health` exits 1 while the core isn't running,
-// and 1 when no fish answers.
+// TestHealthCommand: `fishline health` exits 1 while the core isn't running,
+// and 1 when no fishline answers.
 func TestHealthCommand(t *testing.T) {
 	a, _, run := cliApp(t)
 	i18n.Set("en") // mcpApp sets zh back
@@ -275,7 +275,7 @@ func TestHealthCommand(t *testing.T) {
 	}
 	code := cli.Run(cli.Env{Args: []string{"health"}, Stdout: new(strings.Builder), Stderr: new(strings.Builder), Socket: cliSocket(a.dataDir) + ".none"})
 	if code != cli.ExitFail {
-		t.Errorf("no fish: exit %d", code)
+		t.Errorf("no fishline: exit %d", code)
 	}
 }
 

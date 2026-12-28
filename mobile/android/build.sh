@@ -66,8 +66,8 @@ if cmp -s "$src/$tunnel_go" "$patched/$tunnel_go"; then
 fi
 cp "$here/owner/_mihomo/owner_android.go" "$patched/"
 (cd "$patched" && go mod edit \
-	-require=github.com/fish/fish/mobile/android/owner@v0.0.0 \
-	-replace=github.com/fish/fish/mobile/android/owner="$here/owner")
+	-require=github.com/FishLine/FishLine/mobile/android/owner@v0.0.0 \
+	-replace=github.com/FishLine/FishLine/mobile/android/owner="$here/owner")
 
 # build_for abi compiler goenv... builds mihomo into <JNI_DIR>/<abi>.
 build_for() {

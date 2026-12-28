@@ -4,13 +4,13 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/mihomo"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/mihomo"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
-// Only a route whose selector is on a node is kept tested by fish: the
+// Only a route whose selector is on a node is kept tested by fishline: the
 // automatic and the ordered groups are the core's to test.
 func TestFixed(t *testing.T) {
 	s := settings.Defaults.Clone()

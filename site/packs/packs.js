@@ -1,5 +1,5 @@
 // Draws the route groups and services from /packs/index.json (internal/pack's
-// Index), /packs/contents.json and /packs/shipped.json, what comes with Fish
+// Index), /packs/contents.json and /packs/shipped.json, what comes with FishLine
 // (both internal/pack/cmd/packindex), all published by
 // .github/workflows/pages.yml. The page's own words are in index.html; the few
 // this script writes are below, per language.
@@ -10,13 +10,13 @@
   "use strict";
   var LANG = { "zh-TW": "zh-Hant", ja: "ja", ko: "ko" }[document.documentElement.lang] || "en";
   var WORDS = {
-    en: { sep: ", ", own: "Comes with Fish", rest: "{a} and {n} more", inGroup: "In {g}", details: "Details", hide: "Hide details", fail: "Couldn't load the packs. Try again later.", empty: "There are no packs yet.", none: "No pack matches.", all: "All", open: "Open in Fish", copy: "Copy link", copied: "Copied", noCopy: "Couldn't copy", file: "View file", home: "Website", group: "Route group", needs: "Needs Fish {v} or later", by: "By {a}", sites: "Sites", apps: "Apps", sets: "Rule sets", more: "Show all {n}", less: "Show fewer", noList: "Couldn't load what this pack contains. View its file instead.",
+    en: { sep: ", ", own: "Comes with FishLine", rest: "{a} and {n} more", inGroup: "In {g}", details: "Details", hide: "Hide details", fail: "Couldn't load the packs. Try again later.", empty: "There are no packs yet.", none: "No pack matches.", all: "All", open: "Open in FishLine", copy: "Copy link", copied: "Copied", noCopy: "Couldn't copy", file: "View file", home: "Website", group: "Route group", needs: "Needs FishLine {v} or later", by: "By {a}", sites: "Sites", apps: "Apps", sets: "Rule sets", more: "Show all {n}", less: "Show fewer", noList: "Couldn't load what this pack contains. View its file instead.",
       nSites: ["{n} site", "{n} sites"], nApps: ["{n} app", "{n} apps"], nSets: ["{n} rule set", "{n} rule sets"], nServices: ["{n} service", "{n} services"] },
-    "zh-Hant": { sep: "、", own: "Fish 自帶", rest: "{a} 等 {n} 個", inGroup: "在「{g}」裡", details: "詳細內容", hide: "收合", fail: "讀不到服務包，請稍後再試。", empty: "還沒有服務包。", none: "沒有符合的服務包。", all: "全部", open: "在 Fish 中開啟", copy: "複製連結", copied: "已複製", noCopy: "無法複製", file: "查看檔案", home: "網站", group: "路由組", needs: "需要 Fish {v} 或更新", by: "作者 {a}", sites: "網站", apps: "App", sets: "規則集", more: "顯示全部 {n} 個", less: "收合", noList: "讀不到這個服務包的內容，請直接查看檔案。",
+    "zh-Hant": { sep: "、", own: "FishLine 自帶", rest: "{a} 等 {n} 個", inGroup: "在「{g}」裡", details: "詳細內容", hide: "收合", fail: "讀不到服務包，請稍後再試。", empty: "還沒有服務包。", none: "沒有符合的服務包。", all: "全部", open: "在 FishLine 中開啟", copy: "複製連結", copied: "已複製", noCopy: "無法複製", file: "查看檔案", home: "網站", group: "路由組", needs: "需要 FishLine {v} 或更新", by: "作者 {a}", sites: "網站", apps: "App", sets: "規則集", more: "顯示全部 {n} 個", less: "收合", noList: "讀不到這個服務包的內容，請直接查看檔案。",
       nSites: ["{n} 個網站"], nApps: ["{n} 個 App"], nSets: ["{n} 個規則集"], nServices: ["{n} 個服務"] },
-    ja: { sep: "、", own: "Fish に内蔵", rest: "{a} ほか {n} 件", inGroup: "「{g}」内", details: "詳細", hide: "閉じる", fail: "パックを読み込めません。しばらくしてからもう一度お試しください。", empty: "パックはまだありません。", none: "一致するパックはありません。", all: "すべて", open: "Fish で開く", copy: "リンクをコピー", copied: "コピーしました", noCopy: "コピーできません", file: "ファイルを見る", home: "Web サイト", group: "ルートグループ", needs: "Fish {v} 以降が必要", by: "作者 {a}", sites: "サイト", apps: "アプリ", sets: "ルールセット", more: "{n} 件すべて表示", less: "折りたたむ", noList: "このパックの内容を読み込めません。ファイルをご覧ください。",
+    ja: { sep: "、", own: "FishLine に内蔵", rest: "{a} ほか {n} 件", inGroup: "「{g}」内", details: "詳細", hide: "閉じる", fail: "パックを読み込めません。しばらくしてからもう一度お試しください。", empty: "パックはまだありません。", none: "一致するパックはありません。", all: "すべて", open: "FishLine で開く", copy: "リンクをコピー", copied: "コピーしました", noCopy: "コピーできません", file: "ファイルを見る", home: "Web サイト", group: "ルートグループ", needs: "FishLine {v} 以降が必要", by: "作者 {a}", sites: "サイト", apps: "アプリ", sets: "ルールセット", more: "{n} 件すべて表示", less: "折りたたむ", noList: "このパックの内容を読み込めません。ファイルをご覧ください。",
       nSites: ["サイト {n}"], nApps: ["アプリ {n}"], nSets: ["ルールセット {n}"], nServices: ["サービス {n}"] },
-    ko: { sep: ", ", own: "Fish에 포함", rest: "{a} 외 {n}개", inGroup: "{g}에 포함", details: "자세히", hide: "접기", fail: "팩을 불러오지 못했습니다. 잠시 후 다시 시도하세요.", empty: "아직 팩이 없습니다.", none: "일치하는 팩이 없습니다.", all: "전체", open: "Fish에서 열기", copy: "링크 복사", copied: "복사됨", noCopy: "복사하지 못함", file: "파일 보기", home: "웹사이트", group: "라우트 그룹", needs: "Fish {v} 이상 필요", by: "만든 사람 {a}", sites: "사이트", apps: "앱", sets: "규칙 세트", more: "{n}개 모두 보기", less: "접기", noList: "이 팩의 내용을 불러오지 못했습니다. 파일을 확인하세요.",
+    ko: { sep: ", ", own: "FishLine에 포함", rest: "{a} 외 {n}개", inGroup: "{g}에 포함", details: "자세히", hide: "접기", fail: "팩을 불러오지 못했습니다. 잠시 후 다시 시도하세요.", empty: "아직 팩이 없습니다.", none: "일치하는 팩이 없습니다.", all: "전체", open: "FishLine에서 열기", copy: "링크 복사", copied: "복사됨", noCopy: "복사하지 못함", file: "파일 보기", home: "웹사이트", group: "라우트 그룹", needs: "FishLine {v} 이상 필요", by: "만든 사람 {a}", sites: "사이트", apps: "앱", sets: "규칙 세트", more: "{n}개 모두 보기", less: "접기", noList: "이 팩의 내용을 불러오지 못했습니다. 파일을 확인하세요.",
       nSites: ["사이트 {n}개"], nApps: ["앱 {n}개"], nSets: ["규칙 세트 {n}개"], nServices: ["서비스 {n}개"] }
   }[LANG];
   var PLATFORMS = [["macos", "macOS"], ["windows", "Windows"], ["linux", "Linux"], ["android", "Android"]];
@@ -125,7 +125,7 @@
     return dl;
   }
 
-  // What is opened and copied: a pack's file, or for what comes with Fish,
+  // What is opened and copied: a pack's file, or for what comes with FishLine,
   // its card here, which the app knows (internal/pack/shipped.go). Always the
   // English page's address: the app knows no other.
   function address(p) { return p.own ? BASE + "#" + p.id : fileOf(p); }
@@ -191,9 +191,9 @@
     words.appendChild(name);
     if (summary(p)) words.appendChild(el("p", "gallery-note", summary(p)));
     head.appendChild(words);
-    // fish://add-pack brings up Fish's import panel, which asks before
+    // fishline://add-pack brings up FishLine's import panel, which asks before
     // anything is added (internal/provider/addlink.go).
-    var open = link("btn dark sm", WORDS.open, "fish://add-pack?url=" + encodeURIComponent(address(p)));
+    var open = link("btn dark sm", WORDS.open, "fishline://add-pack?url=" + encodeURIComponent(address(p)));
     open.setAttribute("aria-label", WORDS.open + ": " + (text(p.names) || p.id));
     c.appendChild(head);
     var foot = el("div", "pack-foot");
@@ -251,7 +251,7 @@
       return r.json();
     });
   }
-  // What comes with Fish as a pack: a group holds its services by id.
+  // What comes with FishLine as a pack: a group holds its services by id.
   function shipped(got) {
     var by = {};
     var list = (got.packs || []).filter(function (p) { return ID.test(p.id); });
@@ -271,7 +271,7 @@
         p.kind = p.kind === "group" ? "group" : "service";
         p.list = own(contents, p.file) || [];
       });
-      // Groups: Fish's own first. Services: the packs, which add something, first.
+      // Groups: FishLine's own first. Services: the packs, which add something, first.
       var theirs = shipped(got[2] || {});
       var kind = function (k) { return function (p) { return p.kind === k; }; };
       packs = theirs.filter(kind("group")).concat(packs.filter(kind("group")), packs.filter(kind("service")), theirs.filter(kind("service")));

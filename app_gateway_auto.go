@@ -1,12 +1,12 @@
 package main
 
 // The gateway's second step. Manual is the first: the gateway answers, and
-// devices are pointed at it one by one. Automatic is fish handing out the
+// devices are pointed at it one by one. Automatic is fishline handing out the
 // LAN's addresses itself (DHCP), with this computer as every device's
 // router and DNS, so that all of them come by themselves.
 //
 // Two servers handing out addresses on one LAN fight over every device,
-// so fish starts its own only after a check found no other, and the check
+// so fishline starts its own only after a check found no other, and the check
 // is what the interface shows between the two steps.
 
 import (
@@ -22,10 +22,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/fish/fish/internal/dhcp"
-	"github.com/fish/fish/internal/gateway"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/dhcp"
+	"github.com/FishLine/FishLine/internal/gateway"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 const (
@@ -113,7 +113,7 @@ func errNoRouter() error {
 }
 
 func errOtherLAN() error {
-	return errors.New(i18n.T("这不是开启时的那个局域网，Fish 在这里不分配地址。要在这里用，先关闭再重新开启", "This isn't the LAN it was turned on for, so Fish hands out no addresses here. To use it here, turn it off and on again"))
+	return errors.New(i18n.T("这不是开启时的那个局域网，FishLine 在这里不分配地址。要在这里用，先关闭再重新开启", "This isn't the LAN it was turned on for, so FishLine hands out no addresses here. To use it here, turn it off and on again"))
 }
 
 // lanID names a LAN so that another one is told from it: its network, its
@@ -209,7 +209,7 @@ func (a *App) probeDHCP() dhcpCheck {
 	case !ok:
 		err = errors.New(i18n.T("这台电脑没有连上局域网", "This computer isn't on a LAN"))
 	default:
-		// This computer's address is left out only while fish's own server
+		// This computer's address is left out only while fishline's own server
 		// answers there: at any other time an answer from it is another
 		// program's server on this computer, which is one to report.
 		if !serving {
@@ -223,7 +223,7 @@ func (a *App) probeDHCP() dhcpCheck {
 		}
 	}
 	au.mu.Lock()
-	// A server of fish's that started while the check listened answered it
+	// A server of fishline's that started while the check listened answered it
 	// too: that one is not another server.
 	if !serving && (au.srv != nil || au.starts != starts) {
 		others = slices.DeleteFunc(others, func(x netip.Addr) bool { return x == me })
@@ -242,7 +242,7 @@ func (a *App) probeDHCP() dhcpCheck {
 func dhcpWhy(err error) string {
 	s := err.Error()
 	if strings.Contains(s, "permission denied") || strings.Contains(s, "operation not permitted") {
-		return i18n.T("需要以 root 运行（例如把 fish daemon 作为系统服务）", "it needs to run as root (fish daemon as a system service, for one)")
+		return i18n.T("需要以 root 运行（例如把 fishline daemon 作为系统服务）", "it needs to run as root (fishline daemon as a system service, for one)")
 	}
 	if strings.Contains(s, "address already in use") {
 		return i18n.T("这台电脑上已经有程序占用了 DHCP 端口", "another program on this computer holds the DHCP port")
@@ -395,7 +395,7 @@ func lanKey(n gateway.Network, self netip.Addr, lan netip.Prefix) string {
 // network offers itself to nobody there), and each time before it starts
 // (at launch, after a pause, when this computer's address changed) the LAN
 // is asked again whether someone hands out addresses: while one answers,
-// fish stays out and says so. And this computer's own address must be a
+// fishline stays out and says so. And this computer's own address must be a
 // fixed one: once it is found to come from DHCP the server stops, since it
 // would go down with the lease anyway and must not answer its own client.
 func (a *App) syncDHCP() {
@@ -427,7 +427,7 @@ func (a *App) syncDHCP() {
 		au.cancel()
 		au.srv, au.cancel, au.key, au.lan = nil, nil, "", ""
 		au.clear, au.clearLAN = "", ""
-		au.err = fmt.Errorf(i18n.T("%s 也在分配地址，设备会在两边之间来回，Fish 已停止分配", "%s hands out addresses too, so devices would go between the two: Fish stopped handing them out"), joinAddrs(au.others))
+		au.err = fmt.Errorf(i18n.T("%s 也在分配地址，设备会在两边之间来回，FishLine 已停止分配", "%s hands out addresses too, so devices would go between the two: FishLine stopped handing them out"), joinAddrs(au.others))
 		return
 	}
 	if au.srv != nil && (!want || key != au.key || n.DHCP || n.Router == "" || !sameLAN(au.lan, id) || !sameLAN(s.GatewayAutoLAN, id)) {
@@ -536,7 +536,7 @@ func (a *App) clearToServe(key string) {
 	case check.key != key || !sameLAN(a.settings.Get().GatewayAutoLAN, check.lan):
 		au.err = errOtherLAN()
 	case len(check.others) > 0:
-		au.err = fmt.Errorf(i18n.T("%s 在分配地址，Fish 没有开始分配。关闭它的 DHCP 后会自动继续", "%s hands out addresses, so Fish didn't start to. It goes on by itself once that DHCP is off"), joinAddrs(check.others))
+		au.err = fmt.Errorf(i18n.T("%s 在分配地址，FishLine 没有开始分配。关闭它的 DHCP 后会自动继续", "%s hands out addresses, so FishLine didn't start to. It goes on by itself once that DHCP is off"), joinAddrs(check.others))
 	default:
 		au.clear, au.clearLAN, au.clearAt = check.key, check.lan, time.Now()
 	}
@@ -548,7 +548,7 @@ func (a *App) clearToServe(key string) {
 	a.emit()
 }
 
-// stopDHCP ends the server, for when fish quits.
+// stopDHCP ends the server, for when fishline quits.
 func (a *App) stopDHCP() {
 	au := &a.auto
 	au.mu.Lock()

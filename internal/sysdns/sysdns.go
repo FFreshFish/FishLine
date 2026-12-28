@@ -106,7 +106,7 @@ func TakeSteps(cur Saved) []Service {
 
 // RestoreSteps are the writes that put saved back: only services that
 // still have the placeholder are touched, since anything else was set by
-// the user or another program after fish. One that saved does not know
+// the user or another program after fishline. One that saved does not know
 // goes back to what its network hands out.
 func RestoreSteps(saved, cur Saved) []Service {
 	var steps []Service

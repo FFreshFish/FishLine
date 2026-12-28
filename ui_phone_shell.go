@@ -29,8 +29,8 @@ import (
 	"github.com/egoist/mygo/ui"
 	"github.com/egoist/mygo/ui/mobile"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/skinpack"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/skinpack"
 )
 
 // phoneTap is the least height of what a finger presses.
@@ -221,7 +221,7 @@ func (u *UI) phoneView(p *pal) {
 					if i := slices.IndexFunc(phoneTabs, func(d phoneTabDef) bool { return d.id == u.phoneTab() }); u.phone.stacked && i >= 0 {
 						return i18n.T(phoneTabs[i].zh, phoneTabs[i].en)
 					}
-					return "Fish"
+					return "FishLine"
 				})
 				u.phoneTabsPage(p)
 				return

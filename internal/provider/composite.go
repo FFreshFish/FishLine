@@ -23,8 +23,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/robustio"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/robustio"
 )
 
 // Chain is what a composite node is made of.

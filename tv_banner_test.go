@@ -8,10 +8,10 @@ import (
 )
 
 // tvBanner is Android TV's launcher banner of the mygo build (mygo.json's
-// android.tvBanner): the Fish pixel-art logo centered on 320 by 180 dp.
+// android.tvBanner): the FishLine pixel-art logo centered on 320 by 180 dp.
 const tvBanner = "assets/android/tv_banner.xml"
 
-// TestTVBanner verifies the Android TV banner matches Fish's vector format.
+// TestTVBanner verifies the Android TV banner matches FishLine's vector format.
 func TestTVBanner(t *testing.T) {
 	got, err := os.ReadFile(filepath.FromSlash(tvBanner))
 	if err != nil {

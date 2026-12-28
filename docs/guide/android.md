@@ -1,56 +1,56 @@
 # Android
 
-The Android app is the desktop's app built for Android: the same mihomo core, the same route groups, rules and pages, and the same backup file. Phones, tablets and TVs each get a layout of their own. This page covers what is different on Android: the system VPN, the Quick Settings tile, apps that skip Fish, TVs, and where things are. What Android doesn't have is in [Known limits](limits.md).
+The Android app is the desktop's app built for Android: the same mihomo core, the same route groups, rules and pages, and the same backup file. Phones, tablets and TVs each get a layout of their own. This page covers what is different on Android: the system VPN, the Quick Settings tile, apps that skip FishLine, TVs, and where things are. What Android doesn't have is in [Known limits](limits.md).
 
 A new version installs over the one you have and keeps its settings, Providers, rules and rule sets.
 
 ## The system VPN
 
-On Android, takeover is the system VPN. Turn on Take over on the Control tab, or VPN at the top of the Settings tab, or use the Quick Settings tile. The first time, the system asks whether Fish may set up a VPN connection; it connects once you allow it.
+On Android, takeover is the system VPN. Turn on Take over on the Control tab, or VPN at the top of the Settings tab, or use the Quick Settings tile. The first time, the system asks whether FishLine may set up a VPN connection; it connects once you allow it.
 
-- While the VPN is on, Fish has a notification with the download and upload speeds of proxied and direct traffic, and the mode (Rules, Global or Direct) beside its title. Its buttons switch to the next mode and Disconnect. Tap the notification to return to Fish. The speeds don't refresh while the screen is off, and Settings › General › "Show network speed in the notification" turns them off.
-- Android allows one VPN at a time. When another VPN app (the Tailscale app included) connects, the system takes the VPN away from Fish and takeover turns off; turn it on in Fish again afterwards. To reach a tailnet from Fish, use its built-in Tailscale: see [Mesh networks and VPNs](headscale.md#on-android).
+- While the VPN is on, FishLine has a notification with the download and upload speeds of proxied and direct traffic, and the mode (Rules, Global or Direct) beside its title. Its buttons switch to the next mode and Disconnect. Tap the notification to return to FishLine. The speeds don't refresh while the screen is off, and Settings › General › "Show network speed in the notification" turns them off.
+- Android allows one VPN at a time. When another VPN app (the Tailscale app included) connects, the system takes the VPN away from FishLine and takeover turns off; turn it on in FishLine again afterwards. To reach a tailnet from FishLine, use its built-in Tailscale: see [Mesh networks and VPNs](headscale.md#on-android).
 
 ### Keeping it running
 
-The VPN runs in a small process of its own. When Android needs memory and ends Fish's interface, the VPN and its open connections carry on, and the interface's process comes back by itself. Some phones stop the whole app when they clear the background, like Force stop in the system settings, and that ends the VPN too.
+The VPN runs in a small process of its own. When Android needs memory and ends FishLine's interface, the VPN and its open connections carry on, and the interface's process comes back by itself. Some phones stop the whole app when they clear the background, like Force stop in the system settings, and that ends the VPN too.
 
-Settings › Background & VPN keeps Fish and its VPN up:
+Settings › Background & VPN keeps FishLine and its VPN up:
 
-- **Unrestricted battery use**: says whether Android's battery optimization still applies to Fish; Open asks the system to lift it.
-- **Allow starting in the background**: shown on phones whose maker adds its own manager of background apps; Open goes there, where Fish should be allowed to start and run in the background.
-- **Always-on VPN**: opens the system's VPN settings, where you pick Fish and turn Always-on VPN on; the system then brings the VPN back when it stops. The system settings usually also have "Block connections without VPN", which keeps every other app offline while the VPN isn't connected; choose as you need.
-- **Restore the VPN after a restart**: on by default. If the VPN was on when the phone turned off, it connects again after the phone starts. After an update of Fish it connects again too.
-- **Hide from recent apps**: some phones stop the VPN when Recents is cleared. With this on, Fish no longer shows in Recents, so clearing them doesn't take it along. Return to Fish from its home screen icon or from the notification.
+- **Unrestricted battery use**: says whether Android's battery optimization still applies to FishLine; Open asks the system to lift it.
+- **Allow starting in the background**: shown on phones whose maker adds its own manager of background apps; Open goes there, where FishLine should be allowed to start and run in the background.
+- **Always-on VPN**: opens the system's VPN settings, where you pick FishLine and turn Always-on VPN on; the system then brings the VPN back when it stops. The system settings usually also have "Block connections without VPN", which keeps every other app offline while the VPN isn't connected; choose as you need.
+- **Restore the VPN after a restart**: on by default. If the VPN was on when the phone turned off, it connects again after the phone starts. After an update of FishLine it connects again too.
+- **Hide from recent apps**: some phones stop the VPN when Recents is cleared. With this on, FishLine no longer shows in Recents, so clearing them doesn't take it along. Return to FishLine from its home screen icon or from the notification.
 
 ## The Quick Settings tile
 
-Add the "Fish" tile to the Quick Settings panel you pull down (edit the panel and drag it in). The tile is lit while the VPN runs.
+Add the "FishLine" tile to the Quick Settings panel you pull down (edit the panel and drag it in). The tile is lit while the VPN runs.
 
-- **Tap**: turns the VPN on or off, and the panel closes. On a locked phone it asks you to unlock first. If Fish has not yet been allowed to run a VPN, a tap opens Fish to give that permission in the app.
-- **Long-press**: opens Fish.
+- **Tap**: turns the VPN on or off, and the panel closes. On a locked phone it asks you to unlock first. If FishLine has not yet been allowed to run a VPN, a tap opens FishLine to give that permission in the app.
+- **Long-press**: opens FishLine.
 
-## Apps that skip Fish
+## Apps that skip FishLine
 
-Settings › Background & VPN › "Apps that skip Fish" is an exclusion list: apps turned off there bypass the VPN entirely and connect directly, where none of Fish's rules reach them. You can search the apps by name.
+Settings › Background & VPN › "Apps that skip FishLine" is an exclusion list: apps turned off there bypass the VPN entirely and connect directly, where none of FishLine's rules reach them. You can search the apps by name.
 
 - A change applies the next time the VPN connects; while the VPN is on, it reconnects at once.
-- The list doesn't choose a node for an app. To send an app through a route group or node of your choice, add an "App" rule to that route group, which needs Android 10 or later; see [Routing by app](routes.md#routing-by-app). An app already on the list can't be given an "App" rule; for an app with a rule that is put on the list afterwards, Fish says the rule no longer matches.
-- Fish has no mode that proxies only chosen apps.
-- The system's Wi-Fi sign-in page, which hotels and airports use, always skips Fish, so you can sign in to such a network with the VPN on. It isn't on the list and doesn't need to be added.
+- The list doesn't choose a node for an app. To send an app through a route group or node of your choice, add an "App" rule to that route group, which needs Android 10 or later; see [Routing by app](routes.md#routing-by-app). An app already on the list can't be given an "App" rule; for an app with a rule that is put on the list afterwards, FishLine says the rule no longer matches.
+- FishLine has no mode that proxies only chosen apps.
+- The system's Wi-Fi sign-in page, which hotels and airports use, always skips FishLine, so you can sign in to such a network with the VPN on. It isn't on the list and doesn't need to be added.
 - The list shows the apps with an icon on the launcher. To leave out an app without one, such as a system app, import its package name (below).
 
 ### Import and export
 
 On the list's page, "Export" copies the excluded package names to the clipboard, one per line, and "Import" reads them back. On import you choose "Add to the current ones" or "Replace the current ones". Apps not installed on this device are kept too, and apply once installed.
 
-Import picks package names out of text with any separators, another client's JSON included. Note that the list other clients usually export is of apps to proxy, which means the opposite here: the apps on it would skip Fish.
+Import picks package names out of text with any separators, another client's JSON included. Note that the list other clients usually export is of apps to proxy, which means the opposite here: the apps on it would skip FishLine.
 
 ## TVs
 
-Fish runs on Android TVs and TV boxes: it has an entry on the TV's launcher, and on a TV it shows a tablet's pages, driven by the remote. A 32-bit box takes the `-armv7.apk`; see [Install](install.md#install).
+FishLine runs on Android TVs and TV boxes: it has an entry on the TV's launcher, and on a TV it shows a tablet's pages, driven by the remote. A 32-bit box takes the `-armv7.apk`; see [Install](install.md#install).
 
-Under **Settings › About**, check for updates with the remote. Download the release for this TV, then choose Install to open Android’s confirmation screen. If Android asks whether Fish may install apps, allow that source, return to Fish and choose Install again. Backing out of the installer keeps the download. Do not uninstall the old version: installing over it keeps subscriptions and route groups.
+Under **Settings › About**, check for updates with the remote. Download the release for this TV, then choose Install to open Android’s confirmation screen. If Android asks whether FishLine may install apps, allow that source, return to FishLine and choose Install again. Backing out of the installer keeps the download. Do not uninstall the old version: installing over it keeps subscriptions and route groups.
 
 - The pages are a tablet's, with the navigation on the left: Home, Activity, Providers, Route groups and Settings.
 - The arrows move between the parts of a page; the one with the focus gets a rounded ground and the others dim. OK goes into a part, where the focused button or row turns dark. Back comes out of it, then goes to the navigation.
@@ -63,7 +63,7 @@ Typing with a remote is slow, so links and settings for the TV can be sent from 
 
 While the TV has no Provider yet, its Providers page shows "Add your first Provider from a phone"; after that, "Send a link from a phone" is a button at the top of the page. The TV shows a QR code and an address: scan it with a phone or open the address in the phone's browser, paste a subscription or node link, and send it.
 
-- Receiving stops once a link is added. It also stops after 5 minutes with nothing sent, when the window is closed or you leave Fish, or after too many wrong requests; "Start again" gives a new address.
+- Receiving stops once a link is added. It also stops after 5 minutes with nothing sent, when the window is closed or you leave FishLine, or after too many wrong requests; "Start again" gives a new address.
 - The address carries a random part that only someone who can see the TV's screen knows.
 
 On an Android device that isn't a TV, the same thing is under "More ways to add" on the Provider tab.
@@ -75,18 +75,18 @@ On the TV, Settings starts with Phone › "Set up from a phone". Scanning its co
 - add Providers (subscription or node links, one a line, several node links at once) and rename the ones there
 - add rules and import rule sets
 - change Tailscale's device name, control server, MagicDNS domain and auth key
-- edit the apps that skip Fish (one package name a line)
+- edit the apps that skip FishLine (one package name a line)
 - change the theme color and the core options
 
 Each save is stored on the TV at once. The page stops working once its window on the TV is closed, or after 10 minutes unused.
 
 ## Backup and restore
 
-Settings › "Backup & restore" is the desktop's: the settings, Providers, rules and rule sets as a `.fish` file, or on your WebDAV server, and either can restore the other. See [Backup & restore](settings.md#backup--restore).
+Settings › "Backup & restore" is the desktop's: the settings, Providers, rules and rule sets as a `.fishline` file, or on your WebDAV server, and either can restore the other. See [Backup & restore](settings.md#backup--restore).
 
 ## Tailscale
 
-Android allows one VPN at a time, so Fish carries a Tailscale node of its own and reaches a tailnet without the Tailscale app, a self-hosted Headscale included. Set it up under Settings › Tailscale; the steps are in [Mesh networks and VPNs](headscale.md#on-android).
+Android allows one VPN at a time, so FishLine carries a Tailscale node of its own and reaches a tailnet without the Tailscale app, a self-hosted Headscale included. Set it up under Settings › Tailscale; the steps are in [Mesh networks and VPNs](headscale.md#on-android).
 
 ## Where things are
 

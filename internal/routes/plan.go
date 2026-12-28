@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/fish/fish/internal/i18n"
+	"github.com/FishLine/FishLine/internal/i18n"
 )
 
 // The strategies of a route group.
@@ -113,7 +113,7 @@ type GroupConf struct {
 	PackName string `json:"packName,omitempty"`
 }
 
-// ServiceConf is what differs from what Fish ships for a built-in service,
+// ServiceConf is what differs from what FishLine ships for a built-in service,
 // or the whole of a service the user made.
 type ServiceConf struct {
 	ID       string   `json:"id"`

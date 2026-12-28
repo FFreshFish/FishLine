@@ -14,9 +14,9 @@ import (
 
 	"github.com/egoist/mygo"
 	"github.com/egoist/mygo/netproxy"
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/devnet"
-	"github.com/fish/fish/internal/i18n"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/devnet"
+	"github.com/FishLine/FishLine/internal/i18n"
 )
 
 // lockCore makes every listener of the core ask for a login (droidlock.go)

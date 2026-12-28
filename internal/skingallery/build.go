@@ -18,7 +18,7 @@ import (
 
 // PreviewNames are the previews CI renders of each pack, as
 // <surface>-<appearance>.png, and the keys of Entry.Previews. The first
-// two are the covers: the app's main window wearing the pack (fish skin
+// two are the covers: the app's main window wearing the pack (fishline skin
 // render --surface app). app-map is the same window with the map open;
 // window, map and card are one surface's layers alone, for a closer look.
 var PreviewNames = []string{

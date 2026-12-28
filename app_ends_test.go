@@ -6,7 +6,7 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 // endsConfig is issue #735's: its default group, Mode, can be switched to
@@ -106,7 +106,7 @@ func TestGroupEndsWithoutNode(t *testing.T) {
 }
 
 // TestRouteEnds: RouteView.Ends with the config routing alone and below
-// fish's rules, and in the global mode, where the core has no later rules
+// fishline's rules, and in the global mode, where the core has no later rules
 // to go on to and refuses what PASS gets. No word of the core's own is an
 // exit to look up or show.
 func TestRouteEnds(t *testing.T) {

@@ -7,7 +7,7 @@ package model
 import (
 	"time"
 
-	"github.com/fish/fish/internal/devnet"
+	"github.com/FishLine/FishLine/internal/devnet"
 )
 
 // ClashLinksView is the option as the settings show it.
@@ -16,14 +16,14 @@ type ClashLinksView struct {
 	Can bool `json:"can"`
 	// Asked: the user turned it on.
 	Asked bool `json:"asked"`
-	// Ours: the system opens clash:// with Fish. Without Asked too, on a
+	// Ours: the system opens clash:// with FishLine. Without Asked too, on a
 	// Mac where no other app does.
 	Ours bool `json:"ours"`
 	// By names the other app that opens it, "" for none or unknown.
 	By string `json:"by,omitempty"`
 }
 
-// On reports whether clash:// links are both requested and handled by Fish.
+// On reports whether clash:// links are both requested and handled by FishLine.
 func (v ClashLinksView) On() bool { return v.Asked && v.Ours }
 
 // DevNet is what 开发者网络 shows of this machine.

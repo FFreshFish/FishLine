@@ -7,12 +7,12 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/process"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/process"
 )
 
-// Processing (请求处理) is which sites' requests Fish reads, and what it
+// Processing (请求处理) is which sites' requests FishLine reads, and what it
 // changes in them. The certificate that takes for HTTPS is the machine's,
 // and is not here.
 type Processing struct {

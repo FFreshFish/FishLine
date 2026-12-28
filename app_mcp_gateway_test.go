@@ -7,10 +7,10 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/fish/fish/internal/gateway"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/mcp"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/gateway"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/mcp"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 func TestGatewayOffRisk(t *testing.T) {
@@ -143,7 +143,7 @@ func TestGatewayToolsServed(t *testing.T) {
 	}
 }
 
-// An agent's off is refused while fish hands out the LAN's addresses,
+// An agent's off is refused while fishline hands out the LAN's addresses,
 // with the reason; force, or the user's own command, goes ahead.
 func TestSetGatewayOffGuard(t *testing.T) {
 	a, _ := gatewayMCPApp(t, true)

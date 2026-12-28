@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // The MCPB bundle's server: it runs the installed app's own MCP server,
-// `fish mcp`, which carries stdio to the running app (app_mcp.go). All this
+// `fishline mcp`, which carries stdio to the running app (app_mcp.go). All this
 // adds is finding the program, as an MCP client starts it with a short PATH.
 "use strict";
 
@@ -9,28 +9,28 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 
-// Where fish's installers put the program, after the path the user gave.
+// Where fishline's installers put the program, after the path the user gave.
 function candidates() {
   const home = os.homedir();
   const list = [];
-  const own = process.env.FISH_PATH;
+  const own = process.env.FISHLINE_PATH;
   // An unset user_config value can arrive empty or as the placeholder itself.
   if (own && !own.includes("${")) list.push(own);
   switch (process.platform) {
     case "darwin":
       list.push(
-        "/Applications/fish.app/Contents/MacOS/fish",
-        path.join(home, "Applications", "fish.app", "Contents", "MacOS", "fish"),
+        "/Applications/fishline.app/Contents/MacOS/fishline",
+        path.join(home, "Applications", "fishline.app", "Contents", "MacOS", "fishline"),
       );
       break;
     case "win32":
       list.push(
-        path.join(process.env.LOCALAPPDATA || path.join(home, "AppData", "Local"), "Programs", "fish", "fish.exe"),
+        path.join(process.env.LOCALAPPDATA || path.join(home, "AppData", "Local"), "Programs", "fishline", "fishline.exe"),
       );
       break;
     default:
       // The deb and rpm packages, then install.sh's user install.
-      list.push("/opt/fish/fish", path.join(home, ".local", "fish.app", "fish"));
+      list.push("/opt/FishLine/FishLine", path.join(home, ".local", "fishline.app", "fishline"));
   }
   return list;
 }
@@ -43,13 +43,13 @@ function isFile(p) {
   }
 }
 
-const program = candidates().find(isFile) || "fish";
+const program = candidates().find(isFile) || "fishline";
 const child = spawn(program, ["mcp"], { stdio: "inherit", windowsHide: true });
 
 child.on("error", (err) => {
   process.stderr.write(
-    `fish: cannot run ${program} (${err.message}). Install fish from ` +
-      "https://github.com/fish/fish/releases/latest, or set where it is in this extension's settings.\n",
+    `fishline: cannot run ${program} (${err.message}). Install fishline from ` +
+      "https://github.com/FishLine/FishLine/releases/latest, or set where it is in this extension's settings.\n",
   );
   process.exit(1);
 });

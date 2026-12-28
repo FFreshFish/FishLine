@@ -8,7 +8,7 @@ plugins {
 }
 
 android {
-    namespace = "com.github.fish.fish.internal.droidscan"
+    namespace = "com.github.fishline.fishline.internal.droidscan"
 }
 
 dependencies {

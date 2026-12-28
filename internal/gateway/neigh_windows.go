@@ -8,7 +8,7 @@ import (
 
 	"golang.org/x/sys/windows"
 
-	"github.com/fish/fish/internal/nowindow"
+	"github.com/FishLine/FishLine/internal/nowindow"
 )
 
 func neighbours() map[netip.Addr]string {

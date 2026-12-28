@@ -2,7 +2,7 @@
 
 选几个网站，看应用和它们之间的每个请求和响应，也可以按规则改写。没有选中的网站照常走，不经过这里，也不会被解密。
 
-macOS、Windows 和 Linux 上免费。iPhone 和 iPad 上要先解锁「Fish: Central Network Manager」，在 App 里一次付费。Android 和 Apple TV 上还没有。
+macOS、Windows 和 Linux 上免费。iPhone 和 iPad 上要先解锁「FishLine: Central Network Manager」，在 App 里一次付费。Android 和 Apple TV 上还没有。
 
 ## 打开
 
@@ -11,11 +11,11 @@ macOS、Windows 和 Linux 上免费。iPhone 和 iPad 上要先解锁「Fish: Ce
 3. 要看 HTTPS，点「安装证书」。没有证书时，HTTPS 原样通过，只看得到连到了哪里。
 4. 打开接管，用一下那个网站。请求出现在「活动 › 请求」里。
 
-这时 Fish 会拦下这些网站的 QUIC（UDP 443），应用会自动改用 TCP。
+这时 FishLine 会拦下这些网站的 QUIC（UDP 443），应用会自动改用 TCP。
 
 ### 证书
 
-解密 HTTPS 要让系统信任一个 Fish 自己的证书。它在这台设备上生成，每台设备不同，密钥只存在本机，不会随备份或分享带走。
+解密 HTTPS 要让系统信任一个 FishLine 自己的证书。它在这台设备上生成，每台设备不同，密钥只存在本机，不会随备份或分享带走。
 
 | 系统 | 怎么装 |
 | --- | --- |
@@ -34,7 +34,7 @@ Firefox，以及 Linux 上的 Chrome，用自己的证书列表：用「导出�
 
 点一行看详情：两边的 Header 和内容、执行了哪些规则、改写后实际发到了哪里。「复制为 cURL」得到一条可以在终端里重放的命令，「用它写规则」按这个网址新建一条规则。
 
-请求只留在内存里，不写进磁盘：电脑上退出 Fish 就没有了，iPhone 和 iPad 上关掉 VPN 就没有了。太大的内容只留开头。
+请求只留在内存里，不写进磁盘：电脑上退出 FishLine 就没有了，iPhone 和 iPad 上关掉 VPN 就没有了。太大的内容只留开头。
 
 ## 改写规则
 
@@ -46,7 +46,7 @@ Firefox，以及 Linux 上的 Chrome，用自己的证书列表：用「导出�
 | 替换请求内容、替换响应内容 | 把找到的文字换成另一段，可以用正则表达式 |
 | 换成另一个网址 | 请求改发到那里，应用不知道 |
 | 让应用跳转 | 返回 302 等跳转，应用自己再去新网址 |
-| 直接返回内容 | 不发出去，由 Fish 返回你写的状态码和内容 |
+| 直接返回内容 | 不发出去，由 FishLine 返回你写的状态码和内容 |
 | 拦截 | 不发出去，应用收到一个错误 |
 
 - **网址**里 `*` 代表任意内容，例如 `https://api.example.com/v1/*`。写成 `/…/` 就是正则表达式。新网址里可以用 `$1`、`$2` 带上第几个 `*` 的内容。
@@ -58,17 +58,17 @@ Firefox，以及 Linux 上的 Chrome，用自己的证书列表：用「导出�
 ## 命令行和 agent
 
 ```bash
-fish requests                                    # 最近的请求；--filter、--json
-fish requests show 42                            # 一个请求的 Header 和内容
-fish requests on                                 # 打开；off 关闭
-fish settings set processing '{"sites":["example.com"],"rules":[]}'   # 网站和规则
+fishline requests                                    # 最近的请求；--filter、--json
+fishline requests show 42                            # 一个请求的 Header 和内容
+fishline requests on                                 # 打开；off 关闭
+fishline settings set processing '{"sites":["example.com"],"rules":[]}'   # 网站和规则
 ```
 
-接到 Fish 上的 agent 也能用（`get_processing`、`set_processing`、`list_requests`、`get_request`）。改设置和读取一个请求的完整内容，都会先问你；列表里不带网址 `?` 后面的部分。
+接到 FishLine 上的 agent 也能用（`get_processing`、`set_processing`、`list_requests`、`get_request`）。改设置和读取一个请求的完整内容，都会先问你；列表里不带网址 `?` 后面的部分。
 
 ## 做不到的
 
 - 只认自己内置证书的应用，解密后连不上，银行和支付类居多。请求会标为失败并写明原因，把它的域名从列表里去掉就能恢复。
-- 解密后，网站看到的 TLS 特征是 Fish 的，不是浏览器的。有人机验证的网站可能因此多要一次验证，或者拒绝访问。
+- 解密后，网站看到的 TLS 特征是 FishLine 的，不是浏览器的。有人机验证的网站可能因此多要一次验证，或者拒绝访问。
 - 用 QUIC 的内容、WebSocket 里的消息和 gRPC 的消息读不了，连接照常通过。
 - 不支持脚本。

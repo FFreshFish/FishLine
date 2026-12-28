@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/fish/fish/internal/core"
+	"github.com/FishLine/FishLine/internal/core"
 )
 
 func openWith(t *testing.T, file string) *Store {

@@ -14,7 +14,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/fish/fish/internal/backup"
+	"github.com/FishLine/FishLine/internal/backup"
 )
 
 // Offer is a configuration someone sends here, as it waits for an answer.
@@ -35,7 +35,7 @@ type Receiver func(ctx context.Context, o Offer) (Answer, error)
 
 // Server answers the others: who is here, and offers.
 type Server struct {
-	// Self is this Fish as it introduces itself; Addr is left out.
+	// Self is this FishLine as it introduces itself; Addr is left out.
 	Self func() Device
 	// Receive answers offers. Nil turns every offer down.
 	Receive Receiver
@@ -61,7 +61,7 @@ var declinedWait = time.Minute
 const (
 	helloPath = "/nearby/v1/hello"
 	offerPath = "/nearby/v1/offer"
-	fromHead  = "X-Fish-From" // the sender's Device, JSON in base64url
+	fromHead  = "X-FishLine-From" // the sender's Device, JSON in base64url
 )
 
 // reply is an offer's answer as the sender reads it.

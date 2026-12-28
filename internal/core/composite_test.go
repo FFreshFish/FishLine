@@ -18,7 +18,7 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 // compositeInput has a subscription "air" and a composite node "c1" whose
@@ -71,7 +71,7 @@ func TestCompositeProvider(t *testing.T) {
 		t.Errorf("filter = %v", c1["filter"])
 	}
 	ov, _ := c1["override"].(map[string]any)
-	if ov["dialer-proxy"] != "fish-entry-c1" || ov["additional-suffix"] != NodeSep+"c1" {
+	if ov["dialer-proxy"] != "fishline-entry-c1" || ov["additional-suffix"] != NodeSep+"c1" {
 		t.Errorf("override = %v", ov)
 	}
 	air := cfg.Providers["p-air"]
@@ -81,7 +81,7 @@ func TestCompositeProvider(t *testing.T) {
 	if ov, _ := air["override"].(map[string]any); ov["dialer-proxy"] != nil {
 		t.Errorf("a plain provider dials through %v", ov["dialer-proxy"])
 	}
-	g := compositeGroup(cfg, "fish-entry-c1")
+	g := compositeGroup(cfg, "fishline-entry-c1")
 	if g == nil {
 		t.Fatal("no entry group")
 	}
@@ -104,11 +104,11 @@ func TestCompositeProvider(t *testing.T) {
 // A fixed entry is a select of the one node; an entry with no node left is
 // no way out, not another one.
 func TestCompositeEntries(t *testing.T) {
-	g := compositeGroup(buildComposite(t, compositeInput(Entry{ID: "c1", Provider: "air", Nodes: []string{"HK 1"}})), "fish-entry-c1")
+	g := compositeGroup(buildComposite(t, compositeInput(Entry{ID: "c1", Provider: "air", Nodes: []string{"HK 1"}})), "fishline-entry-c1")
 	if g["type"] != "select" || g["filter"] != exactly([]string{"HK 1" + NodeSep + "air"}) {
 		t.Errorf("fixed entry = %v", g)
 	}
-	g = compositeGroup(buildComposite(t, compositeInput(Entry{ID: "c1", Provider: "air", Fastest: true})), "fish-entry-c1")
+	g = compositeGroup(buildComposite(t, compositeInput(Entry{ID: "c1", Provider: "air", Fastest: true})), "fishline-entry-c1")
 	if p, _ := g["proxies"].([]any); g["use"] != nil || g["empty-fallback"] != nil || len(p) != 1 || p[0] != "REJECT" {
 		t.Errorf("empty entry = %v", g)
 	}
@@ -123,7 +123,7 @@ func TestCompositeEntryFallback(t *testing.T) {
 		"fixed":   {ID: "c1", Provider: "air", Nodes: []string{"HK 1"}},
 		"fastest": {ID: "c1", Provider: "air", Nodes: []string{"HK 1", "JP 2"}, Fastest: true},
 	} {
-		g := compositeGroup(buildComposite(t, compositeInput(entry)), "fish-entry-c1")
+		g := compositeGroup(buildComposite(t, compositeInput(entry)), "fishline-entry-c1")
 		if g["empty-fallback"] != "REJECT" {
 			t.Errorf("%s entry falls back to %v: %v", name, g["empty-fallback"], g)
 		}
@@ -141,7 +141,7 @@ func TestCompositeImported(t *testing.T) {
 	}
 	in := compositeInput(Entry{ID: "c1", Provider: "air", Nodes: []string{"HK 1"}})
 	in.Imported = im
-	if compositeGroup(buildComposite(t, in), "fish-entry-c1") == nil {
+	if compositeGroup(buildComposite(t, in), "fishline-entry-c1") == nil {
 		t.Error("no entry group under imported routing")
 	}
 }

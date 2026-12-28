@@ -1,15 +1,16 @@
-module github.com/fish/fish
+module github.com/FishLine/FishLine
 
 go 1.27.3
 
 require (
+	filippo.io/age v1.4.0
+	github.com/FishLine/FishLine/process v0.0.0-00010101000000-000000000000
 	github.com/dlclark/regexp2 v1.12.0
 	github.com/ebitengine/purego v0.11.1
 	github.com/egoist/mygo v1.0.0-beta.11
 	github.com/hashicorp/mdns v1.0.6
 	github.com/makiuchi-d/gozxing v0.1.1
 	github.com/miekg/dns v1.1.55
-	github.com/fish/fish/process v0.0.0-00010101000000-000000000000
 	github.com/oschwald/maxminddb-golang v1.12.0
 	github.com/santhosh-tekuri/jsonschema/v6 v6.0.2
 	github.com/tailscale/go-winio v0.0.0-20231025203758-c4f33415bf55
@@ -21,6 +22,7 @@ require (
 )
 
 require (
+	filippo.io/hpke v0.4.0 // indirect
 	github.com/ProtonMail/go-crypto v1.4.1 // indirect
 	github.com/cloudflare/circl v1.6.2 // indirect
 	github.com/go-text/typesetting v0.3.5 // indirect
@@ -38,4 +40,4 @@ tool github.com/egoist/mygo/cmd/mygo
 
 replace github.com/egoist/mygo => ./third_party/mygo
 
-replace github.com/fish/fish/process => ./process
+replace github.com/FishLine/FishLine/process => ./process

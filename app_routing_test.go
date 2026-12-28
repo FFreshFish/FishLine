@@ -14,13 +14,13 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/gateway"
-	"github.com/fish/fish/internal/geodata"
-	"github.com/fish/fish/internal/mihomo"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/settings"
-	"github.com/fish/fish/internal/sysproxy"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/gateway"
+	"github.com/FishLine/FishLine/internal/geodata"
+	"github.com/FishLine/FishLine/internal/mihomo"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FishLine/FishLine/internal/sysproxy"
 )
 
 // routingApp is an app on a real core with three nodes, on a port of its

@@ -1,4 +1,4 @@
-// fish.dev: light and dark with the screenshots to match, the skin showcase, the
+// fishline.dev: light and dark with the screenshots to match, the skin showcase, the
 // skin wall, downloads for the visitor's platform, the star count, copy
 // buttons and a little entrance motion.
 (function () {
@@ -97,12 +97,12 @@
   // and move to the files once GitHub says what the latest release holds.
   var assets = {
     "dmg": /-arm64\.dmg$/, "dmg-amd64": /-amd64\.dmg$/, "apk": /-android-arm64\.apk$/, "apk-armv7": /-android-armv7\.apk$/,
-    "exe-amd64": /^fish-setup-.*-amd64\.exe$/, "exe-arm64": /^fish-setup-.*-arm64\.exe$/,
+    "exe-amd64": /^fishline-setup-.*-amd64\.exe$/, "exe-arm64": /^fishline-setup-.*-arm64\.exe$/,
     "deb-amd64": /_amd64\.deb$/, "deb-arm64": /_arm64\.deb$/,
     "rpm-amd64": /\.x86_64\.rpm$/, "rpm-arm64": /\.aarch64\.rpm$/,
     "tgz-amd64": /-linux-amd64\.tar\.gz$/, "tgz-arm64": /-linux-arm64\.tar\.gz$/
   };
-  var base = "https://github.com/fish/fish/releases/download/";
+  var base = "https://github.com/FishLine/FishLine/releases/download/";
   function release(rel) {
     if (!rel || !Array.isArray(rel.files)) return;
     document.querySelectorAll("a[data-asset]").forEach(function (a) {
@@ -129,12 +129,12 @@
       })
       .catch(function () {});
   }
-  cachedFetch("fish-release", "https://api.github.com/repos/fish/fish/releases/latest", function (j) {
+  cachedFetch("fishline-release", "https://api.github.com/repos/FishLine/FishLine/releases/latest", function (j) {
     return { tag: j.tag_name, files: j.assets.map(function (a) { return { name: a.name, url: a.browser_download_url }; }) };
   }, release);
 
   // Star buttons and the home page's number show the repository's stars.
-  cachedFetch("fish-stars", "https://api.github.com/repos/fish/fish", function (j) { return j.stargazers_count; }, function (n) {
+  cachedFetch("fishline-stars", "https://api.github.com/repos/FishLine/FishLine", function (j) { return j.stargazers_count; }, function (n) {
     if (typeof n !== "number" || !(n >= 0)) return;
     var short = n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, "") + "k" : String(n);
     document.querySelectorAll(".star-n").forEach(function (b) { b.textContent = short; b.hidden = false; });

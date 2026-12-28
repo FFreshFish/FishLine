@@ -13,8 +13,8 @@ import (
 
 	"golang.org/x/sys/windows"
 
-	"github.com/fish/fish/internal/brand"
-	"github.com/fish/fish/internal/i18n"
+	"github.com/FishLine/FishLine/internal/brand"
+	"github.com/FishLine/FishLine/internal/i18n"
 )
 
 // On Windows a TUN adapter (Wintun's, which the core carries) can only be
@@ -56,7 +56,7 @@ func tunDir() string {
 	if root == "" {
 		root = `C:\ProgramData`
 	}
-	return filepath.Join(root, "fish", "tun", userSID())
+	return filepath.Join(root, "fishline", "tun", userSID())
 }
 
 // userSID is the user's security identifier, as S-1-5-21-…: a name no

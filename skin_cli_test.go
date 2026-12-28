@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/skinpack"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/skinpack"
 )
 
 // TestSkinRenderApp: --surface app draws the main window wearing the pack

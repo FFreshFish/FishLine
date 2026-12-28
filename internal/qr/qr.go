@@ -23,8 +23,8 @@ import (
 	_ "golang.org/x/image/bmp"
 	_ "golang.org/x/image/webp"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/nowindow"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/nowindow"
 )
 
 // msg is an error said in the interface's language when it is said, and
@@ -171,7 +171,7 @@ func convert(data []byte) (image.Image, error) {
 	if runtime.GOOS != "darwin" {
 		return nil, errors.ErrUnsupported
 	}
-	dir, err := os.MkdirTemp("", "fish-qr-")
+	dir, err := os.MkdirTemp("", "fishline-qr-")
 	if err != nil {
 		return nil, err
 	}
@@ -224,7 +224,7 @@ func Texts(codes []ScreenCode) []string {
 // How the screen is captured is each system's own (screen_*.go): one
 // picture per display where the system gives that, or one of them all.
 func ScanScreen() ([]ScreenCode, error) {
-	dir, err := os.MkdirTemp("", "fish-qr-")
+	dir, err := os.MkdirTemp("", "fishline-qr-")
 	if err != nil {
 		return nil, err
 	}

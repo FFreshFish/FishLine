@@ -5,43 +5,43 @@
 macOS, with [Homebrew](https://brew.sh):
 
 ```bash
-brew install --cask fish/tap/fish
+brew install --cask FishLine/tap/fishline
 ```
 
 Windows, in PowerShell:
 
 ```powershell
-irm https://github.com/fish/fish/releases/latest/download/install.ps1 | iex
+irm https://github.com/FishLine/FishLine/releases/latest/download/install.ps1 | iex
 ```
 
-Debian, Ubuntu and Fedora. This adds a signed package repository, so `apt` or `dnf` updates Fish from then on:
+Debian, Ubuntu and Fedora. This adds a signed package repository, so `apt` or `dnf` updates FishLine from then on:
 
 ```bash
-curl -fsSL https://fish.github.io/packages/install.sh | sh
+curl -fsSL https://FishLine.github.io/packages/install.sh | sh
 ```
 
-Or download the file for your platform from [Releases](https://github.com/fish/fish/releases/latest):
+Or download the file for your platform from [Releases](https://github.com/FishLine/FishLine/releases/latest):
 
 | Platform | File | Needs |
 | --- | --- | --- |
-| macOS | `fish-<version>-arm64.dmg`, or `-amd64.dmg` for Intel | macOS 13 or later, Apple silicon or Intel |
-| Windows | `fish-setup-<version>-amd64.exe` or `-arm64.exe` | x64 or Arm64 |
-| Linux | `fish_<version>_<arch>.deb`, `fish-<version>-1.<rpm arch>.rpm` or `fish-<version>-linux-<arch>.tar.gz` | amd64 or arm64, GTK 4.14 or later (Ubuntu 24.04, Debian 13, Fedora 40 and later have it) |
-| Android | `fish-<version>-android-arm64.apk`, or `-armv7.apk` for 32-bit TV boxes | Android 8.0 or later, arm64 or armv7 |
+| macOS | `fishline-<version>-arm64.dmg`, or `-amd64.dmg` for Intel | macOS 13 or later, Apple silicon or Intel |
+| Windows | `fishline-setup-<version>-amd64.exe` or `-arm64.exe` | x64 or Arm64 |
+| Linux | `fishline_<version>_<arch>.deb`, `fishline-<version>-1.<rpm arch>.rpm` or `fishline-<version>-linux-<arch>.tar.gz` | amd64 or arm64, GTK 4.14 or later (Ubuntu 24.04, Debian 13, Fedora 40 and later have it) |
+| Android | `fishline-<version>-android-arm64.apk`, or `-armv7.apk` for 32-bit TV boxes | Android 8.0 or later, arm64 or armv7 |
 
-- **macOS**: Drag Fish into Applications. The app is signed with a Developer ID and notarized by Apple.
+- **macOS**: Drag FishLine into Applications. The app is signed with a Developer ID and notarized by Apple.
 - **Windows**: Run the installer. It isn't code-signed, so Windows may warn you before it runs.
-- **Linux**: Install the `.deb` or `.rpm`. For a user install in `~/.local`, download `install.sh` and the `.tar.gz` from the same release, then run `sh install.sh fish-<version>-linux-<arch>.tar.gz` without unpacking the archive. On a GTK older than 4.14 the script installs nothing and says which GTK the system has. This is separate from the package-repository script above. The window is drawn with Vulkan, or on the CPU where there is no GPU to use. On a system with an older GTK the packages are held back by their dependencies, and a user install doesn't update itself: it says which GTK the new version needs. A user install of 0.4.x doesn't check yet, so on an older GTK don't update it from 0.4.x. If it already updated and no longer opens, the same way with 0.4.13 puts it back, keeping your settings and data: download `install.sh` and `fish-0.4.13-linux-<arch>.tar.gz` from [v0.4.13](https://github.com/fish/fish/releases/tag/v0.4.13) and run `sh install.sh fish-0.4.13-linux-<arch>.tar.gz`.
+- **Linux**: Install the `.deb` or `.rpm`. For a user install in `~/.local`, download `install.sh` and the `.tar.gz` from the same release, then run `sh install.sh fishline-<version>-linux-<arch>.tar.gz` without unpacking the archive. On a GTK older than 4.14 the script installs nothing and says which GTK the system has. This is separate from the package-repository script above. The window is drawn with Vulkan, or on the CPU where there is no GPU to use. On a system with an older GTK the packages are held back by their dependencies, and a user install doesn't update itself: it says which GTK the new version needs. A user install of 0.4.x doesn't check yet, so on an older GTK don't update it from 0.4.x. If it already updated and no longer opens, the same way with 0.4.13 puts it back, keeping your settings and data: download `install.sh` and `fishline-0.4.13-linux-<arch>.tar.gz` from [v0.4.13](https://github.com/FishLine/FishLine/releases/tag/v0.4.13) and run `sh install.sh fishline-0.4.13-linux-<arch>.tar.gz`.
 - **Android**: Install the APK, allowing your browser to install apps if asked. Android asks for VPN permission the first time you connect.
 - **iOS**: Not released yet. The unsigned `.ipa` the release workflow builds, for signing yourself, needs iOS 17 or later.
 
 ## First steps
 
-1. **Add a provider.** Under Providers, click Add provider and give it a subscription URL, node links such as `vless://` or `hy2://`, a Clash or mihomo YAML file, or a QR code. Each source shows its data usage and expiry. When it is a complete config with route groups and rules of its own, Fish asks whether to route by them or only use its nodes. Renaming, disabling, updating and sharing are in [Providers](providers.md).
+1. **Add a provider.** Under Providers, click Add provider and give it a subscription URL, node links such as `vless://` or `hy2://`, a Clash or mihomo YAML file, or a QR code. Each source shows its data usage and expiry. When it is a complete config with route groups and rules of its own, FishLine asks whether to route by them or only use its nodes. Renaming, disabling, updating and sharing are in [Providers](providers.md).
 2. **Turn on takeover.** On the home page, or from the menu bar (the system tray on Windows and Linux). By default this sets the system proxy; for programs that ignore it, use TUN. Both are on [Takeover, TUN and the exit lock](takeover.md). On Android, takeover is the system VPN.
 3. **Pick a node for each purpose.** AI services, streaming, development and the rest are separate route groups, each with its own node, chosen by hand or by speed: [Route groups and nodes](routes.md).
 
-<img src="../../site/shots/home-en.webp" width="880" alt="Fish's home page">
+<img src="../../site/shots/home-en.webp" width="880" alt="FishLine's home page">
 
 Only one client should take over the system proxy or TUN at a time. Coming from another Clash client, quit it first: [Questions](faq.md#coming-from-another-clash-client).
 
@@ -55,21 +55,21 @@ Only one client should take over the system proxy or TUN at a time. Coming from 
 | Scan QR codes on the screen | Yes | Yes | Yes | No |
 | Scan QR codes with the camera | Yes | No | No | Yes |
 | MCP server | Yes | Yes | Yes | No |
-| Command line and `fish daemon` | Yes | Yes | Yes | No |
+| Command line and `fishline daemon` | Yes | Yes | Yes | No |
 | Route by app (rules) | Yes | Yes, never run on a real machine by us | Yes | Android 10 or later |
-| Apps that skip Fish (exclusion list) | None | None | None | Yes |
+| Apps that skip FishLine (exclusion list) | None | None | None | Yes |
 | Download test | Yes | Yes | Yes | Yes |
 
 What each platform lacks and how far each has been tested is in [Known limits](limits.md); what is Android's own is in [Android](android.md). What each system does underneath is in [platform parity](../platform-parity.md).
 
 ## Next
 
-The command line: `fish status`, `fish on`, `fish route use ai auto` and the rest are in the [README](../../README.md#command-line); the full-screen `fish tui`, `fish bar` and `fish daemon` are in [Command line](../cli.md).
+The command line: `fishline status`, `fishline on`, `fishline route use ai auto` and the rest are in the [README](../../README.md#command-line); the full-screen `fishline tui`, `fishline bar` and `fishline daemon` are in [Command line](../cli.md).
 
-Agents: Fish has an MCP server that Claude Code and other agents use to read its state and troubleshoot connections. It asks you before they change anything. On macOS:
+Agents: FishLine has an MCP server that Claude Code and other agents use to read its state and troubleshoot connections. It asks you before they change anything. On macOS:
 
 ```bash
-claude mcp add --scope user fish -- /Applications/fish.app/Contents/MacOS/fish mcp
+claude mcp add --scope user fishline -- /Applications/fishline.app/Contents/MacOS/fishline mcp
 ```
 
-On Windows and Linux, use the path of the Fish program.
+On Windows and Linux, use the path of the FishLine program.

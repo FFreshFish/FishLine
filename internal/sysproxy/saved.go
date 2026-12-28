@@ -40,9 +40,9 @@ type Saved struct {
 func (s *Service) endpoints() []*Endpoint { return []*Endpoint{&s.Web, &s.Secure, &s.Socks} }
 
 // Forget clears what in saved points at the local ports given, so that a
-// snapshot taken while Fish already held the proxy does not bring it back:
+// snapshot taken while FishLine already held the proxy does not bring it back:
 // those proxies are restored to none. A service all of whose proxies were
-// Fish's gets the system's default bypass list back too, as its own is lost.
+// FishLine's gets the system's default bypass list back too, as its own is lost.
 func (saved *Saved) Forget(ports ...int) {
 	for i := range saved.Services {
 		sv := &saved.Services[i]

@@ -11,7 +11,7 @@ import (
 // still passes traffic. The traffic views follow what was observed, and
 // say "nothing passes" only when nothing was.
 
-// observedCase is one thing fish saw while not taken over.
+// observedCase is one thing fishline saw while not taken over.
 type observedCase struct {
 	name string
 	// seen: traffic was observed, now or a moment ago.
@@ -85,7 +85,7 @@ func inked(tt *ui.Tester, r ui.Rect) int {
 
 func TestHomeOffFollowsObserved(t *testing.T) {
 	onTablet(t)
-	const idle, direct = "没有经过 Fish 的流量", "应用直接连接互联网，除非代理指向 Fish 的端口。"
+	const idle, direct = "没有经过 FishLine 的流量", "应用直接连接互联网，除非代理指向 FishLine 的端口。"
 	for _, c := range observedCases {
 		t.Run(c.name, func(t *testing.T) {
 			u := observedUI(c)
@@ -99,7 +99,7 @@ func TestHomeOffFollowsObserved(t *testing.T) {
 			if hasTextPart(tt, direct) { // the headline says it
 				t.Errorf("the hero says again it isn't taken over: %q", tt.Texts())
 			}
-			if hasTextPart(tt, "流量不经过 Fish") {
+			if hasTextPart(tt, "流量不经过 FishLine") {
 				t.Errorf("the board says no traffic passes: %q", tt.Texts())
 			}
 			if got := hasTextPart(tt, idle); got == c.seen {
@@ -127,7 +127,7 @@ func TestHomeOffFollowsObserved(t *testing.T) {
 }
 
 func TestActivityOffFollowsObserved(t *testing.T) {
-	const gone, wont = "流量现在不经过 Fish", "新的连接不会经过这里"
+	const gone, wont = "流量现在不经过 FishLine", "新的连接不会经过这里"
 	for _, c := range observedCases {
 		t.Run(c.name, func(t *testing.T) {
 			u := observedUI(c)
@@ -153,7 +153,7 @@ func TestActivityOffFollowsObserved(t *testing.T) {
 			if got := tt.HasText("已关闭 1"); got != (c.name == "history") {
 				t.Errorf("closed connection counted = %v: %q", got, tt.Texts())
 			}
-			if c.seen && !hasTextPart(tt, "Fish 现在没有接管流量，只有代理指向 Fish 端口的应用会出现在这里。") {
+			if c.seen && !hasTextPart(tt, "FishLine 现在没有接管流量，只有代理指向 FishLine 端口的应用会出现在这里。") {
 				t.Errorf("no note above the connections: %q", tt.Texts())
 			}
 			if want := map[string]string{"active": "1", "history": "0", "nothing": "0"}[c.name]; !tt.HasText(want) || !tt.HasText("个活跃连接") {
@@ -174,20 +174,20 @@ func TestActivityOffBeforeFetch(t *testing.T) {
 	if !tt.HasText("1") || !tt.HasText("个活跃连接") {
 		t.Errorf("head ignores the monitor's count: %q", tt.Texts())
 	}
-	if hasTextPart(tt, "流量现在不经过 Fish") {
+	if hasTextPart(tt, "流量现在不经过 FishLine") {
 		t.Errorf("Log says no traffic passes with a connection active: %q", tt.Texts())
 	}
 	noUntracked(t, tt)
 }
 
 func TestPanelOffFollowsObserved(t *testing.T) {
-	const none, some = "流量不经过 Fish", "只有代理指向 Fish 端口的应用经过 Fish"
+	const none, some = "流量不经过 FishLine", "只有代理指向 FishLine 端口的应用经过 FishLine"
 	for _, c := range observedCases {
 		t.Run(c.name, func(t *testing.T) {
 			u := observedUI(c)
 			tt := panelTester(u, 640, false)
 			shot(t, tt, "panel-off-"+c.name)
-			wantTexts(t, tt, "未接管", "打开 Fish")
+			wantTexts(t, tt, "未接管", "打开 FishLine")
 			if got := tt.HasText(none); got == c.seen {
 				t.Errorf("%q shown = %v with traffic seen = %v: %q", none, got, c.seen, tt.Texts())
 			}

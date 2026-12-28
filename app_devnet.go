@@ -14,12 +14,12 @@ import (
 	"sync"
 	"time"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/devnet"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/mihomo"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/devnet"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/mihomo"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // devDetect reads the machine's networks. Tests replace it.
@@ -298,7 +298,7 @@ func (a *App) devSync() {
 }
 
 // syncBypass gives the system proxy the bypass list as it stands, if it
-// differs and the system proxy is still fish's. A write of fish's that the
+// differs and the system proxy is still fishline's. A write of fishline's that the
 // OS refused gets its next try here too, since nothing else comes round.
 func (a *App) syncBypass() {
 	a.proxyMu.Lock()
@@ -342,7 +342,7 @@ func closeRerouted(ctx context.Context, c *mihomo.Client, dev devnet.Overlay) {
 }
 
 
-// devReport is the page's data. ownTun: fish's TUN is one of the tunnels
+// devReport is the page's data. ownTun: fishline's TUN is one of the tunnels
 // holding the default route.
 func (a *App) devReport(s settings.Settings, ownTun bool) DevNet {
 	a.dev.mu.Lock()
@@ -360,8 +360,8 @@ func (a *App) devReport(s settings.Settings, ownTun bool) DevNet {
 	}
 	if env.Tailscale.Iface != "" && s.Tun && env.Tailscale.AcceptDNS {
 		r.Warnings = append(r.Warnings, i18n.T(
-			"Tailscale 已开启接管系统 DNS（Use Tailscale DNS），会导致 TUN 下按域名的分流规则失效。请在 Tailscale 中关闭「Use Tailscale DNS」（或运行 tailscale set --accept-dns=false）；关闭后 Fish 会继续自动接管 MagicDNS 和 Split DNS 分流",
-			"Tailscale is taking over system DNS (Use Tailscale DNS), which breaks domain-based routing under TUN. Turn off \"Use Tailscale DNS\" in Tailscale (or run tailscale set --accept-dns=false); Fish will continue handling MagicDNS and Split DNS automatically",
+			"Tailscale 已开启接管系统 DNS（Use Tailscale DNS），会导致 TUN 下按域名的分流规则失效。请在 Tailscale 中关闭「Use Tailscale DNS」（或运行 tailscale set --accept-dns=false）；关闭后 FishLine 会继续自动接管 MagicDNS 和 Split DNS 分流",
+			"Tailscale is taking over system DNS (Use Tailscale DNS), which breaks domain-based routing under TUN. Turn off \"Use Tailscale DNS\" in Tailscale (or run tailscale set --accept-dns=false); FishLine will continue handling MagicDNS and Split DNS automatically",
 		))
 	}
 	foreign := slices.Clone(env.DefaultTunnels)
@@ -386,7 +386,7 @@ func exportsFor(s settings.Settings, dev devnet.Overlay) string {
 	return exportLine(shellKind(), s.MixedPort, noProxy)
 }
 
-// shellKind is the syntax of the user's shell: "fish", or "posix" for zsh,
+// shellKind is the syntax of the user's shell: "fishline", or "posix" for zsh,
 // bash and the rest.
 func shellKind() string {
 	if filepath.Base(os.Getenv("SHELL")) == "fish" {

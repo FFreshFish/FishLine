@@ -13,9 +13,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/iosstore"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/iosstore"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // fakeStore is an App Store of a test's own.

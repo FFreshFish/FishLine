@@ -19,8 +19,8 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/fish/fish/internal/devnet"
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/devnet"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 // lockDNSConfig is the config for in, its IPv6 and DNS read back.
@@ -52,31 +52,31 @@ func lockDNSConfig(t *testing.T, in Input) (ipv6, dnsIPv6 bool, policy map[strin
 // are the patterns the user has servers for, nor what has no name to go by.
 func TestLockedDNS(t *testing.T) {
 	users := []routes.UserRule{
-		{Kind: routes.KindSuffix, Value: "held.fish-test.dev", Route: "ai"},
-		{Kind: routes.KindDomain, Value: "one.fish-test.dev", Route: "ai"},
-		{Kind: routes.KindDomain, Value: "mine.fish-test.dev", Route: "ai"},
+		{Kind: routes.KindSuffix, Value: "held.fishline-test.dev", Route: "ai"},
+		{Kind: routes.KindDomain, Value: "one.fishline-test.dev", Route: "ai"},
+		{Kind: routes.KindDomain, Value: "mine.fishline-test.dev", Route: "ai"},
 		{Kind: routes.KindKeyword, Value: "heldword", Route: "ai"},
 		{Kind: routes.KindApp, Value: "ChatGPT.exe", Route: "ai"},
-		{Kind: routes.KindSuffix, Value: "free.fish-test.dev", Route: "media"},
+		{Kind: routes.KindSuffix, Value: "free.fishline-test.dev", Route: "media"},
 	}
 	in := Input{Routes: lockedWith(users), UserRules: users, Mode: "rule"}
 	in.Options.Nameservers = []string{"https://doh.pub/dns-query", "223.5.5.5"}
 	in.Options.Fallback = []string{"https://dns.google/dns-query", "system", "9.9.9.9", "dhcp://en0", "tls://1.1.1.1#其他", "tailscale://x"}
-	in.Options.NameserverPolicy = []string{"mine.fish-test.dev=10.0.0.53"}
+	in.Options.NameserverPolicy = []string{"mine.fishline-test.dev=10.0.0.53"}
 	for _, tun := range []bool{false, true} {
 		in.Tun = tun
 		_, _, policy := lockDNSConfig(t, in)
 		via := []string{"https://dns.google/dns-query#AI 服务", "9.9.9.9#AI 服务"}
-		for _, key := range []string{"+.held.fish-test.dev", "one.fish-test.dev", "+.claude.ai"} {
+		for _, key := range []string{"+.held.fishline-test.dev", "one.fishline-test.dev", "+.claude.ai"} {
 			if !slices.Equal(policy[key], via) {
 				t.Errorf("tun=%v: %s asks %v, not %v", tun, key, policy[key], via)
 			}
 		}
-		if !slices.Equal(policy["mine.fish-test.dev"], []string{"10.0.0.53"}) {
-			t.Errorf("tun=%v: the user's own server was replaced: %v", tun, policy["mine.fish-test.dev"])
+		if !slices.Equal(policy["mine.fishline-test.dev"], []string{"10.0.0.53"}) {
+			t.Errorf("tun=%v: the user's own server was replaced: %v", tun, policy["mine.fishline-test.dev"])
 		}
 		for key, servers := range policy {
-			if strings.Contains(key, "heldword") || strings.Contains(key, "free.fish-test.dev") {
+			if strings.Contains(key, "heldword") || strings.Contains(key, "free.fishline-test.dev") {
 				t.Errorf("tun=%v: %s got %v", tun, key, servers)
 			}
 		}
@@ -87,7 +87,7 @@ func TestLockedDNS(t *testing.T) {
 // asked of LockedNameservers by its node, never of the core's own, which
 // are for this country's names (#349); nor when no fallback can go by it.
 func TestLockedDNSAbroad(t *testing.T) {
-	users := []routes.UserRule{{Kind: routes.KindSuffix, Value: "held.fish-test.dev", Route: "ai"}}
+	users := []routes.UserRule{{Kind: routes.KindSuffix, Value: "held.fishline-test.dev", Route: "ai"}}
 	want := make([]string, len(LockedNameservers))
 	for i, s := range LockedNameservers {
 		want[i] = s + "#AI 服务"
@@ -103,7 +103,7 @@ func TestLockedDNSAbroad(t *testing.T) {
 		in := Input{Routes: lockedWith(users), UserRules: users, Mode: "rule", Tun: true}
 		in.Options.Nameservers, in.Options.Fallback = o.Nameservers, o.Fallback
 		_, _, policy := lockDNSConfig(t, in)
-		if got := policy["+.held.fish-test.dev"]; !slices.Equal(got, want) {
+		if got := policy["+.held.fishline-test.dev"]; !slices.Equal(got, want) {
 			t.Errorf("%s: asks %v, not %v", name, got, want)
 		}
 		for key, servers := range policy {
@@ -119,7 +119,7 @@ func TestLockedDNSAbroad(t *testing.T) {
 // TestLockedDNSNot: no lock, or takeover off (the group is refused, and
 // its names with it), and no server goes by a group.
 func TestLockedDNSNot(t *testing.T) {
-	users := []routes.UserRule{{Kind: routes.KindSuffix, Value: "held.fish-test.dev", Route: "ai"}}
+	users := []routes.UserRule{{Kind: routes.KindSuffix, Value: "held.fishline-test.dev", Route: "ai"}}
 	for name, in := range map[string]Input{
 		"unlocked": {Routes: routes.Build(routes.Plan{}, users), UserRules: users, Mode: "rule"},
 		"guard":    {Routes: lockedWith(users), UserRules: users, Mode: "rule", Guard: true},
@@ -170,10 +170,10 @@ func withName(all []routes.Route, id, name string) []routes.Route {
 // and & or = in it as options, unescaping % first. A group the user makes
 // is named by its id in the core; a built-in one by its Chinese name.
 func TestLockedDNSGroupNames(t *testing.T) {
-	users := []routes.UserRule{{Kind: routes.KindSuffix, Value: "held.fish-test.dev", Route: "ai"}}
+	users := []routes.UserRule{{Kind: routes.KindSuffix, Value: "held.fishline-test.dev", Route: "ai"}}
 	for name, want := range map[string]string{"全 100%": "#全 100%25", "A&B": "", "k=v": ""} {
 		in := Input{Routes: withName(lockedWith(users), "ai", name), UserRules: users, Mode: "rule"}
-		got := lockedDNS(in, Options{})["+.held.fish-test.dev"]
+		got := lockedDNS(in, Options{})["+.held.fishline-test.dev"]
 		switch {
 		case want == "" && got != nil:
 			t.Errorf("%s: asks %v", name, got)
@@ -360,11 +360,11 @@ func TestLockedDNSAccepted(t *testing.T) {
 	p.SetLocked("ai", true)
 	set := p.AddRuleSet(nil, "ai", "names", "https://x.example/names.yaml")
 	users := []routes.UserRule{
-		{Kind: routes.KindSuffix, Value: "held.fish-test.dev", Route: "ai"},
-		{Kind: routes.KindDomain, Value: "one.fish-test.dev", Route: "ai"},
+		{Kind: routes.KindSuffix, Value: "held.fishline-test.dev", Route: "ai"},
+		{Kind: routes.KindDomain, Value: "one.fishline-test.dev", Route: "ai"},
 	}
 	path := filepath.Join(dir, "names.yaml")
-	if err := os.WriteFile(path, []byte("payload:\n  - '+.set.fish-test.dev'\n"), 0o600); err != nil {
+	if err := os.WriteFile(path, []byte("payload:\n  - '+.set.fishline-test.dev'\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	for _, tun := range []bool{false, true} {
@@ -394,13 +394,13 @@ func TestLockedDNSAccepted(t *testing.T) {
 // core reads "2001:4860:4860::8888#AI 服务" as a host and port and refuses
 // the whole config ("too many colons in address").
 func TestLockedDNSIPv6Fallback(t *testing.T) {
-	users := []routes.UserRule{{Kind: routes.KindSuffix, Value: "held.fish-test.dev", Route: "ai"}}
+	users := []routes.UserRule{{Kind: routes.KindSuffix, Value: "held.fishline-test.dev", Route: "ai"}}
 	in := devInput("rule", devnet.Overlay{})
 	in.Routes, in.UserRules = lockedWith(users), users
 	in.Options.Fallback = []string{"2001:4860:4860::8888", "[2606:4700:4700::1111]:53", "fe80::1%en0", "9.9.9.9"}
 	_, _, policy := lockDNSConfig(t, in)
 	want := []string{"[2001:4860:4860::8888]#AI 服务", "[2606:4700:4700::1111]:53#AI 服务", "[fe80::1%25en0]#AI 服务", "9.9.9.9#AI 服务"}
-	if got := policy["+.held.fish-test.dev"]; !slices.Equal(got, want) {
+	if got := policy["+.held.fishline-test.dev"]; !slices.Equal(got, want) {
 		t.Errorf("asks %v, not %v", got, want)
 	}
 
@@ -433,8 +433,8 @@ func TestLockedDNSRuns(t *testing.T) {
 	}
 	users := []routes.UserRule{
 		{Kind: routes.KindIP, Value: "127.0.0.1/32", Route: "ai"},
-		{Kind: routes.KindSuffix, Value: "held.fish-test.dev", Route: "ai"},
-		{Kind: routes.KindSuffix, Value: "free.fish-test.dev", Route: "media"},
+		{Kind: routes.KindSuffix, Value: "held.fishline-test.dev", Route: "ai"},
+		{Kind: routes.KindSuffix, Value: "free.fishline-test.dev", Route: "media"},
 	}
 	dir := coreDir(t, geo)
 	nodes := fmt.Sprintf("proxies:\n  - {name: hop, type: http, server: 127.0.0.1, port: %d}\n", node)
@@ -450,7 +450,7 @@ func TestLockedDNSRuns(t *testing.T) {
 	userAddr, userHeard := tcpDNS(t)
 	in.Options.Nameservers = []string{"tcp://" + dnsAddr}
 	in.Options.Fallback = in.Options.Nameservers
-	in.Options.NameserverPolicy = []string{"+.fish-test.dev=tcp://" + userAddr}
+	in.Options.NameserverPolicy = []string{"+.fishline-test.dev=tcp://" + userAddr}
 	in.Controller = map[string]any{"external-controller": fmt.Sprintf("127.0.0.1:%d", ctl)}
 	port, log := runCore(t, bin, dir, in)
 
@@ -480,15 +480,15 @@ func TestLockedDNSRuns(t *testing.T) {
 		io.Copy(io.Discard, res.Body)
 		res.Body.Close()
 	}
-	query("www.held.fish-test.dev")
-	if heard("www.held.fish-test.dev") == 0 || asked(dnsAddr) == 0 {
-		t.Errorf("the locked name: heard %d, by the node %d\n%s", heard("www.held.fish-test.dev"), asked(dnsAddr), log.String())
+	query("www.held.fishline-test.dev")
+	if heard("www.held.fishline-test.dev") == 0 || asked(dnsAddr) == 0 {
+		t.Errorf("the locked name: heard %d, by the node %d\n%s", heard("www.held.fishline-test.dev"), asked(dnsAddr), log.String())
 	}
-	if userHeard("www.held.fish-test.dev") != 0 {
+	if userHeard("www.held.fishline-test.dev") != 0 {
 		t.Errorf("the locked name was asked of the user's wider pattern's server")
 	}
-	query("www.free.fish-test.dev")
-	if userHeard("www.free.fish-test.dev") == 0 {
+	query("www.free.fishline-test.dev")
+	if userHeard("www.free.fishline-test.dev") == 0 {
 		t.Errorf("the other name wasn't asked of the user's server\n%s", log.String())
 	}
 	if asked(userAddr) != 0 {

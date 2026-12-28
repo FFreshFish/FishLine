@@ -1,6 +1,6 @@
 package main
 
-// App rules and the list of apps that skip Fish, on Android: an app on
+// App rules and the list of apps that skip FishLine, on Android: an app on
 // the list connects outside the VPN, where no rule sees it. As the Flutter
 // app did (mobile/flutter/lib/pages/routing.dart, docs/platform-parity.md),
 // a rule for an app on the saved list is refused, and one whose app was
@@ -10,16 +10,16 @@ import (
 	"fmt"
 	"slices"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // vpnExcludes is whether the list keeps apps out of the VPN: Android's
 // alone. Tests turn it on.
 var vpnExcludes = onAndroid
 
-// excludedApps is the saved list of apps that skip Fish, which the
+// excludedApps is the saved list of apps that skip FishLine, which the
 // running VPN takes up when it next starts; nil where there is none.
 func excludedApps(s settings.Settings) []string {
 	if !vpnExcludes {
@@ -28,21 +28,21 @@ func excludedApps(s settings.Settings) []string {
 	return s.VPNExcluded
 }
 
-// appSkipsFish says whether r is a rule for an app on excluded: from the
+// appSkipsFishLine says whether r is a rule for an app on excluded: from the
 // VPN's next start no rule sees that app's traffic.
-func appSkipsFish(r routes.UserRule, excluded []string) bool {
+func appSkipsFishLine(r routes.UserRule, excluded []string) bool {
 	return r.Kind == routes.KindApp && slices.Contains(excluded, r.Value)
 }
 
-// skipsFishErr is why a rule for app name, on the list, is refused.
-func skipsFishErr(name string) error {
-	return fmt.Errorf(i18n.T("%s 已设为不走 Fish（设置 ›「不走 Fish 的 App」），重新连接 VPN 后它的连接不经过 Fish，这条规则不会生效。先在那里打开它。",
-		"%s is set to skip Fish (Settings › Apps that skip Fish): once the VPN reconnects its connections bypass Fish and this rule would not match. Turn it on there first."), name)
+// skipsFishLineErr is why a rule for app name, on the list, is refused.
+func skipsFishLineErr(name string) error {
+	return fmt.Errorf(i18n.T("%s 已设为不走 FishLine（设置 ›「不走 FishLine 的 App」），重新连接 VPN 后它的连接不经过 FishLine，这条规则不会生效。先在那里打开它。",
+		"%s is set to skip FishLine (Settings › Apps that skip FishLine): once the VPN reconnects its connections bypass FishLine and this rule would not match. Turn it on there first."), name)
 }
 
-// skipsFishWord marks a rule whose app was put on the list after it.
-func skipsFishWord() string {
-	return i18n.T("已设为不走 Fish，重新连接后规则不生效", "Set to skip Fish; rule stops matching after a reconnect")
+// skipsFishLineWord marks a rule whose app was put on the list after it.
+func skipsFishLineWord() string {
+	return i18n.T("已设为不走 FishLine，重新连接后规则不生效", "Set to skip FishLine; rule stops matching after a reconnect")
 }
 
 // appRuleRoute is the route group of the rule for app pkg, if one has one:

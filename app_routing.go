@@ -14,11 +14,11 @@ import (
 	"slices"
 	"time"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/mihomo"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/mihomo"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // routes are the route groups as the user has them now. It is asked for
@@ -37,7 +37,7 @@ func (a *App) routes() []routes.Route {
 			a.routesNow = routes.Build(s.Routing, s.Rules)
 			routes.ApartFrom(a.routesNow, im.Names)
 		default:
-			s.Routing.Below = "" // its provider is off, or can't be read: fish's alone
+			s.Routing.Below = "" // its provider is off, or can't be read: fishline's alone
 			a.routesNow = routes.Build(s.Routing, s.Rules)
 		}
 		a.routesAt = gen

@@ -10,10 +10,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/fish/fish/internal/netsetup"
+	"github.com/FishLine/FishLine/internal/netsetup"
 )
 
-// Supported says whether this system's DNS servers are fish's to set.
+// Supported says whether this system's DNS servers are fishline's to set.
 const Supported = true
 
 // perCall bounds one networksetup: a stuck one must not hold up quitting

@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://fish.dev/packs/schema.json
+# yaml-language-server: $schema=https://fishline.dev/packs/schema.json
 format: 1
 id: tv-hong-kong
 version: 1.0.0
@@ -9,7 +9,7 @@ notes:
   en: Video that only plays in Hong Kong, on the fastest node there
   ja: 香港限定の動画。香港のノードから自動で選びます
   zh-Hant: 只在香港能看的影視，自動選香港的節點
-author: Fish
+author: FishLine
 tags: [video, hong-kong]
 group:
   names: {zh: 香港影视, en: TV in Hong Kong, ja: 香港の動画配信, zh-Hant: 香港影視}

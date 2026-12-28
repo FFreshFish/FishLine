@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fish/fish/internal/gateway"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/gateway"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // A running server must notice a different router even if its interface,

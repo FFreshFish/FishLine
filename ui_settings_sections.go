@@ -1,6 +1,6 @@
 package main
 
-// Extracted from ui_settings.go (lines 1081-1930) during Fish architecture modularization.
+// Extracted from ui_settings.go (lines 1081-1930) during FishLine architecture modularization.
 
 import (
 	"fmt"
@@ -11,20 +11,20 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/brand"
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/devnet"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/brand"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/devnet"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 func (u *UI) generalSection(p *pal, _ settings.Settings) {
-	note := i18n.T("Fish 自己的偏好：语言、启动和快捷键", "Fish's own preferences: language, startup and shortcuts")
+	note := i18n.T("FishLine 自己的偏好：语言、启动和快捷键", "FishLine's own preferences: language, startup and shortcuts")
 	switch {
 	case androidRows:
-		note = i18n.T("Fish 自己的偏好：语言和通知", "Fish's own preferences: language and the notification")
+		note = i18n.T("FishLine 自己的偏好：语言和通知", "FishLine's own preferences: language and the notification")
 	case mobileRows:
-		note = i18n.T("Fish 自己的偏好：语言", "Fish's own preferences: the language")
+		note = i18n.T("FishLine 自己的偏好：语言", "FishLine's own preferences: the language")
 	}
 	sectionNote(p, note)
 	optGroup(p, "", func() {
@@ -79,7 +79,7 @@ func (u *UI) generalSection(p *pal, _ settings.Settings) {
 	if !mobileRows { // a phone's links are declared as it is built, clash:// not among them
 		optGroup(p, i18n.T("链接", "Links"), func() {
 			v := func() ClashLinksView { return u.snap.Get().ClashLinks }
-			u.optToggle(p, "clash-links", i18n.T("用 Fish 打开 clash:// 链接", "Open clash:// links with Fish"), func() string { return clashLinkDesc(v()) },
+			u.optToggle(p, "clash-links", i18n.T("用 FishLine 打开 clash:// 链接", "Open clash:// links with FishLine"), func() string { return clashLinkDesc(v()) },
 				func() bool { return v().On() }, func() bool { return !v().Can }, func(on bool) {
 					if u.app == nil {
 						return
@@ -120,6 +120,32 @@ func (u *UI) generalSection(p *pal, _ settings.Settings) {
 		title, desc = lightweightLabel()
 		u.optSwitch(p, "lightweight", title, desc, func() bool { return u.shownSettings().Lightweight },
 			func(s *settings.Settings, on bool) { s.Lightweight = on })
+	})
+	optGroup(p, i18n.T("界面与运行优化", "Display & efficiency"), func() {
+		u.optSwitch(p, "nodecards", i18n.T("卡片样式节点显示", "Card-style node view"),
+			i18n.T("在节点抽屉和提供商列表中使用多列卡片样式，右键节点可直接导出到剪贴板", "Display proxy nodes as compact multi-column cards; right-click any node to export it to clipboard"),
+			func() bool { return u.shownSettings().NodeCardView }, func(s *settings.Settings, on bool) { s.NodeCardView = on })
+		u.optSwitch(p, "managedrouting", i18n.T("托管分流模式", "Managed routing mode"),
+			i18n.T("安装后开箱即用，由 FishLine 托管分流策略组与自动故障转移", "Out-of-the-box managed routing groups and automatic failover"),
+			func() bool { return u.shownSettings().ManagedRouting }, func(s *settings.Settings, on bool) {
+				s.ManagedRouting = on
+				if on {
+					s.ImportedRouting = ""
+				}
+			})
+		u.optSwitch(p, "lowmem", i18n.T("深度低内存常驻", "Low-memory residency"),
+			i18n.T("采用更低堆上限与后台工作集回收策略，减少桌面端常驻内存占用", "Use tighter heap/GC caps and working-set trimming for low-footprint background residency"),
+			func() bool { return u.shownSettings().LowMemoryMode }, func(s *settings.Settings, on bool) { s.LowMemoryMode = on })
+		u.optSwitch(p, "smartstop", i18n.T("空闲休眠与智能启停", "Smart idle auto-stop"),
+			i18n.T("配合移动端 Doze 休眠与长时间无流量自动降载，降低后台功耗", "Cooperates with Doze idle mode and stops idle overhead to reduce battery drain"),
+			func() bool { return u.shownSettings().SmartAutoStop }, func(s *settings.Settings, on bool) { s.SmartAutoStop = on })
+		optSub(p, func() bool { return u.shownSettings().SmartAutoStop }, func() {
+			optRow(p, i18n.T("空闲自动休眠时长", "Idle auto-stop timeout"), i18n.T("连续无代理流量达到该分钟数后触发休眠", "Minutes of zero proxy traffic before entering idle sleep"), func() {
+				u.optNumber(p, "autostopmin", i18n.T("空闲自动休眠时长", "Idle auto-stop timeout"), func() int { return u.shownSettings().AutoStopMinutes }, i18n.T("分钟", "min"), func(v int) {
+					u.setOpt(func(s *settings.Settings) { s.AutoStopMinutes = v })
+				})
+			})
+		})
 	})
 }
 
@@ -239,18 +265,18 @@ func lightweightLabel() (title, desc string) {
 func loginLabel(goos string) string {
 	switch goos {
 	case "windows":
-		return i18n.T("登录 Windows 时自动打开 Fish", "Open Fish when you sign in to Windows")
+		return i18n.T("登录 Windows 时自动打开 FishLine", "Open FishLine when you sign in to Windows")
 	case "linux":
-		return i18n.T("登录桌面时自动打开 Fish", "Open Fish when you log in to the desktop")
+		return i18n.T("登录桌面时自动打开 FishLine", "Open FishLine when you log in to the desktop")
 	}
-	return i18n.T("登录 Mac 时自动打开 Fish", "Open Fish when you log in to this Mac")
+	return i18n.T("登录 Mac 时自动打开 FishLine", "Open FishLine when you log in to this Mac")
 }
 
 // loginAdminNote is said in place of loginLabel when Windows won't start
-// fish at login because the program is marked to run as administrator.
+// fishline at login because the program is marked to run as administrator.
 func loginAdminNote() string {
-	return i18n.T("fish.exe 设成了以管理员身份运行，Windows 登录时会跳过它。在 fish.exe 的属性 › 兼容性中取消勾选「以管理员身份运行此程序」，「更改所有用户的设置」里也要取消",
-		"fish.exe is set to run as administrator, so Windows skips it at sign-in. In fish.exe’s Properties › Compatibility, clear “Run this program as an administrator”, under “Change settings for all users” too")
+	return i18n.T("fishline.exe 设成了以管理员身份运行，Windows 登录时会跳过它。在 fishline.exe 的属性 › 兼容性中取消勾选「以管理员身份运行此程序」，「更改所有用户的设置」里也要取消",
+		"fishline.exe is set to run as administrator, so Windows skips it at sign-in. In fishline.exe’s Properties › Compatibility, clear “Run this program as an administrator”, under “Change settings for all users” too")
 }
 
 // traySpeedLabel names the option that puts the rates by the menu bar icon,
@@ -371,7 +397,7 @@ func (u *UI) inboundSection(p *pal, _ settings.Settings) {
 				return i18n.T("没有认证：手机不会共享给局域网。在下面的「认证」里加一个用户名:密码", "No login: the phone doesn't share with the LAN. Add a user:password under Authentication below")
 			}
 			if !s.AllowLan || snap.Takeover.LanAddr == "" {
-				return i18n.T("同一网络里的设备可以把 Fish 当代理用", "Devices on the same network can use Fish as their proxy")
+				return i18n.T("同一网络里的设备可以把 FishLine 当代理用", "Devices on the same network can use FishLine as their proxy")
 			}
 			said := i18n.T("其他设备连 ", "Other devices connect to ") + snap.Takeover.LanAddr
 			if user, pass, ok := lanLoginOf(s); ok && onAndroid {
@@ -486,10 +512,30 @@ func (u *UI) coreSection(p *pal, _ settings.Settings) {
 			func() bool { return u.shownSettings().DisableKeepAlive }, func(s *settings.Settings, on bool) { s.DisableKeepAlive = on })
 	})
 	optGroup(p, i18n.T("测速", "Testing"), func() {
-		optWide(p, i18n.T("测速地址", "Test URL"), i18n.T("Provider 健康检查用的地址；「其他流量」没改过测速站点时，也是它的主目标。其他路由在各自的节点列表里设置", "Used for provider health checks, and as Other's main target unless you changed its test sites. Other routes set theirs in their node list"), func() {
-			u.optText(p, "testurl", i18n.T("测速地址", "Test URL"), func() string { return u.shownSettings().TestURL }, 0, func(v string) {
-				v = strings.TrimSpace(v)
-				u.setOpt(func(s *settings.Settings) { s.TestURL = v })
+		optWide(p, i18n.T("真连接测速地址", "True-connection test URL"), i18n.T("默认采用 Bettbox 同款 gstatic 204 真连接检测地址，可一键切换下方常用预设", "Uses the Bettbox gstatic 204 true-connection URL by default; click any preset below to switch"), func() {
+			ui.Column().Style(style.Gap(6), style.Width(style.Fill)).Children(func() {
+				u.optText(p, "testurl", i18n.T("测速地址", "Test URL"), func() string { return u.shownSettings().TestURL }, 0, func(v string) {
+					v = strings.TrimSpace(v)
+					u.setOpt(func(s *settings.Settings) { s.TestURL = v })
+				})
+				ui.Row().Style(style.Wrap(true), style.Gap(6)).Children(func() {
+					labels := []string{"gstatic 204", "apple 204", "google 204", "cloudflare 204", "apple html"}
+					for i, preset := range brand.PresetTestURLs {
+						uVal := preset
+						lbl := preset
+						if i < len(labels) {
+							lbl = labels[i]
+						}
+						on := func() bool { return u.shownSettings().TestURL == uVal }
+						b := ui.ButtonBase().Key("preset-url-"+lbl).Label(lbl).Tooltip(uVal).
+							Style(style.Padding(3, 8), style.Radius(p.r(ctlR)), style.BorderWidth(1), style.BorderColor(p.hair), style.Background(p.card), style.Hover(style.Background(p.hover)),
+								style.When(on, style.BorderColor(p.accent), style.Background(p.card.Mix(p.accent, .12)))).
+							OnClick(func() { u.setOpt(func(s *settings.Settings) { s.TestURL = uVal }) })
+						b.Children(func() {
+							ui.Text(lbl).Style(style.FontSize(textLabel), style.FontWeight(500), style.TextColor(p.ink), style.NoWrap(true))
+						})
+					}
+				})
 			})
 		})
 		optWide(p, i18n.T("下载测速文件", "Download test file"), i18n.T("「测下载」经节点下载的文件，要够大，能下几秒；可以换成你常用的下载源。留空用默认的", "The file Downloads fetches through each node. It should be big enough to take a few seconds; your usual download source works too. Empty uses the default"), func() {
@@ -504,7 +550,7 @@ func (u *UI) coreSection(p *pal, _ settings.Settings) {
 			}, fieldOpts{placeholder: "clash.meta/v1.19.35"})
 		})
 		if !onMobile { // a phone's go through the core already
-			u.optSwitch(p, "subproxy", i18n.T("通过 Fish 的代理下载订阅", "Download subscriptions through Fish"), i18n.T("没有接管时也经代理下载，去向由当前模式和规则决定；代理用不了时改为直连", "Goes through the proxy even with takeover off, by the current mode and rules; connects directly when the proxy doesn't work"),
+			u.optSwitch(p, "subproxy", i18n.T("通过 FishLine 的代理下载订阅", "Download subscriptions through FishLine"), i18n.T("没有接管时也经代理下载，去向由当前模式和规则决定；代理用不了时改为直连", "Goes through the proxy even with takeover off, by the current mode and rules; connects directly when the proxy doesn't work"),
 				func() bool { return u.shownSettings().SubscriptionViaProxy }, func(s *settings.Settings, on bool) { s.SubscriptionViaProxy = on })
 		}
 
@@ -526,6 +572,14 @@ func (u *UI) coreSection(p *pal, _ settings.Settings) {
 				})
 			})
 		}
+	})
+	optGroup(p, i18n.T("Age 加密配置保护", "Age config encryption"), func() {
+		optWide(p, i18n.T("Age 解密私钥 / 口令", "Age secret keys / passphrases"),
+			i18n.T("填入 AGE-SECRET-KEY-1... 私钥或解密口令后，导入或更新 Age 加密订阅时会自动解密；密钥仅保存在本机，不会随配置导出", "Add AGE-SECRET-KEY-1... identities or passphrases to transparently decrypt Age-encrypted subscriptions; stored locally only and never exported"), func() {
+				u.optList(p, "agekeys", i18n.T("Age 解密私钥 / 口令", "Age secret keys / passphrases"), func() []string { return u.shownSettings().AgeSecretKeys }, func(v []string) {
+					u.setOpt(func(s *settings.Settings) { s.AgeSecretKeys = v })
+				})
+			})
 	})
 }
 
@@ -707,7 +761,7 @@ func (u *UI) tunSection(p *pal, _ settings.Settings) {
 			u.optSwitch(p, "sysdns", i18n.T("接管系统 DNS", "Take over system DNS"), i18n.T("TUN 开着时用防火墙挡住发往其他 DNS 服务器（如路由器）的查询，让查询都进 TUN；内核停下时一起撤掉。会顺带打开严格路由", "While TUN is on, the firewall stops queries to other DNS servers (as the router's), so that they all enter TUN; gone when the core stops. Turns on strict route with it"),
 				takeDNS, func(s *settings.Settings, on bool) { s.TunKeepDNS = !on })
 		} else if osDNS.supported {
-			u.optSwitch(p, "sysdns", i18n.T("接管系统 DNS", "Take over system DNS"), i18n.T("TUN 开着时把各网络服务的 DNS 设为 1.0.0.1 等公网地址，让查询进 TUN；关闭 TUN 或退出时还原", "While TUN is on, set every network service's DNS to public addresses such as 1.0.0.1, so that queries enter TUN; put back when TUN goes off or Fish quits"),
+			u.optSwitch(p, "sysdns", i18n.T("接管系统 DNS", "Take over system DNS"), i18n.T("TUN 开着时把各网络服务的 DNS 设为 1.0.0.1 等公网地址，让查询进 TUN；关闭 TUN 或退出时还原", "While TUN is on, set every network service's DNS to public addresses such as 1.0.0.1, so that queries enter TUN; put back when TUN goes off or FishLine quits"),
 				takeDNS, func(s *settings.Settings, on bool) { s.TunKeepDNS = !on })
 		}
 		u.optListRow(p, optListOf{"hijack", "DNS 劫持", "DNS hijack", "发到这些地址的 DNS 查询交给 mihomo，如 any:53", "DNS queries to these addresses go to mihomo, as any:53",
@@ -755,7 +809,7 @@ func (u *UI) controllerSection(p *pal, _ settings.Settings) {
 	own := func() string { return u.snap.Get().ControllerTCP }
 	sectionNote(p, func() string {
 		if o := own(); o != "" {
-			return i18n.T("Fish 当前控制接口是 ", "Fish's controller is ") + o + i18n.T("，外部面板可直接使用这里的地址和密钥", "; dashboards can use this address and the secret below")
+			return i18n.T("FishLine 当前控制接口是 ", "FishLine's controller is ") + o + i18n.T("，外部面板可直接使用这里的地址和密钥", "; dashboards can use this address and the secret below")
 		}
 		return i18n.T("给 metacubexd、yacd 等网页面板一个控制接口", "A controller for web dashboards such as metacubexd and yacd")
 	})
@@ -777,7 +831,7 @@ func (u *UI) controllerSection(p *pal, _ settings.Settings) {
 	})
 }
 
-// aboutRows are what 关于 tells of Fish and its core, as kv lists them.
+// aboutRows are what 关于 tells of FishLine and its core, as kv lists them.
 func (u *UI) aboutRows() [][2]string {
 	snap := u.snap.Get()
 	cs := snap.Core
@@ -794,14 +848,16 @@ func (u *UI) aboutRows() [][2]string {
 		path = "—"
 	}
 	rows := [][2]string{
+		{i18n.T("开源仓库", "Open-source repo"), brand.RepoURL},
 		{i18n.T("项目来源", "Origin"), i18n.T(brand.AttributionZH, brand.AttributionEN)},
+		{i18n.T("隐私与权限", "Privacy & permissions"), i18n.T(brand.PrivacyPledgeZH, brand.PrivacyPledgeEN)},
 		{i18n.T("内核版本", "Core version"), ver},
 		{i18n.T("内核状态", "Core state"), state},
 	}
 	if !onIOS { // a path nothing on an iPhone can open, wider than its screen
 		rows = append(rows, [2]string{i18n.T("运行配置", "Running config"), path})
 	}
-	rows = append(rows, [2]string{i18n.T("代理内核", "Proxy core"), i18n.T("mihomo · GPL-3.0 · 不提供任何担保 · 许可证随应用附带，源码见 github.com/fish/fish/releases", "mihomo · GPL-3.0 · no warranty · license included in the app, source at github.com/fish/fish/releases")})
+	rows = append(rows, [2]string{i18n.T("代理内核", "Proxy core"), i18n.T("mihomo · GPL-3.0 · 不提供任何担保 · 许可证随应用附带，源码见 github.com/FishLine/FishLine/releases", "mihomo · GPL-3.0 · no warranty · license included in the app, source at github.com/FishLine/FishLine/releases")})
 	if snap.Core.Memory > 0 {
 		rows = append(rows, [2]string{i18n.T("内核内存", "Core memory"), fmtBytes(snap.Core.Memory)})
 	}
@@ -835,20 +891,17 @@ func (u *UI) aboutSection(p *pal, _ settings.Settings) {
 				ui.DynamicOn(func() string { return fmt.Sprint(u.aboutRows()) }, func(string) { kv(p, ui.Untrack(u.aboutRows)) })
 			})
 		}
-		where := i18n.T("源码、问题反馈和新版本在 GitHub 上，使用说明在 fish.dev", "Source, issues and releases are on GitHub; the user guide is at fish.dev")
-		if onIOS { // new versions come from the App Store
-			where = i18n.T("源码和问题反馈在 GitHub 上，使用说明在 fish.dev", "Source and issues are on GitHub; the user guide is at fish.dev")
-		}
+		where := i18n.T("开源代码、Issue 反馈与后续版本迭代均托管在 GitHub：", "Source code, issues, and releases are hosted on GitHub: ") + brand.Repo
 		optRow(p, i18n.T("项目主页", "Project"), where, func() {
 			btn(p, "GitHub").Key("github").OnClick(func() { u.browse(projectURL) })
-			btn(p, i18n.T("使用指南", "User guide")).Key("guide").OnClick(func() { u.browse(docsURL()) })
+			btn(p, i18n.T("中文 / 英文文档", "Documentation")).Key("guide").OnClick(func() { u.browse(docsURL()) })
 			if onIOS {
-				btn(p, i18n.T("隐私政策", "Privacy policy")).Key("privacy").OnClick(func() { u.browse(privacyURL()) })
+				btn(p, i18n.T("隐私声明", "Privacy")).Key("privacy").OnClick(func() { u.browse(privacyURL()) })
 			}
 		})
 		if !onIOS { // the App Store updates it, and there is no Finder to show a file in
 			u.updateRow(p)
-			optRow(p, i18n.T("运行配置", "Running config"), i18n.T("Fish 生成、mihomo 正在用的配置文件", "The config file Fish writes and mihomo runs on"), func() {
+			optRow(p, i18n.T("运行配置", "Running config"), i18n.T("FishLine 生成、mihomo 正在用的配置文件", "The config file FishLine writes and mihomo runs on"), func() {
 				btn(p, revealLabel()).Key("reveal").OnClick(func() {
 					if u.app != nil {
 						go func() {
@@ -863,7 +916,7 @@ func (u *UI) aboutSection(p *pal, _ settings.Settings) {
 	})
 	u.appleTVGroup(p)
 	optGroup(p, i18n.T("重置", "Reset"), func() {
-		u.optDanger(p, "reset", i18n.T("恢复默认", "Restore defaults"), i18n.T("内核的选项回到 Fish 的默认；端口、局域网、接管和语言不变", "The core's options go back to Fish's defaults; the port, LAN, takeover and language stay"),
+		u.optDanger(p, "reset", i18n.T("恢复默认", "Restore defaults"), i18n.T("内核的选项回到 FishLine 的默认；端口、局域网、接管和语言不变", "The core's options go back to FishLine's defaults; the port, LAN, takeover and language stay"),
 			i18n.T("恢复默认", "Restore defaults"), func() { u.setOpt((*settings.Settings).ResetCore) })
 	})
 }

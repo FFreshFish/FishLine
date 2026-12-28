@@ -26,11 +26,11 @@ import (
 	mygostyle "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/settings"
-	"github.com/fish/fish/internal/skingallery"
-	"github.com/fish/fish/internal/skinpack"
-	skinfiles "github.com/fish/fish/skins"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FishLine/FishLine/internal/skingallery"
+	"github.com/FishLine/FishLine/internal/skinpack"
+	skinfiles "github.com/FishLine/FishLine/skins"
 )
 
 // TestReleaseKeyIsUpdatesKey: the gallery trusts the key that signs the
@@ -45,7 +45,7 @@ func TestReleaseKeyIsUpdatesKey(t *testing.T) {
 	}
 	json.Unmarshal(b, &cfg)
 	if cfg.Updates.PublicKey == "" {
-		t.Skip("updates.publicKey not configured yet for this Fish fork")
+		t.Skip("updates.publicKey not configured yet for this FishLine fork")
 	}
 	if cfg.Updates.PublicKey != skingallery.ReleaseKey {
 		t.Fatalf("mygo.json updates.publicKey %q, skingallery.ReleaseKey %q", cfg.Updates.PublicKey, skingallery.ReleaseKey)
@@ -124,7 +124,7 @@ func newTestGallery(t *testing.T, packs []testPack) *testGallery {
 }
 
 // writePreview draws the home window in a built-in skin, small, as the
-// preview CI renders with `fish skin render`.
+// preview CI renders with `fishline skin render`.
 func writePreview(t *testing.T, path, look string, dark bool) {
 	u := fixtureUI()
 	u.editSnap(func(s *Snapshot) { s.Settings = settings.Defaults.Clone(); skinPick(&s.Settings, look) })
@@ -151,25 +151,25 @@ func writePlain(t *testing.T, path string, c color.Color) {
 }
 
 // TestSkinPreviews renders the gallery's previews of the packs in skins/
-// that the app draws already, when FISH_SKIN_PREVIEWS names a directory:
+// that the app draws already, when FISHLINE_SKIN_PREVIEWS names a directory:
 // previews/<id>/app-light.png and app-dark.png there, the app's window
 // wearing each, which are the gallery's covers. CI uses it until
-// `fish skin render --surface app` (internal/skinpack) draws any pack:
+// `fishline skin render --surface app` (internal/skinpack) draws any pack:
 //
-//	FISH_SKIN_PREVIEWS=build/previews go test -run SkinPreviews .
+//	FISHLINE_SKIN_PREVIEWS=build/previews go test -run SkinPreviews .
 func TestSkinPreviews(t *testing.T) {
-	out := os.Getenv("FISH_SKIN_PREVIEWS")
+	out := os.Getenv("FISHLINE_SKIN_PREVIEWS")
 	if out == "" {
-		t.Skip("FISH_SKIN_PREVIEWS not set")
+		t.Skip("FISHLINE_SKIN_PREVIEWS not set")
 	}
 	dirs, _ := filepath.Glob("skins/*/skin.json")
 	for _, p := range dirs {
 		id := filepath.Base(filepath.Dir(p))
-		if only := os.Getenv("FISH_SKIN_PREVIEW_IDS"); only != "" && !slices.Contains(strings.Fields(only), id) {
+		if only := os.Getenv("FISHLINE_SKIN_PREVIEW_IDS"); only != "" && !slices.Contains(strings.Fields(only), id) {
 			continue
 		}
 		if !skinUsable(id) {
-			t.Logf("%s: not drawn by this app; fish skin render will draw it", id)
+			t.Logf("%s: not drawn by this app; fishline skin render will draw it", id)
 			continue
 		}
 		k := skinByID(id)
@@ -190,13 +190,13 @@ func TestSkinPreviews(t *testing.T) {
 
 func fileExists(p string) bool { _, err := os.Stat(p); return err == nil }
 
-// TestSkinStoreDevBuild: a development build honors FISH_SKIN_INDEX and
-// FISH_SKIN_KEY even with a version, as a mygo dev bundle has; a
+// TestSkinStoreDevBuild: a development build honors FISHLINE_SKIN_INDEX and
+// FISHLINE_SKIN_KEY even with a version, as a mygo dev bundle has; a
 // production build never does.
 func TestSkinStoreDevBuild(t *testing.T) {
 	pub, _, _ := ed25519.GenerateKey(nil)
-	t.Setenv("FISH_SKIN_INDEX", "http://127.0.0.1:1/skins/index.json")
-	t.Setenv("FISH_SKIN_KEY", base64.StdEncoding.EncodeToString(pub))
+	t.Setenv("FISHLINE_SKIN_INDEX", "http://127.0.0.1:1/skins/index.json")
+	t.Setenv("FISHLINE_SKIN_KEY", base64.StdEncoding.EncodeToString(pub))
 	dev := newSkinStore(t.TempDir(), "0.4.13", true)
 	if dev.IndexURL != "http://127.0.0.1:1/skins/index.json" || !bytes.Equal(dev.PublicKey, pub) {
 		t.Errorf("a dev build with a version ignores the env: %q %x", dev.IndexURL, dev.PublicKey)
@@ -237,7 +237,7 @@ func (r *packRegistry) Unregister(id string) {
 	r.mu.Unlock()
 }
 
-// testStore is a store of g's packs for Fish 0.5.0, in g's own folder,
+// testStore is a store of g's packs for FishLine 0.5.0, in g's own folder,
 // that hands them to reg: packRegistry, which draws none, or the engine.
 func testStore(g *testGallery, reg skingallery.Registry) *skingallery.Store {
 	schema, _ := skingallery.CompileSchema(skinfiles.Schema)
@@ -376,7 +376,7 @@ func TestSkinsDownloadUseRemove(t *testing.T) {
 	}
 	readGallery(t, pump)
 	pump("the pictures", func() bool { return len(skinGal.st.Peek().previews) == 2 })
-	for _, want := range []string{"夜樱，下载", "蓝图 Pro，下载", "未来，需要 Fish 9.0.0"} {
+	for _, want := range []string{"夜樱，下载", "蓝图 Pro，下载", "未来，需要 FishLine 9.0.0"} {
 		if !hasButton(tt, want) {
 			t.Errorf("no card %q: %q", want, tt.Texts())
 		}
@@ -423,10 +423,10 @@ func TestSkinsDownloadUseRemove(t *testing.T) {
 	press(t, tt, "蓝图 Pro，使用中") // does nothing
 	shot(t, tt, "skins-3-worn")
 
-	// A pack for a newer Fish does nothing on a press.
-	press(t, tt, "未来，需要 Fish 9.0.0")
+	// A pack for a newer FishLine does nothing on a press.
+	press(t, tt, "未来，需要 FishLine 9.0.0")
 	if len(st.Installed()) != 1 || len(skinGal.st.Peek().busy) != 0 {
-		t.Error("a pack for a newer Fish downloads")
+		t.Error("a pack for a newer FishLine downloads")
 	}
 
 	if err := tt.Click("我的皮肤"); err != nil {
@@ -678,7 +678,7 @@ func TestSkinCardsFit(t *testing.T) {
 			phoneSettle(tt)
 		}
 		readGallery(t, pump)
-		grid := []string{"一个名字长得一行放不下的皮肤，下载", "蓝图 Pro，下载", "未来，需要 Fish 9.0.0"}
+		grid := []string{"一个名字长得一行放不下的皮肤，下载", "蓝图 Pro，下载", "未来，需要 FishLine 9.0.0"}
 		var r [3]ui.Rect
 		for i, l := range grid {
 			n, ok := tt.AccessByRole(ui.RoleButton, l)
@@ -694,7 +694,7 @@ func TestSkinCardsFit(t *testing.T) {
 		if r[0].Y != r[1].Y || r[0].W != r[1].W || r[0].X+r[0].W > r[1].X {
 			t.Errorf("%v: not two to a row: %v", w, r)
 		}
-		for _, word := range []string{"下载", "需要 Fish 9.0.0"} {
+		for _, word := range []string{"下载", "需要 FishLine 9.0.0"} {
 			b, ok := tt.Find(word)
 			if !ok || !slices.ContainsFunc(r[:], func(c ui.Rect) bool { return b.X >= c.X && b.X+b.W <= c.X+c.W+.5 && b.Y+b.H <= c.Y+c.H+.5 }) {
 				t.Errorf("%v: %q at %v is outside its card %v", w, word, b, r)

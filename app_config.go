@@ -1,6 +1,6 @@
 package main
 
-// Extracted from app.go (lines 1156-1640) during Fish architecture modularization.
+// Extracted from app.go (lines 1156-1640) during FishLine architecture modularization.
 
 import (
 	"context"
@@ -16,11 +16,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/devnet"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/settings"
-	"github.com/fish/fish/internal/sysproxy"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/devnet"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FishLine/FishLine/internal/sysproxy"
 )
 
 // ---- Config ----
@@ -28,7 +28,7 @@ import (
 func (a *App) takeoverOn(s settings.Settings) bool { return !s.Paused && (s.SystemProxy || s.Tun) }
 
 // guarding says whether the exit lock holds while takeover is off: a route
-// group of fish's own has it, so the system proxy stays on the core, which
+// group of fishline's own has it, so the system proxy stays on the core, which
 // lets everything out directly but that group's traffic, which it refuses
 // (core.Input.Guard). Not in a container, which has no system proxy: there
 // the ports keep the lock (app_container_egress.go).
@@ -36,7 +36,7 @@ func (a *App) guarding(s settings.Settings) bool {
 	return !a.takeoverOn(s) && locks(s) && !inContainer()
 }
 
-// locks says whether a route group of fish's own has the exit lock.
+// locks says whether a route group of fishline's own has the exit lock.
 func locks(s settings.Settings) bool { return s.ImportedRouting == "" && s.Routing.AnyLocked() }
 
 // tunLost says whether TUN, which takeover is to go by, is known not to
@@ -117,7 +117,7 @@ func (a *App) applyConfigKeep(keep, sameNodes bool) error {
 		return a.buildConfig(s, dev, im)
 	}, keep)
 	if kept {
-		a.mon.Note("fish: config unchanged, the core keeps it (build " + strconv.FormatInt(build.Milliseconds(), 10) + "ms)")
+		a.mon.Note("fishline: config unchanged, the core keeps it (build " + strconv.FormatInt(build.Milliseconds(), 10) + "ms)")
 		a.syncGateway()
 		a.refresh()
 		return nil
@@ -170,7 +170,7 @@ func applyNote(err error, began, applied, done time.Time, build time.Duration, t
 	if err == nil {
 		parts = append(parts, "after "+ms(done.Sub(applied)))
 	}
-	return "fish: " + what + " in " + ms(done.Sub(began)) + " (" + strings.Join(parts, ", ") + ")"
+	return "fishline: " + what + " in " + ms(done.Sub(began)) + " (" + strings.Join(parts, ", ") + ")"
 }
 
 // buildConfig is the core's config for s; im, if not nil, is the provider's
@@ -269,7 +269,7 @@ var osProxy = struct {
 	written func() sysproxy.Written
 	// check reads the system proxy and tells whether it points at port.
 	// It is here so that a test does not read the proxy of the machine it
-	// runs on, which a running fish may have pointed at the same port.
+	// runs on, which a running fishline may have pointed at the same port.
 	check func(port int) (sysproxy.Status, error)
 }{sysproxy.Enable, sysproxy.Disable, sysproxy.Snapshot, sysproxy.Restore, sysproxy.Listening, sysproxy.LastWrite, sysproxy.Check}
 
@@ -301,13 +301,13 @@ func (a *App) applySystemProxy(prev ...int) {
 	}
 }
 
-// proxyBackup is the system proxy as it was before Fish took it over. It is
+// proxyBackup is the system proxy as it was before FishLine took it over. It is
 // kept on disk, so that a crash does not lose it.
 func (a *App) proxyBackup() string { return filepath.Join(a.dataDir, "sysproxy-before.json") }
 
 // enableProxy points the system proxy at the core. The first time, it
 // keeps what the system had, for disableProxy to put back; while the
-// system still points at Fish (s's port, or one of prev), it keeps the
+// system still points at FishLine (s's port, or one of prev), it keeps the
 // first copy.
 func (a *App) enableProxy(s settings.Settings, prev ...int) error {
 	ports := append([]int{s.MixedPort}, prev...)
@@ -414,10 +414,10 @@ func (a *App) writeInputs(s settings.Settings) string {
 var coreUp = func(a *App) bool { return a.core.Status().State == core.Running }
 
 // retryWrite tries again a write of the system proxy that the OS refused.
-// That is fish finishing what it was asked to do, unlike taking the proxy
+// That is fishline finishing what it was asked to do, unlike taking the proxy
 // back from another program, which only the user decides: so nothing happens
-// without a failure of fish's own on record, and once the system proxy is
-// no longer as the failure left it, fish lets it be. The caller holds proxyMu.
+// without a failure of fishline's own on record, and once the system proxy is
+// no longer as the failure left it, fishline lets it be. The caller holds proxyMu.
 func (a *App) retryWrite(s settings.Settings) {
 	a.mu.Lock()
 	f, why := a.failed, a.proxyErr
@@ -454,7 +454,7 @@ func (a *App) retryWrite(s settings.Settings) {
 		return
 	}
 	// The copy on disk is from before the first failure. What the system has
-	// now may be half of fish's write, so it must not replace that copy.
+	// now may be half of fishline's write, so it must not replace that copy.
 	err = a.pointProxy(s, []int{s.MixedPort}, exists(a.proxyBackup()))
 	if err == nil {
 		log.Println("system proxy: taken over on try", f.tries+2)
@@ -488,7 +488,7 @@ func (a *App) disableProxy(ctx context.Context, port int) error {
 		if ctx.Err() != nil {
 			return err // the copy stays on disk, for the next launch to finish from
 		}
-		// Never leave it pointing at Fish, whatever else failed.
+		// Never leave it pointing at FishLine, whatever else failed.
 		var fallback error
 		if cur, cerr := osProxy.check(port); cerr == nil && cur.Ours {
 			fallback = osProxy.disable()

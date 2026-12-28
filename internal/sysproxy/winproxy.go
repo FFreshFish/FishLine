@@ -14,7 +14,7 @@ import (
 	"syscall"
 	"unicode/utf16"
 
-	"github.com/fish/fish/internal/i18n"
+	"github.com/FishLine/FishLine/internal/i18n"
 )
 
 // WinINet's INTERNET_PER_CONN_FLAGS bits.
@@ -68,7 +68,7 @@ func (sv Service) winSettings() winSettings {
 }
 
 // winStatus is Check's answer for ws. A PAC script comes before the
-// proxies, so while one is on they are not Fish's.
+// proxies, so while one is on they are not FishLine's.
 func winStatus(ws winSettings, port int) Status {
 	sv := winService(ws)
 	ep := func(e Endpoint) endpoint { return endpoint{on: e.On, host: e.Host, port: e.Port} }
@@ -153,7 +153,7 @@ func winServer(web, secure, socks Endpoint) string {
 // still sends it direct, only by way of the proxy port.
 const winBypassMax = 2000
 
-// winBypass turns Fish's bypass list into ProxyOverride, and says which
+// winBypass turns FishLine's bypass list into ProxyOverride, and says which
 // entries it left out. InternetSetOption refuses the whole call with
 // ERROR_INVALID_PARAMETER for a list it does not like, and Microsoft does
 // not say what it likes, so only forms known to be taken go in:
@@ -242,7 +242,7 @@ func utf16Len(s string) int {
 	return n
 }
 
-// winMinimalBypass is the list tried when Windows refuses fish's: this
+// winMinimalBypass is the list tried when Windows refuses fishline's: this
 // machine and the private networks, in the forms Windows' own settings
 // page and every other proxy program write.
 var winMinimalBypass, _ = winBypass([]string{"localhost", "127.0.0.0/8", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"})

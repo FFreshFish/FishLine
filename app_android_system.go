@@ -11,14 +11,14 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/droidvpn"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/droidvpn"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // What the Flutter app's VPN service did beside the VPN itself (its
-// FishVpnService, FishTileService, BootReceiver and MainActivity): the
+// FishLineVpnService, FishLineTileService, BootReceiver and MainActivity): the
 // system's side asks the app to turn the VPN on or off (the Quick Settings
 // tile, the system's always-on VPN, a restart, the notification's buttons),
 // the VPN comes back after a kill, an update or the phone's start, the

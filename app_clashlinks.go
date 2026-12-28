@@ -1,7 +1,7 @@
 package main
 
-// 用 Fish 打开 clash:// 链接: the import buttons of subscription sites are
-// clash:// links, a scheme Clash clients have in common. Fish takes it when
+// 用 FishLine 打开 clash:// 链接: the import buttons of subscription sites are
+// clash:// links, a scheme Clash clients have in common. FishLine takes it when
 // the user says so, remembers what had it, and gives it back when the user
 // turns the option off. It never takes it back by itself: another client
 // that takes it later keeps it, and the option says so.
@@ -18,17 +18,17 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/provider"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/provider"
 )
 
 // schemeSystem is the system's table of what opens which links. The app's
 // is nil, and changes nothing, unless main gave it the real one: a test or a
 // development build must never change what opens the user's links.
 type schemeSystem interface {
-	// take makes Fish open scheme.
+	// take makes FishLine open scheme.
 	take(scheme string) error
-	// ours says whether the system opens scheme with Fish.
+	// ours says whether the system opens scheme with FishLine.
 	ours(scheme string) bool
 	// handler is what opens scheme, for give, and its name for people.
 	handler(scheme string) (id, name string)
@@ -36,7 +36,7 @@ type schemeSystem interface {
 	give(scheme, id string) error
 	// drop gives scheme up, to whichever app the system has for it.
 	// errors.ErrUnsupported when there is none and the system keeps it
-	// with Fish (macOS, whose apps declare their links).
+	// with FishLine (macOS, whose apps declare their links).
 	drop(scheme string) error
 }
 
@@ -54,7 +54,7 @@ func (osSchemes) drop(s string) error              { return mygo.App.UnregisterU
 // means nothing elsewhere.
 type clashRecord struct {
 	On bool `json:"on"`
-	// Before is what opened clash:// when Fish took it (schemeSystem.handler).
+	// Before is what opened clash:// when FishLine took it (schemeSystem.handler).
 	Before string `json:"before,omitempty"`
 }
 
@@ -102,7 +102,7 @@ func (a *App) saveClashRecord(r clashRecord) error {
 // resumeClashLinks takes the links up again as the app starts, before Run.
 // Windows and Linux hand a link over as an argument, which reaches the app
 // only for a scheme registered in this run. That is done only where the
-// system still has Fish for it, so nothing changes hands.
+// system still has FishLine for it, so nothing changes hands.
 func (a *App) resumeClashLinks() {
 	c := &a.clash
 	c.mu.Lock()
@@ -180,7 +180,7 @@ func (a *App) changeClashLinks(on bool) error {
 	}
 	if !c.sys.ours(scheme) {
 		_ = c.giveBack(next.Before)
-		return errors.New(i18n.T("系统仍然用别的应用打开 clash:// 链接，请在系统的「默认应用」设置里改成 Fish", "The system still opens clash:// links with another app. Choose Fish in the system's default apps settings"))
+		return errors.New(i18n.T("系统仍然用别的应用打开 clash:// 链接，请在系统的「默认应用」设置里改成 FishLine", "The system still opens clash:// links with another app. Choose FishLine in the system's default apps settings"))
 	}
 	if err := a.saveClashRecord(next); err != nil {
 		_ = c.giveBack(next.Before)
@@ -192,7 +192,7 @@ func (a *App) changeClashLinks(on bool) error {
 // giveBack gives clash:// up: to before, what had it, when that is still
 // there, else to whatever the system has for it.
 func (c *clashLinks) giveBack(before string) error {
-	// Dropped first, so that what Fish wrote goes whoever takes it next.
+	// Dropped first, so that what FishLine wrote goes whoever takes it next.
 	err := c.sys.drop(provider.ClashScheme)
 	if before != "" {
 		gerr := c.sys.give(provider.ClashScheme, before)
@@ -207,10 +207,10 @@ func (c *clashLinks) giveBack(before string) error {
 	return err
 }
 
-// errClashOff answers a clash:// link that reached Fish while the option is
+// errClashOff answers a clash:// link that reached FishLine while the option is
 // off, as a Mac sends it one when no other app opens them.
 func errClashOff() error {
-	return errors.New(i18n.T("Fish 没有设为接收 clash:// 链接，所以什么都没有添加。要接收，请在「设置 › 通用」里打开「用 Fish 打开 clash:// 链接」", "Fish isn't set to take clash:// links, so nothing was added. To take them, turn on Open clash:// links with Fish in Settings › General"))
+	return errors.New(i18n.T("FishLine 没有设为接收 clash:// 链接，所以什么都没有添加。要接收，请在「设置 › 通用」里打开「用 FishLine 打开 clash:// 链接」", "FishLine isn't set to take clash:// links, so nothing was added. To take them, turn on Open clash:// links with FishLine in Settings › General"))
 }
 
 // clashLinkDesc words the option as it is now.
@@ -219,15 +219,15 @@ func clashLinkDesc(v ClashLinksView) string {
 	case !v.Can:
 		return i18n.T("这个版本不登记链接", "This build doesn't register links")
 	case v.On():
-		return i18n.T("点网页上的一键导入按钮会打开 Fish，确认后才添加订阅", "One-click import buttons on web pages open Fish, which asks before it adds the subscription")
+		return i18n.T("点网页上的一键导入按钮会打开 FishLine，确认后才添加订阅", "One-click import buttons on web pages open FishLine, which asks before it adds the subscription")
 	case v.Asked && v.By != "":
-		return fmt.Sprintf(i18n.T("已被 %s 接管，现在点这种链接会打开它。再次打开这一项，可以换回 Fish", "%s has taken them over, and such links now open it. Turn this on again to switch back to Fish"), v.By)
+		return fmt.Sprintf(i18n.T("已被 %s 接管，现在点这种链接会打开它。再次打开这一项，可以换回 FishLine", "%s has taken them over, and such links now open it. Turn this on again to switch back to FishLine"), v.By)
 	case v.Asked:
-		return i18n.T("系统现在不再用 Fish 打开这种链接。再次打开这一项，可以换回 Fish", "The system no longer opens such links with Fish. Turn this on again to switch back to Fish")
+		return i18n.T("系统现在不再用 FishLine 打开这种链接。再次打开这一项，可以换回 FishLine", "The system no longer opens such links with FishLine. Turn this on again to switch back to FishLine")
 	case v.Ours:
-		return i18n.T("没有别的应用接收这种链接，所以点了仍会打开 Fish，但不会添加任何东西", "No other app takes such links, so they still open Fish, but nothing is added")
+		return i18n.T("没有别的应用接收这种链接，所以点了仍会打开 FishLine，但不会添加任何东西", "No other app takes such links, so they still open FishLine, but nothing is added")
 	case v.By != "":
 		return fmt.Sprintf(i18n.T("网页上的一键导入按钮多半是这种链接，现在由 %s 打开", "Most one-click import buttons on web pages are such links. %s opens them now"), v.By)
 	}
-	return i18n.T("网页上的一键导入按钮多半是这种链接。打开后，点它会先问你，再添加订阅", "Most one-click import buttons on web pages are such links. With this on, Fish asks you, then adds the subscription")
+	return i18n.T("网页上的一键导入按钮多半是这种链接。打开后，点它会先问你，再添加订阅", "Most one-click import buttons on web pages are such links. With this on, FishLine asks you, then adds the subscription")
 }

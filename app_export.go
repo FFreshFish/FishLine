@@ -33,7 +33,7 @@ func (a *App) exportFile(o mygo.SaveDialogOptions, write func(path string) error
 		return path, write(path)
 	}
 	// A phone's app has no path into another's folders, and Dialog.Save only
-	// gives one inside fish's own: the file is made there, and the picker
+	// gives one inside fishline's own: the file is made there, and the picker
 	// takes a copy. It may hold subscription links, so it is the user's
 	// alone, in a folder that goes whatever comes of it, with anything write
 	// left beside it.

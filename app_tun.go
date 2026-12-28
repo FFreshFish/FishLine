@@ -10,10 +10,10 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/settings"
-	"github.com/fish/fish/internal/tun"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FishLine/FishLine/internal/tun"
 )
 
 // spawnTun starts the core the way TUN needs where that is not as a child
@@ -151,7 +151,7 @@ func (a *App) noteTunInstall(err error) {
 		return
 	}
 	log.Println("tun: installation:", err)
-	a.mon.Note("fish: tun: " + err.Error())
+	a.mon.Note("fishline: tun: " + err.Error())
 }
 
 // tunWanted is whether the config the core runs has TUN in it: wanted,
@@ -326,8 +326,8 @@ func (a *App) tunDown(cs core.Status) string {
 // said is the core's own reason, when it was heard.
 func tunDownText(said string) string {
 	if said == "" {
-		return i18n.T("内核没有把 TUN 设备建起来，流量没有被 TUN 接管；原因在 fish logs 里找「Start TUN listening error」。关掉再打开 TUN 会重试",
-			"The core didn't bring the TUN device up, so TUN isn't taking traffic; look for \"Start TUN listening error\" in fish logs for why. Turning TUN off and on tries again")
+		return i18n.T("内核没有把 TUN 设备建起来，流量没有被 TUN 接管；原因在 fishline logs 里找「Start TUN listening error」。关掉再打开 TUN 会重试",
+			"The core didn't bring the TUN device up, so TUN isn't taking traffic; look for \"Start TUN listening error\" __KEEP_IN_FISHLINE__logs for why. Turning TUN off and on tries again")
 	}
 	return fmt.Sprintf(i18n.T("内核没有把 TUN 设备建起来，流量没有被 TUN 接管：%s。关掉再打开 TUN 会重试", "The core didn't bring the TUN device up, so TUN isn't taking traffic: %s. Turning TUN off and on tries again"), said)
 }
@@ -422,8 +422,8 @@ func tunStackDetail(stack string, firewall bool) string {
 	if !firewall || stack == "gvisor" || stack == "mips" {
 		return ""
 	}
-	return fmt.Sprintf(i18n.T("ufw 或 firewalld 开着：协议栈是 %s 时，防火墙可能拦下 TUN 上不走代理端口的 TCP，表现为超时。改用 gVisor 协议栈可以避开（设置 → TUN → 协议栈，或 fish settings set tunStack gvisor）；已在防火墙里放行 TUN 网卡的可以忽略",
-		"ufw or firewalld is on: with the %s stack it may drop TCP on TUN that doesn't use the proxy port, which then times out. The gVisor stack avoids it (Settings → TUN → Stack, or fish settings set tunStack gvisor); if the firewall lets the TUN device in, ignore this"), stack)
+	return fmt.Sprintf(i18n.T("ufw 或 firewalld 开着：协议栈是 %s 时，防火墙可能拦下 TUN 上不走代理端口的 TCP，表现为超时。改用 gVisor 协议栈可以避开（设置 → TUN → 协议栈，或 fishline settings set tunStack gvisor）；已在防火墙里放行 TUN 网卡的可以忽略",
+		"ufw or firewalld is on: with the %s stack it may drop TCP on TUN that doesn't use the proxy port, which then times out. The gVisor stack avoids it (Settings → TUN → Stack, or fishline settings set tunStack gvisor); if the firewall lets the TUN device in, ignore this"), stack)
 }
 
 // note takes one look's answer.
@@ -481,8 +481,8 @@ func (a *App) tunDNSIssue(s settings.Settings, cs core.Status, tk Takeover) *Iss
 		return nil
 	}
 	noRule, unpointed := a.tunDNSState(cs)
-	what := i18n.T("域名解析没有经过 Fish，所以按域名的规则对不走代理端口的流量不生效（走代理端口的不受影响）。", "Lookups don't go through Fish, so rules by domain don't apply to traffic that doesn't use the proxy port (what uses the port is not affected).")
-	fix := i18n.T("这次安装缺少让 TUN 设置系统 DNS 的授权（Fish 0.4.0 起需要）。授权一次就能补上，网络会中断几秒；没有窗口时运行 fish tun on。", "This installation lacks the authorization that lets TUN set the system DNS (needed since Fish 0.4.0). One authorization adds it; the network drops for a few seconds. With no window, run fish tun on.")
+	what := i18n.T("域名解析没有经过 FishLine，所以按域名的规则对不走代理端口的流量不生效（走代理端口的不受影响）。", "Lookups don't go through FishLine, so rules by domain don't apply to traffic that doesn't use the proxy port (what uses the port is not affected).")
+	fix := i18n.T("这次安装缺少让 TUN 设置系统 DNS 的授权（FishLine 0.4.0 起需要）。授权一次就能补上，网络会中断几秒；没有窗口时运行 fishline tun on。", "This installation lacks the authorization that lets TUN set the system DNS (needed since FishLine 0.4.0). One authorization adds it; the network drops for a few seconds. With no window, run fishline tun on.")
 	switch {
 	case noRule && unpointed:
 		return &Issue{Level: "warn", Text: i18n.T("系统 DNS 没有指向 TUN", "System DNS isn't pointed at TUN"), Detail: what + fix, Action: "tun-update", Label: i18n.T("授权", "Authorize")}

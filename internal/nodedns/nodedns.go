@@ -25,8 +25,8 @@ import (
 
 	"github.com/miekg/dns"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/devnet"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/devnet"
 )
 
 // Lookup is the IPv4 address of host, a node's server, as the DNS servers o
@@ -251,7 +251,7 @@ func (r resolver) dialer(addr string) *net.Dialer {
 }
 
 // addrOf is the address of a server: its own where it is written by it,
-// the one fish knows its name by, or else what the bootstrap servers say.
+// the one fishline knows its name by, or else what the bootstrap servers say.
 func (r resolver) addrOf(ctx context.Context, name string) (string, error) {
 	if isAddr(name) {
 		return name, nil

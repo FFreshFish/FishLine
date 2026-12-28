@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/routes"
 	"gopkg.in/yaml.v3"
 )
 
@@ -215,18 +215,18 @@ func TestLockable(t *testing.T) {
 // core's resolver is up by the time the refused one is asked.
 func TestLockGuardRuns(t *testing.T) {
 	users := []routes.UserRule{
-		{Kind: routes.KindSuffix, Value: "free.fish-test.dev", Route: "media"},
-		{Kind: routes.KindSuffix, Value: "held.fish-test.dev", Route: "ai"},
+		{Kind: routes.KindSuffix, Value: "free.fishline-test.dev", Route: "media"},
+		{Kind: routes.KindSuffix, Value: "held.fishline-test.dev", Route: "ai"},
 	}
 	var p routes.Plan
 	p.SetLocked("ai", true)
 	all := routes.Build(p, users)
 	guard := func(in *Input) { in.Guard = true }
-	goesByIn(t, all, users, map[string]string{"free.fish-test.dev": "DIRECT"}, guard)
-	goesByIn(t, all, users, map[string]string{"held.fish-test.dev": "REJECT"}, guard)
+	goesByIn(t, all, users, map[string]string{"free.fishline-test.dev": "DIRECT"}, guard)
+	goesByIn(t, all, users, map[string]string{"held.fishline-test.dev": "REJECT"}, guard)
 }
 
-// TestLockImported: a provider's own routing has no groups of fish's, so
+// TestLockImported: a provider's own routing has no groups of fishline's, so
 // a lock leaves its mode alone.
 func TestLockImported(t *testing.T) {
 	in := Input{Routes: lockedAI(t), Mode: "global", Guard: true, Imported: &Imported{}}
@@ -272,7 +272,7 @@ func TestLockNoNodeInProviders(t *testing.T) {
 // refuses its traffic, whether it takes any node, is kept to one, or goes
 // by a backup order.
 func TestLockNoNodeInProvidersRuns(t *testing.T) {
-	users := []routes.UserRule{{Kind: routes.KindSuffix, Value: "held.fish-test.dev", Route: "ai"}}
+	users := []routes.UserRule{{Kind: routes.KindSuffix, Value: "held.fishline-test.dev", Route: "ai"}}
 	var p routes.Plan
 	p.SetLocked("ai", true)
 	all := routes.Build(p, users)
@@ -283,7 +283,7 @@ func TestLockNoNodeInProvidersRuns(t *testing.T) {
 		"by order": func(in *Input) { in.Orders = map[string][]string{"ai": {node}} },
 	} {
 		t.Run(name, func(t *testing.T) {
-			goesByIn(t, all, users, map[string]string{"held.fish-test.dev": "REJECT"}, func(in *Input) {
+			goesByIn(t, all, users, map[string]string{"held.fishline-test.dev": "REJECT"}, func(in *Input) {
 				in.Providers = []ProviderRef{{ID: "a", Path: "missing.yaml"}}
 				change(in)
 			})

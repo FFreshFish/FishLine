@@ -16,7 +16,7 @@ import (
 	"strings"
 	"sync"
 
-	brandlogo "github.com/fish/fish/internal/brand/logo"
+	brandlogo "github.com/FishLine/FishLine/internal/brand/logo"
 
 	"golang.org/x/image/font"
 	"golang.org/x/image/font/gofont/gomedium"

@@ -1,6 +1,6 @@
 package cli
 
-// fish config: the configuration to a file and back (the app's
+// fishline config: the configuration to a file and back (the app's
 // app_backup.go does the work; this asks for the password and says what
 // happened).
 
@@ -10,8 +10,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/fish/fish/internal/brand"
-	"github.com/fish/fish/internal/i18n"
+	"github.com/FishLine/FishLine/internal/brand"
+	"github.com/FishLine/FishLine/internal/i18n"
 )
 
 // passwordEnv holds the file's password for scripts. A flag would put it
@@ -22,12 +22,12 @@ func configCommand() *Command {
 	return &Command{Name: "config", Short: words{"把配置（设置、Provider、规则集）导出到文件，或从文件导入", "Export the configuration (settings, Providers, rule sets) to a file, or import one"}, Sub: []*Command{
 		{Name: "export", Args: i18n.T("<文件>", "<file>"), Min: 1, Max: 1,
 			Short:    words{"导出配置到一个文件；端口、局域网、TUN 等本机设置不在里面", "Export the configuration to a file; this machine's own settings (ports, LAN, TUN…) are left out"},
-			Flags:    []Flag{{Name: "password", Short: "p", Kind: "bool", Help: words{"用密码加密：在终端输入，或取自环境变量 FISH_BACKUP_PASSWORD", "Encrypt with a password: typed at the terminal, or taken from FISH_BACKUP_PASSWORD"}}},
-			Examples: []string{"fish config export ~/fish.fish", "fish config export ~/fish.fish --password"}, Run: runConfigExport},
+			Flags:    []Flag{{Name: "password", Short: "p", Kind: "bool", Help: words{"用密码加密：在终端输入，或取自环境变量 FISHLINE_BACKUP_PASSWORD", "Encrypt with a password: typed at the terminal, or taken from FISHLINE_BACKUP_PASSWORD"}}},
+			Examples: []string{"fishline config export ~/FishLine.FishLine", "fishline config export ~/FishLine.FishLine --password"}, Run: runConfigExport},
 		{Name: "import", Args: i18n.T("[文件]", "[file]"), Max: 1,
 			Short:    words{"用文件里的配置替换现在的；本机设置（端口、局域网、TUN 等）保持不变", "Replace the configuration with a file's; this machine's own settings (ports, LAN, TUN…) stay"},
 			Flags:    []Flag{{Name: "undo", Kind: "bool", Help: words{"撤销上次导入", "Undo the last import"}}},
-			Examples: []string{"fish config import ~/fish.fish", "fish config import --undo"}, Run: runConfigImport},
+			Examples: []string{"fishline config import ~/FishLine.FishLine", "fishline config import --undo"}, Run: runConfigImport},
 	}}
 }
 
@@ -147,6 +147,6 @@ func runConfigImport(c *Ctx) error {
 		c.done(raw, i18n.T("已撤销上次导入", "Undid the last import"))
 		return nil
 	}
-	c.done(raw, i18n.T("已导入；本机的端口、局域网和接管设置没有变。要撤销：fish config import --undo", "Imported; this machine's ports, LAN and takeover settings are as they were. To undo: fish config import --undo"))
+	c.done(raw, i18n.T("已导入；本机的端口、局域网和接管设置没有变。要撤销：fishline config import --undo", "Imported; this machine's ports, LAN and takeover settings are as they were. To undo: fishline config import --undo"))
 	return nil
 }

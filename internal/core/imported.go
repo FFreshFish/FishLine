@@ -14,14 +14,14 @@ import (
 	"github.com/dlclark/regexp2"
 	"gopkg.in/yaml.v3"
 
-	"github.com/fish/fish/internal/devnet"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/devnet"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 // Imported is the routing a complete Clash config brings with it: its nodes,
 // groups and rules, and what those depend on. Everything else in such a
-// config (ports, DNS, TUN, listeners, a controller, scripts) is Fish's to
+// config (ports, DNS, TUN, listeners, a controller, scripts) is FishLine's to
 // decide or none of the source's business, and is never used. Of that only
 // the DNS lists are read at all (DNSFill), to be copied into the settings
 // if the user asks.
@@ -47,7 +47,7 @@ type Imported struct {
 }
 
 // unusedKeys are the settings of a config that act on traffic, and that
-// fish has its own of instead: how names resolve, what listens, how
+// fishline has its own of instead: how names resolve, what listens, how
 // traffic is taken in. In the order they are named in. The rest of what a
 // config has beside its routing (its log level, a dashboard, a secret)
 // changes nothing anyone would miss.
@@ -93,10 +93,10 @@ var builtinTargets = []string{"DIRECT", "REJECT", "REJECT-DROP", "PASS", "PASS-R
 
 // ParseImported reads the routing out of a provider's content. It gives nil
 // and no error when the content has no groups (a list of nodes), and an
-// error saying what is wrong when it has groups Fish cannot use.
+// error saying what is wrong when it has groups FishLine cannot use.
 //
 // local stands in for the files the config's `type: file` proxy-providers
-// name: it gives the files Fish itself keeps under a provider's name, and
+// name: it gives the files FishLine itself keeps under a provider's name, and
 // the path the config wrote is never read. A nil local has no such files.
 func ParseImported(data []byte, local func(name string) []string) (*Imported, error) {
 	var im Imported
@@ -158,7 +158,7 @@ func (im *Imported) check(local func(name string) []string) error {
 				return errors.New(i18n.T("这份配置里有没有名字的节点或路由组", "This config has a node or route group without a name"))
 			}
 			if n == ProbeGroup {
-				return fmt.Errorf(i18n.T("「%s」这个名字是 Fish 自己用的", "The name %s is Fish's own"), n)
+				return fmt.Errorf(i18n.T("「%s」这个名字是 FishLine 自己用的", "The name %s is FishLine's own"), n)
 			}
 			known[n] = true
 		}
@@ -240,7 +240,7 @@ func (im *Imported) check(local func(name string) []string) error {
 }
 
 // MissingFile is why a config can't be used yet: its proxy-provider Name is
-// a local file, and Fish keeps no local file under that name.
+// a local file, and FishLine keeps no local file under that name.
 type MissingFile struct{ Name string }
 
 func (e *MissingFile) Error() string {
@@ -635,7 +635,7 @@ func (im *Imported) Without(hidden []string) *Imported {
 }
 
 // WithoutInFile leaves hidden out of the config's `type: file`
-// proxy-providers that read path: a local file Provider of Fish's that the
+// proxy-providers that read path: a local file Provider of FishLine's that the
 // config uses by name (ParseImported's local), whose removed nodes would
 // otherwise come back through it. They join the provider's own
 // exclude-filter as another backtick-separated part.
@@ -688,7 +688,7 @@ func withRuleTarget(line, target string) string {
 
 // runtimeGroups are the groups as they go to the core. `include-all` and its
 // kin mean every proxy and provider of the config, which would take in the
-// nodes of Fish's own providers and the developer networks' outbounds; so
+// nodes of FishLine's own providers and the developer networks' outbounds; so
 // they become the same lists, of the source's own. A group that is left
 // empty falls back as the core would have made it.
 //

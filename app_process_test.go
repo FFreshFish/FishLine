@@ -18,11 +18,11 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/settings"
-	"github.com/fish/fish/internal/trust"
-	"github.com/fish/fish/process"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FishLine/FishLine/internal/trust"
+	"github.com/FishLine/FishLine/process"
 )
 
 // fakeTrust is a system's list of certificates, which a test can change as
@@ -109,7 +109,7 @@ func TestProcessingStates(t *testing.T) {
 		t.Fatal(err)
 	}
 	v := viewOf(a, true)
-	if v.State != processRuns || !v.Cert.Made || !v.Cert.Trusted || v.Cert.Fingerprint == "" || !strings.HasPrefix(v.Cert.Name, "Fish HTTPS ") {
+	if v.State != processRuns || !v.Cert.Made || !v.Cert.Trusted || v.Cert.Fingerprint == "" || !strings.HasPrefix(v.Cert.Name, "FishLine HTTPS ") {
 		t.Errorf("with it: %+v", v)
 	}
 	if !a.proc.setup.Decrypt {
@@ -220,8 +220,8 @@ func TestProcessingNeedsTheCore(t *testing.T) {
 // changes it, it is listed, the connection shows once, and a rule changed
 // takes at once, with no other config.
 func TestProcessingThroughTheCore(t *testing.T) {
-	if os.Getenv("FISH_CORE") == "" {
-		t.Skip("FISH_CORE names no core")
+	if os.Getenv("FISHLINE_CORE") == "" {
+		t.Skip("FISHLINE_CORE names no core")
 	}
 	a, _ := processApp(t)
 	hold := make(chan struct{})
@@ -233,7 +233,7 @@ func TestProcessingThroughTheCore(t *testing.T) {
 	}))
 	defer site.Close()
 	_, port, _ := strings.Cut(strings.TrimPrefix(site.URL, "http://"), ":")
-	processSet(t, a, true, []string{"localhost"}, process.Rule{ID: "a", Name: "by", URL: "localhost:" + port + "/*", Do: process.DoReqHeader, Header: "X-By", Value: "Fish"})
+	processSet(t, a, true, []string{"localhost"}, process.Rule{ID: "a", Name: "by", URL: "localhost:" + port + "/*", Do: process.DoReqHeader, Header: "X-By", Value: "FishLine"})
 	if err := a.applyConfig(); err != nil {
 		t.Fatal(err)
 	}
@@ -258,7 +258,7 @@ func TestProcessingThroughTheCore(t *testing.T) {
 		b, _ := io.ReadAll(r.Body)
 		return string(b)
 	}
-	if got := get(); got != "hello from the site, Fish" {
+	if got := get(); got != "hello from the site, FishLine" {
 		t.Fatalf("got %q", got)
 	}
 	p, err := a.processedPage(0, 10)
@@ -266,7 +266,7 @@ func TestProcessingThroughTheCore(t *testing.T) {
 		t.Fatalf("%+v %v", p, err)
 	}
 	d, err := a.processed(p.List[0].ID)
-	if err != nil || string(d.Resp) != "hello from the site, Fish" {
+	if err != nil || string(d.Resp) != "hello from the site, FishLine" {
 		t.Errorf("%+v %v", d, err)
 	}
 	slow := make(chan struct{})

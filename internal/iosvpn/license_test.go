@@ -19,11 +19,11 @@ import (
 
 const (
 	root      = "../../"
-	appModule = "github.com/fish/fish"
+	appModule = "github.com/FishLine/FishLine"
 	core      = "github.com/metacubex/mihomo"
 	spdx      = "SPDX-License-Identifier: GPL-3.0-only"
 	// shared is the one module both use. It is offered under the GPL and
-	// under Fish's own license, each side taking one.
+	// under FishLine's own license, each side taking one.
 	shared     = appModule + "/process"
 	sharedSPDX = spdx + " OR PolyForm-Noncommercial-1.0.0"
 )

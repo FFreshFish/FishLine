@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fish/fish/internal/mihomo"
+	"github.com/FishLine/FishLine/internal/mihomo"
 )
 
 func node(all []mihomo.History, byURL map[string][]mihomo.History) mihomo.Proxy {

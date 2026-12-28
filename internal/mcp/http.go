@@ -117,8 +117,8 @@ func (h *HTTPHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 	auth, ok := strings.CutPrefix(r.Header.Get("Authorization"), "Bearer ")
 	if sum := sha256.Sum256([]byte(strings.TrimSpace(auth))); !ok || subtle.ConstantTimeCompare(sum[:], h.hash[:]) != 1 {
-		w.Header().Set("WWW-Authenticate", `Bearer realm="Fish"`)
-		fail(w, http.StatusUnauthorized, codeInvalidRequest, "a bearer token is needed: run `fish mcp token` where Fish runs")
+		w.Header().Set("WWW-Authenticate", `Bearer realm="FishLine"`)
+		fail(w, http.StatusUnauthorized, codeInvalidRequest, "a bearer token is needed: run `fishline mcp token` where FishLine runs")
 		return
 	}
 	if v := r.Header.Get(versionHeader); v != "" && !slices.Contains(Versions, v) {

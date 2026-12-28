@@ -7,14 +7,14 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/provider"
+	"github.com/FishLine/FishLine/internal/provider"
 )
 
-// A fish:// link opens a dialog naming where the subscription is from,
+// A fishline:// link opens a dialog naming where the subscription is from,
 // and adds nothing until 添加 is pressed.
 func TestLinkAsksBeforeAdding(t *testing.T) {
 	sub := "https://sub.example.com/api/v1/client/subscribe?token=secret"
-	l, err := provider.ParseAddLink("fish://add-provider?url=https%3A%2F%2Fsub.example.com%2Fapi%2Fv1%2Fclient%2Fsubscribe%3Ftoken%3Dsecret")
+	l, err := provider.ParseAddLink("fishline://add-provider?url=https%3A%2F%2Fsub.example.com%2Fapi%2Fv1%2Fclient%2Fsubscribe%3Ftoken%3Dsecret")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -58,7 +58,7 @@ func TestLinkAsksBeforeAdding(t *testing.T) {
 }
 
 func TestLinkCancel(t *testing.T) {
-	l, _ := provider.ParseAddLink("fish://add-provider?url=https%3A%2F%2Fsub.example.com%2Fs")
+	l, _ := provider.ParseAddLink("fishline://add-provider?url=https%3A%2F%2Fsub.example.com%2Fs")
 	u := snapUI()
 	u.askLink(l, nil)
 	u.link.add = func(context.Context, string) (ProviderView, error) {
@@ -79,7 +79,7 @@ func TestLinkCancel(t *testing.T) {
 
 // A link that can't be taken says why, and offers nothing to add.
 func TestLinkRefused(t *testing.T) {
-	_, err := provider.ParseAddLink("fish://add-provider?url=http%3A%2F%2Fsub.example.com%2Fs")
+	_, err := provider.ParseAddLink("fishline://add-provider?url=http%3A%2F%2Fsub.example.com%2Fs")
 	if err == nil {
 		t.Fatal("http should be refused")
 	}
@@ -115,10 +115,10 @@ func TestLinkWhere(t *testing.T) {
 	}
 }
 
-// A fish://add-pack link goes to the pack import, never to the
-// subscription dialog; a fish://add-provider link still does.
+// A fishline://add-pack link goes to the pack import, never to the
+// subscription dialog; a fishline://add-provider link still does.
 func TestLinkDispatchByKind(t *testing.T) {
-	pk, err := provider.ParseAddLink("fish://add-pack?url=https%3A%2F%2Fpacks.example.com%2Fp.yaml")
+	pk, err := provider.ParseAddLink("fishline://add-pack?url=https%3A%2F%2Fpacks.example.com%2Fp.yaml")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -137,7 +137,7 @@ func TestLinkDispatchByKind(t *testing.T) {
 		t.Error("a pack link offers 添加")
 	}
 
-	sub, err := provider.ParseAddLink("fish://add-provider?url=https%3A%2F%2Fsub.example.com%2Fs")
+	sub, err := provider.ParseAddLink("fishline://add-provider?url=https%3A%2F%2Fsub.example.com%2Fs")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -150,7 +150,7 @@ func TestLinkDispatchByKind(t *testing.T) {
 	}
 
 	// A refused link says why, whatever it asked for.
-	_, err = provider.ParseAddLink("fish://add-pack?url=http%3A%2F%2Fpacks.example.com%2Fp.yaml")
+	_, err = provider.ParseAddLink("fishline://add-pack?url=http%3A%2F%2Fpacks.example.com%2Fp.yaml")
 	u = snapUI()
 	u.openAddLink(provider.AddLink{}, err)
 	tt = dialogParts(u.linkDialog)

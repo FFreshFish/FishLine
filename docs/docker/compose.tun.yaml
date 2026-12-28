@@ -1,15 +1,15 @@
-# fish with TUN on the host's network: it takes the host's own traffic,
+# fishline with TUN on the host's network: it takes the host's own traffic,
 # and with gateway mode that of devices that use the host as their router.
 # Linux hosts only (Docker Desktop's host network is its VM's). See
 # ../docker.md.
 #
 #   docker compose -f compose.tun.yaml up -d
-#   docker exec -it fish fish tun on
-#   docker exec -it fish fish gateway on      # optional
+#   docker exec -it fishline fishline tun on
+#   docker exec -it fishline fishline gateway on      # optional
 services:
-  fish:
-    image: ghcr.io/fish/fish
-    container_name: fish
+  fishline:
+    image: ghcr.io/FishLine/FishLine
+    container_name: fishline
     restart: unless-stopped
     network_mode: host
     cap_add:
@@ -17,12 +17,12 @@ services:
     devices:
       - /dev/net/tun:/dev/net/tun
     volumes:
-      - fish:/data
+      - fishline:/data
     environment:
-      FISH_SUBSCRIPTION: https://example.com/your-subscription
+      FISHLINE_SUBSCRIPTION: https://example.com/your-subscription
       # On the host's network 7900 is the host's port: keep MCP on loopback.
-      FISH_MCP_HTTP: 127.0.0.1:7900
+      FISHLINE_MCP_HTTP: 127.0.0.1:7900
       TZ: Asia/Shanghai
 
 volumes:
-  fish:
+  fishline:

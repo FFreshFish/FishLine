@@ -1,6 +1,6 @@
 package main
 
-// Extracted from ui_home.go (lines 2930-3887) during Fish architecture modularization.
+// Extracted from ui_home.go (lines 2930-3887) during FishLine architecture modularization.
 
 import (
 	"cmp"
@@ -13,8 +13,8 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 // ---- Mode ----
@@ -106,7 +106,7 @@ func (u *UI) lockWord(p *pal) {
 			}
 		}
 		// Takeover is off, so there is no TUN: only what follows the system
-		// proxy reaches fish to be refused. The line says by what it holds,
+		// proxy reaches fishline to be refused. The line says by what it holds,
 		// before the names, which may be cut; the tooltip says what that leaves out.
 		text, col := i18n.T("出口锁定 · 经系统代理拦下 ", "Exit lock · refusing via the system proxy: ")+strings.Join(names, i18n.T("、", ", ")), p.ink2
 		tip := proxyOnlySay()
@@ -583,7 +583,7 @@ func (u *UI) appsNormal(p *pal, box ui.Rect) {
 		// many lines as there is room for.
 		ui.Column().Style(style.Gap(4), style.Margin(6, 0, 0, 0), style.NoShrink(true)).Children(func() {
 			ui.Show(func() bool { return len(u.tick.Get().Apps) == 0 }, func() {
-				ui.Text(i18n.T("现在没有经过 Fish 的连接", "No connections through Fish right now")).Style(style.FontSize(textMeta), style.TextColor(p.mute))
+				ui.Text(i18n.T("现在没有经过 FishLine 的连接", "No connections through FishLine right now")).Style(style.FontSize(textMeta), style.TextColor(p.mute))
 			})
 			// One when two would push the foot past the cell's padding (960×660).
 			shown := homeRows(2)
@@ -618,7 +618,7 @@ func (u *UI) appsNormal(p *pal, box ui.Rect) {
 		ui.Box().Style(style.Height(1), style.Margin(6, 0, 5, 0), style.NoShrink(true), style.BorderStyle(style.Dashed), style.BorderColor(p.hair), style.BorderWidth(1, 0, 0, 0))
 		ui.Column().Style(style.Gap(5), style.Grow(1), style.MinHeight(0), style.Overflow(style.ClipY)).Children(func() {
 			ui.Show(func() bool { return len(u.events()) == 0 }, func() {
-				ui.Text(i18n.T("没有经过 Fish 的流量", "No traffic through Fish")).Style(style.FontSize(textMeta), style.TextColor(p.mute))
+				ui.Text(i18n.T("没有经过 FishLine 的流量", "No traffic through FishLine")).Style(style.FontSize(textMeta), style.TextColor(p.mute))
 			})
 			// Whole lines only, as many as its height leaves room for.
 			n := min(6, max(1, int((box.H-125)/20)))
@@ -686,7 +686,7 @@ func (u *UI) appsExpanded(p *pal) {
 		kicker(p, usingWord())
 		u.appsTable(p, func() []AppRate { return u.tick.Get().Apps })
 		ui.Show(func() bool { return len(u.tick.Get().Apps) == 0 }, func() {
-			ui.Text(i18n.T("现在没有经过 Fish 的连接", "No connections through Fish right now")).Style(style.FontSize(textBody), style.TextColor(p.mute), style.Padding(20, 0))
+			ui.Text(i18n.T("现在没有经过 FishLine 的连接", "No connections through FishLine right now")).Style(style.FontSize(textBody), style.TextColor(p.mute), style.Padding(20, 0))
 		})
 		ui.Box().Style(style.Height(22))
 		kicker(p, i18n.T("实时事件", "Live events"))

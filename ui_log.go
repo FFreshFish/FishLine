@@ -9,9 +9,9 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 // logFacts are what a line of the core's log says, taken apart: who went
@@ -204,7 +204,7 @@ func (u *UI) logCells(p *pal, l LogLine, n int) {
 				Tooltip(fmt.Sprintf(i18n.T("连续 %d 次，时间是最后一次的", "%d times in a row; the time is the last one's"), n))
 		}
 	}
-	if f.To == "" { // in the core's or fish's own words
+	if f.To == "" { // in the core's or fishline's own words
 		ui.Row().Style(style.Gap(space2), style.Align(style.Center), style.Grow(1), style.Basis(0), style.MinWidth(0)).Children(func() {
 			cellClip(ui.Text(f.Rest).Style(style.FontSize(textMeta), style.TextColor(ink), style.Shrink(1), style.MinWidth(0)), f.Rest)
 			times()

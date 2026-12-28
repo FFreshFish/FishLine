@@ -16,7 +16,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 // ownAddr is an IPv4 address of this machine that is not loopback: a

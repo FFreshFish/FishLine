@@ -9,8 +9,8 @@ import (
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 // devKey tells the devices' rows apart: the address, or the hardware
@@ -50,7 +50,7 @@ func actDevRouteTag(p *pal, d DeviceView) {
 // deviceRouteChoices are what a device's route can be, in words and as
 // set_device_route takes them: the rules, each route group in the list's
 // order (the default one last), or left out of the gateway. A provider's
-// own routing has none of fish's groups to offer.
+// own routing has none of fishline's groups to offer.
 func deviceRouteChoices(all []RouteView, imported bool) (labels, ids []string) {
 	labels, ids = []string{i18n.T("按规则分流（和其他设备一样）", "Follow the rules (as every device)")}, []string{deviceRules}
 	if !imported {

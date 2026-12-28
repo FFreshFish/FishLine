@@ -1,6 +1,6 @@
 package main
 
-// Extracted from ui_home.go (lines 531-1703) during Fish architecture modularization.
+// Extracted from ui_home.go (lines 531-1703) during FishLine architecture modularization.
 
 import (
 	"fmt"
@@ -12,8 +12,8 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 // ---- The board ----
@@ -120,6 +120,11 @@ func (u *UI) homePage(p *pal) {
 	}
 	if u.shell == "main" || topTabs() {
 		u.mapHeadView(func() ui.Rect { return lay.Get().final[mapCellAt] }, overPages, func() bool { return u.mapUnderBar(lay.Get()) })
+	}
+	// Dock FishLine's 12-module Bettbox Toolbox strip on the Home template,
+	// styled strictly with the active skin's palette tokens.
+	if !ui.Untrack(onPhone) {
+		u.homeToolboxStrip(p)
 	}
 }
 
@@ -975,7 +980,7 @@ func (u *UI) compactView(p *pal, id, v string) {
 
 // heroCompact is 主控 squeezed: where traffic leaves, and how.
 func (u *UI) heroCompact(p *pal, v string) {
-	// The state beside FISH and the switch stay in every view but the
+	// The state beside FISHLINE and the switch stay in every view but the
 	// smallest, so that they move with the cell as the exit does.
 	var beside, trail func()
 	if v != "mini" {
@@ -1014,7 +1019,7 @@ func (u *UI) heroCompact(p *pal, v string) {
 		}
 		return heroCompactState{val: val, flag: flag, hasFlag: hasFlag, busy: u.pending("node:" + rid)}
 	})
-	u.compactWith(p, v, "hero", "FISH", beside, func(size float32) {
+	u.compactWith(p, v, "hero", "FISHLINE", beside, func(size float32) {
 		// Keep u.share outside DynamicOn so delay/snapshot ticks update
 		// the text in place instead of launching spurious flights, and
 		// shrink to the cell width so long node names never overflow.

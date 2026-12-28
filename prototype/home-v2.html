@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<title>Fish · 主页原型 v2</title>
+<title>FishLine · 主页原型 v2</title>
 <style>
 :root {
   color-scheme: light;
@@ -530,7 +530,7 @@ function expandedView(id) {
     case "mode": return `${X}<div class="pad set"><span class="kicker" data-share="k-mode">模式</span>
       <div class="modes">${Object.entries(MODES).map(([k, [l, d]]) => `<button class="mcard ${S.mode === k ? "on" : ""}" data-mode="${k}"><b>${l}</b><span>${d}</span></button>`).join("")}</div></div>`;
     case "takeover": return `${X}<div class="pad set"><span class="kicker" data-share="k-takeover">接管</span>
-      <div class="xk"></div><div class="tk"><div class="lbl">系统代理<small>浏览器和大多数应用 · 推荐。每 2 秒确认系统代理仍指向 Fish</small></div><button class="switch" data-tk="sys"></button></div>
+      <div class="xk"></div><div class="tk"><div class="lbl">系统代理<small>浏览器和大多数应用 · 推荐。每 2 秒确认系统代理仍指向 FishLine</small></div><button class="switch" data-tk="sys"></button></div>
       <div class="tk"><div class="lbl">TUN<small>所有应用，包括不认系统代理的 · 首次需要授权</small></div><button class="switch" data-tk="tun"></button></div>
       <div class="tk"><div class="lbl">局域网<small>局域网里的其他设备，把这台 Mac 当网关</small></div><button class="switch"></button></div></div>`;
     case "speed": return `${X}<div class="pad speed"><span class="kicker" data-share="k-speed">此刻速度</span>

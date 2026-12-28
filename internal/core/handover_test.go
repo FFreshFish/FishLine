@@ -18,7 +18,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 // handoverManager is a manager of a core in a folder of its own, running
@@ -26,7 +26,7 @@ import (
 func handoverManager(t *testing.T) (m *Manager, in Input) {
 	t.Helper()
 	bin := coreBin(t)
-	dir, err := os.MkdirTemp("", "fish")
+	dir, err := os.MkdirTemp("", "fishline")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -207,7 +207,7 @@ func TestHandOver(t *testing.T) {
 
 // letGoEnv names, for TestLetGoAndExit, the folder of the core to start
 // and let go of.
-const letGoEnv = "FISH_TEST_LET_GO"
+const letGoEnv = "FISHLINE_TEST_LET_GO"
 
 // TestCoreOutlivesTheApp: the core that a process lets go of runs on once
 // that process has exited, as the app exits for an update's restart, and
@@ -215,7 +215,7 @@ const letGoEnv = "FISH_TEST_LET_GO"
 // a pipe to the process that is gone its next line would end it.
 func TestCoreOutlivesTheApp(t *testing.T) {
 	bin := coreBin(t)
-	dir, err := os.MkdirTemp("", "fish")
+	dir, err := os.MkdirTemp("", "fishline")
 	if err != nil {
 		t.Fatal(err)
 	}

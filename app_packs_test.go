@@ -12,9 +12,9 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/fish/fish/internal/pack"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/pack"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // packSite serves a pack at /hit.yaml, which can change, and a rule set at
@@ -190,7 +190,7 @@ func TestPackInTheCore(t *testing.T) {
 	}
 
 	// A backup carries the pack, its rule set and the user's changes.
-	backup := filepath.Join(t.TempDir(), "c.fish")
+	backup := filepath.Join(t.TempDir(), "c.fishline")
 	if err := a.exportConfig(backup, ""); err != nil {
 		t.Fatal(err)
 	}

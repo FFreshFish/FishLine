@@ -1,293 +1,145 @@
 <p align="center">
-  <img src="site/icon.png" width="112" alt="Fish">
+  <img src="site/icon.png" width="112" alt="FishLine">
 </p>
 
-<h1 align="center">Fish</h1>
+<h1 align="center">FishLine</h1>
 
 <p align="center">
-Fish is a <a href="https://github.com/MetaCubeX/mihomo">mihomo</a> (Clash Meta) client for macOS, Windows, Linux and Android: a native app, not Electron or a WebView.
+  A lightweight, native GPU-rendered <a href="https://github.com/MetaCubeX/mihomo">Mihomo (Clash Meta)</a> client built in Go — zero Electron, zero WebView, zero ads, zero telemetry.
 </p>
 
 <p align="center">
-  <a href="https://github.com/fish/fish/releases/latest"><b>Download</b></a> ·
-  <a href="https://fish.dev/">Website</a> ·
-  <a href="https://fish.dev/en/docs/">Docs</a> ·
-  <a href="https://t.me/+BI3KVgBn7SE3YjVh">Telegram</a> ·
+  <a href="README.md"><b>English</b></a> ·
   <a href="README.zh-CN.md">简体中文</a> ·
-  <a href="README.tr.md">Türkçe</a>
+  <a href="docs/architecture.md">Architecture</a> ·
+  <a href="CHANGELOG.md">Changelog</a> ·
+  <a href="https://github.com/FishLine/FishLine">GitHub</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/fish/fish/releases/latest"><img src="https://img.shields.io/github/v/release/fish/fish?label=release" alt="Latest release"></a>
-  <a href="https://github.com/fish/fish/releases"><img src="https://img.shields.io/github/downloads/fish/fish/total?label=downloads" alt="Downloads"></a>
+  <sub>
+    Modified from <a href="https://github.com/21stware/bowel">21stware/bowel</a> (upstream commit <code>d25e1800</code>) ·
+    Toolbox, Age crypto &amp; node UX inspired by <a href="https://github.com/appshubcc/Bettbox">appshubcc/Bettbox</a> ·
+    Original license: PolyForm Noncommercial 1.0.0 (<a href="LICENSE">LICENSE</a>, Copyright (c) 2026 Willingforce LLC)
+  </sub>
 </p>
 
-<p align="center">
-  <sub>Modified from <a href="https://github.com/21stware/bowel">21stware/bowel</a> (upstream commit <code>d25e1800</code>) · Original license: PolyForm Noncommercial 1.0.0 (<a href="LICENSE">LICENSE</a>, Copyright (c) 2026 Willingforce LLC)</sub>
-</p>
+---
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="site/shots/home-en-dark.webp">
-    <img src="site/shots/home-en.webp" width="880" alt="Fish main window">
-  </picture>
-</p>
+## Highlights
 
-The interface is built in Go and rendered directly via the GPU, with no WebView, on the desktop and on Android alike. Phones, tablets and TVs get layouts of their own, with the same cards and skins.
+### 1. Mihomo Mainline, Age Encrypted Configs & Minimal Permissions
+- **Mihomo mainline core**: Runs the Mihomo sidecar directly over a private Windows named pipe / Unix domain socket (with TCP fallback) for hot-reloading without restarting connections.
+- **Age configuration protection (`internal/agecrypt`)**: Built-in `filippo.io/age` support for X25519 keys (`age1...` / `AGE-SECRET-KEY-1...`) and passphrases, in both binary and ASCII-armored formats. Encrypted subscriptions decrypt transparently on import/update; secret keys remain machine-local and are never exported.
+- **Minimal permissions & zero telemetry**: No ads, no background analytics, no silent remote telemetry, and Android manifest stripped of unnecessary permissions (e.g. `REQUEST_INSTALL_PACKAGES` removed).
+- **Desktop TUN & Managed Routing out of the box**: Elevated Windows TUN launcher, macOS/Linux TUN helpers, and managed per-purpose route groups (AI, Streaming, Dev, Direct, Default) ready immediately after installation.
 
-## What's different
+### 2. Low-Footprint Memory & Power Optimization
+- **Native Go + GPU UI (MyGo)**: Eliminates Chromium/Electron overhead across Windows, macOS, Linux, and Android.
+- **Desktop low-memory residency (`memlimit.go`, `memtrim_windows.go`)**: Configurable low-memory mode (`64 MB` soft heap cap, `GOGC=30`) paired with Windows `K32EmptyWorkingSet` trimming when minimized to tray.
+- **Mobile Doze & smart idle auto-stop (`PowerGuard.kt`)**: Listens to Android Doze idle transitions and screen-off idle timers to cut background battery drain.
+- **Bettbox true-connection latency URL**: Defaults to `https://www.gstatic.com/generate_204` with one-click presets for `gstatic`, `apple`, `google`, `cloudflare`, and `apple-html` in Settings.
 
-- **A node for each purpose.** AI services, streaming, development and the rest are separate routes, each with its own node, chosen by hand or by speed.
-- **Clash configs as they are.** Subscription links, node links, QR codes and complete Clash or mihomo configs, which can keep their own groups and rules.
-- **Built for developers' machines.** On macOS and Linux, Docker, the terminal and Git are set up in one click; npm, pip, Go and Cargo mirrors are measured and switched; the LAN, Tailscale and company VPNs go direct.
-- **A command line, a TUI and a daemon.** `fish` drives the running app, with `--json` for scripts; `fish tui` works over SSH; `fish daemon` runs with no window.
-- **An MCP server for agents.** Claude Code and other agents read the state and troubleshoot connections, and ask you before they change anything.
-- **Gateway mode.** One computer carries the TVs and consoles on the LAN.
+### 3. Non-Blocking Dual Config Validation & Extreme-Network Resilience
+- **Two-stage validation (`internal/core/dual_validate.go`)**:
+  1. **Stage 1 (instant pure-Go)**: Static YAML & schema sanity check before touching disk or kernel state.
+  2. **Stage 2 (kernel-direct)**: Direct `mihomo -t` / live hot-reload verification off the UI thread so the interface never freezes.
+- **Last-known-good rollback (`config.lastgood.yaml`)**: Every successfully loaded runtime config is atomically persisted for safe recovery.
+- **Flaky network retries (`internal/provider/store.go`)**: Exponential-backoff retries (3 attempts) on transient TLS/timeout/5xx subscription errors while keeping last-good provider files intact.
 
-## Features
+### 4. Card-Style Node Display & Right-Click Single-Node Export
+- **List / Card view switcher (`ui_node_export.go`)**: Toggle between dense table rows and multi-column proxy cards inside both the Route Node Drawer and Providers page — styled natively with every FishLine skin.
+- **Right-click single-node clipboard export (`internal/provider/share.go`)**: Right-click any node to copy:
+  - Standard share URI (`ss://`, `ssr://`, `vmess://`, `vless://`, `trojan://`, `hysteria://`, `hysteria2://`, `tuic://`, `anytls://`, `socks5://`, `http://`, `wireguard://`)
+  - Clean single-node Mihomo YAML snippet
+  - Node name, single-node delay test, or direct jump to IP / Media Unlock diagnostics in the Toolbox.
 
-The screenshots are from macOS.
+### 5. Complete 12-Module Toolbox (Native Skins Preserved)
+All 12 Bettbox-style toolbox utilities are available both from the **Home page Toolbox dock** and the dedicated **Toolbox** tab (`Cmd/Ctrl+5`), rendered strictly with FishLine's existing skin system (`skins/` untouched):
 
-### Routes
-Route traffic by purpose, and select exit nodes manually or automatically by speed. How groups, test sites and the download test work: [Route groups and nodes](https://fish.dev/en/docs/routes/).
-
-<img src="site/shots/routes-en.webp" width="880" alt="Routes">
-
-### Connections
-Inspect the app, destination, rule, exit, and speed for each connection, or reroute domains on the fly.
-
-<img src="site/shots/activity-en.webp" width="880" alt="Connections log">
-
-### Providers
-Import subscription links, node URLs, Clash or mihomo YAML configs, or QR codes, with data usage and expiry shown for each source.
-
-<img src="site/shots/providers-en.webp" width="880" alt="Providers">
-
-### Menu bar
-Toggle system proxy takeover, switch proxy modes, and pick the node for traffic no rule matches from the menu bar, or from the system tray on Windows and Linux. On Omarchy, pin Fish's icon in the bar's tray, or it stays folded in the tray's drawer.
-
-<img src="site/shots/panel-en.webp" width="300" alt="Menu bar panel">
-
-### Skins
-Skins change the look of the whole interface. In Settings > Appearance, press one in the [skin gallery](https://fish.dev/skins/) to download it, and press it again to put it on; more than twenty are there, some made by the community. Or describe one to Claude Code or another agent: it writes the skin, shows it to you and puts it on, with nothing but the installed app ([how](skins/README.md)).
-
-<table>
-  <tr>
-    <td><img src="site/shots/skin-broadsheet-en.webp" alt="Broadsheet"><br><sub>Broadsheet</sub></td>
-    <td><img src="site/shots/skin-phosphor-en.webp" alt="Phosphor"><br><sub>Phosphor</sub></td>
-    <td><img src="site/shots/skin-neon-en.webp" alt="Neon"><br><sub>Neon</sub></td>
-  </tr>
-  <tr>
-    <td><img src="site/shots/skin-blueprint-en.webp" alt="Blueprint"><br><sub>Blueprint</sub></td>
-    <td><img src="site/shots/skin-sakura-en.webp" alt="Sakura"><br><sub>Sakura</sub></td>
-    <td><img src="site/shots/skin-paper-en.webp" alt="Paper"><br><sub>Paper (default)</sub></td>
-  </tr>
-  <tr>
-    <td><img src="site/shots/skin-shanshui-en.webp" alt="Shanshui"><br><sub>Shanshui</sub></td>
-    <td><img src="site/shots/skin-celadon-en.webp" alt="Celadon"><br><sub>Celadon</sub></td>
-    <td><img src="site/shots/skin-dunhuang-en.webp" alt="Dunhuang"><br><sub>Dunhuang</sub></td>
-  </tr>
-  <tr>
-    <td><img src="site/shots/skin-dusk-en.webp" alt="Dusk"><br><sub>Dusk</sub></td>
-    <td><img src="site/shots/skin-aurora-en.webp" alt="Aurora"><br><sub>Aurora</sub></td>
-    <td><img src="site/shots/skin-obsidian-en.webp" alt="Obsidian"><br><sub>Obsidian</sub></td>
-  </tr>
-  <tr>
-    <td><img src="site/shots/skin-riso-en.webp" alt="Riso"><br><sub>Riso</sub></td>
-    <td><img src="site/shots/skin-mrrobot-en.webp" alt="Mr. Robot"><br><sub>Mr. Robot</sub></td>
-    <td><img src="site/shots/skin-machine-en.webp" alt="The Machine"><br><sub>The Machine</sub></td>
-  </tr>
-  <tr>
-    <td><img src="site/shots/skin-samaritan-en.webp" alt="Samaritan"><br><sub>Samaritan</sub></td>
-    <td><img src="site/shots/skin-christmas-en.webp" alt="Christmas"><br><sub>Christmas</sub></td>
-  </tr>
-</table>
-
-### Other
-- **Custom rules**: Route specific domains, keywords, IP ranges, or GeoSite and GeoIP lists, and test where addresses go; a rule pasted in mihomo's syntax works too; on macOS, Windows, Linux and Android 10 or later, route by application too: add an App rule to a route group and all of that app's connections go through it.
-- **Service packs**: Import everything one service needs at once: its sites, rule sets, apps and the exit it asks for. Add one from the reviewed [pack gallery](packs/) (Notion, Figma, Slack and Linear so far), a link or a file; nothing is added before you confirm, and rules update daily. A group pack brings a route group with several services in it. See [Service packs](https://fish.dev/en/docs/routes/#service-packs).
-- **Block QUIC**: Refuse one route group's QUIC (UDP 443), so its sites and apps fall back to TCP through the same node, which is often steadier when a node throttles or drops UDP. `fish route quic ai on` does the same.
-- **Measured exit locations**: Verify true exit locations through Cloudflare trace.
-- **Gateway mode** (macOS, Linux; Windows without automatic addresses): Turn this computer into a LAN gateway for devices like TVs and consoles. The full guide, for people and agents, is [docs/gateway.md](docs/gateway.md).
-- **TUN** (macOS, Windows, Linux): Intercept traffic from applications that ignore system proxy settings.
-- **Developer tools** (macOS, Linux): Docker, the terminal and Git ignore the system proxy. Fish lists which ones aren't connected, writes their own config in one click, and removes it cleanly when you undo.
-- **Download sources**: Measures the official source and each mirror for npm, pip, Go and Cargo, and switches in one click. When the current source stops answering, one click moves you to the fastest one that does, or sends it through a node again.
-- **Private networks**: Addresses on your LAN, Tailscale and company VPN go direct automatically, in global mode too.
-- **Exit lock**: Lock a route group, such as AI, from its page on the board: its traffic then only goes through a node, and is cut rather than sent direct when no node can carry it, in global and direct mode and with takeover off too. Once Fish quits, nothing is refused. `fish route lock ai` does the same. What it holds with and without TUN, and on Android: [Takeover, TUN and the exit lock](https://fish.dev/en/docs/takeover/#exit-lock).
-- **MCP**: Built-in MCP server for Claude Code and other agents to read status and troubleshoot connections. It asks you before changing settings by default, and only you can let agents change them without asking: in Settings > MCP, or with `fish settings set mcpPolicy allow` at your own terminal, where you type `allow` to confirm. The command below is for macOS; on Windows and Linux, use the path of the Fish program.
-  ```bash
-  claude mcp add --scope user fish -- /Applications/fish.app/Contents/MacOS/fish mcp
-  ```
-- **Settings and languages**: Searchable settings (⌘F); English, Simplified Chinese, Traditional Chinese and Japanese; light and dark.
-
-## Install
-
-macOS, with [Homebrew](https://brew.sh):
-
-```bash
-brew install --cask fish/tap/fish
-```
-
-Windows, in PowerShell:
-
-```powershell
-irm https://github.com/fish/fish/releases/latest/download/install.ps1 | iex
-```
-
-Debian, Ubuntu and Fedora. This adds a signed package repository, so `apt` or `dnf` updates Fish from then on:
-
-```bash
-curl -fsSL https://fish.github.io/packages/install.sh | sh
-```
-
-A server, NAS or router with no screen, in Docker (amd64, arm64, armv7): the image is `ghcr.io/fish/fish`, and `fish/fish` on Docker Hub, where NAS interfaces search. Then `docker exec -it fish fish tui`; TUN, gateway mode, compose files, Synology and Unraid, and MCP for agents are in [docs/docker.md](docs/docker.md):
-
-```bash
-docker run -d --name fish --restart unless-stopped -p 7899:7899 -v fish:/data \
-  -e FISH_SUBSCRIPTION='<subscription URL>' ghcr.io/fish/fish
-```
-
-Or download the file for your platform from [Releases](https://github.com/fish/fish/releases/latest):
-
-| Platform | File | Needs |
+| Tag | Module | Capability |
 | --- | --- | --- |
-| macOS | `fish-<version>-arm64.dmg`, or `-amd64.dmg` for Intel | macOS 13 or later, Apple silicon or Intel |
-| Windows | `fish-setup-<version>-amd64.exe` or `-arm64.exe` | x64 or Arm64 |
-| Linux | `fish_<version>_<arch>.deb`, `fish-<version>-1.<rpm arch>.rpm` or `fish-<version>-linux-<arch>.tar.gz` | amd64 or arm64 |
-| Android | `fish-<version>-android-arm64.apk`, or `-armv7.apk` for 32-bit TV boxes | Android 8.0 or later, arm64 or armv7 |
+| `NET` | **Speed Test** | Measure download throughput & TTFB via proxy or direct |
+| `ROUTE` | **Route Trace** | Inspect which user rule, template, or rule-set matches a domain/IP |
+| `IP` | **IP & Risk Lookup** | Check exit IP, country/city, ASN/Org, and datacenter risk score |
+| `RULE` | **Rule / MRS Lookup** | Search active user rules, route templates, and cached rule sets |
+| `DNS` | **DNS Query** | Resolve `A`/`AAAA`/`CNAME`/`TXT`/`MX`/`NS`/`HTTPS` via UDP or DoH |
+| `NAT` | **NAT / STUN** | Dual-server RFC 5389 STUN probe for external mapping & NAT type |
+| `PING` | **Local Ping** | Multi-round TCP/HTTP latency, jitter, and packet-loss test |
+| `HOP` | **Traceroute** | Hop-by-hop path trace (`tracert` / `traceroute`, zero console flash) |
+| `BW` | **iPerf3 Test** | Run `iperf3` client benchmark (`-R` reverse supported) with TCP fallback |
+| `AGE` | **Age Crypto** | Generate X25519 keys, encrypt/decrypt configs, save secret key to Settings |
+| `MEDIA` | **Media Unlock** | Concurrent unlock probes for OpenAI, Claude, Gemini, Netflix, Disney+, YouTube, TikTok, GitHub Copilot |
+| `STAT` | **Traffic Stats** | Live speed, today/month volume, per-route breakdown, and top active hosts |
 
-- **macOS**: Drag Fish into Applications. The app is signed with a Developer ID and notarized by Apple.
-- **Windows**: Run the installer. It isn't code-signed, so Windows may warn you before it runs.
-- **Linux**: Install the `.deb` or `.rpm`. For a user install in `~/.local`, download `install.sh` and the `.tar.gz` from the same release, then run `sh install.sh fish-<version>-linux-<arch>.tar.gz` without unpacking the archive. This is separate from the package-repository script above.
-- **Android**: Install the APK, allowing your browser to install apps if asked. It installs over an older Fish and keeps its settings and Providers. Android asks for VPN permission the first time you connect.
-- **iOS**: Not released yet.
+### 6. CLI, TUI, Daemon, Skins & MCP Server
+- **CLI & TUI**: `fishline` controls a running instance (`--json` for scripts); `fishline tui` runs over SSH; `fishline daemon` runs headless.
+- **Skins preserved**: Every original skin pack in `skins/` (`Paper`, `Broadsheet`, `Phosphor`, `Neon`, `Samaritan`, `Machine`, etc.) works seamlessly across the main board, card nodes, and 12-module toolbox.
+- **Built-in MCP server**: `fishline mcp` exposes read-only diagnostics and user-confirmed mutations to AI agents.
 
-Then add a provider (a subscription URL, node links or a QR code) and turn on takeover: [Install and get started](https://fish.dev/en/docs/install/#first-steps).
+---
 
-Some features depend on the platform:
+## Architecture Overview
 
-| | macOS | Windows | Linux | Android |
-| --- | --- | --- | --- | --- |
-| Takeover | System proxy or TUN | System proxy or TUN | System proxy (GNOME, KDE) or TUN | System VPN |
-| Gateway mode | Yes | Manual only | Yes | No |
-| Developer tools | Yes | No | Yes (zsh, bash) | No |
-| Scan QR codes on the screen | Yes | Yes | Yes | No |
-| Scan QR codes with the camera | Yes | No | No | Yes |
-| MCP server | Yes | Yes | Yes | No |
-| Command line and `fish daemon` | Yes | Yes | Yes | No |
-| Route by app (rules) | Yes | Yes, never run on a real machine by us | Yes | Android 10 or later |
-| Apps that skip Fish (exclusion list) | None | None | None | Yes |
-
-Routing by app is a kind of rule in a route group (App), and on Android the exclusion list is something else: an app on it skips the VPN, where no rule reaches it. Both are in [Route groups and nodes](https://fish.dev/en/docs/routes/#routing-by-app).
-
-TUN asks for an administrator once, the first time you turn it on. What it asks on each system, and the system proxy on Linux desktops, are in [Takeover, TUN and the exit lock](https://fish.dev/en/docs/takeover/); what each system has and lacks underneath is in [docs/platform-parity.md](docs/platform-parity.md).
-
-## Questions
-
-More, such as why the fastest node can't open ChatGPT, are in the [docs](https://fish.dev/en/docs/faq/).
-
-**Coming from Clash Verge Rev, Mihomo Party, FlClash, ClashX Meta or Clash for Windows?** Add the same subscription link under Providers, or import the config file. When a subscription or a file is a complete config with route groups and rules of its own, Fish asks whether to route by them or only use its nodes. Only one client should take over the system proxy or TUN at a time, so quit the old one first.
-
-**Which protocols does it support?** Those of the mihomo core: Shadowsocks, ShadowsocksR, VMess, VLESS (with Reality), Trojan, Hysteria and Hysteria2, TUIC, WireGuard, AnyTLS, Snell, Mieru, SOCKS5 and HTTP, from a subscription, a Clash config or node links such as `vless://`, `hy2://` and `trojan://`.
-
-**Does Fish collect any data?** No. It has no telemetry, no analytics and no account. Subscription links, nodes and settings stay in Fish's data folder on your device, and nothing about them or your traffic is sent to the project. Updates are checked against this repository's releases.
-
-**Is Fish open source?** Its source is public, and you can read it and build it. Its license, the [PolyForm Noncommercial License 1.0.0](LICENSE), is not an OSI open-source license, though: Fish is free for personal and other noncommercial use, and commercial use, such as work for a company, needs a [commercial license](#license).
-
-## Command line
-
-The same program is a command line for the running Fish. On macOS, installing with Homebrew puts `fish` in your `PATH`; otherwise it is `/Applications/fish.app/Contents/MacOS/fish`: link it into your `PATH` (`ln -s /Applications/fish.app/Contents/MacOS/fish /usr/local/bin/fish`) or use the full path. Run without a command, it opens the app as before.
-
-```bash
-fish status                      # the light, mode, takeover, each route's node, traffic
-fish on                          # take over (system proxy); fish off puts it back
-fish mode global                 # rule | global | direct
-fish routes                      # routes and the node each uses
-fish route use ai auto           # choose a route's node, or auto
-fish nodes --test                # nodes with fresh delays
-fish providers add <url|file>    # also: list, update, remove, enable, disable
-fish rules add openai.com ai     # also: list, remove, test <address>
-fish conns --watch               # connections as they open and end
-fish requests                    # requests and responses of the sites you picked; also show, on, off
-fish logs -f --level warning     # follow the core's log
-fish settings set logLevel debug # also: list, get
-fish tun on                      # and: fish gateway on
-fish tui                         # all of it on a full screen
-fish bar                         # a line a second for a status bar
+```text
+FishLine/
+├── internal/
+│   ├── brand/            # Single source of truth for identity, URLs, presets & attribution
+│   │   └── logo/         # Embedded pixel-art FishLine logo & nearest-neighbor tray rendering
+│   ├── agecrypt/         # Age v1 X25519 / passphrase config encryption & decryption
+│   ├── toolbox/          # All 12 network diagnostic, crypto, unlock & stats engines
+│   ├── model/            # Pure zero-UI view-model structs shared by app & UI
+│   ├── core/             # Mihomo sidecar lifecycle, dual validation & config.lastgood.yaml
+│   ├── provider/         # Subscription fetch w/ backoff retry, Age decrypt & single-node export
+│   ├── routes/           # Out-of-the-box managed routing template & user rules
+│   ├── ruleset/          # Remote/local rule-set parser & live matcher
+│   ├── settings/         # Portable vs machine-local settings store
+│   └── droidvpn/         # Android VpnService, Quick Settings tile & Doze PowerGuard.kt
+├── process/              # Standalone stdlib-only HTTP/HTTPS inspection module
+├── skins/                # Original theme packs (untouched)
+├── app_*.go              # Split application lifecycle, config, actions, providers, toolbox, MCP
+└── ui_*.go               # Split native GPU UI (home board, card nodes, right-click export, toolbox, settings)
 ```
 
-Every command has `--help` with examples, and reading commands take `--json`. The full-screen `fish tui`, `fish bar` for waybar and other status bars, a proxy port per route group, exit codes, `fish daemon` for running with no window, and what agents may do are in [docs/cli.md](docs/cli.md).
+See [docs/architecture.md](docs/architecture.md) for full technical details.
 
-## Develop
+---
 
-Needs Go 1.27.3+ (`GOTOOLCHAIN=auto` fetches it). No Node or Bun.
+## Build & Development
 
-```bash
-./scripts/fetch-core.sh     # mihomo + GeoSite/GeoIP data into resources/
-go tool mygo dev            # the app, rebuilt on every change
-go tool mygo build          # fish.app and a .dmg, signed but not notarized
-./scripts/release.sh        # build, notarize and staple: use this for releases
-CGO_ENABLED=0 go test ./... # includes tests that start the real core
-./scripts/site-shots.sh     # re-render the README's and the website's screenshots (needs cwebp)
-```
+### Prerequisites
+- **Go 1.25+** (verified with `go1.27.3 windows/amd64`)
+- Bundled Mihomo binary placed in `resources/` (run `scripts/fetch-core.sh` or place `mihomo.exe` for local desktop runs)
 
-To build for Windows or Linux from any desktop system, fetch that platform's core first. The Windows installer also needs NSIS.
+### Quick Build (Windows / macOS / Linux)
 
 ```bash
-GOOS=linux GOARCH=amd64 ./scripts/fetch-core.sh
-go tool mygo build -platform linux/amd64 .
+# 1. Build the FishLine desktop + CLI binary
+go build -o build/fishline.exe .       # Windows
+go build -o build/fishline .           # macOS / Linux
+
+# 2. Build the standalone process module
+go build -C process ./...
+
+# 3. Verify CLI
+./build/fishline.exe --help
+./build/fishline.exe version
 ```
 
-The Android app is built with MyGo too, from the same code. It needs JDK 17 and the Android SDK, with `ANDROID_HOME` set and the NDK version that `mobile/android/build.sh` pins installed. The APK is written to `build/android/`; `-platform android/arm` builds the 32-bit one:
+### Run Tests
 
 ```bash
-JNI_DIR=$PWD/internal/droidvpn/kotlin/src/main/jniLibs ./mobile/android/build.sh mihomo  # the core, for the VPN
-GOOS=android ./scripts/fetch-core.sh            # the core's notices and the geo data
-go tool mygo build -platform android/arm64 .
+go vet ./...
+go test ./internal/brand/... ./internal/agecrypt/... ./internal/model/... \
+        ./internal/toolbox/... ./internal/settings/... ./internal/provider/... \
+        ./internal/routes/... ./internal/i18n ./internal/droidvpn \
+        ./internal/iosvpn ./internal/nowindow
 ```
 
-The iOS app, which isn't released, is built with MyGo from the same code as well, and needs Xcode. The core runs in a VPN tunnel built with gomobile, which the simulator can't run; the release workflow shows the device build:
+---
 
-```bash
-go tool mygo build -platform ios/simulator .   # the app, for the simulator
-./mobile/ios/build-tunnel.sh device            # the tunnel the core runs in, for a device
-./mobile/ios/build-widget.sh device            # the widgets and Control Center's switch, for a device
-go tool mygo build -platform tvos/simulator .  # the Apple TV app, for its simulator
-./mobile/ios/build-tunnel.sh tvos              # and its tunnel, for a device
-```
+## Attribution & License
 
-- How it works and where the code is: [docs/architecture.md](docs/architecture.md)
-- The product's information architecture: [docs/product-ia.md](docs/product-ia.md)
-- The website is static, in `site/`: pages written in English, with Traditional Chinese, Japanese and Korean in `scripts/site-i18n.json`. `python3 scripts/build-site.py --no-docs` builds the pages into `build/site/` without Node.js, and `python3 -m http.server -d build/site` serves them. Its docs are made from the Markdown in `docs/guide/` (and `docs/cli*.md`, `docs/gateway.md`) by the Fumadocs app in `docs-site/`, whose `pages.ts` lists them in order: with Node.js 22, `python3 scripts/build-site.py` writes the whole site to `build/site/`. Changes go live when they reach `main`. A change to how Fish is used updates its page in `docs/guide/`, in both languages, in the same pull request.
-- To release, set the version in `mygo.json` and push a matching tag, such as `v0.2.0`. GitHub Actions builds macOS, Windows, Linux and Android and publishes them as one release. iOS builds only when the workflow is run by hand, and isn't published.
-
-Fish was called Fish. The Go module is still `github.com/fish/fish` and the bundle identifier `dev.fish.app`, which keeps macOS's camera and screen-recording permissions. On first launch the data in `~/Library/Application Support/Fish` moves to `…/fish`.
-
-## Credits
-
-- [mihomo](https://github.com/MetaCubeX/mihomo): the proxy core, GPL-3.0. The released apps run it as a separate program and do not link it. On iOS, where the app isn't released yet, the VPN tunnel has to link it, so [the tunnel is under GPL-3.0 as well](TUNNEL-LICENSE.md).
-- [MyGo](https://github.com/egoist/mygo): the native Go UI toolkit, on the desktop, Android and iOS.
-- [Raise Sans](resources/windows/fonts/): the typeface of the Windows and Linux apps, made from [Figtree](https://github.com/erikdkennedy/figtree) and [Noto Sans SC](https://github.com/notofonts/noto-cjk), SIL OFL 1.1. The macOS and mobile apps use the system's fonts.
-
-## Contributors
-
-<a href="https://github.com/fish/fish/graphs/contributors"><img src="https://contrib.rocks/image?repo=fish/fish" alt="Contributors"></a>
-
-## License
-
-Fish is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE), which allows noncommercial use only. Commercial licenses are issued by Willingforce LLC, which operates Fish: write to [support@willingforce.com](mailto:support@willingforce.com) or [open an issue](https://github.com/fish/fish/issues).
-
-Linux distributions, package repositories and app stores may build Fish from source and distribute it, whether or not they are a business, under the [packaging exception](PACKAGING-EXCEPTION.md). Its users still get Fish for noncommercial use only.
-
-The bundled mihomo core stays under GPL-3.0. The desktop apps carry its license among their resources (`Contents/Resources/licenses/mihomo/` on macOS), the Android app names it in Settings, and each release attaches the matching source. The Android app's core also has a little of Fish's own code built in, [`mobile/android/owner`](mobile/android/owner), which is under GPL-3.0 too. The flag images in `assets/flags/` and the fonts in `resources/fonts/` are third-party files and keep their own licenses.
-
-The iOS app's VPN tunnel links the mihomo core, so it is under GPL-3.0 as well. [TUNNEL-LICENSE.md](TUNNEL-LICENSE.md) says which files that covers.
-
-## Star history
-
-<a href="https://star-history.com/#fish/fish&Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=fish/fish&type=Date&theme=dark">
-    <img src="https://api.star-history.com/svg?repos=fish/fish&type=Date" width="600" alt="Star history">
-  </picture>
-</a>
+- **Upstream Base**: Modified from [21stware/bowel](https://github.com/21stware/bowel) (`d25e1800d72c7246ef4447d8705f613aef939e99`).
+- **Feature Reference**: Toolbox workflow, Age config protection, true-connection URL defaults, card node layout, and single-node clipboard export are inspired by [appshubcc/Bettbox](https://github.com/appshubcc/Bettbox).
+- **License**: Retains the original upstream [PolyForm Noncommercial 1.0.0](LICENSE) license (`Copyright (c) 2026 Willingforce LLC`). The `process/` module is dual-licensed (`GPL-3.0-only OR PolyForm-Noncommercial-1.0.0`); `mihomo` and mobile bridge components remain `GPL-3.0-only`.

@@ -1,6 +1,6 @@
 package main
 
-// Extracted from app.go (lines 2600-3118) during Fish architecture modularization.
+// Extracted from app.go (lines 2600-3118) during FishLine architecture modularization.
 
 import (
 	"context"
@@ -13,11 +13,11 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/provider"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/provider"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // ---- Providers ----
@@ -389,8 +389,8 @@ func (a *App) addRule(r routes.UserRule) (int, error) {
 	if err := appRuleWorks(r); err != nil {
 		return 0, err
 	}
-	if appSkipsFish(r, excludedApps(a.settings.Get())) { // vpn_rules.go
-		return 0, skipsFishErr(r.Value)
+	if appSkipsFishLine(r, excludedApps(a.settings.Get())) { // vpn_rules.go
+		return 0, skipsFishLineErr(r.Value)
 	}
 	if err := a.updateSettings(func(s *settings.Settings) {
 		s.Routing.Claim(s.Rules, r)

@@ -14,8 +14,8 @@ import (
 
 	"golang.org/x/sys/windows"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/nowindow"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/nowindow"
 )
 
 // Task is the core as a start of TUN runs it: elevated through a UAC
@@ -85,7 +85,7 @@ func EndOldTasks(bin string) {
 // Windows asks each time: a program that registers a scheduled task to
 // run elevated (versions before this one did, so that the user was asked
 // once) is what Defender's behaviour monitoring takes for malware when
-// the program is unsigned and rarely seen, as fish is. So nothing is
+// the program is unsigned and rarely seen, as fishline is. So nothing is
 // registered, and the UAC prompt elevates one of two programs. The
 // launcher beside the copy, when the copy is current and closed to the
 // user (see current); otherwise cmd.exe, which first makes the copy as

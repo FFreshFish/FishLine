@@ -20,8 +20,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/provider"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/provider"
 )
 
 const (

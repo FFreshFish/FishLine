@@ -1,6 +1,6 @@
 package main
 
-// Extracted from app_mcp.go (lines 805-1687) during Fish architecture modularization.
+// Extracted from app_mcp.go (lines 805-1687) during FishLine architecture modularization.
 
 import (
 	"context"
@@ -13,11 +13,11 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/mcp"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/mcp"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // ---- The server ----
@@ -44,14 +44,14 @@ func (a *App) mcpServer() *mcp.Server {
 		routeIDs[i] = r.ID
 	}
 	// No enum: groups made after the server started are routes too.
-	routeArg := str("A route's id (" + strings.Join(routeIDs, ", ") + " when Fish started; list_routes has them now), or its name.")
+	routeArg := str("A route's id (" + strings.Join(routeIDs, ", ") + " when FishLine started; list_routes has them now), or its name.")
 	srv := &mcp.Server{
-		Name: "fish", Title: "Fish", Version: mygo.App.Version(),
+		Name: "fishline", Title: "FishLine", Version: mygo.App.Version(),
 		Instructions: mcpInstructions,
 		Tools: []mcp.Tool{
 			{
 				Name: "get_status", Title: "Status", ReadOnly: true,
-				Description: "Fish's state now: the one light (ok, degraded, error, off) and its issue, the core, the mode, the takeover (system proxy, TUN, port, LAN), each route's node, and today's traffic.",
+				Description: "FishLine's state now: the one light (ok, degraded, error, off) and its issue, the core, the mode, the takeover (system proxy, TUN, port, LAN), each route's node, and today's traffic.",
 				Run: func(ctx context.Context, s *mcp.Session, _ json.RawMessage) (any, error) {
 					snap, t := a.snapshot(), a.tick()
 					return map[string]any{
@@ -74,7 +74,7 @@ func (a *App) mcpServer() *mcp.Server {
 			},
 			{
 				Name: "list_routes", Title: "Routes and nodes", ReadOnly: true,
-				Description: "The routes (kinds of traffic: default, ai, media, dev, direct) with the node each uses, and every node with its last delay and location. Every node can serve every proxied route. A route's sites are its test sites, the main one first, as the node it uses did on each: delayMs 0 is a failed test (a node's error then says why, once known: dns, its server's name did not resolve, which a provider's own DNS may fix; tcp, it resolved and the node did not answer), and refusedBySite says the site answered and turned that exit away rather than nothing answering (api.openai.com and api.anthropic.com do so for exits they don't serve), so another node may do where this one doesn't; an automatic route does not choose a node its main site refuses. When a provider's config is used under the user's own rules, `below` has that config's groups: what no rule of Fish's matches goes by its rules, and default stands for where those send the rest. When a provider's own config routes the traffic alone, `imported` has its groups, the routes are those groups that rules point at, and only select groups can change. Its unusedSettings are the parts of that config that act on traffic and are not used (dns, hosts, tun, listeners, ports and the like): Fish's own settings do those.",
+				Description: "The routes (kinds of traffic: default, ai, media, dev, direct) with the node each uses, and every node with its last delay and location. Every node can serve every proxied route. A route's sites are its test sites, the main one first, as the node it uses did on each: delayMs 0 is a failed test (a node's error then says why, once known: dns, its server's name did not resolve, which a provider's own DNS may fix; tcp, it resolved and the node did not answer), and refusedBySite says the site answered and turned that exit away rather than nothing answering (api.openai.com and api.anthropic.com do so for exits they don't serve), so another node may do where this one doesn't; an automatic route does not choose a node its main site refuses. When a provider's config is used under the user's own rules, `below` has that config's groups: what no rule of FishLine's matches goes by its rules, and default stands for where those send the rest. When a provider's own config routes the traffic alone, `imported` has its groups, the routes are those groups that rules point at, and only select groups can change. Its unusedSettings are the parts of that config that act on traffic and are not used (dns, hosts, tun, listeners, ports and the like): FishLine's own settings do those.",
 				Run: func(ctx context.Context, s *mcp.Session, _ json.RawMessage) (any, error) {
 					snap := a.snapshot()
 					out := map[string]any{"routes": a.mcpRoutes(snap), "nodes": mcpNodes(snap, routes.Default)}
@@ -106,7 +106,7 @@ func (a *App) mcpServer() *mcp.Server {
 						return nil, err
 					}
 					if a.importedNow() != nil {
-						return map[string]any{"target": p.Target, "sure": false, "note": "An imported config's own rules are in use; Fish can't evaluate them. Use list_connections to see which rule each connection matched."}, nil
+						return map[string]any{"target": p.Target, "sure": false, "note": "An imported config's own rules are in use; FishLine can't evaluate them. Use list_connections to see which rule each connection matched."}, nil
 					}
 					conn, err := routes.ParseConn(p.Target)
 					if err != nil {
@@ -148,7 +148,7 @@ func (a *App) mcpServer() *mcp.Server {
 						out["route"], out["rule"] = id, rule
 						out["note"] = fmt.Sprintf("A rule of addresses before %s looks the name up (resolve): if the address it gets is in that rule, that rule takes it; else route %s.", rule, id)
 					} else if a.belowNow() != nil {
-						out["note"] = "No rule of the user's takes it, as far as can be told: the rules of the provider's config used under them decide, which Fish can't evaluate. Use list_connections to see which rule each connection matched."
+						out["note"] = "No rule of the user's takes it, as far as can be told: the rules of the provider's config used under them decide, which FishLine can't evaluate. Use list_connections to see which rule each connection matched."
 					} else {
 						out["note"] = "No rule matches the host itself, so the default route usually takes it; a rule for an app, a port or the address the name resolves to can still decide."
 					}
@@ -303,7 +303,7 @@ func (a *App) mcpServer() *mcp.Server {
 			},
 			{
 				Name: "set_takeover", Title: "Set the takeover", Destructive: true,
-				Description: "Turns Fish's takeover of this Mac's traffic on or off, and chooses its entries: the system proxy and TUN (all traffic; the first time macOS asks the user for an administrator's password). Give only what should change. Asking for TUN on while its status is error tries its core again.",
+				Description: "Turns FishLine's takeover of this Mac's traffic on or off, and chooses its entries: the system proxy and TUN (all traffic; the first time macOS asks the user for an administrator's password). Give only what should change. Asking for TUN on while its status is error tries its core again.",
 				Input: obj(map[string]any{
 					"enabled":     map[string]any{"type": "boolean", "description": "Take over traffic at all (false pauses it, keeping the entries)."},
 					"systemProxy": map[string]any{"type": "boolean", "description": "Use the system proxy."},
@@ -378,19 +378,19 @@ func (a *App) mcpServer() *mcp.Server {
 			},
 			{
 				Name: "retake_system_proxy", Title: "Take the system proxy over again", Destructive: true,
-				Description: "Points the system proxy back at Fish when takeover wants it and it points elsewhere (status hijacked or error). set_takeover does nothing here, as the setting has not changed. What the system had before Fish stays saved, to be put back when Fish quits.",
+				Description: "Points the system proxy back at FishLine when takeover wants it and it points elsewhere (status hijacked or error). set_takeover does nothing here, as the setting has not changed. What the system had before FishLine stays saved, to be put back when FishLine quits.",
 				Input:       obj(map[string]any{}),
 				Run: func(ctx context.Context, s *mcp.Session, _ json.RawMessage) (any, error) {
 					st := a.settings.Get()
 					if !a.takeoverOn(st) || !st.SystemProxy {
-						return nil, errors.New("Fish is not set to use the system proxy: turn it on with set_takeover")
+						return nil, errors.New("FishLine is not set to use the system proxy: turn it on with set_takeover")
 					}
 					cur, err := osProxy.check(st.MixedPort)
 					if err != nil {
 						return nil, err
 					}
 					if cur.Ours {
-						return "Nothing to change: the system proxy points at Fish.", nil
+						return "Nothing to change: the system proxy points at FishLine.", nil
 					}
 					detail := fmt.Sprintf("system proxy → 127.0.0.1:%d", st.MixedPort)
 					if err := a.change(ctx, s, words{"重新接管系统代理", "Take the system proxy over again"}, detail, a.retake); err != nil {
@@ -449,7 +449,7 @@ func (a *App) mcpServer() *mcp.Server {
 			},
 			{
 				Name: "lock_route", Title: "Lock or unlock a route's exit",
-				Description: "The exit lock of a route group: locked, its traffic only goes through a node, and is refused rather than sent direct when no node can carry it, in global and direct mode it keeps its own rules and node, and while takeover is off the system proxy stays on Fish so that its traffic is refused. Not for the default route, direct or reject, nor under an imported config.",
+				Description: "The exit lock of a route group: locked, its traffic only goes through a node, and is refused rather than sent direct when no node can carry it, in global and direct mode it keeps its own rules and node, and while takeover is off the system proxy stays on FishLine so that its traffic is refused. Not for the default route, direct or reject, nor under an imported config.",
 				Input:       obj(map[string]any{"route": routeArg, "locked": map[string]any{"type": "boolean"}}, "route", "locked"),
 				Run: func(ctx context.Context, s *mcp.Session, raw json.RawMessage) (any, error) {
 					var p struct {
@@ -460,7 +460,7 @@ func (a *App) mcpServer() *mcp.Server {
 						return nil, err
 					}
 					if a.importedNow() != nil {
-						return nil, errors.New(i18n.T("导入的配置里没有 Fish 的路由组，不能锁定出口", "An imported config has none of Fish's route groups, so no exit can be locked"))
+						return nil, errors.New(i18n.T("导入的配置里没有 FishLine 的路由组，不能锁定出口", "An imported config has none of FishLine's route groups, so no exit can be locked"))
 					}
 					r, err := a.findRoute(p.Route)
 					if err != nil {
@@ -590,7 +590,7 @@ func (a *App) mcpServer() *mcp.Server {
 						Changes map[string]json.RawMessage `json:"changes"`
 						// Confirmed: the person at the terminal typed the
 						// confirmation that loosening the policy asks for
-						// (internal/cli's confirmPolicy). Only fish's own
+						// (internal/cli's confirmPolicy). Only fishline's own
 						// command line sends it, and not in the schema: from
 						// an agent, which can't change the policy, it means
 						// nothing.
@@ -735,7 +735,7 @@ func (a *App) settingsPatch(changes map[string]json.RawMessage, local, confirmed
 // policyChange lets the user's own command change the policy from from to
 // the value v: tightening it always, loosening it only when confirmed.
 // A command on cli.sock is the user's unless its environment names an
-// agent, and an agent that runs fish through `docker exec` or `ssh`
+// agent, and an agent that runs fishline through `docker exec` or `ssh`
 // arrives without its environment; what it can't do as well is type the
 // confirmation at a terminal of its own (app_cli.go).
 func policyChange(from string, v json.RawMessage, confirmed bool) error {
@@ -743,8 +743,8 @@ func policyChange(from string, v json.RawMessage, confirmed bool) error {
 	if json.Unmarshal(v, &to) != nil || !settings.PolicyLooser(from, to) || confirmed {
 		return nil // a value that is no policy is refused by Validate
 	}
-	return fmt.Errorf(i18n.T("只有用户能放宽 agent 的权限（mcpPolicy %s → %s），而且要在终端里确认：在用户自己的终端里执行 `fish settings set mcpPolicy %s`（Docker 用 `docker exec -it`，SSH 用 `ssh -t`），或用 `fish tui`，或在应用的 设置 > MCP 里修改。",
-		"Only the user can let agents do more (mcpPolicy %s → %s), and confirms it at a terminal: `fish settings set mcpPolicy %s` in a terminal of their own (`docker exec -it` in Docker, `ssh -t` over SSH), `fish tui`, or Settings > MCP in the app."), from, to, to)
+	return fmt.Errorf(i18n.T("只有用户能放宽 agent 的权限（mcpPolicy %s → %s），而且要在终端里确认：在用户自己的终端里执行 `fishline settings set mcpPolicy %s`（Docker 用 `docker exec -it`，SSH 用 `ssh -t`），或用 `fishline tui`，或在应用的 设置 > MCP 里修改。",
+		"Only the user can let agents do more (mcpPolicy %s → %s), and confirms it at a terminal: `fishline settings set mcpPolicy %s` in a terminal of their own (`docker exec -it` in Docker, `ssh -t` over SSH), `fishline tui`, or Settings > MCP in the app."), from, to, to)
 }
 
 // ipv6Report is the IPv6 setting and what it comes to on this network.
@@ -872,20 +872,20 @@ func (a *App) whitelistEdit(ctx context.Context, s *mcp.Session, raw json.RawMes
 	return out, nil
 }
 
-const mcpInstructions = `Fish is the user's client for the mihomo proxy core, on their computer or on a server; get_status's headless is true when it runs with no window (a daemon, or a container). Providers supply nodes; routes are kinds of traffic (default, ai, media, dev, direct), each proxied route using one node or picking the fastest itself ("auto"). The user's own rules come before the built-in ones.
+const mcpInstructions = `FishLine is the user's client for the mihomo proxy core, on their computer or on a server; get_status's headless is true when it runs with no window (a daemon, or a container). Providers supply nodes; routes are kinds of traffic (default, ai, media, dev, direct), each proxied route using one node or picking the fastest itself ("auto"). The user's own rules come before the built-in ones.
 
 Read freely: get_status first, then get_settings, list_routes, list_rules, explain, list_connections, get_logs, get_whitelists, get_dev_network.
 
-Changes (set_mode, set_takeover, retake_system_proxy, select_node, lock_route, add_rule, remove_rule, whitelist_add/remove, update_settings, update_providers, flush_dns) follow the user's policy: by default Fish asks the user in a dialog, which may take a while; they may also be always allowed or always refused. A refusal is the user's decision: don't retry it, tell the user. Prefer the narrowest change: to send a site somewhere, add_rule; to let a site skip the proxy, whitelist_add to direct.
+Changes (set_mode, set_takeover, retake_system_proxy, select_node, lock_route, add_rule, remove_rule, whitelist_add/remove, update_settings, update_providers, flush_dns) follow the user's policy: by default FishLine asks the user in a dialog, which may take a while; they may also be always allowed or always refused. A refusal is the user's decision: don't retry it, tell the user. Prefer the narrowest change: to send a site somewhere, add_rule; to let a site skip the proxy, whitelist_add to direct.
 
-Route groups are set up here as in the window: list_route_groups reads them with their strategies and test sites; create_route_group, rename_route_group, move_route_group, delete_route_group, set_route_strategy, set_route_sites and set_routing_source (Fish's routing or an imported config's) are changes as above. A new group takes traffic once add_rule sends some to it, in its place in the list: groups are tried from the top.
+Route groups are set up here as in the window: list_route_groups reads them with their strategies and test sites; create_route_group, rename_route_group, move_route_group, delete_route_group, set_route_strategy, set_route_sites and set_routing_source (FishLine's routing or an imported config's) are changes as above. A new group takes traffic once add_rule sends some to it, in its place in the list: groups are tried from the top.
 
-Fish's look is a skin, a small data file you can write: get_skin_guide says how, read_skin gives an existing one to start from, preview_skin draws yours without changing anything, and use_skin keeps it and puts it on (a change as above; previous goes back). No source code is needed. Look at the preview before you put a skin on.`
+FishLine's look is a skin, a small data file you can write: get_skin_guide says how, read_skin gives an existing one to start from, preview_skin draws yours without changing anything, and use_skin keeps it and puts it on (a change as above; previous goes back). No source code is needed. Look at the preview before you put a skin on.`
 
 var mcpStop context.CancelFunc
 
 // startMCP serves the tools for the app's life, on the socket and, when
-// FISH_MCP_HTTP asks, over HTTP; stopMCP ends that, taking both away.
+// FISHLINE_MCP_HTTP asks, over HTTP; stopMCP ends that, taking both away.
 func (a *App) startMCP() {
 	if !desktopServices() {
 		// No other program on a phone can start or reach it: a phone has

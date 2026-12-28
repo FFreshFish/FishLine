@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://fish.dev/packs/schema.json
+# yaml-language-server: $schema=https://fishline.dev/packs/schema.json
 format: 1
 id: crypto
 version: 1.0.0
@@ -9,7 +9,7 @@ notes:
   en: Binance, OKX, Bybit, Coinbase and more. They limit service by region, so fix the group to one node after importing
   ja: Binance、OKX、Bybit、Coinbase など。地域でサービスが制限されるため、インポート後、ノードを 1 つに固定するのがおすすめです
   zh-Hant: 幣安、OKX、Bybit、Coinbase 等。交易所會按地區限制服務，匯入後建議在這個組裡固定一個節點
-author: Fish
+author: FishLine
 tags: [finance, crypto]
 group:
   names: {zh: 加密货币交易所, en: Crypto exchanges, ja: 暗号資産取引所, zh-Hant: 加密貨幣交易所}

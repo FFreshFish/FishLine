@@ -1,39 +1,39 @@
 {
-  "name": "fish",
-  "identifier": "dev.fish.app",
+  "name": "fishline",
+  "identifier": "dev.fishline.app",
   "version": "0.1.0",
   "out": "build",
   "urlSchemes": [
-    "fish"
+    "fishline"
   ],
   "optionalUrlSchemes": [
     "clash"
   ],
   "linux": {
-    "comment": "A desktop client for mihomo (based on 21stware/bowel)",
+    "comment": "FishLine — Native Mihomo client & network toolbox (based on 21stware/bowel)",
     "webview": false
   },
   "macos": {
     "icon": "assets/icon/AppIcon.icon",
     "entitlements": "entitlements.plist",
     "helperEntitlements": {
-      "bin/dev.fish.app.core.bin": "core.entitlements.plist"
+      "bin/dev.fishline.app.core.bin": "core.entitlements.plist"
     },
     "infoPlist": {
-      "NSCameraUsageDescription": "Fish 用摄像头扫描订阅或节点的二维码。"
+      "NSCameraUsageDescription": "FishLine 用摄像头扫描订阅或节点的二维码。"
     }
   },
   "ios": {
-    "identifier": "com.fish.app",
+    "identifier": "com.fishline.app",
     "icon": "assets/icon/AppIcon.icon",
-    "entitlements": "mobile/ios/Fish.entitlements",
+    "entitlements": "mobile/ios/FishLine.entitlements",
     "infoPlist": {
-      "CFBundleDisplayName": "Fish",
+      "CFBundleDisplayName": "FishLine",
       "ITSAppUsesNonExemptEncryption": null,
       "NSCameraUsageDescription": "Scans the QR code of a subscription or a node, when you ask it to.",
-      "NSLocalNetworkUsageDescription": "Finds other devices running Fish on this network, to send and receive settings.",
+      "NSLocalNetworkUsageDescription": "Finds other devices running FishLine on this network, to send and receive settings.",
       "NSBonjourServices": [
-        "_fish._tcp"
+        "_fishline._tcp"
       ]
     }
   },
@@ -46,12 +46,12 @@
       "background": "#171615",
       "front": "assets/icon/tvos-shelf.png"
     },
-    "entitlements": "mobile/ios/Fish.entitlements",
+    "entitlements": "mobile/ios/FishLine.entitlements",
     "infoPlist": {
       "ITSAppUsesNonExemptEncryption": null,
-      "NSLocalNetworkUsageDescription": "Takes settings from your phone's browser, and finds other devices running Fish on this network.",
+      "NSLocalNetworkUsageDescription": "Takes settings from your phone's browser, and finds other devices running FishLine on this network.",
       "NSBonjourServices": [
-        "_fish._tcp"
+        "_fishline._tcp"
       ]
     }
   },
@@ -65,9 +65,9 @@
     "hideSplashIcon": true,
     "tvBanner": "assets/android/tv_banner.xml",
     "appLinks": [
-      "fish.dev/s"
+      "fishline.dev/s"
     ],
-    "launcherAlias": "com.fish.app.MainActivity",
+    "launcherAlias": "com.fishline.app.MainActivity",
     "abis": [
       "arm64",
       "arm"
@@ -75,8 +75,7 @@
     "permissions": [
       "FOREGROUND_SERVICE",
       "FOREGROUND_SERVICE_SPECIAL_USE",
-      "POST_NOTIFICATIONS",
-      "REQUEST_INSTALL_PACKAGES"
+      "POST_NOTIFICATIONS"
     ]
   }
 }

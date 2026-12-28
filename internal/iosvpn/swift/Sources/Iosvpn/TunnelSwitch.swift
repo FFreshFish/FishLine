@@ -6,7 +6,7 @@ import NetworkExtension
 
 /// The App Group the app, its widgets and the tunnel share (their
 /// entitlements).
-let groupID = "group.com.fish.app"
+let groupID = "group.com.fishline.app"
 
 /// Turning the tunnel on and off, for the app (Iosvpn.swift) and for its
 /// widgets and Control Center's switch (mobile/ios/Widget), which are

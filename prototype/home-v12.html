@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<title>Fish · 主页原型 v12</title>
+<title>FishLine · 主页原型 v12</title>
 <style>
 :root {
   color-scheme: light;
@@ -78,7 +78,7 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 .ghost { position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none; white-space: nowrap; transform-origin: 0 0; }
 .pad { position: absolute; inset: 0; padding: 20px 26px 18px; display: flex; flex-direction: column; }
 
-/* ---------- hero: the control. Is Fish taking traffic, how, and in which mode ---------- */
+/* ---------- hero: the control. Is FishLine taking traffic, how, and in which mode ---------- */
 .ctl .krow { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
 .ctl .hstate { font-size: 12px; font-weight: 600; color: var(--ink-2); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; transition: color .3s; }
 .ctl .hstate::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--good); transition: background .3s; }
@@ -1040,9 +1040,9 @@ const APPS = [
   { app: "Slack", host: "slack.com", r: "default", bps: 11.7e3, dev: "mac" },
 ];
 const shared = () => S.lan || S.gw;
-const FWN = `<div class="note">macOS 防火墙开着「阻止所有传入连接」，其他设备连不上这台 Mac。<button data-fw>放行 Fish</button></div>`; // devices reach Fish by proxy address or by gateway
+const FWN = `<div class="note">macOS 防火墙开着「阻止所有传入连接」，其他设备连不上这台 Mac。<button data-fw>放行 FishLine</button></div>`; // devices reach FishLine by proxy address or by gateway
 const appsVis = () => APPS.map((a, i) => [a, i]).filter(([a]) => (shared() || a.dev === "mac") && (S.dev === "all" || a.dev === S.dev));
-// developer tools: which of them send their traffic through Fish (app_devtools.go)
+// developer tools: which of them send their traffic through FishLine (app_devtools.go)
 const TOOLS = [
   { id: "docker", name: "Docker 拉镜像", sub: "Colima", st: "no", why0: "没有配置代理 · docker pull 会失败", restart: true },
   { id: "build", name: "容器和 docker build", sub: "含里面的 apt、pip、npm", st: "no", why0: "没有配置代理 · 新建的容器和 docker build 会失败" },
@@ -1059,8 +1059,8 @@ const DIFF = {
   ssh: ["~/.ssh/config", ["  Host github.com", "-   ProxyCommand nc -X 5 -x 127.0.0.1:1080 %h %p", "+   ProxyCommand nc -X 5 -x 127.0.0.1:7899 %h %p"]],
 };
 const TEST = { docker: "docker pull hello-world 成功 · 2.1 s", build: "容器里 curl https://pypi.org 成功 · 0.8 s", term: "curl -I https://www.google.com 返回 200 · 0.4 s", pkg: "go list -m golang.org/x/net 成功 · 1.1 s", git: "git ls-remote https://github.com/golang/go 成功 · 0.9 s", ssh: "ssh -T git@github.com 认证成功 · 1.3 s" };
-const TST = { yes: "走 Fish", no: "不走", stale: "地址过期", other: "走别的代理", direct: "直连" };
-const toolWhy = (t) => t.busy ? "" : t.res ? `<span style="color:var(--good)">✓ ${t.res}</span>` : t.st === "yes" ? "已写入代理，指向 Fish 当前端口" : t.st === "stale" ? "指向 7890，Fish 现在用 7899，工具连不上代理" : t.st === "direct" ? "已单独关闭这个工具的代理，直接连接" : t.st === "other" ? "你自己配的，指向 127.0.0.1:1080" : t.why0;
+const TST = { yes: "走 FishLine", no: "不走", stale: "地址过期", other: "走别的代理", direct: "直连" };
+const toolWhy = (t) => t.busy ? "" : t.res ? `<span style="color:var(--good)">✓ ${t.res}</span>` : t.st === "yes" ? "已写入代理，指向 FishLine 当前端口" : t.st === "stale" ? "指向 7890，FishLine 现在用 7899，工具连不上代理" : t.st === "direct" ? "已单独关闭这个工具的代理，直接连接" : t.st === "other" ? "你自己配的，指向 127.0.0.1:1080" : t.why0;
 const toolsMissing = () => TOOLS.filter((t) => t.st === "no" || t.st === "stale");
 // download sources for package managers (ui_sources.go)
 const SOURCES = [
@@ -1105,7 +1105,7 @@ const R = (id) => ROUTES.find((r) => r.id === id) || ROUTES.find((r) => r.id ===
 const nodeOf = (r) => r.policy === "proxy" && r.strat === "follow" && r.id !== "default" ? nodeOf(R("default")) : (!S.nonodes && (r.policy === "proxy" || (S.mode === "global" && r.id === "default")) && r.node ? NODES[r.node] || null : null);
 const exitWord = (r) => nodeOf(r)?.name || (r.policy === "reject" ? "拒绝连接" : r.policy === "direct" ? "直接连接" : "没有节点");
 const on = () => S.sys || S.tun;
-// a route carries traffic only when Fish takes it and the mode lets the route through
+// a route carries traffic only when FishLine takes it and the mode lets the route through
 const kept = (r) => S.mode !== "rule" && !!r.locked && r.policy === "proxy"; // a locked group keeps its node in every mode
 const live = (r) => on() && (S.mode === "rule" || kept(r) || (S.mode === "global" && r.id === "default") || (S.mode === "direct" && r.id === "direct"));
 const isDown = (r) => S.fault && on() && (S.mode === "rule" || kept(r)) && !!nodeOf(r) && nodeOf(r) === NODES.jp01;
@@ -1187,7 +1187,7 @@ function headline() {
   return { t: n.name, rg: n.rg, raw: n.raw, cls: isDown(d) ? "down" : "" };
 }
 const stateLine = () => S.busy === "master" ? "正在接管…" : S.err ? "系统代理被改了" : on() ? "正在接管" : "所有应用直接上网";
-const msubText = () => S.busy === "tun" ? "正在开启…" : S.tunold ? "TUN 服务需要更新 · 打开前先更新" : S.tun ? "已开 · utun9" : "未开 · 命令行、Docker 和游戏不经过 Fish";
+const msubText = () => S.busy === "tun" ? "正在开启…" : S.tunold ? "TUN 服务需要更新 · 打开前先更新" : S.tun ? "已开 · utun9" : "未开 · 命令行、Docker 和游戏不经过 FishLine";
 const lockedR = () => ROUTES.filter((r) => r.locked);
 const heroR = () => R(S.mode === "rule" ? S.heroG : "default");
 const mhintText = () => S.err ? `<button class="warnlink bad" data-fix>${S.busy === "fix" ? "正在重新接管…" : "有程序改掉了系统代理 · 重新接管 ›"}</button>`
@@ -1202,8 +1202,8 @@ const TUN_OPTS = { stack: [["mixed", "mixed"], ["gvisor", "gVisor"], ["system", 
 // the line under the node: where it is, what it is, how steady
 function deckHTML() {
   const d = heroR(), n = nodeOf(d);
-  if (S.err) return `网页流量没有经过 Fish`;
-  if (!on()) return `流量不经过 Fish · 现在也可以先选好`;
+  if (S.err) return `网页流量没有经过 FishLine`;
+  if (!on()) return `流量不经过 FishLine · 现在也可以先选好`;
   if (S.mode === "direct") return `规则暂停，适合排查网络问题`;
   if (d.policy === "reject") return `广告和跟踪器命中就断开 · 今日 ${(d.blocked || 0).toLocaleString()} 次`;
   if (S.nonodes && d.policy === "proxy") return `添加提供商后，这里显示正在用的节点`;
@@ -1231,7 +1231,7 @@ function ctlHTML(x) {
       <div class="msec lansec"><span class="kicker">其他设备</span><div class="gwc" style="margin-top:0"><div class="gcard"><div class="gwt"><b>允许局域网连接</b><button class="switch" data-lan></button></div><small class="gsub">设备手动把代理设成这台 Mac</small><div class="gwm lanm"></div></div>
         <div class="gcard"><div class="gwt"><b>网关模式</b><button class="switch" data-gw></button></div><small class="gsub">设备不用设代理，网关和 DNS 指向这台 Mac</small><div class="gwm gwmm"></div></div></div><div class="fwn"></div></div>
       <div class="msec devsec"><div class="sech"><span class="kicker">开发工具</span><span class="sum devsum"></span><button class="link" data-redetect>重新检测</button><button class="link" data-undoall></button></div><div class="tools"></div>
-        <div class="toolfoot">没装的：Podman · OrbStack · Rancher Desktop · Nix　·　在终端里撤销全部：<code>fish devtools off</code></div></div>
+        <div class="toolfoot">没装的：Podman · OrbStack · Rancher Desktop · Nix　·　在终端里撤销全部：<code>fishline devtools off</code></div></div>
       <div class="msec srcsec"><div class="sech"><span class="kicker">依赖源</span><span class="sum srcsum"></span><button class="link" data-srcfix>一键修复</button></div><div class="srcs"></div></div>`
     : `<div class="mblock"><span class="kicker">进来后往哪走</span>${cards(true)}<div class="mhint">${mhintText()}</div></div>`}</div>`;
 }
@@ -1600,14 +1600,14 @@ function ticksHTML(ms, down, n = 10, w) {
 }
 function issues() {
   const L = [];
-  if (S.err) L.push({ lv: "bad", t: "系统代理被改了", d: "有程序把系统代理改成了 127.0.0.1:1087，网页流量没有经过 Fish。", a: [["重新接管", "fix"], ["查看活动", "log"]] });
+  if (S.err) L.push({ lv: "bad", t: "系统代理被改了", d: "有程序把系统代理改成了 127.0.0.1:1087，网页流量没有经过 FishLine。", a: [["重新接管", "fix"], ["查看活动", "log"]] });
   for (const r of ROUTES.filter(isDown)) L.push({ lv: "warn", t: `${r.name}不通`, d: `${nodeOf(r).name} 没有回应。「选定节点」不会自己换。`, a: [["换节点", "go:" + r.id], ["改成自动最快", "auto:" + r.id]] });
   if (ROUTES.some(deadAll)) L.push({ lv: "warn", t: "其他流量没有可用节点", d: "范围里的节点都连不上，没命中规则的网站现在打不开。", a: [["改用全部节点自动", "allauto"], ["换节点", "go:default"]] });
   if (S.nonodes) L.push({ lv: "warn", t: "还没有节点", d: "添加一个提供商的订阅链接，或者导入一份配置文件，节点会出现在各个分组里。", a: [["去提供商", "prov"]] });
   if (S.expired) L.push({ lv: "warn", t: "服务商 A 的订阅已过期", d: "过期前的节点暂时还能用，但不会再更新。续费后在提供商里刷新。", a: [["去提供商", "prov"], ["打开提供商网站", "site"]] });
-  if (S.tunold) L.push({ lv: "warn", t: "TUN 服务需要更新", d: "Fish 更新了，TUN 服务还是旧版本。打开 TUN 前先更新，要输入一次密码。", a: [["更新 TUN 服务", "tunupd"]] });
-  if (S.dnsbad) L.push({ lv: "warn", t: "DNS 没有交给 Fish", d: "系统 DNS 被改成了 8.8.8.8，按域名分流的规则会失准。", a: [["接管 DNS", "dns"]] });
-  if (S.netauth) L.push({ lv: "warn", t: "需要授权网络设置", d: "macOS 要求授权后，Fish 才能修改系统代理。在系统弹窗里输入一次密码。", a: [["授权网络设置", "auth"]] });
+  if (S.tunold) L.push({ lv: "warn", t: "TUN 服务需要更新", d: "FishLine 更新了，TUN 服务还是旧版本。打开 TUN 前先更新，要输入一次密码。", a: [["更新 TUN 服务", "tunupd"]] });
+  if (S.dnsbad) L.push({ lv: "warn", t: "DNS 没有交给 FishLine", d: "系统 DNS 被改成了 8.8.8.8，按域名分流的规则会失准。", a: [["接管 DNS", "dns"]] });
+  if (S.netauth) L.push({ lv: "warn", t: "需要授权网络设置", d: "macOS 要求授权后，FishLine 才能修改系统代理。在系统弹窗里输入一次密码。", a: [["授权网络设置", "auth"]] });
   if (S.update) L.push({ lv: "info", t: "有新版本 0.9.4", d: "修复睡眠唤醒后 TUN 断开；分组策略可以拖动排序。更新时接管不中断。", a: [["更新并重启", "upd"], ["更新内容", "notes"]] });
   return L;
 }
@@ -1638,8 +1638,8 @@ function act(a) {
     case "notes": renderState(); return toast("打开更新内容");
     case "tunupd": renderState(); toast("正在更新 TUN 服务…（在系统弹窗里输入一次密码）"); return setTimeout(() => { S.tunold = false; done("TUN 服务已更新 · 现在可以打开 TUN"); }, 1400);
     case "dns": S.dnsbad = false; return done("已接管 DNS");
-    case "auth": renderState(); toast("在系统弹窗里授权…"); return setTimeout(() => { S.netauth = false; done("已授权 · Fish 可以修改系统代理了"); }, 1200);
-    case "upd": { S.upd = 0; renderState(); const tm = setInterval(() => { S.upd = Math.min(100, S.upd + 6 + Math.round(Math.random() * 9)); renderState(); if (S.upd >= 100) { clearInterval(tm); setTimeout(() => { S.upd = null; S.update = null; done("已更新到 0.9.4 · Fish 已重启，接管没有中断"); }, 400); } }, 160); return; }
+    case "auth": renderState(); toast("在系统弹窗里授权…"); return setTimeout(() => { S.netauth = false; done("已授权 · FishLine 可以修改系统代理了"); }, 1200);
+    case "upd": { S.upd = 0; renderState(); const tm = setInterval(() => { S.upd = Math.min(100, S.upd + 6 + Math.round(Math.random() * 9)); renderState(); if (S.upd >= 100) { clearInterval(tm); setTimeout(() => { S.upd = null; S.update = null; done("已更新到 0.9.4 · FishLine 已重启，接管没有中断"); }, 400); } }, 160); return; }
   }
 }
 function applyDemo(k) {
@@ -1690,9 +1690,9 @@ function places() {
   return [...m.values()].sort((a, b) => b.share - a.share);
 }
 function placesInner() {
-  if (S.err) return { k: "err" + S.busy, html: `<div class="pmsg bad"><span>有程序改掉了系统代理，网页流量没有经过 Fish</span><button class="btn danger" data-fix>${S.busy === "fix" ? "正在接管…" : "重新接管"}</button></div>` };
+  if (S.err) return { k: "err" + S.busy, html: `<div class="pmsg bad"><span>有程序改掉了系统代理，网页流量没有经过 FishLine</span><button class="btn danger" data-fix>${S.busy === "fix" ? "正在接管…" : "重新接管"}</button></div>` };
   const ps = places();
-  if (!ps.length) return { k: "none" + on(), html: `<div class="pmsg">${on() ? "不经过节点，所有流量直接上网" : "所有应用直接上网，流量不经过 Fish"}</div>` };
+  if (!ps.length) return { k: "none" + on(), html: `<div class="pmsg">${on() ? "不经过节点，所有流量直接上网" : "所有应用直接上网，流量不经过 FishLine"}</div>` };
   return { k: ps.map((p) => p.city + p.down).join(), html: ps.map((p) => `<button class="place${p.down ? " down" : ""}" data-place="${p.city}" data-routes="${p.routes.join(",")}" data-goroute="${p.down ? ROUTES.find(isDown).id : p.top}">
       <span class="pfl">${rgIcon(p.rg)}</span><span class="pc">${p.city}</span><span class="pm num" style="color:${p.down ? "var(--signal)" : latColor(p.ms)}">${p.down ? "不通" : p.ms + " ms"}</span><span class="ps"><i style="width:${Math.min(100, p.share)}%"></i></span></button>`).join("") };
 }
@@ -1725,11 +1725,11 @@ function renderSet() {
   document.querySelectorAll(".switch[data-gw]").forEach((s) => s.classList.toggle("on", S.gw));
   document.querySelectorAll(".modeSeg button, .mcard, .mlist button, .mw, .mrc").forEach((b) => b.classList.toggle("on", b.dataset.mode === S.mode));
   document.querySelectorAll(".modeSeg").forEach(pill);
-  // TUN: who is inside Fish right now, so an off TUN still shows what it would add
+  // TUN: who is inside FishLine right now, so an off TUN still shows what it would add
   const sysIn = S.sys && !S.err;
   document.querySelectorAll(".tw").forEach((e) => e.classList.toggle("in", S.tun || (e.dataset.k === "sys" && sysIn)));
   document.querySelectorAll(".tunst").forEach((e) => (e.innerHTML = S.busy === "tun" ? "正在开启…" : S.tun ? `<b style="color:var(--good)">生效中</b> · utun9` : "未开"));
-  document.querySelectorAll(".tuncap").forEach((e) => (e.textContent = S.tun ? "" : "命令行、Docker 和游戏不认系统代理，打开 TUN 才经过 Fish。第一次打开要在系统弹窗里授权；这里可以先改好。"));
+  document.querySelectorAll(".tuncap").forEach((e) => (e.textContent = S.tun ? "" : "命令行、Docker 和游戏不认系统代理，打开 TUN 才经过 FishLine。第一次打开要在系统弹窗里授权；这里可以先改好。"));
   document.querySelectorAll("[data-tunset]").forEach((b) => { const [k, v] = b.dataset.tunset.split(":"); b.classList.toggle("on", v ? S.tunopt[k] === v : !!S.tunopt[k]); });
   document.querySelectorAll("[data-tunopt]").forEach(pill);
 }
@@ -1920,7 +1920,7 @@ function renderApps() {
   const vis = appsVis(), devs = new Set(APPS.filter((a) => a.dev !== "mac").map((a) => a.dev));
   v.querySelectorAll(".acount").forEach((e) => (e.textContent = !on() ? "未接管" : S.dev === "all" ? `${58 + (shared() ? 23 : 0)} 个连接${shared() ? ` · ${devs.size + 1} 台设备` : ""}${S.gw ? " · 网关" : ""}` : `${DEV[S.dev]} · ${vis.length} 个应用`));
   const cp = (t) => `<button class="link" data-copy="${t}">复制</button>`;
-  document.querySelectorAll(".lanm").forEach((e) => { const k = "lan" + S.lan; if (e.dataset.k === k) return; e.dataset.k = k; e.innerHTML = S.lan ? `<div class="lanon"><div><div class="addr"><b class="num">192.168.1.23:7899</b>${cp("192.168.1.23:7899")}</div><small>HTTP 和 SOCKS5 用同一个端口</small><div class="qrcap">手机扫码打开设置页：地址点一下就能复制，也给了 PAC 自动配置的网址，设好后页面会确认流量经过了 Fish。</div></div>${qrSVG("http://192.168.1.23:7899/setup")}</div>` : `<div class="goff">本地端口 <span class="num">7899</span> · 现在只有这台 Mac 能用</div>`; });
+  document.querySelectorAll(".lanm").forEach((e) => { const k = "lan" + S.lan; if (e.dataset.k === k) return; e.dataset.k = k; e.innerHTML = S.lan ? `<div class="lanon"><div><div class="addr"><b class="num">192.168.1.23:7899</b>${cp("192.168.1.23:7899")}</div><small>HTTP 和 SOCKS5 用同一个端口</small><div class="qrcap">手机扫码打开设置页：地址点一下就能复制，也给了 PAC 自动配置的网址，设好后页面会确认流量经过了 FishLine。</div></div>${qrSVG("http://192.168.1.23:7899/setup")}</div>` : `<div class="goff">本地端口 <span class="num">7899</span> · 现在只有这台 Mac 能用</div>`; });
   document.querySelectorAll(".fwn").forEach((e) => (e.innerHTML = shared() && S.fw ? FWN : ""));
   document.querySelectorAll(".gwmm").forEach((e) => (e.innerHTML = !S.gw ? `<div class="goff">打开时会一起打开 TUN</div>` : `<div class="addr">网关和 DNS 都填 <b class="num">192.168.1.23</b>${cp("192.168.1.23")}</div>
     <div class="gwarn" title="这台 Mac 的地址变了以后，设备会断网">⚠ 地址由 DHCP 分配，建议在路由器里固定</div>
@@ -1933,7 +1933,7 @@ function renderApps() {
     el.querySelector(".an i").style.background = col(r.color);
     const [val, u] = fmt(failing ? 0 : a.bps);
     const sp = el.querySelector(".sp");
-    sp.textContent = failing ? "连不上" : !on() ? "不经过 Fish" : `${val} ${u}`; sp.style.color = failing ? "var(--signal)" : "";
+    sp.textContent = failing ? "连不上" : !on() ? "不经过 FishLine" : `${val} ${u}`; sp.style.color = failing ? "var(--signal)" : "";
     const m = el.querySelector(".meter i");
     if (m) { m.style.width = Math.max(3, Math.sqrt(a.bps / max) * 100) + "%"; m.style.background = col(r.color); }
     el.classList.toggle("dim", !on());
@@ -2025,7 +2025,7 @@ function drawerClick(e, d) {
   if (d.qn) { choose(d.qn, "default"); return true; }
   if (d.exset) { const r = heroR(); if (d.exset === "auto") setPolicy(r, (r) => { r.policy = "proxy"; r.strat = "auto"; r.node = bestIn(r); }, `「${r.name}」改为自动最快`); else setPolicy(r, (r) => { r.policy = "direct"; }, `「${r.name}」改为直接连接`); return true; }
   if (d.devnet !== undefined) { S.devnet = !S.devnet; renderHero(); return true; }
-  if (d.devopen !== undefined) { modal(`<h3>开发者网络</h3><p>这些网络不经过 Fish，走系统原来的路：</p>${[["局域网", "192.168.1.0/24"], ["Tailscale", "100.64.0.0/10 · *.ts.net"], ["公司 VPN", "10.20.0.0/16"]].map(([a, b]) => `<div class="site"><span><b>${a}</b></span><span class="mono">${b}</span><span></span></div>`).join("")}<div class="mact"><button class="btn solid" data-mno>完成</button></div>`); return true; }
+  if (d.devopen !== undefined) { modal(`<h3>开发者网络</h3><p>这些网络不经过 FishLine，走系统原来的路：</p>${[["局域网", "192.168.1.0/24"], ["Tailscale", "100.64.0.0/10 · *.ts.net"], ["公司 VPN", "10.20.0.0/16"]].map(([a, b]) => `<div class="site"><span><b>${a}</b></span><span class="mono">${b}</span><span></span></div>`).join("")}<div class="mact"><button class="btn solid" data-mno>完成</button></div>`); return true; }
   if (!S.dw) return false;
   if (e.target.id === "scrim" || d.dclose !== undefined || d.dkeep !== undefined) { closeDrawer(); return true; }
   if (!e.target.closest("#drawer") || e.target.closest(".dsub")) return false;
@@ -2074,7 +2074,7 @@ function dlModal(r) {
     setTimeout(() => { S.dltest = false; ks.forEach((k) => { if (NODES[k]) DL[k] = Math.round(Math.max(8, 260 - NODES[k].ms) * (0.6 + Math.random() * 0.6)); }); if (r.by === "dl") r.node = bestIn(r); DF.sort = "dl"; redetail(); toast("下载测速完成"); }, 1400);
   });
 }
-// a QR for the phone: it opens Fish's setup page on this LAN (pattern is illustrative)
+// a QR for the phone: it opens FishLine's setup page on this LAN (pattern is illustrative)
 function qrSVG(txt) {
   let h = 2166136261; for (const c of txt) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
   const rnd = () => { h ^= h << 13; h >>>= 0; h ^= h >>> 17; h ^= h << 5; h >>>= 0; return h / 4294967296; };
@@ -2086,8 +2086,8 @@ function qrSVG(txt) {
 }
 function gwAutoModal() {
   const st = S.gwAuto;
-  modal(`<h3>让新设备自动接入</h3><p>由 Fish 给局域网分配地址：新设备连上 Wi-Fi 就走 Fish，不用一台台设置网关。</p>
-    <div class="gstep">${st === "off" ? `先看看局域网里现在是谁在分配地址。<button class="btn" data-gwcheck2>检测</button>` : st === "checking" ? "正在检测局域网里的 DHCP 服务器…" : `路由器 <b class="num">192.168.1.1</b> 在分配地址。开启后由 Fish 接管分配，请把路由器的 DHCP 关掉。<button class="link" data-gwcheck2>重新检测</button>`}</div>
+  modal(`<h3>让新设备自动接入</h3><p>由 FishLine 给局域网分配地址：新设备连上 Wi-Fi 就走 FishLine，不用一台台设置网关。</p>
+    <div class="gstep">${st === "off" ? `先看看局域网里现在是谁在分配地址。<button class="btn" data-gwcheck2>检测</button>` : st === "checking" ? "正在检测局域网里的 DHCP 服务器…" : `路由器 <b class="num">192.168.1.1</b> 在分配地址。开启后由 FishLine 接管分配，请把路由器的 DHCP 关掉。<button class="link" data-gwcheck2>重新检测</button>`}</div>
     ${st === "found" ? mbtn("确认开启") : `<div class="mact"><button class="btn" data-mno>取消</button></div>`}`, st === "found" ? () => { S.gwAuto = "on"; renderApps(); toast("新设备自动接入已开"); } : null);
 }
 function closeModal() { $("modal").classList.remove("show"); $("dsub")?.classList.remove("show"); MOK = null; if (S.dw) renderDrawer(); }
@@ -2289,7 +2289,7 @@ document.addEventListener("click", (e) => {
   if (d.pk) { const r = detailR(); r.pick = d.pk === "all" ? null : { mode: d.pk, set: r.pick?.set?.length ? r.pick.set : d.pk === "only" ? [r.node] : [] }; r.node = bestIn(r); return redetail(); }
   if (d.pkn) { const r = detailR(), st = r.pick.set, k = d.pkn; if (st.includes(k)) st.splice(st.indexOf(k), 1); else st.push(k); r.node = bestIn(r); return redetail(); }
   if (d.gone !== undefined) { const r = detailR(); if (r.pick) r.pick.set = r.pick.set.filter((k) => NODES[k]); if (r.order) r.order = r.order.filter((k) => NODES[k]); toast("已移除不存在的节点"); return redetail(); }
-  if (d.fw !== undefined) { S.fw = false; renderApps(); return toast("已在 macOS 防火墙里放行 Fish"); }
+  if (d.fw !== undefined) { S.fw = false; renderApps(); return toast("已在 macOS 防火墙里放行 FishLine"); }
   if (d.evpause !== undefined) { S.evPaused = !S.evPaused; if (!S.evPaused) { for (let i = 0; i < S.evMissed; i++) pushEvent(); S.evMissed = 0; } return renderEvents(true); }
   if (d.redetect !== undefined) { TOOLS.forEach((x) => (x.busy = "正在检测…")); renderTools(); return setTimeout(() => { TOOLS.forEach((x) => { x.busy = null; x.res = null; }); renderTools(); toast(`已重新检测 ${TOOLS.length} 个开发工具`); }, 900); }
   if (d.every) { detailR().every = +d.every; return redetail(); }
@@ -2400,11 +2400,11 @@ document.addEventListener("keydown", (e) => {
     if (S.pop || S.hgOpen) { S.pop = S.hgOpen = false; return renderAll(); }
     if (inEdit) { if (e.target.classList.contains("nsearch") && e.target.value) { e.target.value = ""; S.q = ""; return renderDetail(); } return e.target.blur(); }
     if (S.x) return setX(null);
-    return toast("窗口已隐藏 · Fish 继续在菜单栏里接管");
+    return toast("窗口已隐藏 · FishLine 继续在菜单栏里接管");
   }
   if (!(e.metaKey || e.ctrlKey) || inEdit) return;
   if (/^[1-4]$/.test(e.key)) { e.preventDefault(); return document.querySelectorAll(".tab")[+e.key - 1].click(); }
-  if (e.key === "w") { e.preventDefault(); return toast("窗口已隐藏（⌘W）· Fish 继续在菜单栏里接管"); }
+  if (e.key === "w") { e.preventDefault(); return toast("窗口已隐藏（⌘W）· FishLine 继续在菜单栏里接管"); }
   if (e.key === ",") { e.preventDefault(); return toast("打开设置（⌘,）"); }
   if (e.key === "v") { e.preventDefault(); return modal(`<h3>从剪贴板导入</h3><p>剪贴板里是一个订阅链接：</p><p><span class="mono">https://sub.example.com/api/v1/client/••••••</span></p><p>导入后它出现在「提供商」里，节点自动加进各分组的范围。</p>${mbtn("导入")}`, () => toast("已导入订阅 · 新增 23 个节点")); }
 });

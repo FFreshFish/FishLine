@@ -132,7 +132,7 @@ func (e *Engine) handle(w http.ResponseWriter, r *http.Request) {
 			o := p.Out
 			o.URL = &url.URL{Scheme: out.Scheme, Host: out.Host, Path: out.Path, RawPath: out.RawPath, RawQuery: out.RawQuery, ForceQuery: out.ForceQuery}
 			o.Host = out.Host
-			// Fish is no hop of the user's: what the app says of others stays.
+			// FishLine is no hop of the user's: what the app says of others stays.
 			for _, k := range []string{"Forwarded", "X-Forwarded-For", "X-Forwarded-Host", "X-Forwarded-Proto"} {
 				if v, ok := p.In.Header[k]; ok {
 					o.Header[k] = v
@@ -201,9 +201,9 @@ func (e *Engine) handle(w http.ResponseWriter, r *http.Request) {
 			}
 			e.store.change(x, func(x *Exchange) { x.Failed, x.Error = kind, err.Error() })
 			w.Header().Set("Content-Type", "text/plain; charset=utf-8")
-			w.Header().Set("X-Fish-Error", kind)
+			w.Header().Set("X-FishLine-Error", kind)
 			w.WriteHeader(http.StatusBadGateway)
-			_, _ = io.WriteString(w, "Fish could not get an answer from "+out.Host+": "+err.Error()+"\n")
+			_, _ = io.WriteString(w, "FishLine could not get an answer from "+out.Host+": "+err.Error()+"\n")
 		},
 	}
 	proxy.ServeHTTP(w, r)
@@ -222,7 +222,7 @@ func (e *Engine) answer(w http.ResponseWriter, r *http.Request, x *Exchange, c c
 		h.Set("Location", to)
 	case DoBlock:
 		status = http.StatusForbidden
-		h.Set("X-Fish-Error", "blocked")
+		h.Set("X-FishLine-Error", "blocked")
 	case DoMock:
 		status, body = cmp.Or(c.Status, http.StatusOK), []byte(c.Body)
 		h.Set("Content-Type", cmp.Or(c.Type, "application/json; charset=utf-8"))

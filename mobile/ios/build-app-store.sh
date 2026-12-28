@@ -2,10 +2,10 @@
 # Builds and signs the .ipa for the App Store and TestFlight, and checks what
 # it claims. It uploads nothing. It needs, on this Mac, Willingforce LLC's
 # Apple Distribution certificate and the App Store provisioning profiles
-# "Fish App Store", "Fish Tunnel App Store" and "Fish Widget App Store"
+# "FishLine App Store", "FishLine Tunnel App Store" and "FishLine Widget App Store"
 # (developer.apple.com), whose App IDs are the app's, and it with ".tunnel"
-# and ".widget"; and for the Apple TV app, which has no widgets, "Fish TV App
-# Store" and "Fish TV Tunnel App Store".
+# and ".widget"; and for the Apple TV app, which has no widgets, "FishLine TV App
+# Store" and "FishLine TV Tunnel App Store".
 #
 # Usage: mobile/ios/build-app-store.sh <build number> [ios|tvos]
 # App Store Connect takes a build number once for each version of a platform's
@@ -16,8 +16,8 @@ build=${1:-}
 os=${2:-ios}
 [[ $build =~ ^[1-9][0-9]*$ && $os =~ ^(ios|tvos)$ ]] || { echo "usage: $0 <build number> [ios|tvos]" >&2; exit 2; }
 case $os in
-ios) kind=device name=Fish ;;
-tvos) kind=tvos name="Fish TV" ;;
+ios) kind=device name=FishLine ;;
+tvos) kind=tvos name="FishLine TV" ;;
 esac
 
 [ -e resources/geo/GeoSite.dat ] && [ -e resources/licenses/mihomo/LICENSE ] || GOOS=ios ./scripts/fetch-core.sh
@@ -36,13 +36,13 @@ jq --arg build "$build" --arg os "$os" --arg kind "$kind" --arg name "$name" '.[
     path: "build/tunnel/\($kind)/PacketTunnel.appex", provisioningProfile: "\($name) Tunnel App Store",
     entitlements: "mobile/ios/PacketTunnel/PacketTunnel.entitlements"
   }, (select($os == "ios") | {
-    path: "build/widget/device/FishWidget.appex", provisioningProfile: "Fish Widget App Store",
+    path: "build/widget/device/FishLineWidget.appex", provisioningProfile: "FishLine Widget App Store",
     entitlements: "mobile/ios/Widget/Widget.entitlements"
   })]}' "$tmp/mygo.json" >mygo.json
 go tool mygo build -platform "$os" .
 
 version=$(jq -r .version "$tmp/mygo.json")
-ipa=build/$os-arm64/fish-$version.ipa
+ipa=build/$os-arm64/fishline-$version.ipa
 unzip -q "$ipa" -d "$tmp/ipa"
 app=$(ls -d "$tmp"/ipa/Payload/*.app)
 codesign --verify --deep --strict "$app"
@@ -51,12 +51,12 @@ for lang in en zh-Hans zh-Hant ja; do
   [ -s "$app/$lang.lproj/InfoPlist.strings" ] || { echo "$ipa has no $lang.lproj" >&2; exit 1; }
 done
 bundles=("$app" "$app/PlugIns/PacketTunnel.appex")
-[ "$os" = tvos ] || bundles+=("$app/PlugIns/FishWidget.appex")
+[ "$os" = tvos ] || bundles+=("$app/PlugIns/FishLineWidget.appex")
 for b in "${bundles[@]}"; do
-  id=com.fish.app
+  id=com.fishline.app
   case $b in
   */PacketTunnel.appex) id=$id.tunnel ;;
-  */FishWidget.appex) id=$id.widget ;;
+  */FishLineWidget.appex) id=$id.widget ;;
   esac
   got="$(plutil -extract CFBundleIdentifier raw "$b/Info.plist") $(plutil -extract CFBundleVersion raw "$b/Info.plist")"
   [ "$got" = "$id $build" ] || { echo "$b is $got, not $id $build" >&2; exit 1; }
@@ -70,7 +70,7 @@ for b in "${bundles[@]}"; do
     "application-identifier": $id, "beta-reports-active": true, "get-task-allow": false,
     "com.apple.developer.team-identifier": "939CP8MJL6",
     "com.apple.developer.networking.networkextension": ["packet-tunnel-provider"],
-    "com.apple.security.application-groups": ["group.com.fish.app"]}' >/dev/null ||
+    "com.apple.security.application-groups": ["group.com.fishline.app"]}' >/dev/null ||
     { echo "$id claims more or less than it should" >&2; exit 1; }
 done
 echo "$ipa: $version ($build), signed for the App Store"

@@ -14,9 +14,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/fish/fish/internal/droidnsd"
-	"github.com/fish/fish/internal/droidtv"
-	"github.com/fish/fish/internal/nearby"
+	"github.com/FishLine/FishLine/internal/droidnsd"
+	"github.com/FishLine/FishLine/internal/droidtv"
+	"github.com/FishLine/FishLine/internal/nearby"
 )
 
 // TXT is d as the service's TXT record says it.
@@ -45,7 +45,7 @@ func FromTXT(fields []string) nearby.Device {
 
 var system = sync.OnceValues(droidnsd.NewNsd)
 
-// Advertiser keeps this Fish advertised until Stop.
+// Advertiser keeps this FishLine advertised until Stop.
 type Advertiser struct{}
 
 // Advertise announces d at port, replacing what was announced before.
@@ -87,7 +87,7 @@ func Interfaces() []Iface {
 }
 
 // Browse asks the local network who is there for wait, and returns the
-// Fishs that answered, but self. Each has Addr set.
+// FishLines that answered, but self. Each has Addr set.
 func Browse(ctx context.Context, self string, wait time.Duration) []nearby.Device {
 	n, err := system()
 	if err != nil {

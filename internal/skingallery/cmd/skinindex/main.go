@@ -1,5 +1,5 @@
 // Command skinindex checks the packs in skins/ and builds the gallery that
-// CI publishes under fish.dev/skins/ (docs/skin-format.md, "The gallery").
+// CI publishes under fishline.dev/skins/ (docs/skin-format.md, "The gallery").
 //
 //	go run ./internal/skingallery/cmd/skinindex -check            # PRs: schema and files of every pack
 //	go run ./internal/skingallery/cmd/skinindex -out build/skins  # main: index.json, .sig, zips
@@ -19,7 +19,7 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/fish/fish/internal/skingallery"
+	"github.com/FishLine/FishLine/internal/skingallery"
 )
 
 func main() {

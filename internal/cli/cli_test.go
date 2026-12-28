@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/mcp"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/mcp"
 )
 
 // fake serves tools on a socket as the app does, and returns the socket.
@@ -62,7 +62,7 @@ func run(t *testing.T, env Env, args ...string) (code int, out, errOut string) {
 }
 
 func TestWantsGUI(t *testing.T) {
-	for args, want := range map[string]bool{"": true, "-psn_0_123": true, "fish://x": true, "status": false, "--help": false, "statsu": false} {
+	for args, want := range map[string]bool{"": true, "-psn_0_123": true, "fishline://x": true, "status": false, "--help": false, "statsu": false} {
 		var a []string
 		if args != "" {
 			a = []string{args}
@@ -91,18 +91,18 @@ func TestParse(t *testing.T) {
 		return c, parse(tree(), args, c)
 	}
 	c, err := parsed("conns", "--filter=git", "-n", "5", "--watch", "--json")
-	if err != nil || pathName(c.path) != "fish conns" || c.flag("filter") != "git" || c.intFlag("limit", 30) != 5 || !c.has("watch") || !c.has("json") {
+	if err != nil || pathName(c.path) != "fishline conns" || c.flag("filter") != "git" || c.intFlag("limit", 30) != 5 || !c.has("watch") || !c.has("json") {
 		t.Errorf("conns: %v %v %v", err, c.flags, pathName(c.path))
 	}
 	c, err = parsed("rules", "add", "--kind", "domain", "example.com", "ai")
-	if err != nil || pathName(c.path) != "fish rules add" || strings.Join(c.args, " ") != "example.com ai" || c.flag("kind") != "domain" {
+	if err != nil || pathName(c.path) != "fishline rules add" || strings.Join(c.args, " ") != "example.com ai" || c.flag("kind") != "domain" {
 		t.Errorf("rules add: %v %v %v", err, c.args, c.flags)
 	}
 	// A group runs its default; an alias is its command.
-	if c, err = parsed("providers"); err != nil || pathName(c.path) != "fish providers list" {
+	if c, err = parsed("providers"); err != nil || pathName(c.path) != "fishline providers list" {
 		t.Errorf("providers: %v %s", err, pathName(c.path))
 	}
-	if c, err = parsed("rule", "rm", "x.com"); err != nil || pathName(c.path) != "fish rules remove" {
+	if c, err = parsed("rule", "rm", "x.com"); err != nil || pathName(c.path) != "fishline rules remove" {
 		t.Errorf("alias: %v %s", err, pathName(c.path))
 	}
 	// After --, and for a number, a dash is no flag.
@@ -130,8 +130,8 @@ func TestParse(t *testing.T) {
 	}
 }
 
-// TestOlderSocket: with nothing on its socket, a command reaches a fish
-// older than it where that one serves; with nothing there either, fish
+// TestOlderSocket: with nothing on its socket, a command reaches a fishline
+// older than it where that one serves; with nothing there either, fishline
 // isn't running. A packaged app's terminal that can't reach the older
 // place at all (WSAEINVAL, Windows only) is told so, as maybe running.
 func TestOlderSocket(t *testing.T) {
@@ -143,7 +143,7 @@ func TestOlderSocket(t *testing.T) {
 		t.Errorf("through the older socket: %d %q %q %v", code, out, errOut, *calls)
 	}
 	code, _, errOut := run(t, Env{Socket: none, OlderSocket: filepath.Join(t.TempDir(), "old.sock")}, "mode", "global")
-	if code != ExitFail || !strings.Contains(errOut, "Fish isn't running") {
+	if code != ExitFail || !strings.Contains(errOut, "FishLine isn't running") {
 		t.Errorf("neither: %d %q", code, errOut)
 	}
 
@@ -152,7 +152,7 @@ func TestOlderSocket(t *testing.T) {
 		t.Errorf("behind a copy: %v", behindCopy(inCopy))
 	}
 	i18n.Set("en")
-	if msg := (errNotRunning{inCopy, true}).Error(); !strings.Contains(msg, "AppData") || !strings.Contains(msg, "If Fish is running, restart it") {
+	if msg := (errNotRunning{inCopy, true}).Error(); !strings.Contains(msg, "AppData") || !strings.Contains(msg, "If FishLine is running, restart it") {
 		t.Errorf("said: %s", msg)
 	}
 }
@@ -176,7 +176,7 @@ func TestExitCodes(t *testing.T) {
 		t.Errorf("fail: %d %q %q", code, out, errOut)
 	}
 	code, out, errOut := run(t, env, "statsu")
-	if code != ExitUsage || out != "" || !strings.Contains(errOut, "Unknown command statsu. Did you mean status?") || !strings.Contains(errOut, "fish --help") {
+	if code != ExitUsage || out != "" || !strings.Contains(errOut, "Unknown command statsu. Did you mean status?") || !strings.Contains(errOut, "fishline --help") {
 		t.Errorf("usage: %d %q %q", code, out, errOut)
 	}
 	if code, _, errOut := run(t, env, "mode", "globl"); code != ExitUsage || !strings.Contains(errOut, "Did you mean global?") {
@@ -187,17 +187,17 @@ func TestExitCodes(t *testing.T) {
 	}
 	// Not running: what to do about it, and 1.
 	code, _, errOut = run(t, Env{Socket: filepath.Join(t.TempDir(), "none.sock")}, "status")
-	if code != ExitFail || !strings.Contains(errOut, "Fish isn't running") || !strings.Contains(errOut, "fish daemon") {
+	if code != ExitFail || !strings.Contains(errOut, "FishLine isn't running") || !strings.Contains(errOut, "fishline daemon") {
 		t.Errorf("not running: %d %q", code, errOut)
 	}
-	// A tool the running fish lacks is an older fish.
+	// A tool the running fishline lacks is an older fishline.
 	if code, _, errOut := run(t, env, "dns", "flush"); code != ExitFail || !strings.Contains(errOut, "older") {
 		t.Errorf("old: %d %q", code, errOut)
 	}
 	// Commands of this process, and their failure.
 	env.Local = map[string]func([]string) error{"devtools": func(a []string) error {
 		if len(a) != 1 || a[0] != "off" {
-			return errors.New("usage: fish devtools off")
+			return errors.New("usage: fishline devtools off")
 		}
 		return nil
 	}}
@@ -211,13 +211,13 @@ func TestExitCodes(t *testing.T) {
 
 func TestHelp(t *testing.T) {
 	code, out, _ := run(t, Env{}, "--help")
-	for _, want := range []string{"Usage:", "Fish <command>", "status", "daemon", "--json", "--data-dir", "Examples:", "fish mode global"} {
+	for _, want := range []string{"Usage:", "FishLine <command>", "status", "daemon", "--json", "--data-dir", "Examples:", "fishline mode global"} {
 		if code != ExitOK || !strings.Contains(out, want) {
 			t.Errorf("help lacks %q (code %d):\n%s", want, code, out)
 		}
 	}
 	_, out, _ = run(t, Env{}, "rules", "add", "--help")
-	for _, want := range []string{"Send a domain, an IP or an app to a route", "fish rules add <target> <route> [options]", "--kind suffix|domain|keyword|ip", "fish rules add openai.com ai"} {
+	for _, want := range []string{"Send a domain, an IP or an app to a route", "fishline rules add <target> <route> [options]", "--kind suffix|domain|keyword|ip", "fishline rules add openai.com ai"} {
 		if !strings.Contains(out, want) {
 			t.Errorf("rules add help lacks %q:\n%s", want, out)
 		}
@@ -243,7 +243,7 @@ func TestHelp(t *testing.T) {
 			walk(s, path+" "+s.Name)
 		}
 	}
-	walk(tree(), "fish")
+	walk(tree(), "fishline")
 	i18n.Set("zh")
 	var o bytes.Buffer
 	Run(Env{Args: []string{"help", "logs"}, Stdout: &o, Stderr: &o})
@@ -266,7 +266,7 @@ var statusJSON = map[string]any{
 }
 
 // TestConnsNames: a connection's route goes by its name and its rule is
-// shown; from a fish that gives no names, by the route's id and the rule
+// shown; from a fishline that gives no names, by the route's id and the rule
 // and payload as they are.
 func TestConnsNames(t *testing.T) {
 	at := time.Unix(1700000000, 0)
@@ -320,7 +320,7 @@ func TestRoutesOfImportedConfig(t *testing.T) {
 	})
 	_, out, _ := run(t, Env{Socket: socket}, "routes")
 	for _, want := range []string{"Using Full config's own groups:", "🎞Netflix", "selectable",
-		"Not used from this config: dns, hosts, listeners. DNS, TUN and local ports follow Fish's own settings."} {
+		"Not used from this config: dns, hosts, listeners. DNS, TUN and local ports follow FishLine's own settings."} {
 		if !strings.Contains(out, want) {
 			t.Errorf("routes lack %q:\n%s", want, out)
 		}
@@ -350,7 +350,7 @@ func TestRender(t *testing.T) {
 	env := Env{Socket: socket}
 
 	code, out, _ := run(t, env, "status")
-	for _, want := range []string{"● Node down  AI has no node", "Fish 0.2.2 · mihomo v1.19.0 · no window", "Rule",
+	for _, want := range []string{"● Node down  AI has no node", "FishLine 0.2.2 · mihomo v1.19.0 · no window", "Rule",
 		"system proxy on · TUN off · port 7899", "↓ 2.00 KB/s", "today ↓ 5.00 GB", "3 connections", "🇭🇰 香港 01 (Auto)", "Direct"} {
 		if code != 0 || !strings.Contains(out, want) {
 			t.Errorf("status lacks %q:\n%s", want, out)
@@ -422,7 +422,7 @@ func TestWidth(t *testing.T) {
 // TestTurningOnFails: on, tun on and gateway on fail when what they turned
 // on did not come on, and only then: on its way, paused, or changed by
 // another program afterwards, it came on. On already, the same holds: a
-// second fish on must not say all is well where the first failed.
+// second fishline on must not say all is well where the first failed.
 func TestTurningOnFails(t *testing.T) {
 	var system, tun, gateway string
 	var already bool
@@ -480,7 +480,7 @@ func turningOn(t *testing.T, env Env, system, tun, gateway *string, already bool
 			}
 			continue
 		}
-		if code != ExitFail || strings.Contains(out, "✓") || !strings.Contains(errOut, "fish: "+c.fails) || !strings.Contains(errOut, "refused") {
+		if code != ExitFail || strings.Contains(out, "✓") || !strings.Contains(errOut, "fishline: "+c.fails) || !strings.Contains(errOut, "refused") {
 			t.Errorf("already %v, %v %s/%s/%s: %d %q %q", already, c.args, c.system, c.tun, c.gateway, code, out, errOut)
 		}
 		code, out, _ = run(t, env, append(c.args, "--json")...)
@@ -513,7 +513,7 @@ func TestChanges(t *testing.T) {
 	// The system proxy refused: no ✓, why, and a failure (#189).
 	code, out, errOut := run(t, env, "on")
 	if code != ExitFail || strings.Contains(out, "Taking over") || !strings.Contains(errOut, "system proxy: error (no permission)") ||
-		!strings.Contains(errOut, "fish: Couldn't take over the system proxy") {
+		!strings.Contains(errOut, "fishline: Couldn't take over the system proxy") {
 		t.Errorf("on: %d %q %q", code, out, errOut)
 	}
 	if _, out, _ := run(t, env, "off"); !strings.Contains(out, "Not taking over already") {
@@ -543,7 +543,7 @@ func TestChanges(t *testing.T) {
 			t.Errorf("settings set did not send %s:\n%s", want, sent)
 		}
 	}
-	if code, _, errOut := run(t, env, "settings", "set", "mode", "global"); code != ExitUsage || !strings.Contains(errOut, "fish mode") {
+	if code, _, errOut := run(t, env, "settings", "set", "mode", "global"); code != ExitUsage || !strings.Contains(errOut, "fishline mode") {
 		t.Errorf("set mode: %d %q", code, errOut)
 	}
 	if code, _, errOut := run(t, env, "settings", "get", "logLevle"); code != ExitFail || !strings.Contains(errOut, "Did you mean logLevel?") {
@@ -601,7 +601,7 @@ func TestFollow(t *testing.T) {
 	}
 }
 
-// TestInitTerminal: a command tells fish in initialize whether a
+// TestInitTerminal: a command tells fishline in initialize whether a
 // person's terminal is behind it, which in a container decides whether
 // it is the user's.
 func TestInitTerminal(t *testing.T) {

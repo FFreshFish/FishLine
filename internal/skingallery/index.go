@@ -1,5 +1,5 @@
 // Package skingallery is the gallery of skin packs (docs/skin-format.md,
-// "The gallery"): the signed index CI publishes under fish.dev/skins/, and
+// "The gallery"): the signed index CI publishes under fishline.dev/skins/, and
 // the packs an app downloads from it, checks, unpacks into
 // <config>/skins/<id>/, lists, updates and removes.
 //
@@ -16,7 +16,7 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/fish/fish/internal/brand"
+	"github.com/FishLine/FishLine/internal/brand"
 )
 
 // IndexFormat is the version of index.json this package reads and writes.

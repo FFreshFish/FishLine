@@ -28,7 +28,7 @@ func TestMCPTokenCommand(t *testing.T) {
 	env := map[string]string{}
 	getenv := func(k string) string { return env[k] }
 	var out, errOut bytes.Buffer
-	plain := mcpTokenOpts{name: "fish"}
+	plain := mcpTokenOpts{name: "fishline"}
 
 	// Off, with no token yet: says so, and fails.
 	if err := printMCPToken(&out, &errOut, dir, getenv, plain); err == nil || !strings.Contains(errOut.String(), mcpHTTPEnv) {
@@ -45,25 +45,25 @@ func TestMCPTokenCommand(t *testing.T) {
 		t.Fatal(err)
 	}
 	if !strings.HasPrefix(out.String(), tok+"\n") || !strings.Contains(out.String(),
-		`claude mcp add --transport http fish http://localhost:7900/mcp --header "Authorization: Bearer `+tok+`"`) {
+		`claude mcp add --transport http fishline http://localhost:7900/mcp --header "Authorization: Bearer `+tok+`"`) {
 		t.Errorf("output:\n%s", out.String())
 	}
 	out.Reset()
-	_ = printMCPToken(&out, &errOut, dir, getenv, mcpTokenOpts{quiet: true, name: "fish"})
+	_ = printMCPToken(&out, &errOut, dir, getenv, mcpTokenOpts{quiet: true, name: "fishline"})
 	if out.String() != tok+"\n" {
 		t.Errorf("quiet: %q", out.String())
 	}
 
-	// Named, for one of several fishs.
+	// Named, for one of several fishlines.
 	out.Reset()
-	_ = printMCPToken(&out, &errOut, dir, getenv, mcpTokenOpts{name: "fish-vps"})
-	if !strings.Contains(out.String(), "claude mcp add --transport http fish-vps ") || !strings.Contains(out.String(), `"fish-vps": {`) {
+	_ = printMCPToken(&out, &errOut, dir, getenv, mcpTokenOpts{name: "fishline-vps"})
+	if !strings.Contains(out.String(), "claude mcp add --transport http fishline-vps ") || !strings.Contains(out.String(), `"fishline-vps": {`) {
 		t.Errorf("named:\n%s", out.String())
 	}
 
 	env[mcpTokenEnv] = "short"
 	if _, _, err := mcpHTTPToken(dir, getenv, true); err == nil {
-		t.Error("a short FISH_MCP_TOKEN was taken")
+		t.Error("a short FISHLINE_MCP_TOKEN was taken")
 	}
 	env[mcpTokenEnv] = "a-token-of-the-users-own"
 	if got, from, _ := mcpHTTPToken(dir, getenv, true); got != env[mcpTokenEnv] || from != mcpTokenEnv {
@@ -78,10 +78,10 @@ func TestMCPTokenArgs(t *testing.T) {
 		name  string
 		bad   bool
 	}{
-		{nil, false, "fish", false},
-		{[]string{"-q"}, true, "fish", false},
-		{[]string{"--name", "fish-home"}, false, "fish-home", false},
-		{[]string{"--name=fish-nas", "--quiet"}, true, "fish-nas", false},
+		{nil, false, "fishline", false},
+		{[]string{"-q"}, true, "fishline", false},
+		{[]string{"--name", "fishline-home"}, false, "fishline-home", false},
+		{[]string{"--name=fishline-nas", "--quiet"}, true, "fishline-nas", false},
 		{[]string{"--name", "two words"}, false, "", true},
 		{[]string{"--name"}, false, "", true},
 		{[]string{"--json"}, false, "", true},

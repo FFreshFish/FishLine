@@ -2,7 +2,7 @@
 
 ## Name
 
-Fish - ネットワークトラフィックルーター
+FishLine - ネットワークトラフィックルーター
 
 ## Subtitle
 
@@ -18,15 +18,15 @@ Fish - ネットワークトラフィックルーター
 
 ## Description
 
-Fish は、iPhone と iPad の通信をルールに従って振り分けます。ルールは読みやすく、自分で変えられます。通信の種類ごとに、決めたノードを通すか、直接接続します。
+FishLine は、iPhone と iPad の通信をルールに従って振り分けます。ルールは読みやすく、自分で変えられます。通信の種類ごとに、決めたノードを通すか、直接接続します。
 
-Fish はクライアントです。サーバーは付属せず、VPN サービスの販売もしていません。ご自身のサブスクリプションまたはノードが必要です。
+FishLine はクライアントです。サーバーは付属せず、VPN サービスの販売もしていません。ご自身のサブスクリプションまたはノードが必要です。
 
 ルートグループ
 • AI アシスタント、ストリーミング、開発などをグループに分け、それぞれに別のノードを割り当て
 • ノードは自分で選ぶことも、最速のものを自動で使うことも可能
 • ドメイン、キーワード、IP 範囲、GeoSite・GeoIP リストでルールを追加し、アドレスの行き先をテスト
-• 出口のロック：Fish がオンの間、使えるノードがなければ、そのグループの通信は直接接続せずに遮断
+• 出口のロック：FishLine がオンの間、使えるノードがなければ、そのグループの通信は直接接続せずに遮断
 • LAN は常に直接接続
 
 通信の行き先が見える
@@ -48,36 +48,36 @@ Fish はクライアントです。サーバーは付属せず、VPN サービ�
 プライバシー
 • アカウント、アクセス解析、広告はありません
 • サブスクリプション、ルール、ログは端末内にだけ保存
-• ファイルやご自身の WebDAV サーバーにバックアップ。近くにある Fish に設定を送ることも可能
+• ファイルやご自身の WebDAV サーバーにバックアップ。近くにある FishLine に設定を送ることも可能
 
-Fish は、システムの VPN 機能を使って端末内で通信を振り分けます。VPN 機能拡張は mihomo コアをもとにしたオープンソース（GPL-3.0）で、ソースコードは github.com/fish/fish にあります。
+FishLine は、システムの VPN 機能を使って端末内で通信を振り分けます。VPN 機能拡張は mihomo コアをもとにしたオープンソース（GPL-3.0）で、ソースコードは github.com/FishLine/FishLine にあります。
 
-プライバシーポリシー：https://fish.dev/en/docs/privacy/
-ヘルプ：https://fish.dev/en/docs/support/
+プライバシーポリシー：https://fishline.dev/en/docs/privacy/
+ヘルプ：https://fishline.dev/en/docs/support/
 
 ## Description, added for Apple TV
 
 Apple TV 版の販売が始まったら、上の説明の最後の部分の前に入れます。それまでは入れません。
 
 APPLE TV
-• Apple TV でも Fish を使えます。操作はすべて Siri Remote で
-• Apple TV の VPN には「Fish for Apple TV」の別途購入が必要です。買い切りで、お持ちのどのデバイスからでも購入できます
+• Apple TV でも FishLine を使えます。操作はすべて Siri Remote で
+• Apple TV の VPN には「FishLine for Apple TV」の別途購入が必要です。買い切りで、お持ちのどのデバイスからでも購入できます
 
 ## Description, on Apple TV
 
-Fish は、Apple TV の通信をルールに従って振り分けます。ルールは読みやすく、自分で変えられます。通信の種類ごとに、決めたノードを通すか、直接接続します。
+FishLine は、Apple TV の通信をルールに従って振り分けます。ルールは読みやすく、自分で変えられます。通信の種類ごとに、決めたノードを通すか、直接接続します。
 
-Fish はクライアントです。サーバーは付属せず、VPN サービスの販売もしていません。ご自身のサブスクリプションまたはノードが必要です。
+FishLine はクライアントです。サーバーは付属せず、VPN サービスの販売もしていません。ご自身のサブスクリプションまたはノードが必要です。
 
 APPLE TV の VPN は別途購入が必要です
-• VPN をオンにするには、買い切りの App 内課金「Fish for Apple TV」が必要です。iPhone・iPad 版の Fish には含まれません
-• Apple TV で購入するか、同じ Apple Account で iPhone・iPad の Fish から購入できます
+• VPN をオンにするには、買い切りの App 内課金「FishLine for Apple TV」が必要です。iPhone・iPad 版の FishLine には含まれません
+• Apple TV で購入するか、同じ Apple Account で iPhone・iPad の FishLine から購入できます
 • ノードの追加や各画面の表示に購入は不要です
 
 ルートグループ
 • AI アシスタント、ストリーミング、開発などをグループに分け、それぞれに別のノードを割り当て
 • ノードは自分で選ぶことも、最速のものを自動で使うことも可能
-• 出口のロック：Fish がオンの間、使えるノードがなければ、そのグループの通信は直接接続せずに遮断
+• 出口のロック：FishLine がオンの間、使えるノードがなければ、そのグループの通信は直接接続せずに遮断
 • LAN は常に直接接続
 
 通信の行き先が見える
@@ -94,10 +94,10 @@ APPLE TV の VPN は別途購入が必要です
 • アカウント、アクセス解析、広告はありません
 • サブスクリプション、ルール、ログは端末内にだけ保存
 
-Fish は、システムの VPN 機能を使って端末内で通信を振り分けます。VPN 機能拡張は mihomo コアをもとにしたオープンソース（GPL-3.0）で、ソースコードは github.com/fish/fish にあります。
+FishLine は、システムの VPN 機能を使って端末内で通信を振り分けます。VPN 機能拡張は mihomo コアをもとにしたオープンソース（GPL-3.0）で、ソースコードは github.com/FishLine/FishLine にあります。
 
-プライバシーポリシー：https://fish.dev/en/docs/privacy/
-ヘルプ：https://fish.dev/en/docs/support/
+プライバシーポリシー：https://fishline.dev/en/docs/privacy/
+ヘルプ：https://fishline.dev/en/docs/support/
 
 ## In-app purchases
 
@@ -105,5 +105,5 @@ Fish は、システムの VPN 機能を使って端末内で通信を振り分�
 
 | 商品 | 名前 | 説明 |
 |---|---|---|
-| com.fish.app.manager | Fish: Central Network Manager | 選んだサイトのリクエストを確認し、書き換え |
-| com.fish.app.tv | Fish for Apple TV | Apple TV で VPN をオンにできます |
+| com.fishline.app.manager | FishLine: Central Network Manager | 選んだサイトのリクエストを確認し、書き換え |
+| com.fishline.app.tv | FishLine for Apple TV | Apple TV で VPN をオンにできます |

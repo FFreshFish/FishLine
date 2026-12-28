@@ -3,7 +3,7 @@ package speed
 import (
 	"time"
 
-	"github.com/fish/fish/internal/mihomo"
+	"github.com/FishLine/FishLine/internal/mihomo"
 )
 
 // DownAfter is how many failed tests in a row make a node read as down.

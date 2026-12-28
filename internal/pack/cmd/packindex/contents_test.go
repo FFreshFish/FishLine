@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fish/fish/internal/pack"
+	"github.com/FishLine/FishLine/internal/pack"
 )
 
 // The page shows what contents.json says: it has to be everything the file

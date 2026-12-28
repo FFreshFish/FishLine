@@ -20,7 +20,7 @@ import (
 // The test binary is also the launcher, the core and an app, as the
 // tests below start it: what Windows elevates is replaced by a plain
 // start, and everything else runs as it does for the app.
-const fakeEnv = "FISH_TUN_FAKE"
+const fakeEnv = "FISHLINE_TUN_FAKE"
 
 func TestMain(m *testing.M) {
 	if len(os.Args) > 1 && os.Args[1] == LauncherArg {
@@ -220,7 +220,7 @@ func TestMayOpen(t *testing.T) {
 
 func TestSameFile(t *testing.T) {
 	dir := t.TempDir()
-	big := strings.Repeat("fish", 300000) // more than one buffer
+	big := strings.Repeat("fishline", 300000) // more than one buffer
 	files := map[string]string{"a": big, "b": big, "c": big[:len(big)-1] + "!", "d": big + "!", "e": ""}
 	for name, s := range files {
 		if err := os.WriteFile(filepath.Join(dir, name), []byte(s), 0o644); err != nil {
@@ -403,7 +403,7 @@ func TestStartCommand(t *testing.T) {
 		{"nothing made yet", func() { _ = os.RemoveAll(filepath.Dir(bin)) }, true, true},
 		{"an earlier version's mark", func() { _ = os.WriteFile(markPath(bin), []byte("683192c73d93601c\n"), 0o644) }, true, true},
 		{"another core", func() { _ = os.WriteFile(src, []byte("a newer core"), 0o755) }, true, true},
-		{"another launcher", func() { _ = os.WriteFile(launcherPath(bin), []byte("an older Fish"), 0o755) }, true, true},
+		{"another launcher", func() { _ = os.WriteFile(launcherPath(bin), []byte("an older FishLine"), 0o755) }, true, true},
 	} {
 		makeCurrent()
 		c.prep()

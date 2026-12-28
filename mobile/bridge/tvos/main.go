@@ -12,34 +12,34 @@ package main
 // #include <stdint.h>
 import "C"
 
-import "github.com/fish/fish/mobile/bridge/tunnel"
+import "github.com/FishLine/FishLine/mobile/bridge/tunnel"
 
-// fishTunnelStart is tunnel.Start: why it failed, for the caller to free,
+// fishlineTunnelStart is tunnel.Start: why it failed, for the caller to free,
 // or NULL.
 //
-//export fishTunnelStart
-func fishTunnelStart(dir *C.char, fd, memLimitMB C.int32_t) *C.char {
+//export fishlineTunnelStart
+func fishlineTunnelStart(dir *C.char, fd, memLimitMB C.int32_t) *C.char {
 	if err := tunnel.Start(C.GoString(dir), int32(fd), int32(memLimitMB)); err != nil {
 		return C.CString(err.Error())
 	}
 	return nil
 }
 
-//export fishTunnelStop
-func fishTunnelStop() { tunnel.Stop() }
+//export fishlineTunnelStop
+func fishlineTunnelStop() { tunnel.Stop() }
 
-//export fishTunnelNetworkChanged
-func fishTunnelNetworkChanged() { tunnel.NetworkChanged() }
+//export fishlineTunnelNetworkChanged
+func fishlineTunnelNetworkChanged() { tunnel.NetworkChanged() }
 
-//export fishTunnelWoke
-func fishTunnelWoke() { tunnel.Woke() }
+//export fishlineTunnelWoke
+func fishlineTunnelWoke() { tunnel.Woke() }
 
-//export fishTunnelFreeMemory
-func fishTunnelFreeMemory() { tunnel.FreeMemory() }
+//export fishlineTunnelFreeMemory
+func fishlineTunnelFreeMemory() { tunnel.FreeMemory() }
 
-// fishTunnelGoStats is tunnel.GoStats, for the caller to free.
+// fishlineTunnelGoStats is tunnel.GoStats, for the caller to free.
 //
-//export fishTunnelGoStats
-func fishTunnelGoStats() *C.char { return C.CString(tunnel.GoStats()) }
+//export fishlineTunnelGoStats
+func fishlineTunnelGoStats() *C.char { return C.CString(tunnel.GoStats()) }
 
 func main() {}

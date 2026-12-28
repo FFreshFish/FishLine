@@ -1,25 +1,25 @@
 #!/usr/bin/env bash
-# Prints the Homebrew cask of a release, for Casks/fish.rb in
-# fish/homebrew-tap.
+# Prints the Homebrew cask of a release, for Casks/fishline.rb in
+# FishLine/homebrew-tap.
 #
-#   scripts/render-cask.sh 0.2.0 <sha256 of the arm64 dmg> <sha256 of the amd64 dmg> >Casks/fish.rb
+#   scripts/render-cask.sh 0.2.0 <sha256 of the arm64 dmg> <sha256 of the amd64 dmg> >Casks/fishline.rb
 set -euo pipefail
 VERSION="$1"
 ARM64="$2"
 AMD64="$3"
 
 cat <<EOF
-cask "fish" do
+cask "fishline" do
   arch arm: "arm64", intel: "amd64"
 
   version "$VERSION"
   sha256 arm:   "$ARM64",
          intel: "$AMD64"
 
-  url "https://github.com/fish/fish/releases/download/v#{version}/fish-#{version}-#{arch}.dmg"
-  name "fish"
+  url "https://github.com/FishLine/FishLine/releases/download/v#{version}/fishline-#{version}-#{arch}.dmg"
+  name "fishline"
   desc "Desktop client for mihomo"
-  homepage "https://fish.dev/"
+  homepage "https://fishline.dev/"
 
   livecheck do
     url :url
@@ -29,11 +29,11 @@ cask "fish" do
   auto_updates true
   depends_on macos: :monterey
 
-  app "fish.app"
-  binary "#{appdir}/fish.app/Contents/MacOS/fish"
+  app "fishline.app"
+  binary "#{appdir}/fishline.app/Contents/MacOS/fishline"
 
-  uninstall quit: "dev.fish.app"
+  uninstall quit: "dev.fishline.app"
 
-  zap trash: "~/Library/Application Support/fish"
+  zap trash: "~/Library/Application Support/fishline"
 end
 EOF

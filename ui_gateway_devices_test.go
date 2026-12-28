@@ -14,7 +14,7 @@ func TestActivityDeviceRoutes(t *testing.T) {
 	now := time.Now()
 	devices := []DeviceView{
 		{IP: "192.168.31.101", MAC: "a4:83:e7:01:02:03", Name: "Living-Room-TV", Via: "auto", Online: true, Seen: now, Events: []DeviceEvent{}, Route: "media", RouteName: "流媒体"},
-		{IP: "192.168.31.60", Name: "Camera", Via: "auto", Online: true, Seen: now, Events: []DeviceEvent{}, Bypass: true, Note: "Fish 给它的网关和 DNS 是路由器，它不经过这里（改了之后最晚下次续租生效，10 分钟内；重连 Wi-Fi 立刻生效）"},
+		{IP: "192.168.31.60", Name: "Camera", Via: "auto", Online: true, Seen: now, Events: []DeviceEvent{}, Bypass: true, Note: "FishLine 给它的网关和 DNS 是路由器，它不经过这里（改了之后最晚下次续租生效，10 分钟内；重连 Wi-Fi 立刻生效）"},
 		{IP: "192.168.31.40", Via: "manual", Online: true, Seen: now, Events: []DeviceEvent{}},
 	}
 	u.editSnap(func(s *Snapshot) { s.Devices = devices })
@@ -42,7 +42,7 @@ func TestActivityDeviceRoutes(t *testing.T) {
 		t.Fatal(err)
 	}
 	tt.Advance(time.Second)
-	if !tt.HasText("Fish 给它的网关和 DNS 是路由器，它不经过这里（改了之后最晚下次续租生效，10 分钟内；重连 Wi-Fi 立刻生效）") {
+	if !tt.HasText("FishLine 给它的网关和 DNS 是路由器，它不经过这里（改了之后最晚下次续租生效，10 分钟内；重连 Wi-Fi 立刻生效）") {
 		t.Errorf("the camera's note: %q", tt.Texts())
 	}
 	// A device with no route of its own says what one would do.
@@ -62,7 +62,7 @@ func TestActivityDeviceRoutes(t *testing.T) {
 
 // The choices: the rules first, the groups in the list's order with the
 // default one last, leaving it out at the end; under a provider's own
-// routing no group of fish's.
+// routing no group of fishline's.
 func TestDeviceRouteChoices(t *testing.T) {
 	all := []RouteView{{ID: "default", Name: "其他流量"}, {ID: "reject", Name: "拦截"}, {ID: "media", Name: "流媒体"}}
 	labels, ids := deviceRouteChoices(all, false)

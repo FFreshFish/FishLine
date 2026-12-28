@@ -1,8 +1,8 @@
 package cli
 
-// Route groups without the window: `fish route new`, `move`, `strategy`,
+// Route groups without the window: `fishline route new`, `move`, `strategy`,
 // `order`, `scope`, `direct`, `follow`, `quic`, `sites`, `rename`, `remove` and `show`, and
-// `fish routing`, which says whose groups are used. Each is a call of a
+// `fishline routing`, which says whose groups are used. Each is a call of a
 // tool of the app's (app_mcp_groups.go), the ones agents call.
 
 import (
@@ -11,7 +11,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/fish/fish/internal/i18n"
+	"github.com/FishLine/FishLine/internal/i18n"
 )
 
 var (
@@ -112,25 +112,25 @@ func groupCommands() []*Command {
 	return []*Command{
 		{Name: "show", Args: i18n.T("[路由]", "[route]"), Max: 1,
 			Short:    words{"查看路由组的设置：节点策略、范围、测速站点、服务和你的规则", "Show how route groups are set up: the strategy, the range, test sites, services and your rules"},
-			Examples: []string{"fish route show", "fish route show ai", "fish route show ai --json"}, Run: runRouteShow},
+			Examples: []string{"fishline route show", "fishline route show ai", "fishline route show ai --json"}, Run: runRouteShow},
 		{Name: "new", Args: i18n.T("<名字>", "<name>"), Min: 1, Max: 1, Flags: place,
 			Short:    words{"新建路由组：自动选最快的节点，还没有规则，再用 rules add 把流量送过来", "Create a route group: the fastest node, no rules yet; send traffic to it with rules add"},
-			Examples: []string{"fish route new Netflix", "fish route new Work --before ai", "fish rules add netflix.com Netflix"}, Run: runRouteNew},
+			Examples: []string{"fishline route new Netflix", "fishline route new Work --before ai", "fishline rules add netflix.com Netflix"}, Run: runRouteNew},
 		{Name: "rename", Args: i18n.T("<路由> <名字>", "<route> <name>"), Min: 2, Max: 2,
 			Short:    words{"重命名路由组（default、direct 和 reject 不能改名）", "Rename a route group (default, direct and reject keep their names)"},
-			Examples: []string{`fish route rename media "Video"`}, Run: runRouteRename},
+			Examples: []string{`fishline route rename media "Video"`}, Run: runRouteRename},
 		{Name: "remove", Aliases: []string{"rm"}, Args: i18n.T("<路由>", "<route>"), Min: 1, Max: 1,
 			Flags: []Flag{{Name: "to", Kind: "string", Help: words{"接收它的服务和规则的路由组（默认 default）", "The group that takes its services and rules (default: default)"}},
 				{Name: "drop-rules", Kind: "bool", Help: words{"连同我加的规则和服务一起删除，只把内置服务交出去", "Delete my rules and services in it too; only its built-in services move"}},
 				{Name: "delete-pack", Kind: "bool", Help: words{"它来自分组包时，连同分组包和包里的服务一起删除", "When it came with a group pack, delete the pack and its services too"}}},
 			Short:    words{"删除路由组，它的服务和规则交给另一个", "Delete a route group; its services and rules go to another"},
-			Examples: []string{"fish route remove Netflix", "fish route remove Netflix --to media", "fish route remove work --drop-rules"}, Run: runRouteRemove},
+			Examples: []string{"fishline route remove Netflix", "fishline route remove Netflix --to media", "fishline route remove work --drop-rules"}, Run: runRouteRemove},
 		{Name: "restore", Args: i18n.T("[路由]", "[route]"), Max: 1,
 			Short:    words{"恢复删掉的路由组（ai、media、dev 和分组包的分组）和它的服务；不写路由时列出能恢复的", "Bring back a deleted route group (ai, media, dev, or a group pack's) with its services; with no route, list the ones that can come back"},
-			Examples: []string{"fish route restore", "fish route restore media"}, Run: runRouteRestore},
+			Examples: []string{"fishline route restore", "fishline route restore media"}, Run: runRouteRestore},
 		{Name: "move", Args: i18n.T("<路由>", "<route>"), Min: 1, Max: 1, Flags: place,
 			Short:    words{"调整路由组的顺序：从上到下匹配，排在前面的先接走流量", "Reorder the route groups: they are tried from the top, and the one above takes the traffic first"},
-			Examples: []string{"fish route move reject --at 1", "fish route move Netflix --before media", "fish route move dev --after ai"}, Run: runRouteMove},
+			Examples: []string{"fishline route move reject --at 1", "fishline route move Netflix --before media", "fishline route move dev --after ai"}, Run: runRouteMove},
 		{Name: "strategy", Args: i18n.T("<路由> [auto|order|fixed]", "<route> [auto|order|fixed]"), Min: 1, Max: 2,
 			Flags: []Flag{
 				{Name: "node", Kind: "string", Help: words{"固定节点用的节点（不写 fixed 也会切到固定节点）", "The fixed node (switches to fixed by itself)"}},
@@ -138,11 +138,11 @@ func groupCommands() []*Command {
 				{Name: "every", Kind: "int", Choices: everies, Help: words{"按下载速度选时，每几小时测一次", "Hours between download tests, when choosing by download speed"}},
 			},
 			Short:    words{"设置节点策略：auto 自动最快，order 顺序备用，fixed 固定节点", "Set the node strategy: auto the fastest, order a backup order, fixed one node"},
-			Examples: []string{"fish route strategy ai auto", `fish route strategy ai fixed --node "🇯🇵 Tokyo 02"`, "fish route strategy media --by download --every 12", "fish route strategy dev order"},
+			Examples: []string{"fishline route strategy ai auto", `fishline route strategy ai fixed --node "🇯🇵 Tokyo 02"`, "fishline route strategy media --by download --every 12", "fishline route strategy dev order"},
 			Run:      runRouteStrategy},
 		{Name: "order", Args: i18n.T("<路由> <节点>...", "<route> <node>..."), Min: 2, Max: -1,
 			Short:    words{"设置顺序备用的节点列表，第一个优先，并切到顺序备用", "Set the backup order, first preferred, and switch to it"},
-			Examples: []string{`fish route order ai "🇯🇵 Tokyo 02" "🇺🇸 US 01"`}, Run: runRouteOrder},
+			Examples: []string{`fishline route order ai "🇯🇵 Tokyo 02" "🇺🇸 US 01"`}, Run: runRouteOrder},
 		{Name: "scope", Args: i18n.T("<路由>", "<route>"), Min: 1, Max: 1,
 			Flags: []Flag{
 				{Name: "regions", Kind: "string", Help: words{"地区代码，如 JP,US，或写成 JSON 列表；all 为全部", "Country codes, as JP,US, or a JSON list; all for every one"}},
@@ -154,28 +154,28 @@ func groupCommands() []*Command {
 				{Name: "only-nodes", Kind: "bool", Help: words{"只用所选节点；可以沿用已经选好的列表", "Use only the picked nodes. Can use the current list."}},
 			},
 			Short:    words{"设置自动最快的范围：地区、来源和手动挑选的节点同时生效", "Set the range auto chooses from: regions, Providers and nodes picked by hand, all at once"},
-			Examples: []string{"fish route scope ai --regions JP,US", "fish route scope media --providers a1b2c3 --except", `fish route scope ai --nodes '["🇯🇵 Tokyo 02","🇯🇵 Osaka 01"]' --except-nodes`, "fish route scope ai --regions all --providers all --nodes all"},
+			Examples: []string{"fishline route scope ai --regions JP,US", "fishline route scope media --providers a1b2c3 --except", `fishline route scope ai --nodes '["🇯🇵 Tokyo 02","🇯🇵 Osaka 01"]' --except-nodes`, "fishline route scope ai --regions all --providers all --nodes all"},
 			Run:      runRouteScope},
 		{Name: "direct", Args: i18n.T("<路由> <on|off>", "<route> <on|off>"), Min: 2, Max: 2,
 			Short:    words{"让路由组的流量不经过节点直接连接（节点策略保留），或改回走节点", "Send a route group's traffic out without a node (its strategy is kept), or back through one"},
-			Examples: []string{"fish route direct dev on", "fish route direct dev off"}, Run: runRouteDirect},
+			Examples: []string{"fishline route direct dev on", "fishline route direct dev off"}, Run: runRouteDirect},
 		{Name: "follow", Args: i18n.T("<路由> <on|off>", "<route> <on|off>"), Min: 2, Max: 2,
 			Short:    words{"让路由组跟随默认路由当前的出口（节点策略保留），或改回用自己的", "Send a route group's traffic out the way the default route goes now (its strategy is kept), or back by its own"},
-			Examples: []string{"fish route follow media on", "fish route follow media off"}, Run: runRouteFollow},
+			Examples: []string{"fishline route follow media on", "fishline route follow media off"}, Run: runRouteFollow},
 		{Name: "quic", Args: i18n.T("<路由> <on|off>", "<route> <on|off>"), Min: 2, Max: 2,
 			Short:    words{"拦下路由组的 QUIC（UDP 443），网页改用 TCP 走节点；部分语音、实时功能可能受影响。直接连接时不起作用", "Block a route group's QUIC (UDP 443), so its sites fall back to TCP through its node; some voice and real-time features may be affected. No effect while it goes direct"},
-			Examples: []string{"fish route quic ai on", "fish route quic ai off"}, Run: runRouteQUIC},
+			Examples: []string{"fishline route quic ai on", "fishline route quic ai off"}, Run: runRouteQUIC},
 		{Name: "sites", Aliases: []string{"targets"}, Args: i18n.T("<路由> [地址...]", "<route> [url...]"), Min: 1, Max: -1,
 			Flags:    []Flag{{Name: "reset", Kind: "bool", Help: words{"恢复默认的测速站点", "Put the default test sites back"}}},
 			Short:    words{"查看或设置测速站点：第一个是主目标，延迟和自动选择都按它", "Show or set the test sites: the first is the main one, which delays and auto go by"},
-			Examples: []string{"fish route sites ai", "fish route sites ai https://api.openai.com/v1/models claude.ai", "fish route sites ai --reset", "fish route sites MESH http://10.0.0.2/"}, Run: runRouteSites},
+			Examples: []string{"fishline route sites ai", "fishline route sites ai https://api.openai.com/v1/models claude.ai", "fishline route sites ai --reset", "fishline route sites MESH http://10.0.0.2/"}, Run: runRouteSites},
 	}
 }
 
 func routingCommand() *Command {
-	return &Command{Name: "routing", Args: i18n.T("[fish|<Provider>]", "[fish|<provider>]"), Max: 1,
-		Short:    words{"查看或切换使用谁的路由：Fish 自己的路由组和规则，或某个 Provider 配置自带的", "Show or choose whose routing is used: Fish's own route groups and rules, or those a Provider's config has"},
-		Examples: []string{"fish routing", "fish routing a1b2c3", "fish routing a1b2c3 --merge", "fish routing fish"},
+	return &Command{Name: "routing", Args: i18n.T("[fishline|<Provider>]", "[fishline|<provider>]"), Max: 1,
+		Short:    words{"查看或切换使用谁的路由：FishLine 自己的路由组和规则，或某个 Provider 配置自带的", "Show or choose whose routing is used: FishLine's own route groups and rules, or those a Provider's config has"},
+		Examples: []string{"fishline routing", "fishline routing a1b2c3", "fishline routing a1b2c3 --merge", "fishline routing fishline"},
 		Flags:    []Flag{{Name: "merge", Kind: "bool", Help: words{"合并：保留我的规则，没命中的按它的走", "Merge: keep my rules, and use its for what they do not match"}}}, Run: runRouting}
 }
 
@@ -331,7 +331,7 @@ func runRouteShow(c *Ctx) error {
 		return nil
 	}
 	if len(out.Groups) == 0 { // an imported config's routing
-		fmt.Fprintf(c.out, i18n.T("正在使用 %s 自带的路由组，Fish 自己的路由组先保留着。用 `fish routes` 查看它们，`fish routing fish` 改回来。", "Using %s's own route groups; Fish's are kept. See them with `fish routes`; go back with `fish routing fish`.")+"\n", out.Routing.Name)
+		fmt.Fprintf(c.out, i18n.T("正在使用 %s 自带的路由组，FishLine 自己的路由组先保留着。用 `fishline routes` 查看它们，`fishline routing fishline` 改回来。", "Using %s's own route groups; FishLine's are kept. See them with `fishline routes`; go back with `fishline routing fishline`.")+"\n", out.Routing.Name)
 		return nil
 	}
 	if len(c.args) == 0 {
@@ -454,7 +454,7 @@ func runRouteNew(c *Ctx) error {
 	if err != nil {
 		return err
 	}
-	c.done(raw, fmt.Sprintf(i18n.T("已新建路由组 %s（id %s）。用 `fish rules add <地址> %s` 把流量送过来。", "Created route group %s (id %s). Send traffic to it with `fish rules add <target> %s`."), c.args[0], out.Created, out.Created))
+	c.done(raw, fmt.Sprintf(i18n.T("已新建路由组 %s（id %s）。用 `fishline rules add <地址> %s` 把流量送过来。", "Created route group %s (id %s). Send traffic to it with `fishline rules add <target> %s`."), c.args[0], out.Created, out.Created))
 	return nil
 }
 
@@ -511,7 +511,7 @@ func runRouteRestore(c *Ctx) error {
 		for _, g := range out.Restorable {
 			names = append(names, fmt.Sprintf("%s (%s)", g.Name, g.ID))
 		}
-		c.done(raw, fmt.Sprintf(i18n.T("可以恢复：%s。用 `fish route restore <路由>`。", "Can be restored: %s. Use `fish route restore <route>`."), strings.Join(names, ", ")))
+		c.done(raw, fmt.Sprintf(i18n.T("可以恢复：%s。用 `fishline route restore <路由>`。", "Can be restored: %s. Use `fishline route restore <route>`."), strings.Join(names, ", ")))
 		return nil
 	}
 	var out struct {
@@ -747,7 +747,7 @@ func runRouting(c *Ctx) error {
 		if _, err := c.get("list_routes", nil, &out); err != nil {
 			return err
 		}
-		v := map[string]any{"source": "fish", "name": "fish"}
+		v := map[string]any{"source": "fishline", "name": "fishline"}
 		if out.Imported != nil {
 			v = map[string]any{"source": "provider", "name": out.Imported.Provider}
 		} else if out.Below != nil {
@@ -763,7 +763,7 @@ func runRouting(c *Ctx) error {
 		} else if out.Below != nil {
 			fmt.Fprintf(c.out, i18n.T("先用你的规则，没命中的按 %s 配置的规则", "Using your rules first, then those of %s's config")+"\n", out.Below.Provider)
 		} else {
-			fmt.Fprintln(c.out, i18n.T("正在使用 Fish 自己的路由组和规则", "Using Fish's own route groups and rules"))
+			fmt.Fprintln(c.out, i18n.T("正在使用 FishLine 自己的路由组和规则", "Using FishLine's own route groups and rules"))
 		}
 		return nil
 	}

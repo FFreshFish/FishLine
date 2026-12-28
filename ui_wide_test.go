@@ -10,7 +10,7 @@ import (
 	"time"
 
 	"github.com/egoist/mygo/ui"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // A large window draws larger and lays 总控 out wide; a small one keeps the
@@ -28,7 +28,7 @@ func TestWideBoard(t *testing.T) {
 		if got := c.w / l.w; l.wide != c.wide || got < c.zoom-.01 || got > c.zoom+.01 {
 			t.Errorf("%v×%v: wide %v, zoom %v", c.w, c.h, l.wide, got)
 		}
-		if dir := os.Getenv("FISH_WIDE_SHOTS"); dir != "" {
+		if dir := os.Getenv("FISHLINE_WIDE_SHOTS"); dir != "" {
 			wideShot(t, tt, dir, fmt.Sprintf("%v", c.w))
 		}
 		if !c.wide {
@@ -40,7 +40,7 @@ func TestWideBoard(t *testing.T) {
 		if got := ui.Untrack(u.heroRoute); got != "media" {
 			t.Errorf("the hero shows %q", got)
 		}
-		if dir := os.Getenv("FISH_WIDE_SHOTS"); dir != "" {
+		if dir := os.Getenv("FISHLINE_WIDE_SHOTS"); dir != "" {
 			wideShot(t, tt, dir, fmt.Sprintf("%v-media", c.w))
 		}
 		u.focusOn("")
@@ -61,7 +61,7 @@ func TestWideBoard(t *testing.T) {
 					t.Errorf("%v×%v: %s open in %v", c.w, c.h, x, b)
 				}
 			}
-			if dir := os.Getenv("FISH_WIDE_SHOTS"); dir != "" {
+			if dir := os.Getenv("FISHLINE_WIDE_SHOTS"); dir != "" {
 				wideShot(t, tt, dir, fmt.Sprintf("%v-open-%s", c.w, x))
 			}
 		}
@@ -107,7 +107,7 @@ func TestWideBoardLargeText(t *testing.T) {
 		if got := c.w / l.w; l.wide != c.wide || got < c.zoom-.01 || got > c.zoom+.01 {
 			t.Errorf("%v×%v: wide %v, zoom %v", c.w, c.h, l.wide, got)
 		}
-		if dir := os.Getenv("FISH_WIDE_SHOTS"); dir != "" {
+		if dir := os.Getenv("FISHLINE_WIDE_SHOTS"); dir != "" {
 			wideShot(t, tt, dir, fmt.Sprintf("%v-large", c.w))
 		}
 	}

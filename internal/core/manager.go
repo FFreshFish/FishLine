@@ -30,9 +30,9 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/mihomo"
-	"github.com/fish/fish/internal/nowindow"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/mihomo"
+	"github.com/FishLine/FishLine/internal/nowindow"
 )
 
 type State string
@@ -262,7 +262,7 @@ func controllerPipe(dir, goos string) string {
 		return ""
 	}
 	sum := sha256.Sum256([]byte(dir))
-	return `\\.\pipe\fish-` + hex.EncodeToString(sum[:8])
+	return `\\.\pipe\fishline-` + hex.EncodeToString(sum[:8])
 }
 
 // controllerFile keeps the TCP controller's address and secret, so that
@@ -332,7 +332,7 @@ func (m *Manager) ControllerFields() map[string]any {
 	}
 }
 
-// TCPAddr is the controller's TCP address when Fish fell back to TCP, ""
+// TCPAddr is the controller's TCP address when FishLine fell back to TCP, ""
 // on a unix socket or named pipe.
 func (m *Manager) TCPAddr() string {
 	m.mu.Lock()
@@ -470,6 +470,11 @@ func (m *Manager) Check(cfg []byte) error {
 // reload is not plainly accepted (refused, or no answer in time), Test
 // says whether the config is at fault.
 func (m *Manager) Apply(cfg []byte) error {
+	// Stage 1 of dual validation: instant pure-Go structural & schema sanity check
+	// before touching disk or invoking mihomo -t / hot reload.
+	if err := ValidateStatic(cfg); err != nil {
+		return fmt.Errorf(i18n.T("配置静态预检失败: %w", "Static config validation failed: %w"), err)
+	}
 	m.applyMu.Lock()
 	defer m.applyMu.Unlock()
 	var t ApplyTiming
@@ -508,6 +513,7 @@ func (m *Manager) Apply(cfg []byte) error {
 		}
 		if !m.Loading() { // else it runs and loads cfg still (watch)
 			m.setLoaded(cfg)
+			_ = m.SaveLastGood(cfg)
 		}
 		return nil
 	}
@@ -559,6 +565,7 @@ func (m *Manager) Apply(cfg []byte) error {
 		return err
 	}
 	m.setLoaded(cfg)
+	_ = m.SaveLastGood(cfg)
 	return nil
 }
 
@@ -1474,11 +1481,11 @@ func (m *Manager) TunUp(ctx context.Context) (up, known bool) {
 // goes on without the port, its controller answering as usual, so this line
 // is all there is to tell that nothing is listening. The DNS listener and
 // the like are not the proxy, and have their own line.
-var proxyListenFailed = regexp.MustCompile(`(?:Start (?:Mixed\(http\+socks\)|HTTP|SOCKS) server error|Listener fish-port-\d+ listen err): listen \S+ \S*:(\d+): bind:`)
+var proxyListenFailed = regexp.MustCompile(`(?:Start (?:Mixed\(http\+socks\)|HTTP|SOCKS) server error|Listener fishline-port-\d+ listen err): listen \S+ \S*:(\d+): bind:`)
 
 func (m *Manager) noteListenError(line string) {
 	if g := proxyListenFailed.FindStringSubmatch(line); g != nil {
-		m.setListenErr(fmt.Sprintf(i18n.T("端口 %s 被其他程序占用或被系统保留，代理没有在监听。关掉那个程序后重启 Fish，或换一个端口", "Port %s is taken by another program or reserved by the system, so the proxy isn't listening. Close that program and restart Fish, or choose another port"), g[1]))
+		m.setListenErr(fmt.Sprintf(i18n.T("端口 %s 被其他程序占用或被系统保留，代理没有在监听。关掉那个程序后重启 FishLine，或换一个端口", "Port %s is taken by another program or reserved by the system, so the proxy isn't listening. Close that program and restart FishLine, or choose another port"), g[1]))
 	}
 }
 

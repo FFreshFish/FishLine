@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://fish.dev/packs/schema.json
+# yaml-language-server: $schema=https://fishline.dev/packs/schema.json
 format: 1
 id: bank-hk
 version: 1.0.0
@@ -9,7 +9,7 @@ notes:
   en: Banks in Hong Kong and Octopus, on one fixed node in Hong Kong
   ja: 香港の銀行とオクトパス。香港のノード 1 つに固定するのがおすすめです
   zh-Hant: 香港的銀行和八達通，建議固定用一個香港節點
-author: Fish
+author: FishLine
 tags: [finance]
 group:
   names: {zh: 香港银行, en: Hong Kong banks, ja: 香港の銀行, zh-Hant: 香港銀行}

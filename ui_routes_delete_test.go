@@ -9,8 +9,8 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 const (
@@ -199,11 +199,11 @@ func TestRuleActionsBesideName(t *testing.T) {
 }
 
 // TestRuleDeleteShots renders the service page, a rule's 删除 and 删除服务
-// at a desktop's and a phone's width, light and dark, into FISH_SHOTS: the
+// at a desktop's and a phone's width, light and dark, into FISHLINE_SHOTS: the
 // same steps on main show what changed.
 func TestRuleDeleteShots(t *testing.T) {
-	if os.Getenv("FISH_SHOTS") == "" {
-		t.Skip("FISH_SHOTS not set")
+	if os.Getenv("FISHLINE_SHOTS") == "" {
+		t.Skip("FISHLINE_SHOTS not set")
 	}
 	for _, dark := range []bool{false, true} {
 		for _, size := range []struct {

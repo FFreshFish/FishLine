@@ -6,7 +6,7 @@ package main
 //
 // The core tells a device by its address (core.DeviceRoute), which is all
 // it sees of a forwarded connection. The rest is keeping that address the
-// device's: fish's DHCP keeps it for the device's hardware address and
+// device's: fishline's DHCP keeps it for the device's hardware address and
 // gives it to no other (dhcp.Reservation), and when the device turns up at
 // another address anyway (the router's DHCP gave it one, or it was set by
 // hand) its route follows it there. When its address is seen with another
@@ -23,11 +23,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/dhcp"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/dhcp"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // Words of a device's route, as the command line and agents give it.
@@ -56,7 +56,7 @@ func (a *App) deviceRoutes(s settings.Settings) []core.DeviceRoute {
 	return out
 }
 
-// reservations are the addresses fish's DHCP keeps for the devices with a
+// reservations are the addresses fishline's DHCP keeps for the devices with a
 // route of their own.
 func reservations(s settings.Settings) []dhcp.Reservation {
 	var out []dhcp.Reservation
@@ -82,7 +82,7 @@ func (a *App) syncReservations() {
 var followMu sync.Mutex
 
 // followDevices moves the devices' routes along with the devices, by what
-// is known of the LAN now: the leases fish gave and the ARP table.
+// is known of the LAN now: the leases fishline gave and the ARP table.
 func (a *App) followDevices(now time.Time, leases []dhcp.Lease, neigh map[netip.Addr]string) {
 	s := a.settings.Get()
 	if len(s.GatewayDevices) == 0 {
@@ -123,7 +123,7 @@ func cmpOr(s, or string) string {
 }
 
 // whereDevices is where each hardware address is now (at) and whose each
-// address is (who): an active lease of fish's says so first, the ARP
+// address is (who): an active lease of fishline's says so first, the ARP
 // table otherwise. A hardware address the table has at several addresses
 // says nothing of either: a Wi-Fi repeater that puts its own on every
 // device behind it, or a router answering for others.
@@ -239,7 +239,7 @@ func (a *App) findDevice(s string) (settings.GatewayDevice, error) {
 	}
 	ip, err := netip.ParseAddr(s)
 	if err != nil || !ip.Is4() {
-		return settings.GatewayDevice{}, fmt.Errorf(i18n.T("没有这台设备: %s（用 fish gateway devices 看看有哪些）", "No such device: %s (fish gateway devices lists them)"), s)
+		return settings.GatewayDevice{}, fmt.Errorf(i18n.T("没有这台设备: %s（用 fishline gateway devices 看看有哪些）", "No such device: %s (fishline gateway devices lists them)"), s)
 	}
 	n := a.gw.System().Network()
 	if self, lan, ok := osDHCP.lan(n); ok {
@@ -275,7 +275,7 @@ func (a *App) planDevice(who, route string) (deviceChange, error) {
 		ch.want = &w
 	default:
 		if a.importedNow() != nil {
-			return deviceChange{}, errors.New(i18n.T("现在用的是 Provider 自带的分流，设备的路由只能指向 Fish 自己的路由组", "A provider's own routing is in use: a device's route can only name Fish's own route groups"))
+			return deviceChange{}, errors.New(i18n.T("现在用的是 Provider 自带的分流，设备的路由只能指向 FishLine 自己的路由组", "A provider's own routing is in use: a device's route can only name FishLine's own route groups"))
 		}
 		rt, err := a.findRoute(r)
 		if err != nil {
@@ -392,9 +392,9 @@ func deviceNote(v DeviceView, s settings.Settings) string {
 	case v.Away:
 		return i18n.T("它的地址现在是另一台设备的：它再出现时路由会跟过去", "Its address is another device's now: the route follows it when it shows up again")
 	case v.Bypass && s.GatewayAuto && v.Via == "auto":
-		return i18n.T("Fish 给它的网关和 DNS 是路由器，它不经过这里（改了之后最晚下次续租生效，10 分钟内；重连 Wi-Fi 立刻生效）", "Fish gives it the router as its gateway and DNS, so it doesn't come through here (from its next renewal after a change, within 10 minutes; at once if its Wi-Fi reconnects)")
+		return i18n.T("FishLine 给它的网关和 DNS 是路由器，它不经过这里（改了之后最晚下次续租生效，10 分钟内；重连 Wi-Fi 立刻生效）", "FishLine gives it the router as its gateway and DNS, so it doesn't come through here (from its next renewal after a change, within 10 minutes; at once if its Wi-Fi reconnects)")
 	case v.Bypass:
-		return i18n.T("它是手动指向这里的，Fish 没法让它离开：它的流量现在直连。要它完全不经过这里，把它的网关和 DNS 改回路由器", "It was pointed here by hand, which Fish can't undo: its traffic goes direct now. To take it out altogether, set its router and DNS back to the router")
+		return i18n.T("它是手动指向这里的，FishLine 没法让它离开：它的流量现在直连。要它完全不经过这里，把它的网关和 DNS 改回路由器", "It was pointed here by hand, which FishLine can't undo: its traffic goes direct now. To take it out altogether, set its router and DNS back to the router")
 	case v.Route != "" && s.Mode != "rule":
 		return i18n.T("设备的路由是规则：现在不是规则模式，要切回规则模式才生效", "A device's route is a rule: it takes effect in rule mode, and the mode is another now")
 	}

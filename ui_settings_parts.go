@@ -1,6 +1,6 @@
 package main
 
-// Extracted from ui_settings.go (lines 1931-2411) during Fish architecture modularization.
+// Extracted from ui_settings.go (lines 1931-2411) during FishLine architecture modularization.
 
 import (
 	"maps"
@@ -12,9 +12,9 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // ---- Parts ----

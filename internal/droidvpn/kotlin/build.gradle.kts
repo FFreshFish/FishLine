@@ -8,7 +8,7 @@ plugins {
 }
 
 android {
-    namespace = "com.github.fish.fish.internal.droidvpn"
+    namespace = "com.github.fishline.fishline.internal.droidvpn"
 }
 
 dependencies {

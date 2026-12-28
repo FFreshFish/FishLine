@@ -30,7 +30,7 @@ func TestAutoUpdateSameContent(t *testing.T) {
 	}
 	applied := func() (n int) {
 		for _, l := range a.mon.Logs(0) {
-			if strings.HasPrefix(l.Text, "fish: config applied") {
+			if strings.HasPrefix(l.Text, "fishline: config applied") {
 				n++
 			}
 		}

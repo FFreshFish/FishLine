@@ -6,11 +6,11 @@ import (
 	"context"
 	"errors"
 
-	"github.com/fish/fish/internal/i18n"
+	"github.com/FishLine/FishLine/internal/i18n"
 )
 
 // DefaultBypass is the bypass list a service gets back when Forget clears
-// one that was all Fish's.
+// one that was all FishLine's.
 var DefaultBypass []string
 
 func Enable(host string, port int, bypass []string) error {

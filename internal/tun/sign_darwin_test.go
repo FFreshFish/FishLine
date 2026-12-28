@@ -35,8 +35,8 @@ func signed(t *testing.T, id string, args ...string) string {
 // the core was renamed left, is to be replaced by a core signed with a
 // dotted identifier; nothing else is, least of all a copy that cannot say.
 func TestSignedApart(t *testing.T) {
-	old, renamed, linker := signed(t, "mihomo"), signed(t, "dev.fish.app.core"), signed(t, "a.out")
-	memory := signed(t, "dev.fish.app.core", "--entitlements", "../../core.entitlements.plist")
+	old, renamed, linker := signed(t, "mihomo"), signed(t, "dev.fishline.app.core"), signed(t, "a.out")
+	memory := signed(t, "dev.fishline.app.core", "--entitlements", "../../core.entitlements.plist")
 	script := fakeCore(t, "Mihomo Meta v1.19.33 darwin arm64")
 	for _, c := range []struct {
 		name               string
@@ -70,7 +70,7 @@ func TestSignedApart(t *testing.T) {
 			t.Errorf("%s: %v", c.name, got)
 		}
 	}
-	if id := identifier(renamed); id != "dev.fish.app.core" {
+	if id := identifier(renamed); id != "dev.fishline.app.core" {
 		t.Errorf("identifier %q", id)
 	}
 }

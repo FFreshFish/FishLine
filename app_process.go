@@ -1,7 +1,7 @@
 package main
 
 // 请求处理 (docs/product-ia.md §10): the requests of the sites the user picked
-// go through Fish's own part, package process, which shows them and changes
+// go through FishLine's own part, package process, which shows them and changes
 // them. The app runs it beside the core on a computer; on an iPhone it runs in
 // the VPN's tunnel, with the core (app_process_ios.go). The core's config sends
 // it the sites (core.Processing).
@@ -29,11 +29,11 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/settings"
-	"github.com/fish/fish/internal/trust"
-	"github.com/fish/fish/process"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FishLine/FishLine/internal/trust"
+	"github.com/FishLine/FishLine/process"
 )
 
 // processHere is whether the app has 请求处理 on this system. Not on Android
@@ -103,7 +103,7 @@ func (a *App) startProcessing() {
 var tunnelLimits = process.Limits{Exchanges: 300, Body: 128 << 10, Total: 4 << 20, Rewrite: 1 << 20}
 
 // trustProbe is the name the system is asked about: any does.
-const trustProbe = "fish.invalid"
+const trustProbe = "fishline.invalid"
 
 // trusts asks the system whether it takes what ca signs.
 func trusts(ca *process.CA) bool {
@@ -249,9 +249,9 @@ func (a *App) quitProcessing() {
 
 // ---- The certificate ----
 
-// certName is what the systems' lists of certificates call Fish's: the day
+// certName is what the systems' lists of certificates call FishLine's: the day
 // tells one from another.
-func certName() string { return "Fish HTTPS " + time.Now().Format("2006-01-02") }
+func certName() string { return "FishLine HTTPS " + time.Now().Format("2006-01-02") }
 
 // probeTrust asks the system again whether it takes the certificate, every
 // trustEvery, and follows what it says.
@@ -382,7 +382,7 @@ func (a *App) exportCert() (string, error) {
 		return "", err
 	}
 	a.emit()
-	return a.exportFile(mygo.SaveDialogOptions{Title: i18n.T("导出证书", "Export the certificate"), DefaultPath: "Fish HTTPS.crt"}, func(path string) error {
+	return a.exportFile(mygo.SaveDialogOptions{Title: i18n.T("导出证书", "Export the certificate"), DefaultPath: "FishLine HTTPS.crt"}, func(path string) error {
 		return os.WriteFile(path, pem.EncodeToMemory(&pem.Block{Type: "CERTIFICATE", Bytes: ca.Cert.Raw}), 0o644)
 	})
 }
@@ -470,8 +470,8 @@ func (a *App) clearProcessed() error {
 func failSay(kind, detail string) string {
 	switch kind {
 	case process.FailCert:
-		return i18n.T("应用不接受 Fish 的证书：没有信任它，或者只认自己内置的证书。把这个网站从列表里拿掉，应用就能恢复。",
-			"The app refuses Fish's certificate: it isn't trusted, or the app only takes one of its own. Take the site off the list and the app works again.")
+		return i18n.T("应用不接受 FishLine 的证书：没有信任它，或者只认自己内置的证书。把这个网站从列表里拿掉，应用就能恢复。",
+			"The app refuses FishLine's certificate: it isn't trusted, or the app only takes one of its own. Take the site off the list and the app works again.")
 	case process.FailSiteCert:
 		return fmt.Sprintf(i18n.T("网站自己的证书不可信：%s", "The site's own certificate can't be trusted: %s"), detail)
 	case process.FailUpstream:

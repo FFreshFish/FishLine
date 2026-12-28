@@ -19,8 +19,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/tun"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/tun"
 )
 
 // System is what the gateway asks of the operating system.
@@ -116,7 +116,7 @@ func (g *Gateway) Enable() error {
 }
 
 // Disable puts forwarding back as Enable found it and lets the Mac sleep.
-// When Enable never ran (no file), forwarding is not Fish's and stays.
+// When Enable never ran (no file), forwarding is not FishLine's and stays.
 func (g *Gateway) Disable() error {
 	g.mu.Lock()
 	defer g.mu.Unlock()

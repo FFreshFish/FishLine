@@ -16,10 +16,10 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/pack"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/skingallery"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/pack"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/skingallery"
 )
 
 var (
@@ -33,9 +33,9 @@ var (
 
 // packCatalog is the gallery as the app reads it, made the first time it
 // is wanted. A development build may be pointed at another gallery and
-// key, to try a local one: FISH_PACK_INDEX and FISH_PACK_KEY, as the
-// skin gallery's FISH_SKIN_INDEX and FISH_SKIN_KEY. A build made with
-// mygo build only trusts fish.dev's, signed with the release key.
+// key, to try a local one: FISHLINE_PACK_INDEX and FISHLINE_PACK_KEY, as the
+// skin gallery's FISHLINE_SKIN_INDEX and FISHLINE_SKIN_KEY. A build made with
+// mygo build only trusts fishline.dev's, signed with the release key.
 func (a *App) packCatalog() *pack.Catalog {
 	packCatalogOnce.Do(func() {
 		if packCatalogP != nil { // a test's
@@ -43,8 +43,8 @@ func (a *App) packCatalog() *pack.Catalog {
 		}
 		c := &pack.Catalog{AppVersion: mygo.App.Version(), Client: a.http}
 		if mygo.IsDev() {
-			c.IndexURL = os.Getenv("FISH_PACK_INDEX")
-			if k, err := skingallery.ParseKey(os.Getenv("FISH_PACK_KEY")); err == nil && len(k) == 32 {
+			c.IndexURL = os.Getenv("FISHLINE_PACK_INDEX")
+			if k, err := skingallery.ParseKey(os.Getenv("FISHLINE_PACK_KEY")); err == nil && len(k) == 32 {
 				c.PublicKey = k
 			}
 		}
@@ -78,7 +78,7 @@ func (a *App) fetchGalleryLink(ctx context.Context, link string) (*pack.Fetched,
 		return nil, errors.New(i18n.T("服务包库里没有这个地址的包", "The gallery has no pack at this address"))
 	}
 	if a.packCatalog().Installable(e) != nil {
-		return nil, fmt.Errorf(i18n.T("需要 Fish %s", "Needs Fish %s"), e.MinApp)
+		return nil, fmt.Errorf(i18n.T("需要 FishLine %s", "Needs FishLine %s"), e.MinApp)
 	}
 	return a.fetchGalleryPack(ctx, e)
 }

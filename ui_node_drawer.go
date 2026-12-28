@@ -17,10 +17,10 @@ import (
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/settings"
-	"github.com/fish/fish/internal/speed"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FishLine/FishLine/internal/speed"
 )
 
 // drawerUI is the drawer's state. The filters last as long as it is open.
@@ -657,6 +657,7 @@ func (u *UI) drawerBar(p *pal, rid string, rows *ui.Memo[[]drawRow]) {
 		filter("proto", i18n.T("协议", "Protocol"), d.proto, func(n NodeView) string { return protoShort(n.Type) }, func(v string) string { return v })
 		toggle("ok", i18n.T("可用", "Usable"), i18n.T("只显示测速通过的节点", "Only nodes that passed their last test"), d.usable)
 		toggle("udp", "UDP", i18n.T("只显示支持 UDP 的节点", "Only nodes that carry UDP"), d.udp)
+		u.nodeViewToggle(p, "drawer-card-view")
 		u.drawerTests(p, rid, names)
 	})
 }
@@ -879,27 +880,31 @@ func (u *UI) drawerRows(p *pal, rid string, rows *ui.Memo[[]drawRow]) {
 			ui.Text(i18n.T("没有符合条件的节点", "No nodes match")).Style(s.FontSize(textBody), s.TextColor(p.mute))
 		})
 	}, func() {
-		l := ui.List(rows.Get, drawKey, func(r drawRow, _ ui.ListRow) {
-			if r.head != "" {
-				ui.Row().Key(drawKey(r)).Style(s.Padding(10, paneX, 5, paneX), s.Align(s.Baseline), s.Justify(s.SpaceBetween), s.Background(p.sheet)).Children(func() {
-					ui.Text(r.head).Style(s.FontSize(textMeta), s.FontWeight(600), s.TextColor(p.ink))
-					ui.Text(r.sub).Style(s.FontSize(textMeta), s.FontFeatures("tnum"), s.TextColor(p.mute))
-				})
-				return
+		ui.Show(func() bool { return u.shownSettings().NodeCardView }, func() {
+			u.drawerNodeCards(p, rid, rows)
+		}, func() {
+			l := ui.List(rows.Get, drawKey, func(r drawRow, _ ui.ListRow) {
+				if r.head != "" {
+					ui.Row().Key(drawKey(r)).Style(s.Padding(10, paneX, 5, paneX), s.Align(s.Baseline), s.Justify(s.SpaceBetween), s.Background(p.sheet)).Children(func() {
+						ui.Text(r.head).Style(s.FontSize(textMeta), s.FontWeight(600), s.TextColor(p.ink))
+						ui.Text(r.sub).Style(s.FontSize(textMeta), s.FontFeatures("tnum"), s.TextColor(p.mute))
+					})
+					return
+				}
+				u.drawerNode(p, rid, r)
+			}).Header(func(r drawRow) bool { return r.head != "" })
+			// It opens on the node in use, and follows ↑ and ↓.
+			at := func(ok func(drawRow) bool) int { return slices.IndexFunc(rows.Peek(), ok) }
+			if i := ui.Untrack(func() int { return slices.IndexFunc(rows.Get(), func(r drawRow) bool { return r.on }) }); i > 3 {
+				ui.Current().Post(func() { l.ScrollTo(i, s.Center) })
 			}
-			u.drawerNode(p, rid, r)
-		}).Header(func(r drawRow) bool { return r.head != "" })
-		// It opens on the node in use, and follows ↑ and ↓.
-		at := func(ok func(drawRow) bool) int { return slices.IndexFunc(rows.Peek(), ok) }
-		if i := ui.Untrack(func() int { return slices.IndexFunc(rows.Get(), func(r drawRow) bool { return r.on }) }); i > 3 {
-			ui.Current().Post(func() { l.ScrollTo(i, s.Center) })
-		}
-		ui.Watch(d.hi.Get, func(hi, _ int) {
-			if i := at(func(r drawRow) bool { return r.head == "" && r.i == hi }); hi >= 0 && i >= 0 {
-				l.ScrollTo(i, s.Center)
-			}
+			ui.Watch(d.hi.Get, func(hi, _ int) {
+				if i := at(func(r drawRow) bool { return r.head == "" && r.i == hi }); hi >= 0 && i >= 0 {
+					l.ScrollTo(i, s.Center)
+				}
+			})
+			l.Key("drawer-nodes").Style(s.Grow(1), s.Basis(0), s.MinHeight(0)).OnHover(d.hold.Set)
 		})
-		l.Key("drawer-nodes").Style(s.Grow(1), s.Basis(0), s.MinHeight(0)).OnHover(d.hold.Set)
 	})
 }
 
@@ -917,9 +922,10 @@ func (u *UI) drawerNode(p *pal, rid string, r drawRow) {
 		more = placeName(n) + " · " + more
 	}
 	hi := func() bool { return d.hi.Get() == r.i }
+	c := ui.Current()
 	b := ui.ButtonBase().Key(n.Name).Label(n.Display).Style(s.Direction(s.Horizontal), s.Gap(nodeGap), s.Padding(8, paneX), s.Align(s.Center), s.BorderColor(p.hair2), ruleB(p))
 	tableRowFill(b, p, r.on)
-	b.Style(s.When(hi, s.Background(p.hover))).Tooltip(fmt.Sprintf(i18n.T("订阅里的名称：%s", "Named in the subscription: %s"), display(n.Name))).OnClick(func() { u.pickDrawn(rid, n.Name) })
+	b.Style(s.When(hi, s.Background(p.hover))).Tooltip(fmt.Sprintf(i18n.T("订阅里的名称：%s · 右键可导出到剪贴板", "Named in the subscription: %s · Right-click to export"), display(n.Name))).OnClick(func() { u.pickDrawn(rid, n.Name) }).ContextMenu(func(m *ui.Menu) { u.nodeContextMenu(c, m, rid, n) })
 	num := func(text string, col s.Color) {
 		ui.Text(text).Style(s.FontSize(textMeta), s.FontFeatures("tnum"), s.Width(drawColW()), s.NoShrink(true), s.NoWrap(true), s.TextAlign(s.End), s.TextColor(col))
 	}

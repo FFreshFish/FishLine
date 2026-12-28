@@ -4,13 +4,13 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/fish/fish/internal/uwploop"
+	"github.com/FishLine/FishLine/internal/uwploop"
 )
 
 // The loopback exemption of Windows' packaged apps (internal/uwploop):
 // what lets the Store, Mail and the rest reach the system proxy.
 
-// uwpRecord is where what fish added to the exemptions is kept.
+// uwpRecord is where what fishline added to the exemptions is kept.
 func (a *App) uwpRecord() string { return filepath.Join(a.dataDir, "uwp-loopback.json") }
 
 // uwpStatus is how many packaged apps may reach the proxy now.

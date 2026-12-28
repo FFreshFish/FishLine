@@ -10,12 +10,12 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/fish/fish/internal/cli"
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/mcp"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/cli"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/mcp"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // groupsApp is cliApp on a real core, on a port of its own, with three
@@ -300,8 +300,8 @@ func TestRouteGroupsAgents(t *testing.T) {
 	if r := a.settings.Get().Rules; len(r) != 1 || r[0].Route != routes.Default {
 		t.Errorf("the rule after delete: %+v", r)
 	}
-	if out, err := callTool(t, srv, s, "set_routing_source", map[string]any{"source": "fish"}); err != nil || out["changed"] != false {
-		t.Errorf("Fish's routing is in use already: %v %v", out, err)
+	if out, err := callTool(t, srv, s, "set_routing_source", map[string]any{"source": "fishline"}); err != nil || out["changed"] != false {
+		t.Errorf("FishLine's routing is in use already: %v %v", out, err)
 	}
 	ch := agentChanges()
 	if len(ch) < 5 || ch[0].Outcome != "applied" || ch[0].What.en != "Delete a route group" {
@@ -439,7 +439,7 @@ func TestRouteGroupsFollowDefault(t *testing.T) {
 func plan(a *App) routes.Plan { return a.settings.Get().Routing }
 
 // TestRouteGroupsUnderImportedRouting: while a config's own groups are
-// used, fish's can't be changed, and the answer says how to go back; the
+// used, fishline's can't be changed, and the answer says how to go back; the
 // source is switched back and forth by the same tools.
 func TestRouteGroupsUnderImportedRouting(t *testing.T) {
 	if testing.Short() {
@@ -465,16 +465,16 @@ func TestRouteGroupsUnderImportedRouting(t *testing.T) {
 		}
 	}
 	if !routingCoreSame(before, a.settings.Get().Routing) {
-		t.Errorf("Fish's groups changed")
+		t.Errorf("FishLine's groups changed")
 	}
 	out, err := callTool(t, srv, s, "list_route_groups", nil)
 	if err != nil || out["imported"] == nil || len(out["groups"].([]any)) != 0 {
 		t.Errorf("list_route_groups: %v %v", out, err)
 	}
-	if out, err := callTool(t, srv, s, "set_routing_source", map[string]any{"source": "fish"}); err != nil || out["changed"] != true || a.importedNow() != nil {
-		t.Errorf("back to Fish's routing: %v %v", out, err)
+	if out, err := callTool(t, srv, s, "set_routing_source", map[string]any{"source": "fishline"}); err != nil || out["changed"] != true || a.importedNow() != nil {
+		t.Errorf("back to FishLine's routing: %v %v", out, err)
 	}
 	if _, err := callTool(t, srv, s, "create_route_group", map[string]any{"name": "Work"}); err != nil {
-		t.Errorf("Fish's groups again: %v", err)
+		t.Errorf("FishLine's groups again: %v", err)
 	}
 }

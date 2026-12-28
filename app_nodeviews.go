@@ -8,12 +8,12 @@ import (
 	"time"
 	"unsafe"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/mihomo"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/settings"
-	"github.com/fish/fish/internal/speed"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/mihomo"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FishLine/FishLine/internal/speed"
 )
 
 // The nodes of a snapshot. They are nearly all of it, a thousand with a
@@ -121,7 +121,7 @@ func (a *App) nodesNow(in nodeInputs) []NodeView {
 }
 
 // rest lets the views go once nothing has asked for them for a while: in
-// `fish daemon` only a tool that watches it does.
+// `fishline daemon` only a tool that watches it does.
 func (c *nodeViews) rest() {
 	c.mu.Lock()
 	defer c.mu.Unlock()
@@ -172,7 +172,7 @@ func (a *App) nodeView(in *nodeInputs, name, provider string, composite bool) No
 		}
 	}
 	if composite {
-		v.Composite, v.MissingDialer = true, "" // its entry is fish's own, and there whenever the node is
+		v.Composite, v.MissingDialer = true, "" // its entry is fishline's own, and there whenever the node is
 		if now := in.px[core.EntryGroup(v.Provider)].Now; now != "" {
 			v.Entry = a.label(in.provNodes, now)
 		}

@@ -28,15 +28,16 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/robustio"
+	"github.com/FishLine/FishLine/internal/agecrypt"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/robustio"
 	"golang.org/x/text/encoding/simplifiedchinese"
 )
 
 type Kind string
 
 const (
-	Subscription Kind = "subscription" // a URL Fish downloads and updates
+	Subscription Kind = "subscription" // a URL FishLine downloads and updates
 	Link         Kind = "link"         // one or more node links pasted in
 	File         Kind = "file"         // a local file or pasted YAML
 	Composite    Kind = "composite"    // one node reached through another (composite.go)
@@ -111,6 +112,7 @@ type Store struct {
 	dir       string
 	mu        sync.Mutex
 	userAgent string
+	ageKeys   []string
 	items     []Provider
 	gen       uint64 // how often items changed
 	// Vet, if set, sees what an update downloaded before it replaces the
@@ -156,6 +158,31 @@ func (s *Store) userAgentValue() string {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	return s.userAgent
+}
+
+// SetAgeKeys sets the Age X25519 secret keys / passphrases used to
+// transparently decrypt Age-encrypted subscriptions and local profile files.
+func (s *Store) SetAgeKeys(keys []string) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.ageKeys = slices.Clone(keys)
+}
+
+func (s *Store) ageKeysValue() []string {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return slices.Clone(s.ageKeys)
+}
+
+func (s *Store) maybeDecryptAge(data []byte) ([]byte, error) {
+	plain, enc, err := agecrypt.DecryptIfEncrypted(data, s.ageKeysValue())
+	if !enc {
+		return data, nil
+	}
+	if err != nil {
+		return nil, fmt.Errorf(i18n.T("Age 配置解密失败，请在设置中配置正确的私钥或密码: %w", "Age config decryption failed; configure the right key or passphrase in Settings: %w"), err)
+	}
+	return plain, nil
 }
 
 // Path is the file mihomo reads for a provider.
@@ -233,6 +260,9 @@ func Detect(input string) (Kind, error) {
 	if linkScheme.MatchString(first) {
 		return Link, nil
 	}
+	if agecrypt.IsEncrypted([]byte(t)) {
+		return File, nil
+	}
 	if strings.Contains(t, "proxies:") || strings.Contains(t, "proxy-providers:") {
 		return File, nil
 	}
@@ -259,6 +289,9 @@ func (s *Store) AddNamed(ctx context.Context, client *http.Client, input, name s
 		if err != nil {
 			return Provider{}, err
 		}
+		if f.data, err = s.maybeDecryptAge(f.data); err != nil {
+			return Provider{}, err
+		}
 		if err := looksLikeNodes(f.data); err != nil {
 			return Provider{}, err
 		}
@@ -270,6 +303,9 @@ func (s *Store) AddNamed(ctx context.Context, client *http.Client, input, name s
 		p.Name = linkName(t)
 	case File:
 		data = []byte(t)
+		if data, err = s.maybeDecryptAge(data); err != nil {
+			return Provider{}, err
+		}
 		if err := noNodes(data); err != nil {
 			return Provider{}, err
 		}
@@ -294,6 +330,9 @@ func (s *Store) unusedName(name string) string {
 func (s *Store) AddFile(path string) (Provider, error) {
 	data, err := os.ReadFile(path)
 	if err != nil {
+		return Provider{}, err
+	}
+	if data, err = s.maybeDecryptAge(data); err != nil {
 		return Provider{}, err
 	}
 	if err := looksLikeNodes(data); err != nil {
@@ -393,6 +432,9 @@ func (s *Store) SetSource(ctx context.Context, client *http.Client, id, src stri
 func (s *Store) fetchVetted(ctx context.Context, client *http.Client, id, src string) (fetched, error) {
 	f, err := fetch(ctx, client, src, s.userAgentValue())
 	if err == nil {
+		f.data, err = s.maybeDecryptAge(f.data)
+	}
+	if err == nil {
 		err = looksLikeNodes(f.data)
 	}
 	if err == nil && s.Vet != nil {
@@ -432,7 +474,7 @@ func (s *Store) setFailed(id string, t time.Time) {
 
 // Reload reads a local file's provider again: from path, or from the file
 // it last came from when path is "". What it reads is checked as an update
-// is; if it won't do, the copy Fish has stays as it is.
+// is; if it won't do, the copy FishLine has stays as it is.
 func (s *Store) Reload(id, path string) (Provider, error) {
 	p, ok := s.Get(id)
 	if !ok {
@@ -448,6 +490,9 @@ func (s *Store) Reload(id, path string) (Provider, error) {
 		return p, errors.New(i18n.T("不知道这个 Provider 来自哪个文件", "There is no telling which file this Provider came from"))
 	}
 	data, err := os.ReadFile(path)
+	if err == nil {
+		data, err = s.maybeDecryptAge(data)
+	}
 	if err == nil {
 		err = looksLikeNodes(data)
 	}
@@ -687,7 +732,7 @@ func looksLikeNodes(data []byte) error {
 		return errors.New(i18n.T("订阅地址返回的是网页，不是节点列表", "The subscription link returned a web page, not a node list"))
 	}
 	if loonNode.MatchString(t) {
-		return errors.New(i18n.T("这个订阅返回的是 Loon 自己的节点格式，Fish 读不了。请到服务商那里换用 Clash 或 mihomo 的订阅链接", "This subscription answers in Loon's own node format, which Fish can't read. Use your provider's Clash or mihomo subscription link instead"))
+		return errors.New(i18n.T("这个订阅返回的是 Loon 自己的节点格式，FishLine 读不了。请到服务商那里换用 Clash 或 mihomo 的订阅链接", "This subscription answers in Loon's own node format, which FishLine can't read. Use your provider's Clash or mihomo subscription link instead"))
 	}
 	return errors.New(i18n.T("没有找到节点：内容既不是 Clash 配置，也不是节点链接或 Base64 订阅", "No nodes found: the content is not a Clash config, node links or a Base64 subscription"))
 }
@@ -712,35 +757,59 @@ type fetched struct {
 }
 
 func fetch(ctx context.Context, client *http.Client, u, userAgent string) (fetched, error) {
-	ctx, cancel := context.WithTimeout(ctx, 30*time.Second)
-	defer cancel()
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, u, nil)
-	if err != nil {
-		return fetched{}, withoutLink(err)
-	}
-	// Providers answer Clash Meta clients with a Clash profile, and some
-	// answer one without a version, or below 1.19, with a single node that
-	// says to upgrade (#519). The version is the core fish ships
-	// (scripts/fetch-core.sh), as the core itself would send it.
 	if userAgent == "" {
 		userAgent = DefaultUserAgent
+	}
+	// Extreme network boundary resilience: retry transient transport errors
+	// and 5xx responses up to 3 times with short backoff without hanging UI.
+	backoffs := []time.Duration{0, 300 * time.Millisecond, 900 * time.Millisecond}
+	var lastErr error
+	for attempt, wait := range backoffs {
+		if wait > 0 {
+			timer := time.NewTimer(wait)
+			select {
+			case <-ctx.Done():
+				timer.Stop()
+				return fetched{}, fmt.Errorf(i18n.T("下载订阅失败: %w", "Downloading the subscription failed: %w"), ctx.Err())
+			case <-timer.C:
+			}
+		}
+		f, retryable, err := fetchOnce(ctx, client, u, userAgent)
+		if err == nil {
+			return f, nil
+		}
+		lastErr = err
+		if !retryable || attempt == len(backoffs)-1 {
+			break
+		}
+	}
+	return fetched{}, lastErr
+}
+
+func fetchOnce(ctx context.Context, client *http.Client, u, userAgent string) (fetched, bool, error) {
+	reqCtx, cancel := context.WithTimeout(ctx, 20*time.Second)
+	defer cancel()
+	req, err := http.NewRequestWithContext(reqCtx, http.MethodGet, u, nil)
+	if err != nil {
+		return fetched{}, false, withoutLink(err)
 	}
 	req.Header.Set("User-Agent", userAgent)
 	resp, err := client.Do(req)
 	if err != nil {
-		return fetched{}, fmt.Errorf(i18n.T("下载订阅失败: %w", "Downloading the subscription failed: %w"), withoutLink(err))
+		return fetched{}, ctx.Err() == nil, fmt.Errorf(i18n.T("下载订阅失败: %w", "Downloading the subscription failed: %w"), withoutLink(err))
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode != http.StatusOK {
-		return fetched{}, fmt.Errorf(i18n.T("下载订阅失败: %s", "Downloading the subscription failed: %s"), resp.Status)
+		retryable := resp.StatusCode >= 500 || resp.StatusCode == http.StatusTooManyRequests
+		return fetched{}, retryable, fmt.Errorf(i18n.T("下载订阅失败: %s", "Downloading the subscription failed: %s"), resp.Status)
 	}
 	data, err := io.ReadAll(io.LimitReader(resp.Body, 32<<20))
 	if err != nil {
-		return fetched{}, err
+		return fetched{}, ctx.Err() == nil, err
 	}
 	return fetched{data: data, usage: parseUsage(resp.Header.Get("Subscription-Userinfo")),
 		filename: filenameOf(resp.Header.Get("Content-Disposition")),
-		site:     SiteURL(resp.Header.Get("Profile-Web-Page-Url"))}, nil
+		site:     SiteURL(resp.Header.Get("Profile-Web-Page-Url"))}, false, nil
 }
 
 // parseUsage reads "upload=1; download=2; total=3; expire=4".

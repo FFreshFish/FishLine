@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-// aiGroup is list_route_groups's answer for the ai group, as a fish gives it.
+// aiGroup is list_route_groups's answer for the ai group, as a fishline gives it.
 func aiGroup(order ...string) map[string]any {
 	if order == nil {
 		order = []string{}
@@ -17,7 +17,7 @@ func aiGroup(order ...string) map[string]any {
 		"sites":    []any{map[string]any{"name": "OpenAI", "url": "https://api.openai.com/v1/models"}, map[string]any{"name": "Claude", "url": "https://api.anthropic.com/v1/models"}},
 		"services": []string{"OpenAI", "Claude"},
 		"rules":    []any{map[string]any{"kind": "suffix", "value": "openai.com", "route": "ai", "matches": "openai.com and its subdomains"}},
-	}}, "routing": map[string]any{"source": "fish", "name": "fish"}}
+	}}, "routing": map[string]any{"source": "fishline", "name": "fishline"}}
 }
 
 // TestGroupCommands: each route group command calls its tool with what was
@@ -58,7 +58,7 @@ func TestGroupCommands(t *testing.T) {
 		args       []string
 		call, says string
 	}{
-		{[]string{"route", "new", "Netflix", "--before", "media"}, `create_route_group {"before":"media","name":"Netflix"}`, "Created route group Netflix (id g1). Send traffic to it with `fish rules add <target> g1`."},
+		{[]string{"route", "new", "Netflix", "--before", "media"}, `create_route_group {"before":"media","name":"Netflix"}`, "Created route group Netflix (id g1). Send traffic to it with `fishline rules add <target> g1`."},
 		{[]string{"route", "move", "Netflix", "--at", "1"}, `move_route_group {"position":1,"route":"Netflix"}`, "✓ Order: Netflix → Other"},
 		{[]string{"route", "strategy", "ai", "fixed", "--node", "jp"}, `set_route_strategy {"mode":"fixed","node":"jp","route":"ai"}`, "✓ AI: Fastest · JP, US · not Sub · by download speed, every 12 h"},
 		{[]string{"route", "strategy", "ai", "--by", "download", "--every", "24"}, `set_route_strategy {"by":"download","downloadEvery":24,"route":"ai"}`, "AI: Fastest"},
@@ -75,7 +75,7 @@ func TestGroupCommands(t *testing.T) {
 		{[]string{"route", "remove", "Netflix", "--to", "media"}, `delete_route_group {"route":"Netflix","to":"media"}`, "Deleted Netflix; its services and rules went to media"},
 		{[]string{"routing", "Sub"}, `set_routing_source {"source":"Sub"}`, "Now using Sub's routing"},
 		{[]string{"routing", "Sub", "--merge"}, `set_routing_source {"merge":true,"source":"Sub"}`, "Now using Sub's routing"},
-		{[]string{"routing"}, `list_routes {}`, "Using Fish's own route groups and rules"},
+		{[]string{"routing"}, `list_routes {}`, "Using FishLine's own route groups and rules"},
 	} {
 		code, out, errOut := run(t, env, c.args...)
 		if code != ExitOK || last() != c.call || !strings.Contains(out, c.says) {
@@ -83,7 +83,7 @@ func TestGroupCommands(t *testing.T) {
 		}
 	}
 
-	// Read: the list, one group whole, its sites; JSON as fish gave it.
+	// Read: the list, one group whole, its sites; JSON as fishline gave it.
 	_, out, _ := run(t, env, "route", "show")
 	for _, want := range []string{"#  ID  Group  Strategy", "1  ai  AI     Fastest · JP, US · not Sub · exclude 2 nodes · by download speed, every 12 h", "OpenAI", "Tried from the top"} {
 		if !strings.Contains(out, want) {

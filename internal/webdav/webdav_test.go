@@ -49,13 +49,13 @@ func TestPutGetRoundtrip(t *testing.T) {
 	}))
 	defer srv.Close()
 
-	c := Config{URL: srv.URL, User: "u", Password: "p", Dir: "fish"}
+	c := Config{URL: srv.URL, User: "u", Password: "p", Dir: "fishline"}
 	cl := Client(nil)
-	payload := []byte("hello-fish")
-	if err := Put(cl, c, "latest.fish", payload); err != nil {
+	payload := []byte("hello-fishline")
+	if err := Put(cl, c, "latest.fishline", payload); err != nil {
 		t.Fatalf("Put: %v", err)
 	}
-	got, err := Get(cl, c, "latest.fish")
+	got, err := Get(cl, c, "latest.fishline")
 	if err != nil {
 		t.Fatalf("Get: %v", err)
 	}
@@ -86,8 +86,8 @@ func TestNoRedirect(t *testing.T) {
 	}))
 	defer srv.Close()
 
-	c := Config{URL: srv.URL, Dir: "fish"}
-	err := Put(Client(nil), c, "x.fish", []byte("d"))
+	c := Config{URL: srv.URL, Dir: "fishline"}
+	err := Put(Client(nil), c, "x.fishline", []byte("d"))
 	if err == nil {
 		t.Fatal("Put should fail on a 307")
 	}
@@ -111,13 +111,13 @@ func TestListAndDelete(t *testing.T) {
 			w.WriteHeader(http.StatusMultiStatus)
 			_, _ = io.WriteString(w, `<?xml version="1.0" encoding="utf-8"?>
 <D:multistatus xmlns:D="DAV:">
-  <D:response><D:href>/dav/fish/</D:href>
+  <D:response><D:href>/dav/fishline/</D:href>
     <D:propstat><D:prop><D:resourcetype><D:collection/></D:resourcetype></D:prop></D:propstat></D:response>
-  <D:response><D:href>/dav/fish/fish-20260101-000000.000000000.fish</D:href>
+  <D:response><D:href>/dav/FishLine/FishLine-20260101-000000.000000000.fishline</D:href>
     <D:propstat><D:prop><D:resourcetype/></D:prop></D:propstat></D:response>
-  <D:response><D:href>/dav/fish/latest.fish</D:href>
+  <D:response><D:href>/dav/fishline/latest.fishline</D:href>
     <D:propstat><D:prop><D:resourcetype/></D:prop></D:propstat></D:response>
-  <D:response><D:href>/dav/fish/sub%20folder/</D:href>
+  <D:response><D:href>/dav/fishline/sub%20folder/</D:href>
     <D:propstat><D:prop><D:resourcetype><D:collection/></D:resourcetype></D:prop></D:propstat></D:response>
 </D:multistatus>`)
 		case http.MethodDelete:
@@ -126,13 +126,13 @@ func TestListAndDelete(t *testing.T) {
 		}
 	}))
 	defer srv.Close()
-	c := Config{URL: srv.URL + "/dav", Dir: "fish"}
+	c := Config{URL: srv.URL + "/dav", Dir: "fishline"}
 	cl := Client(srv.Client().Transport)
 	names, err := List(cl, c)
 	if err != nil {
 		t.Fatalf("List: %v", err)
 	}
-	want := []string{"fish-20260101-000000.000000000.fish", "latest.fish"}
+	want := []string{"fishline-20260101-000000.000000000.fishline", "latest.fishline"}
 	if len(names) != len(want) {
 		t.Fatalf("List = %v, want %v", names, want)
 	}
@@ -142,10 +142,10 @@ func TestListAndDelete(t *testing.T) {
 		}
 	}
 	// A file that is gone is what was asked for, not an error.
-	if err := Delete(cl, c, "latest.fish"); err != nil {
+	if err := Delete(cl, c, "latest.fishline"); err != nil {
 		t.Fatalf("Delete: %v", err)
 	}
-	if len(deleted) != 1 || deleted[0] != "/dav/fish/latest.fish" {
+	if len(deleted) != 1 || deleted[0] != "/dav/fishline/latest.fishline" {
 		t.Fatalf("deleted = %v", deleted)
 	}
 }

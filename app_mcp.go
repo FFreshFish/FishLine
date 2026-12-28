@@ -20,12 +20,12 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/fish/fish/internal/devnet"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/mcp"
-	"github.com/fish/fish/internal/nowindow"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/devnet"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/mcp"
+	"github.com/FishLine/FishLine/internal/nowindow"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // mcpSocket is where the app serves MCP: in its data folder (on Windows,
@@ -33,7 +33,7 @@ import (
 // in the temporary folder.
 func mcpSocket(dataDir string) string { return mcpSocketIn(socketDir(dataDir)) }
 
-// olderMCPSocket is where fish 0.4.9 and before served it, "" when that
+// olderMCPSocket is where fishline 0.4.9 and before served it, "" when that
 // is mcpSocket.
 func olderMCPSocket(dataDir string) string {
 	return olderSocket(mcpSocket(dataDir), mcpSocketIn(dataDir))
@@ -44,7 +44,7 @@ func mcpSocketIn(dir string) string {
 	if len(p) < 100 {
 		return p
 	}
-	return filepath.Join(os.TempDir(), fmt.Sprintf("fish-%d-mcp.sock", os.Getuid()))
+	return filepath.Join(os.TempDir(), fmt.Sprintf("fishline-%d-mcp.sock", os.Getuid()))
 }
 
 // mcpErr is why the server is not serving, "" while it is.
@@ -64,7 +64,7 @@ func (a *App) serveMCP(ctx context.Context) {
 	a.mcpServer().Accept(ctx, l)
 }
 
-// mcpCommand is how an agent starts fish's MCP server: this executable,
+// mcpCommand is how an agent starts fishline's MCP server: this executable,
 // with the argument "mcp". Screenshots replace it with the installed path.
 var mcpCommand = func() string {
 	exe, err := os.Executable()
@@ -77,7 +77,7 @@ var mcpCommand = func() string {
 	return exe
 }
 
-// runMCPBridge is `fish mcp`: it carries the agent's stdio to the running
+// runMCPBridge is `fishline mcp`: it carries the agent's stdio to the running
 // app, opening the app first when it is not running. An app older than
 // this command, which an update has not restarted yet, is reached where
 // it serves.
@@ -106,7 +106,7 @@ func startOwnApp() error {
 	if runtime.GOOS == "darwin" {
 		bundle := filepath.Dir(filepath.Dir(filepath.Dir(exe))) // X.app/Contents/MacOS/x
 		if !strings.HasSuffix(bundle, ".app") {
-			return errors.New("not inside an .app; start Fish first")
+			return errors.New("not inside an .app; start FishLine first")
 		}
 		return nowindow.Command("open", "-g", bundle).Run()
 	}
@@ -180,7 +180,7 @@ var askAgent = func(ctx context.Context, client, what, detail string) (ok, remem
 		mygo.App.Focus() // from the menu bar, the dialog must come to the front
 		r, err := mygo.Dialog.Message(mygo.MessageOptions{
 			Type:          mygo.MessageQuestion,
-			Message:       fmt.Sprintf(i18n.T("%s 想修改 Fish：%s", "%s wants to change fish: %s"), client, what),
+			Message:       fmt.Sprintf(i18n.T("%s 想修改 FishLine：%s", "%s wants to change fishline: %s"), client, what),
 			Detail:        detail,
 			Buttons:       []string{i18n.T("允许", "Allow"), i18n.T("拒绝", "Deny")},
 			DefaultButton: 0, CancelButton: 1,
@@ -213,8 +213,8 @@ func (a *App) approve(ctx context.Context, s *mcp.Session, what words, detail st
 		return nil
 	case "deny":
 		a.noteAgentChange(agentChange{At: time.Now(), Client: s.Name(), What: what, Outcome: "denied"})
-		return unattendedNote(s, errors.New(i18n.T("Fish 设置为不允许 agent 做变更（设置 > MCP）。请让用户自己修改，或请用户改这项设置。",
-			"Fish is set not to let agents make changes (Settings > MCP). Ask the user to make the change, or to change that setting.")))
+		return unattendedNote(s, errors.New(i18n.T("FishLine 设置为不允许 agent 做变更（设置 > MCP）。请让用户自己修改，或请用户改这项设置。",
+			"FishLine is set not to let agents make changes (Settings > MCP). Ask the user to make the change, or to change that setting.")))
 	}
 	if s.Get("allowed") == true {
 		return nil
@@ -310,7 +310,7 @@ func (a *App) changeSettings(ctx context.Context, s *mcp.Session, what words, ed
 
 // secretKeys are the settings an agent reads only as set or not, a dot
 // before each level inside a group of them.
-var secretKeys = []string{"extSecret", "authentication", "tailnet.authKey"}
+var secretKeys = []string{"extSecret", "authentication", "tailnet.authKey", "ageSecretKeys"}
 
 // hiddenSecret stands for a secret that is set.
 const hiddenSecret = "••••"
@@ -611,7 +611,7 @@ type mcpRoute struct {
 	UserRules int    `json:"userRules"`
 	// Locked is the exit lock (lock_route); Refused, that its traffic is
 	// refused now, takeover being off; Unheld, that the lock does not hold
-	// now, nothing bringing the group's traffic to fish.
+	// now, nothing bringing the group's traffic to fishline.
 	Locked  bool `json:"locked,omitempty"`
 	Refused bool `json:"refused,omitempty"`
 	Unheld  bool `json:"unheld,omitempty"`
@@ -763,8 +763,8 @@ func (a *App) whitelistView(s settings.Settings) map[string]any {
 		"lan":    s.LanAllowedIPs,
 		"about": map[string]string{
 			"direct": "Your rules sending traffic to the direct route: it goes out without a proxy, through the core.",
-			"bypass": "The system proxy's exceptions: apps that follow the system proxy don't send these to Fish at all.",
-			"lan":    "Addresses on the LAN allowed to use Fish's proxy port when allowLan is on.",
+			"bypass": "The system proxy's exceptions: apps that follow the system proxy don't send these to FishLine at all.",
+			"lan":    "Addresses on the LAN allowed to use FishLine's proxy port when allowLan is on.",
 		},
 	}
 }

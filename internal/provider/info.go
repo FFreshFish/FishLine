@@ -11,7 +11,7 @@ import "regexp"
 // header anyway (Usage).
 //
 // It is handed to the core as each Provider's exclude-filter, so these
-// entries never become nodes, and fish reads the files with it too
+// entries never become nodes, and fishline reads the files with it too
 // (Names, Servers). The core compiles it with regexp2, so it keeps to what
 // that and Go's regexp read alike, and has no backtick, which the core
 // splits exclude-filter on. Subscriptions write in either script, so

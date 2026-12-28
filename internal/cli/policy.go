@@ -3,11 +3,11 @@ package cli
 // Loosening the policy for agents (mcpPolicy) from the command line. A
 // command is the user's unless its environment names an agent (Agent), and
 // that environment stays behind on the way through `docker exec` and `ssh`:
-// an agent's `ssh host fish settings set mcpPolicy allow` reads as the
+// an agent's `ssh host fishline settings set mcpPolicy allow` reads as the
 // user's (in the Docker image, a command with no person's terminal is an
 // agent's: app_cli.go). So letting agents do more takes the person at a
 // terminal, typing the policy's name; tightening it takes nothing. The
-// running fish holds to it too (app_mcp.go's policyChange): without the
+// running fishline holds to it too (app_mcp.go's policyChange): without the
 // confirmation it refuses.
 
 import (
@@ -18,7 +18,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/fish/fish/internal/i18n"
+	"github.com/FishLine/FishLine/internal/i18n"
 )
 
 // ErrNoTerminal is Ask's answer where there is no terminal to ask at.
@@ -38,9 +38,9 @@ func looser(from, to string) bool {
 // policyMeans is what agents may do under the policy p, in a sentence.
 func policyMeans(p string) string {
 	if p == "allow" {
-		return i18n.T("agent（Claude Code、Codex、Cursor 等）修改 Fish 将不再询问你", "Agents (Claude Code, Codex, Cursor…) will change Fish without asking you")
+		return i18n.T("agent（Claude Code、Codex、Cursor 等）修改 FishLine 将不再询问你", "Agents (Claude Code, Codex, Cursor…) will change FishLine without asking you")
 	}
-	return i18n.T("agent 可以请求修改 Fish：应用每次先问你，daemon 会拒绝", "Agents may ask to change fish: the app asks you each time, and a daemon refuses")
+	return i18n.T("agent 可以请求修改 FishLine：应用每次先问你，daemon 会拒绝", "Agents may ask to change fishline: the app asks you each time, and a daemon refuses")
 }
 
 // askTimeout is how long confirmPolicy waits for an answer: a person's
@@ -59,8 +59,8 @@ func (c *Ctx) confirmPolicy(from, to string) error {
 		"mcpPolicy: %s → %s. %s.\nOnly you can allow this: if an agent ran this command, press Enter to cancel.\nType %s to confirm: "), from, to, policyMeans(to), to))
 	switch {
 	case errors.Is(err, ErrNoTerminal):
-		return fmt.Errorf(i18n.T("只有用户能放宽 agent 的权限（mcpPolicy %s → %s），而且要在终端里确认：在用户自己的终端里执行 `fish settings set mcpPolicy %s`（Docker 用 `docker exec -it`，SSH 用 `ssh -t`），或用 `fish tui`，或在应用的 设置 > MCP 里修改。",
-			"Only the user can let agents do more (mcpPolicy %s → %s), and confirms it at a terminal: `fish settings set mcpPolicy %s` in a terminal of their own (`docker exec -it` in Docker, `ssh -t` over SSH), `fish tui`, or Settings > MCP in the app."), from, to, to)
+		return fmt.Errorf(i18n.T("只有用户能放宽 agent 的权限（mcpPolicy %s → %s），而且要在终端里确认：在用户自己的终端里执行 `fishline settings set mcpPolicy %s`（Docker 用 `docker exec -it`，SSH 用 `ssh -t`），或用 `fishline tui`，或在应用的 设置 > MCP 里修改。",
+			"Only the user can let agents do more (mcpPolicy %s → %s), and confirms it at a terminal: `fishline settings set mcpPolicy %s` in a terminal of their own (`docker exec -it` in Docker, `ssh -t` over SSH), `fishline tui`, or Settings > MCP in the app."), from, to, to)
 	case err != nil:
 		return err
 	case !strings.EqualFold(strings.TrimSpace(answer), to):

@@ -13,9 +13,9 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/fish/fish/internal/mcp"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/mcp"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // meshSub is the setup of issue #695: a group whose node reaches a private
@@ -252,7 +252,7 @@ func TestImportedGroupTestURL(t *testing.T) {
 
 // TestImportedGroupTestURLMerged: merged under the user's rules, the
 // config's groups can be given one too, one that no route stands for
-// included, and fish's own groups keep their sites.
+// included, and fishline's own groups keep their sites.
 func TestImportedGroupTestURLMerged(t *testing.T) {
 	if testing.Short() {
 		t.Skip("starts the core")
@@ -279,7 +279,7 @@ func TestImportedGroupTestURLMerged(t *testing.T) {
 	}
 	st := a.settings.Get()
 	if st.GroupTestURL(v.ID, "MESH") != site.URL || st.GroupTestURL(v.ID, "AWG") != site.URL || len(st.RouteTargets) != 0 {
-		t.Errorf("saved %v, fish's %v", st.ImportedTestURLs, st.RouteTargets)
+		t.Errorf("saved %v, fishline's %v", st.ImportedTestURLs, st.RouteTargets)
 	}
 	if err := a.testRoute(context.Background(), routes.Default); err != nil {
 		t.Error(err)

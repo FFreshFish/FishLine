@@ -1,2 +1,2 @@
 "NSCameraUsageDescription" = "サブスクリプションやノードの QR コードを読み取るときだけ、カメラを使います。";
-"NSLocalNetworkUsageDescription" = "同じネットワーク上の Fish を見つけて、設定を送受信します。";
+"NSLocalNetworkUsageDescription" = "同じネットワーク上の FishLine を見つけて、設定を送受信します。";

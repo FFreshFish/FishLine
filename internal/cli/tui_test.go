@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 func TestParseKeys(t *testing.T) {
@@ -46,7 +46,7 @@ func TestClip(t *testing.T) {
 	}
 }
 
-// screen is a tui on a fake fish, in English, 100 by 24.
+// screen is a tui on a fake fishline, in English, 100 by 24.
 func screen(t *testing.T) (*tui, *[]string) {
 	t.Helper()
 	i18n.Set("en")
@@ -130,7 +130,7 @@ func footerText(ui *tui) string {
 	return text
 }
 
-// TestTUIPages: each page shows what fish answered, in a screen of the
+// TestTUIPages: each page shows what fishline answered, in a screen of the
 // terminal's size.
 func TestTUIPages(t *testing.T) {
 	ui, _ := screen(t)
@@ -143,7 +143,7 @@ func TestTUIPages(t *testing.T) {
 			t.Errorf("line %d is %d wide: %q", i, visWidth(l), l)
 		}
 	}
-	for _, want := range []string{"Fish", "● Node down", "1 Overview", "6 Settings", "●  Takeover", "●  System proxy", "○  TUN", "Allow LAN",
+	for _, want := range []string{"FishLine", "● Node down", "1 Overview", "6 Settings", "●  Takeover", "●  System proxy", "○  TUN", "Allow LAN",
 		"No subscription yet", "Press a to add one", "🇭🇰 香港 01 (Auto)", "[⏎] Toggle / choose node   [a] Add subscription   [m] Mode   [?] Help   [q] Quit"} {
 		if !strings.Contains(text(ui), want) {
 			t.Errorf("the overview lacks %q:\n%s", want, text(ui))
@@ -206,15 +206,15 @@ func TestTUIPages(t *testing.T) {
 	// The name is on the theme color: the nearest of 256, or the color
 	// itself where the terminal has them all; without one it is bold.
 	ui.set.Settings = map[string]json.RawMessage{"accent": json.RawMessage(`"#DDFB4C"`)}
-	if h := ui.view()[0]; !strings.Contains(h, "\x1b[1;30;48;5;191m Fish \x1b[0m") {
+	if h := ui.view()[0]; !strings.Contains(h, "\x1b[1;30;48;5;191m FishLine \x1b[0m") {
 		t.Errorf("the name: %q", h)
 	}
 	ui.c.env.Getenv = func(k string) string { return map[string]string{"COLORTERM": "truecolor"}[k] }
-	if h := ui.view()[0]; !strings.Contains(h, "\x1b[1;30;48;2;221;251;76m Fish \x1b[0m") {
+	if h := ui.view()[0]; !strings.Contains(h, "\x1b[1;30;48;2;221;251;76m FishLine \x1b[0m") {
 		t.Errorf("the name in true color: %q", h)
 	}
 	ui.set.Settings["accent"] = json.RawMessage(`"ink"`)
-	if h := ui.view()[0]; !strings.Contains(h, "\x1b[1mFish\x1b[0m") {
+	if h := ui.view()[0]; !strings.Contains(h, "\x1b[1mFishLine\x1b[0m") {
 		t.Errorf("the name without a theme color: %q", h)
 	}
 	if s := text(ui); !strings.Contains(s, "\x1b[33m● Node down") || !strings.Contains(s, "\x1b[1m▌\x1b[0m\x1b[7m●") ||
@@ -291,7 +291,7 @@ func TestTUISettingsTableAndFooter(t *testing.T) {
 			t.Errorf("the settings table shows %q:\n%s", raw, body)
 		}
 	}
-	if got, want := strings.TrimSpace(footerText(ui)), "allowLan · Devices on the same network can use Fish as their proxy"; got != want {
+	if got, want := strings.TrimSpace(footerText(ui)), "allowLan · Devices on the same network can use FishLine as their proxy"; got != want {
 		t.Errorf("selected detail = %q, want %q", got, want)
 	}
 
@@ -880,7 +880,7 @@ func TestLooser(t *testing.T) {
 	}
 }
 
-// TestTUIGone: when fish goes away the screen says so, and comes back
+// TestTUIGone: when fishline goes away the screen says so, and comes back
 // when it does.
 func TestTUIGone(t *testing.T) {
 	ui, _ := screen(t)
@@ -889,7 +889,7 @@ func TestTUIGone(t *testing.T) {
 	ui.c.cl.close()
 	ui.c.cl = nil
 	ui.poll(false)
-	if ui.err == nil || !strings.Contains(text(ui), "Fish isn't running") {
+	if ui.err == nil || !strings.Contains(text(ui), "FishLine isn't running") {
 		t.Fatalf("no word of it:\n%s", text(ui))
 	}
 	ui.c.env.Socket = good

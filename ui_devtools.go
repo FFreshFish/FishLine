@@ -14,8 +14,8 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/devtools"
-	"github.com/fish/fish/internal/i18n"
+	"github.com/FishLine/FishLine/internal/devtools"
+	"github.com/FishLine/FishLine/internal/i18n"
 )
 
 func toolName(id string) string {
@@ -57,9 +57,9 @@ func toolSub(id string) string {
 func toolStateWord(s string) string {
 	switch s {
 	case devtools.On:
-		return i18n.T("走 Fish", "Via Fish")
+		return i18n.T("走 FishLine", "Via FishLine")
 	case devtools.Off:
-		return i18n.T("不走", "Not via Fish")
+		return i18n.T("不走", "Not via FishLine")
 	case devtools.Other:
 		return i18n.T("走别的代理", "Another proxy")
 	case devtools.Stale:
@@ -87,15 +87,15 @@ func (u *UI) toolWhy(t devtools.Tool) string {
 	case t.Pending:
 		return i18n.T("配置已写入，重启 Colima 后生效", "Written. Takes effect when Colima restarts")
 	case t.State == devtools.Stale:
-		return fmt.Sprintf(i18n.T("指向 %d，Fish 现在用 %d，工具连不上代理", "Points at %d, but Fish now uses %d, so it can't reach the proxy"), t.Port, u.snap.Get().Settings.MixedPort)
+		return fmt.Sprintf(i18n.T("指向 %d，FishLine 现在用 %d，工具连不上代理", "Points at %d, but FishLine now uses %d, so it can't reach the proxy"), t.Port, u.snap.Get().Settings.MixedPort)
 	case t.Applied == devtools.AppliedProxy:
-		return i18n.T("已写入代理，指向 Fish 当前端口", "Proxy written, pointing at Fish's current port")
+		return i18n.T("已写入代理，指向 FishLine 当前端口", "Proxy written, pointing at FishLine's current port")
 	case t.Applied == devtools.AppliedDirect:
 		return i18n.T("已单独关闭这个工具的代理，直接连接", "Its proxy is turned off; it connects directly")
 	case t.Source == devtools.SourceFollow:
 		return i18n.T("继承终端的环境变量，没有单独配置", "Follows the terminal's environment, with no setting of its own")
 	case t.State == devtools.Other:
-		return fmt.Sprintf(i18n.T("指向 %s，不是 Fish 的端口", "Points at %s, which isn't Fish's port"), t.Value)
+		return fmt.Sprintf(i18n.T("指向 %s，不是 FishLine 的端口", "Points at %s, which isn't FishLine's port"), t.Value)
 	case t.Source == devtools.SourceOwn && t.State == devtools.On:
 		return fmt.Sprintf(i18n.T("你自己配的，指向 %s", "Your own setting, pointing at %s"), t.Value)
 	case t.Source == devtools.SourceOwn:
@@ -121,7 +121,7 @@ func toolsMissing(list []devtools.Tool) []devtools.Tool {
 	return out
 }
 
-// toolsAtRisk are those that fail without fish running.
+// toolsAtRisk are those that fail without fishline running.
 func toolsAtRisk(list []devtools.Tool) []devtools.Tool {
 	var out []devtools.Tool
 	for _, t := range list {
@@ -276,7 +276,7 @@ func (u *UI) toolsSection(p *pal) {
 				}).Style(style.FontSize(textMeta), style.TextColor(p.mute), style.NoWrap(true))
 			})
 			ui.Text(i18n.T("在终端里撤销全部：", "To undo all in a terminal: ")).Style(style.FontSize(textMeta), style.TextColor(p.mute), style.NoWrap(true))
-			ui.Text("fish devtools off").Style(style.Font(actMono), style.FontSize(textMeta), style.TextColor(p.ink2), style.NoWrap(true)).Selectable()
+			ui.Text("fishline devtools off").Style(style.Font(actMono), style.FontSize(textMeta), style.TextColor(p.ink2), style.NoWrap(true)).Selectable()
 		})
 	})
 }
@@ -400,11 +400,11 @@ func tbIn(p *pal, label string, primary, warn bool) ui.Element {
 	return b.Children(func() { ctlWord(p, label, col, 600) })
 }
 
-// toolsMine counts the tools whose setting fish wrote, and says whether
+// toolsMine counts the tools whose setting fishline wrote, and says whether
 // undoing them restarts Colima.
 func toolsMine(list []devtools.Tool) (n int, restarts bool) {
 	for _, t := range list {
-		if t.Source == devtools.SourceFish {
+		if t.Source == devtools.SourceFishLine {
 			n++
 			restarts = restarts || t.Restart
 		}
@@ -412,7 +412,7 @@ func toolsMine(list []devtools.Tool) (n int, restarts bool) {
 	return n, restarts
 }
 
-// toolsUndoAll is 全部撤销 in the head, while fish has written any tool's
+// toolsUndoAll is 全部撤销 in the head, while fishline has written any tool's
 // setting; with one that restarts Colima among them it asks twice.
 func (u *UI) toolsUndoAll(p *pal, ts *toolsUI, tools *ui.Memo[[]devtools.Tool]) {
 	ui.Show(func() bool { n, _ := toolsMine(tools.Get()); return n > 0 }, func() {
@@ -478,13 +478,13 @@ func checkWord(k devtools.Check) string {
 	took := fmt.Sprintf("%.1f s", k.Took.Seconds())
 	switch k.Result {
 	case devtools.CheckOK:
-		return fmt.Sprintf(i18n.T("✓ %s 经 Fish（%s）成功 · %s", "✓ %s went through Fish (%s) · %s"), k.What, k.Via, took)
+		return fmt.Sprintf(i18n.T("✓ %s 经 FishLine（%s）成功 · %s", "✓ %s went through FishLine (%s) · %s"), k.What, k.Via, took)
 	case devtools.CheckDirect:
-		return fmt.Sprintf(i18n.T("✗ %s 没有经过 Fish，直接连了出去", "✗ %s didn't go through Fish; it connected directly"), k.What)
+		return fmt.Sprintf(i18n.T("✗ %s 没有经过 FishLine，直接连了出去", "✗ %s didn't go through FishLine; it connected directly"), k.What)
 	case devtools.CheckElsewhere:
-		return fmt.Sprintf(i18n.T("✗ %s 连到了 %s，不是 Fish 的端口", "✗ %s connected to %s, which isn't Fish's port"), k.What, k.Via)
+		return fmt.Sprintf(i18n.T("✗ %s 连到了 %s，不是 FishLine 的端口", "✗ %s connected to %s, which isn't FishLine's port"), k.What, k.Via)
 	case devtools.CheckFailed:
-		return fmt.Sprintf(i18n.T("✗ %s 到了 Fish，但没有成功：%s", "✗ %s reached Fish but failed: %s"), k.What, k.Detail)
+		return fmt.Sprintf(i18n.T("✗ %s 到了 FishLine，但没有成功：%s", "✗ %s reached FishLine but failed: %s"), k.What, k.Detail)
 	}
 	return fmt.Sprintf(i18n.T("✗ 没测成：%s", "✗ Couldn't test: %s"), k.Detail)
 }
@@ -557,7 +557,7 @@ func (u *UI) toolActions(p *pal, ts *toolsUI, t devtools.Tool, testing func() bo
 			})
 		}
 		if t.State == devtools.On && devtools.Testable(t.ID) {
-			tb(p, i18n.T("测试", "Test"), false).Key("test").Tooltip(i18n.T("真的发一次请求，看它是不是经过 Fish", "Send a real request and see whether it goes through Fish")).OnClick(func() { u.testToolNow(t) })
+			tb(p, i18n.T("测试", "Test"), false).Key("test").Tooltip(i18n.T("真的发一次请求，看它是不是经过 FishLine", "Send a real request and see whether it goes through FishLine")).OnClick(func() { u.testToolNow(t) })
 		}
 		var acted bool
 		action := func(kind, label string, preview bool) {
@@ -613,9 +613,9 @@ func (u *UI) toolButton(p *pal, ts *toolsUI, t devtools.Tool, kind, label string
 		switch {
 		case kind != devtools.KindApply:
 		case t.Guard == devtools.GuardNeed:
-			b.Tooltip(i18n.T("Fish 不运行时，这个工具会连不上代理", "When Fish isn't running, this tool can't reach the proxy"))
+			b.Tooltip(i18n.T("FishLine 不运行时，这个工具会连不上代理", "When FishLine isn't running, this tool can't reach the proxy"))
 		case t.Guard == devtools.GuardAuto:
-			b.Tooltip(i18n.T("Fish 不运行时自动直连，不受影响", "When Fish isn't running, it connects directly"))
+			b.Tooltip(i18n.T("FishLine 不运行时自动直连，不受影响", "When FishLine isn't running, it connects directly"))
 		}
 	})
 }
@@ -716,7 +716,7 @@ func diffLinesOf(p *pal, lines []devtools.DiffLine) {
 }
 
 // askQuit quits, first saying what will stop working if anything will.
-// Only fish's own quit commands come here: the system's, which a logout
+// Only fishline's own quit commands come here: the system's, which a logout
 // also uses, must not be held up.
 func (u *UI) askQuit() {
 	if len(toolsAtRisk(u.snap.Peek().Tools)) == 0 {

@@ -10,9 +10,9 @@ import (
 
 	"golang.org/x/sys/windows"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/netif"
-	"github.com/fish/fish/internal/tun"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/netif"
+	"github.com/FishLine/FishLine/internal/tun"
 )
 
 // OS is Windows.

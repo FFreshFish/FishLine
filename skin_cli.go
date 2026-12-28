@@ -1,9 +1,9 @@
 package main
 
-// fish skin: the loop of whoever writes a skin pack (docs/skin-format.md),
+// fishline skin: the loop of whoever writes a skin pack (docs/skin-format.md),
 // an agent or a person. check validates a pack, render draws it to a PNG
 // with the real engine on a CPU painter, without the app running, new starts
-// one from a pack Fish has, guide says how to write one, and export copies
+// one from a pack FishLine has, guide says how to write one, and export copies
 // one out. None of it needs the source code. The commands that work on the
 // running app (list, use, back, remove) are internal/cli's.
 
@@ -27,26 +27,26 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/settings"
-	"github.com/fish/fish/internal/skinpack"
-	skinfiles "github.com/fish/fish/skins"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FishLine/FishLine/internal/skinpack"
+	skinfiles "github.com/FishLine/FishLine/skins"
 )
 
-const skinUsage = `fish skin check <dir>
-fish skin render <dir> [--surface app|app-map|window|map|card|adorn] [--appearance light|dark]
+const skinUsage = `fishline skin check <dir>
+fishline skin render <dir> [--surface app|app-map|window|map|card|adorn] [--appearance light|dark]
                   [--size 1280x800] [--scale 2] [--time 3.2] [--phase 5] [--lang zh|zh-Hant|en|ja]
                   [--only <id>[,<id>]] -o out.png
-fish skin new <id> [--from paper] [--dir .]
-fish skin guide [schema]
-fish skin export <id> [--dir .]
-fish skin key <dir>
+fishline skin new <id> [--from paper] [--dir .]
+fishline skin guide [schema]
+fishline skin export <id> [--dir .]
+fishline skin key <dir>
 
-fish skin list [--json]
-fish skin use <id|dir> [--json]
-fish skin back [--json]
-fish skin remove <id> [--json]
-fish skin submit <id|dir>`
+fishline skin list [--json]
+fishline skin use <id|dir> [--json]
+fishline skin back [--json]
+fishline skin remove <id> [--json]
+fishline skin submit <id|dir>`
 
 func runSkinCLI(args []string) error { return skinCLI(args, os.Stdout) }
 
@@ -67,12 +67,12 @@ func skinCLI(args []string, out io.Writer) error {
 		return skinCheck(pos[0], out)
 	case "render":
 		if len(pos) != 1 {
-			return errors.New("usage: fish skin render <dir> ... -o out.png")
+			return errors.New("usage: fishline skin render <dir> ... -o out.png")
 		}
 		return skinRender(pos[0], flags, out)
 	case "key":
 		if len(pos) != 1 {
-			return errors.New("usage: fish skin key <dir>")
+			return errors.New("usage: fishline skin key <dir>")
 		}
 		d, err := skinpack.Digest(pos[0])
 		if err != nil {
@@ -91,15 +91,15 @@ func skinCLI(args []string, out io.Writer) error {
 			_, err := out.Write(skinfiles.Schema)
 			return err
 		}
-		return errors.New("usage: fish skin guide [schema]")
+		return errors.New("usage: fishline skin guide [schema]")
 	case "export":
 		if len(pos) != 1 {
-			return errors.New("usage: fish skin export <id> [--dir .]")
+			return errors.New("usage: fishline skin export <id> [--dir .]")
 		}
 		return skinExport(pos[0], flags, out)
 	case "new":
 		if len(pos) != 1 {
-			return errors.New("usage: fish skin new <id> [--from paper] [--dir .]")
+			return errors.New("usage: fishline skin new <id> [--from paper] [--dir .]")
 		}
 		return skinNew(pos[0], flags, out)
 	}
@@ -378,7 +378,7 @@ func flagNum(flags map[string]string, name string, def float64) (float64, error)
 
 var packID = regexp.MustCompile(`^[a-z][a-z0-9-]{1,31}$`)
 
-// keptSkin are the files of the pack id that Fish has here (skinFiles).
+// keptSkin are the files of the pack id that FishLine has here (skinFiles).
 func keptSkin(id string) (fs.FS, error) {
 	data, err := mygo.App.Path(mygo.PathUserData)
 	if err != nil {
@@ -404,7 +404,7 @@ func skinExport(id string, flags map[string]string, out io.Writer) error {
 	return nil
 }
 
-// skinNew starts a pack named id in dir/id from one Fish has, built in,
+// skinNew starts a pack named id in dir/id from one FishLine has, built in,
 // downloaded or the user's own: its files, with the id, names and version
 // its own.
 func skinNew(id string, flags map[string]string, out io.Writer) error {
@@ -441,7 +441,7 @@ func skinNew(id string, flags map[string]string, out io.Writer) error {
 	if err != nil {
 		return err
 	}
-	fmt.Fprintf(out, "%s: from %s; edit skin.json, then: fish skin check %s, and fish skin use %s\n", dest, from, dest, dest)
+	fmt.Fprintf(out, "%s: from %s; edit skin.json, then: fishline skin check %s, and fishline skin use %s\n", dest, from, dest, dest)
 	return nil
 }
 

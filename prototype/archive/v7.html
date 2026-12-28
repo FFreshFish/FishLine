@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<title>Fish · 原型 v6</title>
+<title>FishLine · 原型 v6</title>
 <style>
 :root {
   color-scheme: light;
@@ -531,7 +531,7 @@ function render() {
   const word = { ok: "正常", degraded: "降级", error: "异常", off: "未接管" }[S.state];
   $("tbr").innerHTML = `<span class="state-mini ${S.state}"><i></i>${word}</span>`;
   $("breaking").innerHTML = S.state === "error"
-    ? `<div class="breaking"><span class="label">异常</span><span>系统代理被其他程序改掉了，网页流量现在没有经过 Fish。</span><button class="act" data-fix>${busy("fix") ? '<span class="shimmer">正在重新接管…</span>' : "重新接管"}</button></div>`
+    ? `<div class="breaking"><span class="label">异常</span><span>系统代理被其他程序改掉了，网页流量现在没有经过 FishLine。</span><button class="act" data-fix>${busy("fix") ? '<span class="shimmer">正在重新接管…</span>' : "重新接管"}</button></div>`
     : S.state === "degraded"
     ? `<div class="breaking warn"><span class="label">已处理</span><span>「开发」的东京 01 连续 3 次超时，已自动换到大阪 01。</span><button class="act" data-page="activity">查看</button></div>` : "";
   if (S.page === "home") {
@@ -647,7 +647,7 @@ const VIEWS = {
     const switching = busy("node:default");
     const locating = ex && ex.src === "unknown";
     let headline, deck;
-    if (off) { headline = "未接管"; deck = `Fish 现在没有接管任何流量，所有应用都<b>直接连接</b>互联网。点「接管」选择一种方式。`; }
+    if (off) { headline = "未接管"; deck = `FishLine 现在没有接管任何流量，所有应用都<b>直接连接</b>互联网。点「接管」选择一种方式。`; }
     else if (S.mode === "direct") { headline = "直接连接"; deck = `直连模式：所有流量<b>不经过任何节点</b>，规则暂停。适合排查网络问题。`; }
     else {
       headline = `<span class="flag">${flag(ex)}</span>${ex.name}`;
@@ -655,9 +655,9 @@ const VIEWS = {
     }
     if (off) return {
       normal: `<div class="pad hero-pad off-hero">
-        <div class="kicker">FISH</div>
+        <div class="kicker">FISHLINE</div>
         <h1 class="headline" data-m="exit-default">未接管</h1>
-        <div class="deck">所有应用都直接连接互联网，流量不经过 Fish。</div>
+        <div class="deck">所有应用都直接连接互联网，流量不经过 FishLine。</div>
         <div class="choose">
           <button class="choice ${busy("entry:sys") ? "busy" : ""}" data-entry="sys"><b class="${busy("entry:sys") ? "shimmer" : ""}">系统代理</b><span>${busy("entry:sys") ? "正在接管…" : "浏览器和大多数应用 · 推荐"}</span></button>
           <button class="choice ${busy("entry:tun") ? "busy" : ""}" data-entry="tun"><b class="${busy("entry:tun") ? "shimmer" : ""}">TUN</b><span>${busy("entry:tun") ? (S.tunInstalled ? "正在接管…" : "正在安装服务…") : "所有应用 · 首次需安装服务"}</span></button>
@@ -713,7 +713,7 @@ const VIEWS = {
       detail: `<div class="det">${detHead("模式", "模式与规则", "", "k-mode")}<div class="det-b">
         ${[["rule", "规则", "按规则把流量分到不同路由。日常就用这个。"], ["global", "全局", "所有流量都走「默认」路由的出口，规则暂停。临时需要时用。"], ["direct", "直连", "所有流量直接连接，不经过任何节点。排查网络问题时用。"]].map(([id, l, d]) => `
           <div class="dsec"><h4>${l}<small>${S.mode === id ? "当前" : ""}</small></h4><div class="muted" style="font-size:12.5px">${d}</div><button class="btn" data-mode="${id}">${busy("mode:" + id) ? '<span class="shimmer">切换中…</span>' : S.mode === id ? "✓ 使用中" : "切换"}</button></div>`).join("")}
-        <div class="dsec"><h4>规则<small>49 条 · Fish 默认模板</small></h4>
+        <div class="dsec"><h4>规则<small>49 条 · FishLine 默认模板</small></h4>
           <div class="kv">${ROUTES.map((r) => `<span><span class="sw" style="background:var(${r.color})"></span> ${r.name}</span><span>${r.nrules} 条 · ${r.rules}</span>`).join("")}</div>
           <button class="btn">编辑规则…</button></div></div></div>`,
     };
@@ -729,7 +729,7 @@ const VIEWS = {
         <div class="dsec"><h4><span data-m="tk-sys">系统代理</span><small>浏览器和大多数应用</small></h4>
           <div class="kv"><span>状态</span><span>${busy("entry:sys") ? '<span class="shimmer">正在应用…</span>' : sysOn ? (S.state === "error" ? '<b style="color:var(--signal)">被其他程序改掉了</b>（现在指向 127.0.0.1:1087）' : '<b style="color:var(--good)">生效中</b> · Wi-Fi、以太网') : "未使用"}</span>
             <span>地址</span><span class="num">HTTP / HTTPS / SOCKS → 127.0.0.1:7899</span>
-            <span>自检</span><span>每 5 秒确认系统代理仍指向 Fish</span>
+            <span>自检</span><span>每 5 秒确认系统代理仍指向 FishLine</span>
             <span>不走代理</span><span>localhost, 127.0.0.1, *.local, 192.168.0.0/16 <u>编辑</u></span></div>
           <button class="toggle ${sysOn ? "on" : ""} ${busy("entry:sys") ? "busy" : ""}" data-entry="sys"></button></div>
         <div class="dsec"><h4><span data-m="tk-tun">TUN</span><small>所有应用，包括不认系统代理的</small></h4>
@@ -845,7 +845,7 @@ function entryWord(id, word) {
 
 let tickerItems = [];
 function tickerHTML(n) {
-  if (!takeoverOn()) return `<div class="tk"><span></span><span class="muted">没有经过 Fish 的流量</span></div>`;
+  if (!takeoverOn()) return `<div class="tk"><span></span><span class="muted">没有经过 FishLine 的流量</span></div>`;
   return tickerItems.slice(0, n).map(([t, a, b, bad], i) => `<div class="tk ${i === 0 ? "new" : ""} ${bad ? "bad" : ""}"><span class="num">${t}</span><span>${a} <span style="color:var(--mute)">· ${b}</span></span></div>`).join("");
 }
 function pushTicker() {

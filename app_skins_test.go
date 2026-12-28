@@ -16,11 +16,11 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/cli"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/mcp"
-	"github.com/fish/fish/internal/settings"
-	"github.com/fish/fish/internal/skinpack"
+	"github.com/FishLine/FishLine/internal/cli"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/mcp"
+	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FishLine/FishLine/internal/skinpack"
 )
 
 // skinsApp is cliApp with a skin store of its own and drawing faked. frost
@@ -231,7 +231,7 @@ func TestSkinTools(t *testing.T) {
 	if n := strings.Count(string(b), `"type":"image"`); n != 2 || !strings.Contains(string(b), base64.StdEncoding.EncodeToString([]byte("PNG app dark"))) {
 		t.Errorf("preview: %d images: %.300s", n, b)
 	}
-	// One Fish has, by its id. What draws it checks that the folder is
+	// One FishLine has, by its id. What draws it checks that the folder is
 	// called what the skin is.
 	drawn := ""
 	drawSkin = func(_ context.Context, dir, _, _ string) ([]byte, error) {
@@ -322,7 +322,7 @@ func TestSkinSubmitAsks(t *testing.T) {
 	submit := func(agent string, ask func(string) (string, error)) (int, string) {
 		var out, errOut bytes.Buffer
 		code := cli.Run(cli.Env{Args: []string{"skin", "submit", frost}, Stdout: &out, Stderr: &errOut, Socket: cliSocket(a.dataDir), Ask: ask,
-			Getenv: func(k string) string { return map[string]string{"FISH_AGENT": agent}[k] },
+			Getenv: func(k string) string { return map[string]string{"FISHLINE_AGENT": agent}[k] },
 			SubmitSkin: func(ctx context.Context, args []string, confirm func(cli.SkinSubmission) error) error {
 				return submitSkinTo(ctx, args, confirm, &out, gh)
 			}})

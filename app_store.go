@@ -1,10 +1,10 @@
 package main
 
-// What Fish sells in itself, through the App Store, each bought once:
+// What FishLine sells in itself, through the App Store, each bought once:
 //
-//   - "Fish: Central Network Manager", on an iPhone and an iPad, which
+//   - "FishLine: Central Network Manager", on an iPhone and an iPad, which
 //     unlocks 请求处理 (app_process.go);
-//   - "Fish for Apple TV", which lets an Apple TV turn the VPN on. It is
+//   - "FishLine for Apple TV", which lets an Apple TV turn the VPN on. It is
 //     bought there, or on an iPhone or an iPad: one app on the App Store,
 //     whose purchases an Apple Account has on all of them.
 //
@@ -22,17 +22,17 @@ import (
 	"sync"
 	"time"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/iosstore"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/iosstore"
 )
 
 // The names are the same in every language, and in the App Store, which
 // takes 30 characters; the products are App Store Connect's.
 const (
-	managerName    = "Fish: Central Network Manager"
-	managerProduct = "com.fish.app.manager"
-	tvName         = "Fish for Apple TV"
-	tvProduct      = "com.fish.app.tv"
+	managerName    = "FishLine: Central Network Manager"
+	managerProduct = "com.fishline.app.manager"
+	tvName         = "FishLine for Apple TV"
+	tvProduct      = "com.fishline.app.tv"
 )
 
 // ownedFile keeps what is known to be bought, for a start before the App
@@ -144,7 +144,7 @@ func (a *App) owns(id string) bool {
 func (a *App) ownsManager() bool { return a.owns(managerProduct) }
 
 func errNotOwned() error {
-	return errors.New(i18n.T("这项功能要先解锁 Fish: Central Network Manager", "This needs Fish: Central Network Manager unlocked first"))
+	return errors.New(i18n.T("这项功能要先解锁 FishLine: Central Network Manager", "This needs FishLine: Central Network Manager unlocked first"))
 }
 
 // setOwned keeps the App Store's answer for product id, and says whether it

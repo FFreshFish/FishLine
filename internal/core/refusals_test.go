@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fish/fish/internal/devnet"
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/devnet"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 // The real core names every line that refuses as Refusals has it: each kind
@@ -28,7 +28,7 @@ func TestRefusalsAsTheCoreNamesThem(t *testing.T) {
 			p := quicPlan("ai", "media", routes.Default)
 			p.SetLocked("ai", true)
 			id := p.AddRuleSet(users, "ai", "list", "https://x.example/a.yaml")
-			if err := os.WriteFile(filepath.Join(dir, "set.yaml"), []byte("payload:\n  - DOMAIN-SUFFIX,set.fish-test.dev\n"), 0o600); err != nil {
+			if err := os.WriteFile(filepath.Join(dir, "set.yaml"), []byte("payload:\n  - DOMAIN-SUFFIX,set.fishline-test.dev\n"), 0o600); err != nil {
 				t.Fatal(err)
 			}
 			in := devInput("rule", devnet.Overlay{})

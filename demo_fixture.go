@@ -2,14 +2,14 @@ package main
 
 // The demo state: the interface over a realistic snapshot with no core
 // behind it. The tests draw it, the website's screenshots are of it, and
-// fish skin render --surface app shows a pack wearing it (skin_cli.go).
+// fishline skin render --surface app shows a pack wearing it (skin_cli.go).
 
 import (
 	"fmt"
 	"sync"
 	"time"
 
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 // fixture is a realistic state for rendering the interface without a core.
@@ -92,7 +92,7 @@ func fixtureTick(i int) Tick {
 }
 
 // demoNow is the moment the demo's times are relative to: the wall clock,
-// or a fixed instant while fish skin render draws a cover, so the same
+// or a fixed instant while fishline skin render draws a cover, so the same
 // pack gives the same bytes.
 var demoNow = time.Now
 

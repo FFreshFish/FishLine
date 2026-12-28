@@ -7,11 +7,11 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // flutterPrefs is what the Flutter app kept outside files/core: its
-// SharedPreferences "fish" (shared_prefs/fish.xml, every value a string,
+// SharedPreferences "fishline" (shared_prefs/fishline.xml, every value a string,
 // set from Dart over the shell channel or by its Kotlin), and whether the
 // user wanted the VPN on (no_backup/vpn.wanted, kept through kills and
 // updates so the VPN came back).
@@ -50,7 +50,7 @@ func (p flutterPrefs) applyLook(s *settings.Settings) {
 
 func readFlutterPrefs(appDir string) flutterPrefs {
 	p := flutterPrefs{values: map[string]string{}}
-	if b, err := os.ReadFile(filepath.Join(appDir, "shared_prefs", "fish.xml")); err == nil {
+	if b, err := os.ReadFile(filepath.Join(appDir, "shared_prefs", "fishline.xml")); err == nil {
 		var m struct {
 			Strings []struct {
 				Name  string `xml:"name,attr"`

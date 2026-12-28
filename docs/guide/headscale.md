@@ -1,15 +1,15 @@
 # Mesh networks and VPNs
 
-Fish works alongside Tailscale, WireGuard, ZeroTier, EasyTier and company VPNs: their addresses stay off the proxy nodes. How differs between computers and Android:
+FishLine works alongside Tailscale, WireGuard, ZeroTier, EasyTier and company VPNs: their addresses stay off the proxy nodes. How differs between computers and Android:
 
-- **macOS, Windows, Linux**: keep using each one's own client. Fish finds their networks and DNS by itself, with nothing to set.
-- **Android**: the system allows one VPN at a time. Fish carries a Tailscale node of its own, for Tailscale's servers or a self-hosted [Headscale](https://github.com/juanfont/headscale); other mesh networks can't run alongside Fish for now.
+- **macOS, Windows, Linux**: keep using each one's own client. FishLine finds their networks and DNS by itself, with nothing to set.
+- **Android**: the system allows one VPN at a time. FishLine carries a Tailscale node of its own, for Tailscale's servers or a self-hosted [Headscale](https://github.com/juanfont/headscale); other mesh networks can't run alongside FishLine for now.
 
-WireGuard can also be imported into Fish as a node, on every system: see [WireGuard as a node](#wireguard-as-a-node).
+WireGuard can also be imported into FishLine as a node, on every system: see [WireGuard as a node](#wireguard-as-a-node).
 
 ## On a computer
 
-Settings › Developer networks shows what Fish found. Turning off "Keep developer networks direct" leaves all of it alone.
+Settings › Developer networks shows what FishLine found. Turning off "Keep developer networks direct" leaves all of it alone.
 
 ### Tailscale and Headscale
 
@@ -19,68 +19,68 @@ Log the Tailscale client in to Headscale, for example:
 tailscale up --login-server https://headscale.example.com
 ```
 
-Fish reads the client's state every 20 seconds, and on macOS also a few seconds after an interface or route changes. It sends these direct, in rule, global and direct mode alike:
+FishLine reads the client's state every 20 seconds, and on macOS also a few seconds after an interface or route changes. It sends these direct, in rule, global and direct mode alike:
 
 - addresses in `100.64.0.0/10` and `fd7a:115c:a1e0::/48`
 - MagicDNS names: the suffix comes from the client's state, so Headscale's `base_domain` is treated as `ts.net` is, with nothing to fill in
 - short host names, as in `ssh mybox`
 - subnet routes, and the Split DNS domains an admin set (also read from `tailscale dns status`, so they keep working with `--accept-dns=false`)
 
-When TUN is on and Tailscale has **Use Tailscale DNS** (`--accept-dns=true`) enabled, Developer networks shows the detected **Tailscale MagicDNS** and **Tailscale Split DNS** rows and warns to turn off **Use Tailscale DNS** (`tailscale set --accept-dns=false`) so domain-based routing under TUN keeps working while Fish handles MagicDNS and Split DNS automatically.
+When TUN is on and Tailscale has **Use Tailscale DNS** (`--accept-dns=true`) enabled, Developer networks shows the detected **Tailscale MagicDNS** and **Tailscale Split DNS** rows and warns to turn off **Use Tailscale DNS** (`tailscale set --accept-dns=false`) so domain-based routing under TUN keeps working while FishLine handles MagicDNS and Split DNS automatically.
 
 An exit node takes all traffic: see [VPNs that take all traffic](#vpns-that-take-all-traffic) below. How all this is done is in [developer networks](../dev-network.md).
 
 ### WireGuard, ZeroTier, EasyTier and company VPNs
 
-Fish goes by the interface, not the client: it reads the system's routing table, and when a VPN's interface carries routes for only some networks, those networks leave by that interface and stay off the proxy, in rule, global and direct mode alike. Mesh networks and company VPNs that route only the internal network all look like this, so WireGuard, ZeroTier, EasyTier, OpenVPN and company VPNs need no support of their own.
+FishLine goes by the interface, not the client: it reads the system's routing table, and when a VPN's interface carries routes for only some networks, those networks leave by that interface and stay off the proxy, in rule, global and direct mode alike. Mesh networks and company VPNs that route only the internal network all look like this, so WireGuard, ZeroTier, EasyTier, OpenVPN and company VPNs need no support of their own.
 
-DNS the system splits by domain keeps asking the servers it names: Fish reads `scutil --dns` (with `/etc/resolver/*`) on macOS, the NRPT and the adapters' DNS suffixes on Windows, and systemd-resolved on Linux.
+DNS the system splits by domain keeps asking the servers it names: FishLine reads `scutil --dns` (with `/etc/resolver/*`) on macOS, the NRPT and the adapters' DNS suffixes on Windows, and systemd-resolved on Linux.
 
 What was found is under Other VPNs and Split DNS in Developer networks. For what wasn't, such as a VPN that gives DNS but no routes, add the domain suffix or network to My internal networks, as `corp.example` or `10.8.0.0/16`; it applies to the system proxy, DNS, rules and TUN at once. For a company VPN that has to see names resolved to recognize its connections, see [With a company VPN on, some sites that go direct fail once TUN is on](faq.md#with-a-company-vpn-on-some-sites-that-go-direct-fail-once-tun-is-on).
 
 ### VPNs that take all traffic
 
-Some VPNs take all traffic: WireGuard with `AllowedIPs` of `0.0.0.0/0`, Tailscale with an exit node, a company VPN in full tunnel. They and Fish's TUN both want the default route; Fish doesn't work around it, and Developer networks warns about it. Keep one of them on, or have the VPN route only its own networks, for WireGuard by setting `AllowedIPs` to the peers' networks.
+Some VPNs take all traffic: WireGuard with `AllowedIPs` of `0.0.0.0/0`, Tailscale with an exit node, a company VPN in full tunnel. They and FishLine's TUN both want the default route; FishLine doesn't work around it, and Developer networks warns about it. Keep one of them on, or have the VPN route only its own networks, for WireGuard by setting `AllowedIPs` to the peers' networks.
 
 ## On Android
 
-Android has one VPN at a time, so while Fish is on, the Tailscale, WireGuard, ZeroTier and EasyTier apps can't be. A mesh network has to run inside Fish:
+Android has one VPN at a time, so while FishLine is on, the Tailscale, WireGuard, ZeroTier and EasyTier apps can't be. A mesh network has to run inside FishLine:
 
 - **Tailscale and Headscale**: the built-in Tailscale node, below.
 - **WireGuard**: import it as a node, see [WireGuard as a node](#wireguard-as-a-node).
-- **ZeroTier, EasyTier**: not built in yet, so they can't be used alongside Fish for now.
+- **ZeroTier, EasyTier**: not built in yet, so they can't be used alongside FishLine for now.
 
 ### Built-in Tailscale
 
 Open Settings › Tailscale, under Devices & data.
 
-1. Turn on Built-in Tailscale. Fish's VPN has to be on, and the Tailscale app off. The rows below show once it is on.
+1. Turn on Built-in Tailscale. FishLine's VPN has to be on, and the Tailscale app off. The rows below show once it is on.
 2. **Control server**: Headscale's address, such as `https://headscale.example.com`. http works too, for a Headscale without TLS. Empty is Tailscale's own server.
-3. **MagicDNS domain**: shown once a control server is set. Fill in the `base_domain` of Headscale's config, such as `tail.example.com`. Fish can't ask the node for it, so it has to be written here; without it the tailnet's devices are reachable only by their `100.x` addresses. It can't be the control server's domain or one above it (not `example.com` for `headscale.example.com`), or the login page would be sent into the node before it has logged in. Headscale refuses such a `base_domain` too.
-4. **Device name**: the name on the tailnet; empty is `fish-android`.
+3. **MagicDNS domain**: shown once a control server is set. Fill in the `base_domain` of Headscale's config, such as `tail.example.com`. FishLine can't ask the node for it, so it has to be written here; without it the tailnet's devices are reachable only by their `100.x` addresses. It can't be the control server's domain or one above it (not `example.com` for `headscale.example.com`), or the login page would be sent into the node before it has logged in. Headscale refuses such a `base_domain` too.
+4. **Device name**: the name on the tailnet; empty is `fishline-android`.
 5. Log in, either way:
    - **In a browser**: Log in › Open the login link, and register the device on the server as Headscale's page says.
-   - **With an auth key**: fill in Auth key with a key made on the server with `headscale preauthkeys create`. Hex keys and `hskey-auth-…` keys both work. The key is used only for the first login, after which Fish keeps the login, so a one-off key is best.
+   - **With an auth key**: fill in Auth key with a key made on the server with `headscale preauthkeys create`. Hex keys and `hskey-auth-…` keys both work. The key is used only for the first login, after which FishLine keeps the login, so a one-off key is best.
 
 Log in automatically, on by default, brings the tailnet up with the VPN, so Log in isn't needed each time.
 
-Once logged in, `100.64.0.0/10`, `*.ts.net` and the names under the MagicDNS domain go through the built-in node in every mode, and everything else as before. Fish fetches subscriptions that live on the tailnet through it too.
+Once logged in, `100.64.0.0/10`, `*.ts.net` and the names under the MagicDNS domain go through the built-in node in every mode, and everything else as before. FishLine fetches subscriptions that live on the tailnet through it too.
 
 ### Accept subnet routes
 
 When the tailnet has a subnet router (a machine that advertises a network with `tailscale up --advertise-routes=192.168.50.0/24`, approved in the admin console), the phone can reach the devices behind it that don't run Tailscale, such as a NAS at home.
 
 1. Turn on Accept subnet routes. It is off by default.
-2. Under it, list the networks in Subnets, one an entry, such as `192.168.50.0/24`. Fish can't read which routes the tailnet approved, so they are written here, matching what was approved.
+2. Under it, list the networks in Subnets, one an entry, such as `192.168.50.0/24`. FishLine can't read which routes the tailnet approved, so they are written here, matching what was approved.
 
 Once it is on, the built-in node accepts the subnet routers' routes, and the networks listed go through it in every mode, ahead of the LAN's direct connections: with `192.168.50.0/24` listed, `192.168.50.x` goes by the tailnet while `192.168.1.x` and other private addresses stay direct, and everything else goes as before.
 
-- IPv4 networks only: Fish's VPN on Android carries IPv4 alone, so an IPv6 network wouldn't reach the node.
+- IPv4 networks only: FishLine's VPN on Android carries IPv4 alone, so an IPv6 network wouldn't reach the node.
 - An address is kept as its network: `192.168.50.7/24` is saved as `192.168.50.0/24`. For one device, write `/32`.
 - `0.0.0.0/0` isn't taken, nor a network that overlaps the tailnet's own `100.64.0.0/10`, which goes by the tailnet anyway.
 - When the phone's Wi-Fi is the same network as one listed, say both are `192.168.1.0/24`, all of it goes by the tailnet and the devices on the phone's own LAN can't be reached. A remote network is best kept apart from the Wi-Fi you use.
 - If a route is revoked in the admin console or the subnet router goes offline, the network still goes by the tailnet and fails to connect. To have it direct again, remove it here or turn the switch off.
-- Reach the subnet's devices by IP: Fish can't resolve the remote LAN's own names, such as `nas.lan`.
+- Reach the subnet's devices by IP: FishLine can't resolve the remote LAN's own names, such as `nas.lan`.
 
 ### Changing the control server
 
@@ -90,7 +90,7 @@ Log out only makes this device forget its login; the control server still lists 
 
 ## WireGuard as a node
 
-WireGuard is one of the protocols of Fish's core, imported like any other node: a `wireguard://` or `wg://` link, or a `type: wireguard` node in a Clash config. That suits a WireGuard server at home or on your own machine, on every system alike, and on Android it takes no VPN slot of its own.
+WireGuard is one of the protocols of FishLine's core, imported like any other node: a `wireguard://` or `wg://` link, or a `type: wireguard` node in a Clash config. That suits a WireGuard server at home or on your own machine, on every system alike, and on Android it takes no VPN slot of its own.
 
 To send only some networks through it, such as `192.168.50.0/24` at home, make a route group fixed to the node and add a rule for that network: see [Route groups and nodes](routes.md). WireGuard is UDP only, so as the exit of a [composite node](chain.md) its entry has to carry UDP.
 

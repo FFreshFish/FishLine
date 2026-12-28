@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/routes"
 	"gopkg.in/yaml.v3"
 )
 
@@ -16,7 +16,7 @@ import (
 // it has passed the check: one refused leaves the running core as it was.
 func TestApplyRenew(t *testing.T) {
 	bin := coreBin(t)
-	dir, err := os.MkdirTemp("", "fish")
+	dir, err := os.MkdirTemp("", "fishline")
 	if err != nil {
 		t.Fatal(err)
 	}

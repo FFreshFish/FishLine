@@ -18,8 +18,8 @@ import (
 
 	"golang.org/x/sys/unix"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/tun"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/tun"
 )
 
 // OS is macOS.
@@ -59,7 +59,7 @@ func (d *darwin) Forwarding() (bool, error) {
 }
 
 func (d *darwin) rulePath() string {
-	return fmt.Sprintf("/private/etc/sudoers.d/fish-gateway-%d", d.uid)
+	return fmt.Sprintf("/private/etc/sudoers.d/fishline-gateway-%d", d.uid)
 }
 
 func (d *darwin) Ready() bool { return ruleInstalled(d.rulePath()) }
@@ -87,7 +87,7 @@ func forwardCmd(on bool) []string {
 // rule is the sudoers rule for uid. A user is named by "#uid", so that no
 // name needs escaping.
 func rule(uid int) string {
-	return fmt.Sprintf("# Written by fish for its gateway mode: lets this user turn IPv4\n"+
+	return fmt.Sprintf("# Written by fishline for its gateway mode: lets this user turn IPv4\n"+
 		"# forwarding on and off without a password. Delete the file to undo it.\n"+
 		"#%d ALL = (root) NOPASSWD: %s, %s\n", uid, strings.Join(forwardCmd(false), " "), strings.Join(forwardCmd(true), " "))
 }
@@ -132,9 +132,9 @@ func (d *darwin) Prepare(prompt string, before ...tun.Step) error {
 	return nil
 }
 
-// KeepAwake runs caffeinate for as long as fish runs: -i keeps the
+// KeepAwake runs caffeinate for as long as fishline runs: -i keeps the
 // system from idle sleep, -s from sleep altogether on power. It ends by
-// itself if fish goes away without stopping it.
+// itself if fishline goes away without stopping it.
 func (d *darwin) KeepAwake() (func(), error) {
 	cmd := exec.Command("/usr/bin/caffeinate", "-i", "-s", "-w", strconv.Itoa(os.Getpid()))
 	if err := cmd.Start(); err != nil {
@@ -152,7 +152,7 @@ func (d *darwin) AnswersDNS(addr string) bool { return answersDNS(addr, time.Sec
 
 func (d *darwin) Network() Network {
 	n := Network{}
-	// The system's primary interface, unless it is a tunnel: TUN (fish's
+	// The system's primary interface, unless it is a tunnel: TUN (fishline's
 	// own, or another VPN's) is often primary, and not on the LAN.
 	if iface, router := primary(); physical(iface) {
 		if ifc, err := net.InterfaceByName(iface); err == nil {

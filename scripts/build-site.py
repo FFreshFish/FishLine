@@ -38,7 +38,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "site"
 OUT = ROOT / "build" / "site"
 TABLE = ROOT / "scripts" / "site-i18n.json"
-SITE = "https://fish.dev/"
+SITE = "https://fishline.dev/"
 
 # Each language: its directory, its <html lang>, its Open Graph locale, its
 # name in itself, and the language its screenshots and link card are in (the
@@ -164,10 +164,10 @@ def sitemap():
 
 
 def moved(to):
-    return ('<!DOCTYPE html>\n<html lang="en">\n<meta charset="utf-8">\n<title>Fish</title>\n'
+    return ('<!DOCTYPE html>\n<html lang="en">\n<meta charset="utf-8">\n<title>FishLine</title>\n'
             '<link rel="canonical" href="%s%s">\n<meta name="robots" content="noindex">\n'
             '<meta http-equiv="refresh" content="0; url=/%s">\n'
-            '<p><a href="/%s">fish.dev/%s</a></p>\n' % (SITE, to, to, to, to))
+            '<p><a href="/%s">fishline.dev/%s</a></p>\n' % (SITE, to, to, to, to))
 
 
 def main():

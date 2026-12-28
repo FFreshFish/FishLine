@@ -16,8 +16,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/settings"
 	"gopkg.in/yaml.v3"
 )
 
@@ -28,11 +28,11 @@ var coreFinish func(map[string]any) error
 const (
 	// droidUser is the user name of the probe's and the app's own login,
 	// and of the login sharing with the LAN makes.
-	droidUser = "fish"
+	droidUser = "fishline"
 	// selfListener is the core's listener for the app's own requests.
-	selfListener = "fish-self"
+	selfListener = "fishline-self"
 	// probeListener is core.BuildConfig's listener for the probes.
-	probeListener = "fish-probe"
+	probeListener = "fishline-probe"
 )
 
 // droidLock is what lockListeners gives the listeners of the app's own.

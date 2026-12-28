@@ -48,7 +48,7 @@ func TestMCPTLSWanted(t *testing.T) {
 // at every start, a new one only for a name it lacks.
 func TestMCPTLSSelfSigned(t *testing.T) {
 	dir := t.TempDir()
-	env := map[string]string{mcpTLSEnv: "on", mcpTLSHostsEnv: "fish-home.lan, 192.168.1.5"}
+	env := map[string]string{mcpTLSEnv: "on", mcpTLSHostsEnv: "fishline-home.lan, 192.168.1.5"}
 	getenv := func(k string) string { return env[k] }
 
 	if _, err := mcpHTTPTLS(dir, getenv, false); err == nil {
@@ -67,7 +67,7 @@ func TestMCPTLSSelfSigned(t *testing.T) {
 		}
 	}
 	leaf := tl.config.Certificates[0].Leaf
-	for _, h := range []string{"localhost", "127.0.0.1", "fish-home.lan", "192.168.1.5"} {
+	for _, h := range []string{"localhost", "127.0.0.1", "fishline-home.lan", "192.168.1.5"} {
 		if err := leaf.VerifyHostname(h); err != nil {
 			t.Errorf("%s: %v", h, err)
 		}
@@ -78,7 +78,7 @@ func TestMCPTLSSelfSigned(t *testing.T) {
 	// Trusted as it is, it verifies: it is its own root.
 	pool := x509.NewCertPool()
 	pool.AppendCertsFromPEM(tl.cert)
-	if _, err := leaf.Verify(x509.VerifyOptions{Roots: pool, DNSName: "fish-home.lan"}); err != nil {
+	if _, err := leaf.Verify(x509.VerifyOptions{Roots: pool, DNSName: "fishline-home.lan"}); err != nil {
 		t.Errorf("verify: %v", err)
 	}
 
@@ -86,7 +86,7 @@ func TestMCPTLSSelfSigned(t *testing.T) {
 	if err != nil || again.fingerprint != tl.fingerprint {
 		t.Fatalf("made anew: %v %s, was %s", err, again.fingerprint, tl.fingerprint)
 	}
-	env[mcpTLSHostsEnv] = "fish-home.lan nas.example.net"
+	env[mcpTLSHostsEnv] = "fishline-home.lan nas.example.net"
 	renamed, err := mcpHTTPTLS(dir, getenv, true)
 	if err != nil || renamed.fingerprint == tl.fingerprint || renamed.config.Certificates[0].Leaf.VerifyHostname("nas.example.net") != nil {
 		t.Fatalf("a new name kept the old certificate: %v", err)
@@ -166,9 +166,9 @@ func mcpPost(t *testing.T, c *http.Client, url, token, session string, msg any) 
 	return resp, out
 }
 
-// End to end: fish serves MCP over HTTPS with its own certificate, says
+// End to end: fishline serves MCP over HTTPS with its own certificate, says
 // where in the data folder, and a client that trusts the certificate
-// `fish mcp cert` prints gets the gateway's tools; a remote session can't
+// `fishline mcp cert` prints gets the gateway's tools; a remote session can't
 // add a file of this machine.
 func TestMCPHTTPServesTLS(t *testing.T) {
 	a, _, _ := mcpApp(t)
@@ -200,23 +200,23 @@ func TestMCPHTTPServesTLS(t *testing.T) {
 		t.Errorf("get_status: %v", v)
 	}
 
-	// What `fish mcp token` and `fish mcp cert` say, from a shell
-	// without the service's environment: the running fish's endpoint.
+	// What `fishline mcp token` and `fishline mcp cert` say, from a shell
+	// without the service's environment: the running fishline's endpoint.
 	none := func(string) string { return "" }
 	var out, errOut, cert bytes.Buffer
-	if err := printMCPToken(&out, &errOut, a.dataDir, none, mcpTokenOpts{name: "fish-home"}); err != nil {
+	if err := printMCPToken(&out, &errOut, a.dataDir, none, mcpTokenOpts{name: "fishline-home"}); err != nil {
 		t.Fatal(err)
 	}
 	url := mcpClientURL(run.Listen, true)
-	if !strings.Contains(out.String(), "claude mcp add --transport http fish-home "+url) || !strings.Contains(out.String(), run.Fingerprint) ||
-		!strings.Contains(out.String(), "NODE_EXTRA_CA_CERTS=fish-home.pem") {
+	if !strings.Contains(out.String(), "claude mcp add --transport http fishline-home "+url) || !strings.Contains(out.String(), run.Fingerprint) ||
+		!strings.Contains(out.String(), "NODE_EXTRA_CA_CERTS=fishline-home.pem") {
 		t.Errorf("token:\n%s", out.String())
 	}
 	if err := printMCPCert(&cert, a.dataDir, none); err != nil {
 		t.Fatal(err)
 	}
 	if bytes.Contains(cert.Bytes(), []byte("PRIVATE KEY")) {
-		t.Fatal("fish mcp cert printed the key")
+		t.Fatal("fishline mcp cert printed the key")
 	}
 	token, _, err := mcpHTTPToken(a.dataDir, none, false)
 	if err != nil {
@@ -229,7 +229,7 @@ func TestMCPHTTPServesTLS(t *testing.T) {
 	}
 	pool := x509.NewCertPool()
 	if !pool.AppendCertsFromPEM(cert.Bytes()) {
-		t.Fatal("no certificate in fish mcp cert's output")
+		t.Fatal("no certificate __KEEP_IN_FISHLINE__mcp cert's output")
 	}
 	c := &http.Client{Transport: &http.Transport{TLSClientConfig: &tls.Config{RootCAs: pool}}}
 	resp, init := mcpPost(t, c, url, token, "", map[string]any{"jsonrpc": "2.0", "id": 1, "method": "initialize",

@@ -73,8 +73,8 @@ func TestBarClasses(t *testing.T) {
 	}
 }
 
-// TestBarWaits: with fish not running the bar says so and goes on, and
-// takes up the speeds once fish is there, without being started again.
+// TestBarWaits: with fishline not running the bar says so and goes on, and
+// takes up the speeds once fishline is there, without being started again.
 func TestBarWaits(t *testing.T) {
 	dir, err := os.MkdirTemp("", "bb")
 	if err != nil {
@@ -88,10 +88,10 @@ func TestBarWaits(t *testing.T) {
 	done := make(chan int)
 	go func() { env.Args = []string{"bar"}; done <- Run(env) }()
 
-	if v := decodeBar(t, <-w.lines); v.Alt != "stopped" || v.Text != "Fish" {
+	if v := decodeBar(t, <-w.lines); v.Alt != "stopped" || v.Text != "FishLine" {
 		t.Fatalf("not running: %+v", v)
 	}
-	// fish comes up: the bar is at a socket of its own name, so point it there.
+	// fishline comes up: the bar is at a socket of its own name, so point it there.
 	socket, _ := fake(t, map[string]func(map[string]any) (any, error){
 		"get_status": func(map[string]any) (any, error) { return statusJSON, nil },
 	})
@@ -109,7 +109,7 @@ func TestBarWaits(t *testing.T) {
 				return
 			}
 		case <-ctx.Done():
-			t.Fatal("the bar never saw Fish come up")
+			t.Fatal("the bar never saw FishLine come up")
 		}
 	}
 }

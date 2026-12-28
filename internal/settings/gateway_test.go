@@ -42,7 +42,7 @@ func TestGatewaySaved(t *testing.T) {
 	if err := again.Get().Validate(); err != nil {
 		t.Fatal(err)
 	}
-	// Resetting the core's options leaves it: it decides who reaches fish.
+	// Resetting the core's options leaves it: it decides who reaches fishline.
 	s := again.Get()
 	s.ResetCore()
 	if !s.Gateway {

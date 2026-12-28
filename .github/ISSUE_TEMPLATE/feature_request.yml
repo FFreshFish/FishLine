@@ -1,5 +1,5 @@
 name: Feature request / 功能建议
-description: Something fish could do, or do better. / fish 可以做的，或者可以做得更好的事。
+description: Something fishline could do, or do better. / fishline 可以做的，或者可以做得更好的事。
 labels: [enhancement]
 body:
   - type: markdown

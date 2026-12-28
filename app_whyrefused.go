@@ -1,10 +1,10 @@
 package main
 
 import (
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/monitor"
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/monitor"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 // whyRefused says whose a refused connection was, and why it was refused

@@ -8,7 +8,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: fish version / fish 版本
+      label: fishline version / fishline 版本
       description: Settings → About. / 设置 → 关于。
       placeholder: "0.4.9"
     validations:
@@ -52,5 +52,5 @@ body:
     id: log
     attributes:
       label: Core log / 内核日志
-      description: The lines from around when it happened, from Log → Core log, or `fish logs`. Take out node addresses and anything else private first. / 出问题前后的几行，在「日志」→「内核日志」，或者运行 `fish logs`。请先删掉节点地址等隐私信息。
+      description: The lines from around when it happened, from Log → Core log, or `fishline logs`. Take out node addresses and anything else private first. / 出问题前后的几行，在「日志」→「内核日志」，或者运行 `fishline logs`。请先删掉节点地址等隐私信息。
       render: text

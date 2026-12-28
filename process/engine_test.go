@@ -83,7 +83,7 @@ type rig struct {
 // newRig runs an engine between a client and srv.
 func newRig(t *testing.T, srv *httptest.Server, rules ...Rule) *rig {
 	t.Helper()
-	ca, err := NewCA("Fish test")
+	ca, err := NewCA("FishLine test")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -105,7 +105,7 @@ func newRig(t *testing.T, srv *httptest.Server, rules ...Rule) *rig {
 	return &rig{t, e, core, ca}
 }
 
-// client is an app that trusts Fish's certificate and whose connections
+// client is an app that trusts FishLine's certificate and whose connections
 // the core gives to user's way out.
 func (r *rig) client(user string, h2 bool) *http.Client {
 	roots := x509.NewCertPool()
@@ -235,7 +235,7 @@ func TestRules(t *testing.T) {
 	r := newRig(t, srv,
 		Rule{Name: "key", URL: "https://example.com/v1/*", Do: DoReqHeader, Header: "X-Key", Value: "secret"},
 		Rule{Name: "no agent", URL: "example.com/v1/*", Do: DoReqHeader, Header: "User-Agent"},
-		Rule{Name: "server", URL: "https://example.com/v1/*", Do: DoRespHeader, Header: "Server", Value: "fish"},
+		Rule{Name: "server", URL: "https://example.com/v1/*", Do: DoRespHeader, Header: "Server", Value: "fishline"},
 		Rule{Name: "ask", URL: "https://example.com/v1/*", Methods: []string{"post"}, Do: DoReqBody, Find: "old", Replace: "new"},
 		Rule{Name: "answer", URL: "https://example.com/v1/*", Do: DoRespBody, Find: `key=(\w+)`, Replace: "key=<$1>", Regexp: true},
 		Rule{Name: "off", Off: true, URL: "*", Do: DoBlock},
@@ -257,7 +257,7 @@ func TestRules(t *testing.T) {
 	if want := "example.com/v1/x?a=1 key=<secret> ua= inm= body=an new thing"; string(b) != want {
 		t.Errorf("got  %q\nwant %q", b, want)
 	}
-	if resp.Header.Get("Server") != "fish" || resp.Header.Get("Etag") != "" {
+	if resp.Header.Get("Server") != "fishline" || resp.Header.Get("Etag") != "" {
 		t.Errorf("headers %v", resp.Header)
 	}
 	x := r.last()
@@ -353,7 +353,7 @@ func TestSiteCertificateIsChecked(t *testing.T) {
 	r := newRig(t, srv)
 	r.e.Roots = x509.NewCertPool()
 	resp, _ := r.get(r.client("exit-1", false), "https://example.com/")
-	if resp.StatusCode != 502 || resp.Header.Get("X-Fish-Error") != FailSiteCert {
+	if resp.StatusCode != 502 || resp.Header.Get("X-FishLine-Error") != FailSiteCert {
 		t.Errorf("got %d %v", resp.StatusCode, resp.Header)
 	}
 	if x := r.last(); x.Failed != FailSiteCert {
@@ -530,7 +530,7 @@ func TestCAIsKept(t *testing.T) {
 	if _, err := LoadCA(dir); !os.IsNotExist(err) {
 		t.Fatalf("no authority: %v", err)
 	}
-	ca, err := NewCA("Fish (test)")
+	ca, err := NewCA("FishLine (test)")
 	if err != nil {
 		t.Fatal(err)
 	}

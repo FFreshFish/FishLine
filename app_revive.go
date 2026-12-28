@@ -2,7 +2,7 @@ package main
 
 // A core that quits by itself is started again. With the system proxy, TUN
 // or the gateway pointing at it, a core that stays down is a computer, or a
-// whole LAN, without a network until someone looks; nothing but fish is
+// whole LAN, without a network until someone looks; nothing but fishline is
 // there to start it on a machine that runs as a gateway.
 //
 // Only a core that had come to run counts: a start that fails is told to
@@ -15,7 +15,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/fish/fish/internal/core"
+	"github.com/FishLine/FishLine/internal/core"
 )
 
 // reviveDelays are the waits before each try in a row; the last one repeats.

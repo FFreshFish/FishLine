@@ -8,11 +8,11 @@ package model
 import (
 	"time"
 
-	"github.com/fish/fish/internal/devtools"
-	"github.com/fish/fish/internal/gateway"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/settings"
-	"github.com/fish/fish/internal/sysproxy"
+	"github.com/FishLine/FishLine/internal/devtools"
+	"github.com/FishLine/FishLine/internal/gateway"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/settings"
+	"github.com/FishLine/FishLine/internal/sysproxy"
 )
 
 // ---- State ----
@@ -57,7 +57,7 @@ type Snapshot struct {
 	// Imported is a provider's own routing, when it is used instead of the
 	// route groups.
 	Imported *ImportedView `json:"imported,omitempty"`
-	// Below is a provider's own routing used under fish's: what no route
+	// Below is a provider's own routing used under fishline's: what no route
 	// group's rule matched goes by it (routes.Plan.Below).
 	Below     *ImportedView `json:"below,omitempty"`
 	RuleCount int           `json:"ruleCount"`
@@ -79,14 +79,14 @@ type Snapshot struct {
 	// Settings are the saved options the 设置 page edits.
 	Settings   settings.Settings `json:"settings"`
 	ConfigPath string            `json:"configPath"`
-	// OpenAtLogin: Fish is a login item.
+	// OpenAtLogin: FishLine is a login item.
 	OpenAtLogin bool `json:"openAtLogin"`
-	// ClashLinks is whether clash:// links open Fish.
+	// ClashLinks is whether clash:// links open FishLine.
 	ClashLinks ClashLinksView `json:"clashLinks"`
 	// LoginNeedsAdmin: on Windows the program is marked to run as
 	// administrator, and Windows then skips it at login.
 	LoginNeedsAdmin bool `json:"loginNeedsAdmin,omitempty"`
-	// ControllerTCP is Fish's own controller address when it fell back to
+	// ControllerTCP is FishLine's own controller address when it fell back to
 	// TCP; the dashboards' controller is then that one.
 	ControllerTCP string `json:"controllerTcp,omitempty"`
 	// CanUndoImport: a configuration was imported, and what it replaced is
@@ -98,7 +98,7 @@ type Snapshot struct {
 	Tools []devtools.Tool `json:"tools,omitempty"`
 	// Sources are where the package tools download from.
 	Sources []devtools.Source `json:"sources,omitempty"`
-	// Update is a new version of fish and how far installing it has got.
+	// Update is a new version of fishline and how far installing it has got.
 	Update *UpdateView `json:"update,omitempty"`
 	// UpdateInfo is the rest of what the update's interface shows.
 	UpdateInfo UpdateInfo `json:"updateInfo"`
@@ -126,7 +126,7 @@ type JustUpdated struct {
 	OK bool `json:"ok"`
 }
 
-// UpdateView is a new version of fish.
+// UpdateView is a new version of fishline.
 type UpdateView struct {
 	// Status: available, downloading, ready (installed, waiting for a
 	// restart), restarting or failed.
@@ -165,7 +165,7 @@ type Core struct {
 	Error   string `json:"error,omitempty"`
 }
 
-// Entry is one way traffic enters Fish, as it really is.
+// Entry is one way traffic enters FishLine, as it really is.
 type Entry struct {
 	// Wanted is the user's choice.
 	Wanted bool `json:"wanted"`
@@ -179,7 +179,7 @@ type Entry struct {
 }
 
 type Takeover struct {
-	// On is whether Fish takes over traffic at all (not paused and an entry wanted).
+	// On is whether FishLine takes over traffic at all (not paused and an entry wanted).
 	On      bool     `json:"on"`
 	System  Entry    `json:"system"`
 	Tun     Entry    `json:"tun"`
@@ -197,7 +197,7 @@ type Takeover struct {
 	// does not hold: while takeover is off (status on: the locked groups
 	// are refused), while the TUN that takeover goes by is lost (status
 	// on with the detail saying so: they go by their nodes), and error
-	// with why when nothing brings their traffic to fish. Nil when no
+	// with why when nothing brings their traffic to fishline. Nil when no
 	// group is locked, or takeover carries it as set.
 	Lock *Entry `json:"lock,omitempty"`
 }
@@ -219,9 +219,9 @@ type GatewayView struct {
 	DNS        bool `json:"dns"`
 	Tun        bool `json:"tun"`
 	Awake      bool `json:"awake"`
-	// Devices is how many other devices have connections through fish.
+	// Devices is how many other devices have connections through fishline.
 	Devices int `json:"devices"`
-	// Auto is the step after manual: fish hands out the LAN's addresses,
+	// Auto is the step after manual: fishline hands out the LAN's addresses,
 	// so every device comes here by itself.
 	Auto AutoView `json:"auto"`
 }
@@ -237,7 +237,7 @@ type AutoView struct {
 	Status string `json:"status"`
 	Detail string `json:"detail,omitempty"`
 	// Servers are the other DHCP servers the last check found on the LAN;
-	// while there is one, fish must not start its own.
+	// while there is one, fishline must not start its own.
 	Servers  []string  `json:"servers"`
 	Checked  time.Time `json:"checked,omitzero"`
 	Checking bool      `json:"checking,omitempty"`
@@ -254,12 +254,12 @@ type DeviceView struct {
 	IP   string `json:"ip"`
 	MAC  string `json:"mac,omitempty"`
 	Name string `json:"name,omitempty"`
-	// Via: "auto" has its address from fish, "manual" was pointed here on
+	// Via: "auto" has its address from fishline, "manual" was pointed here on
 	// the device itself.
 	Via    string `json:"via"`
 	Online bool   `json:"online"`
 	// Conns are its open connections; Down and Up what the connections
-	// fish still remembers carried.
+	// fishline still remembers carried.
 	Conns  int           `json:"conns"`
 	Down   int64         `json:"down"`
 	Up     int64         `json:"up"`
@@ -310,7 +310,7 @@ type RouteView struct {
 	Sites []SiteDelay `json:"sites,omitempty"`
 	// Node is the node in use (a NodeView name), "" for direct routes.
 	Node string `json:"node"`
-	// Group is the imported group this route is, "" for Fish's own.
+	// Group is the imported group this route is, "" for FishLine's own.
 	Group string `json:"group,omitempty"`
 	// Ends is what that group is switched to in place of a node: "DIRECT",
 	// "REJECT", or "PASS", on to the rules after the one that led to it.
@@ -321,7 +321,7 @@ type RouteView struct {
 	// Locked is the exit lock: a node, or nothing. Refused says its
 	// traffic is refused now, takeover being off; Unheld, that the lock
 	// does not hold now: neither TUN nor the system proxy brings the
-	// group's traffic to fish, so it may leave directly.
+	// group's traffic to fishline, so it may leave directly.
 	Locked  bool `json:"locked,omitempty"`
 	Refused bool `json:"refused,omitempty"`
 	Unheld  bool `json:"unheld,omitempty"`
@@ -382,7 +382,7 @@ type NodeView struct {
 	// Routes are the node's tests of each route's main target.
 	Routes map[string]NodeTest `json:"routes,omitempty"`
 	// Download is the node's last download test, asked for by hand; nil
-	// when it has had none since fish started.
+	// when it has had none since fishline started.
 	Download *DownloadTest `json:"download,omitempty"`
 	// MissingDialer is the proxy or group the node is to reach its server
 	// through (its `dialer-proxy`) when the running config has none by that
@@ -396,7 +396,7 @@ type NodeView struct {
 	Entry string `json:"entry,omitempty"`
 	// FromConfig says the node comes from the proxy-providers of its
 	// provider's own config, whose routing is in use. Only the core has read
-	// it: fish doesn't know its server, can't take it out of use, and can't
+	// it: fishline doesn't know its server, can't take it out of use, and can't
 	// make a composite node of it.
 	FromConfig bool `json:"fromConfig,omitempty"`
 }
@@ -500,7 +500,7 @@ type ProviderRouting struct {
 	Groups int  `json:"groups,omitempty"`
 	Rules  int  `json:"rules,omitempty"`
 	InUse  bool `json:"inUse,omitempty"` // it is what routes traffic now
-	Below  bool `json:"below,omitempty"` // InUse, but under fish's own rules and groups
+	Below  bool `json:"below,omitempty"` // InUse, but under fishline's own rules and groups
 	// Remote is how many subscriptions of its own (proxy-providers) the
 	// config's groups take nodes from: the core downloads those, and only
 	// while the routing is in use.
@@ -508,13 +508,13 @@ type ProviderRouting struct {
 	// Problem is why it can't be used, "" when it can.
 	Problem string `json:"problem,omitempty"`
 	// NeedsFile is the proxy-provider of its config that is a local file
-	// fish has no local file Provider for; adding one by that name is all
+	// fishline has no local file Provider for; adding one by that name is all
 	// the problem takes.
 	NeedsFile string `json:"needsFile,omitempty"`
 }
 
 // config is the provider's own routing in use, alone (Imported) or under
-// fish's (Below); nil for none.
+// fishline's (Below); nil for none.
 func (s Snapshot) Config() *ImportedView {
 	if s.Imported != nil {
 		return s.Imported
@@ -523,8 +523,8 @@ func (s Snapshot) Config() *ImportedView {
 }
 
 // ByConfig says whether route rid is a group of a provider's config, which
-// has no strategy of fish's: every one while that config routes alone, and
-// the default one while it takes what fish's rules leave.
+// has no strategy of fishline's: every one while that config routes alone, and
+// the default one while it takes what fishline's rules leave.
 func (s Snapshot) ByConfig(rid string) bool {
 	return s.Imported != nil || s.Below != nil && rid == routes.Default
 }
@@ -544,7 +544,7 @@ type ImportedView struct {
 	Provider string `json:"provider"`
 	Name     string `json:"name"`
 	Rules    int    `json:"rules"`
-	// Paused are the user's rules and rule sets that wait for fish's
+	// Paused are the user's rules and rule sets that wait __KEEP_FOR_FISHLINE__'s
 	// routing to come back.
 	PausedRules int         `json:"pausedRules"`
 	PausedSets  int         `json:"pausedSets"`

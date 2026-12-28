@@ -12,8 +12,8 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // hotkeyRec is a recording under way in the settings window: whether
@@ -228,7 +228,7 @@ func (u *UI) endHotkeyRec() {
 // global shortcut (generalSection).
 func (u *UI) hotkeyOption(p *pal) {
 	title := i18n.T("全局快捷键", "Global shortcut")
-	desc := i18n.T("在任何地方按下它，显示或隐藏 Fish 的窗口", "Press it anywhere to show or hide Fish's window")
+	desc := i18n.T("在任何地方按下它，显示或隐藏 FishLine 的窗口", "Press it anywhere to show or hide FishLine's window")
 	optRow(p, title, desc, func() {
 		c := ui.Current()
 		r := &u.set.rec

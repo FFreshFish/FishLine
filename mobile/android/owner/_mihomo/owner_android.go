@@ -16,7 +16,7 @@ import (
 	"github.com/metacubex/mihomo/component/process"
 	C "github.com/metacubex/mihomo/constant"
 	"github.com/metacubex/mihomo/log"
-	"github.com/fish/fish/mobile/android/owner"
+	"github.com/FishLine/FishLine/mobile/android/owner"
 )
 
 // This init runs after those of the packages main imports, so it replaces

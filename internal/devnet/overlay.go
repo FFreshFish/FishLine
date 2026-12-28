@@ -46,7 +46,7 @@ type Outbound struct {
 
 // Tsnet is a node of a tailnet that runs inside the core: it needs no
 // interface of the system's, so it works where the Tailscale app can't run
-// beside fish. Its state is kept in the core's folder.
+// beside fishline. Its state is kept in the core's folder.
 type Tsnet struct {
 	Hostname string `json:"hostname,omitempty"`
 	AuthKey  string `json:"authKey,omitempty"`
@@ -80,7 +80,7 @@ type Overlay struct {
 	Policy       []Policy `json:"policy,omitempty"`
 	SystemDNS    []string `json:"systemDns,omitempty"` // patterns the system's own DNS answers
 	// LocalDNS are the servers to ask about SystemDNS in place of the
-	// system's, while those are fish's placeholder (Env.LocalDNS).
+	// system's, while those are fishline's placeholder (Env.LocalDNS).
 	LocalDNS   []string            `json:"localDns,omitempty"`
 	Hosts      map[string][]string `json:"hosts,omitempty"`
 	Rules      []Rule              `json:"rules"`

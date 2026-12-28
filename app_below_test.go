@@ -11,12 +11,12 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/fish/fish/internal/mihomo"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/mihomo"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
-// belowSub is a config with a group named as one of fish's, 流媒体, and a
+// belowSub is a config with a group named as one of fishline's, 流媒体, and a
 // rule for a site of a built-in service and one of the user's own.
 const belowSub = `proxies:
   - {name: JP-01, type: direct}
@@ -85,7 +85,7 @@ func TestProviderRoutingUnderMine(t *testing.T) {
 	}
 	media := a.route("media")
 	if routes.Group(media) == "流媒体" || px[routes.Group(media)].Type != "Selector" || routes.Title(media) != "流媒体" {
-		t.Errorf("fish's 流媒体 = %q, %+v", routes.Group(media), px[routes.Group(media)])
+		t.Errorf("fishline's 流媒体 = %q, %+v", routes.Group(media), px[routes.Group(media)])
 	}
 	snap := a.snapshot()
 	if snap.Imported != nil || snap.Below == nil || len(snap.Below.Groups) != 2 || snap.Below.PausedRules != 0 {
@@ -100,7 +100,7 @@ func TestProviderRoutingUnderMine(t *testing.T) {
 	if g := c.Chains[len(c.Chains)-1]; g != routes.Group(a.route("ai")) || a.routeOfGroup(g, c.Rule) != "ai" {
 		t.Errorf("mine.example by %v", c.Chains)
 	}
-	// What fish ships stands aside, so the config's rule takes it.
+	// What fishline ships stands aside, so the config's rule takes it.
 	c = connTo(t, a, "openai.com")
 	if g := c.Chains[len(c.Chains)-1]; g != "流媒体" || a.routeOfGroup(g, c.Rule) != routes.Default {
 		t.Errorf("openai.com by %v, route %q", c.Chains, a.routeOfGroup(g, c.Rule))
@@ -135,7 +135,7 @@ func TestProviderRoutingUnderMine(t *testing.T) {
 	if err := a.updateProvider(ctx, id); err == nil {
 		t.Error("a broken update was applied")
 	}
-	// This one takes a name of fish's own.
+	// This one takes a name of fishline's own.
 	serve(strings.Replace(belowSub, "rules:", "  - {name: AI 服务, type: select, proxies: [JP-02]}\nrules:", 1))
 	if err := a.updateProvider(ctx, id); err != nil {
 		t.Fatal(err)
@@ -150,7 +150,7 @@ func TestProviderRoutingUnderMine(t *testing.T) {
 		t.Errorf("the update changed the plan: %+v", now)
 	}
 
-	// Off and on again, then fish's alone.
+	// Off and on again, then fishline's alone.
 	if err := a.setProviderEnabled(id, false); err != nil {
 		t.Fatal(err)
 	}

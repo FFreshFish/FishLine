@@ -4,7 +4,7 @@ package devtools
 // which netcat ssh and the shell can call.
 //
 // macOS is zsh and the OpenBSD nc it ships, always. Linux is whatever
-// $SHELL names, of the two fish writes for, and whichever netcat is
+// $SHELL names, of the two fishline writes for, and whichever netcat is
 // installed. Windows has neither: its terminals are PowerShell and cmd,
 // whose environment is the user's registry and a profile script, and its
 // ssh has no nc to call; nothing is connected there yet.
@@ -20,11 +20,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/nowindow"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/nowindow"
 )
 
-// Supported says whether fish can connect developer tools on this
+// Supported says whether fishline can connect developer tools on this
 // system (macOS and Linux desktops; Windows, Android and iOS have no
 // zsh/bash + netcat setup).
 func Supported() bool { return runtime.GOOS == "darwin" || runtime.GOOS == "linux" }
@@ -43,7 +43,7 @@ func (unsupported) Error() string {
 
 const bashFile = ".bashrc"
 
-// shell is the terminal's shell: "zsh", "bash", or "" for one fish
+// shell is the terminal's shell: "zsh", "bash", or "" for one fishline
 // writes nothing for.
 func (o Options) shell() string {
 	if o.Shell != "" {
@@ -133,7 +133,7 @@ func netcatKind(help string) string {
 	return ""
 }
 
-// listening is a shell command that succeeds while fish's port takes
+// listening is a shell command that succeeds while fishline's port takes
 // connections. bash asks for the connection itself; zsh calls netcat.
 func (o Options) listening() string {
 	if o.shell() == "bash" {

@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/mihomo"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/mihomo"
 )
 
 // unknownApp is the app of a connection whose process no one knows.
@@ -84,7 +84,7 @@ func (m *Monitor) apply(s mihomo.Snapshot, now time.Time) {
 			continue // the log has it; a poll only catches some
 		}
 		if !ok {
-			m.countNamed(*mc, mine) // before fish's own lookup fills in
+			m.countNamed(*mc, mine) // before fishline's own lookup fills in
 			t = &tracked{Conn: convert(*mc), raw: mc.Chains, poll: m.polls}
 			if m.through(t, ways) {
 				t.Rule, t.Payload = RuleProcessed, ""

@@ -8,11 +8,11 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/fish/fish/internal/brand"
-	brandlogo "github.com/fish/fish/internal/brand/logo"
+	"github.com/FishLine/FishLine/internal/brand"
+	brandlogo "github.com/FishLine/FishLine/internal/brand/logo"
 )
 
-// TestLogoIcons writes the tray's icons to $FISH_ICONS when set:
+// TestLogoIcons writes the tray's icons to $FISHLINE_ICONS when set:
 // go test -run TestLogoIcons.
 func TestLogoIcons(t *testing.T) {
 	dir := os.Getenv(brand.EnvIcons)
@@ -35,7 +35,7 @@ func TestLogoIcons(t *testing.T) {
 func TestLogoGrainsPopulate(t *testing.T) {
 	dots := logoGrains()
 	if len(dots) < 50 {
-		t.Fatalf("expected >= 50 logo dots from Fish pixel-art logo, got %d", len(dots))
+		t.Fatalf("expected >= 50 logo dots from FishLine pixel-art logo, got %d", len(dots))
 	}
 	for _, d := range dots {
 		if math.IsNaN(float64(d.x)) || math.IsNaN(float64(d.y)) {

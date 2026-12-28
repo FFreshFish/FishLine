@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://fish.dev/packs/schema.json
+# yaml-language-server: $schema=https://fishline.dev/packs/schema.json
 format: 1
 id: bank-us
 version: 1.0.0
@@ -9,7 +9,7 @@ notes:
   en: Banks, cards and brokers in the US, on one fixed node in the US
   ja: アメリカの銀行、カード、証券会社。アメリカのノード 1 つに固定するのがおすすめです
   zh-Hant: 美國的銀行、信用卡和券商，建議固定用一個美國節點
-author: Fish
+author: FishLine
 tags: [finance]
 group:
   names: {zh: 美国的银行, en: US banks, ja: アメリカの銀行, zh-Hant: 美國的銀行}

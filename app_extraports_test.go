@@ -14,14 +14,14 @@ import (
 	"testing"
 
 	"github.com/egoist/mygo"
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/mihomo"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/mihomo"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // TestExtraPortsOnCore: an extra port set as the CLI sets it (a settings
 // patch) is open on this machine, bound to its group. A port another program
-// holds, fish's own, and a group that doesn't exist are refused, with the
+// holds, fishline's own, and a group that doesn't exist are refused, with the
 // settings left as they were. A port whose group is deleted afterwards
 // closes, and deleting the group is not held up by it.
 func TestExtraPortsOnCore(t *testing.T) {
@@ -57,7 +57,7 @@ func TestExtraPortsOnCore(t *testing.T) {
 	defer held.Close()
 	for name, v := range map[string]string{
 		"held by another program": fmt.Sprintf(`[{"port":%d,"route":"ai"},{"port":%d,"route":"media"}]`, port, held.Addr().(*net.TCPAddr).Port),
-		"Fish's own":             fmt.Sprintf(`[{"port":%d,"route":"ai"},{"port":%d,"route":"media"}]`, port, a.probePort),
+		"FishLine's own":             fmt.Sprintf(`[{"port":%d,"route":"ai"},{"port":%d,"route":"media"}]`, port, a.probePort),
 		"the mixed port":          fmt.Sprintf(`[{"port":%d,"route":"ai"}]`, a.settings.Get().MixedPort),
 		"no such group":           fmt.Sprintf(`[{"port":%d,"route":"nope"}]`, port),
 		"not a list of ports":     `["7901"]`,
@@ -105,7 +105,7 @@ func freePortFor(t *testing.T) int {
 // an extra port is given one of that config's groups by name, and what comes
 // in by it leaves by that group whatever the rules say. A name the config
 // doesn't have is refused. A port whose group an update takes away closes
-// and opens again when the group is back; with fish's routing again, which
+// and opens again when the group is back; with fishline's routing again, which
 // has no such group, it is closed, and the settings keep it all along.
 func TestExtraPortsOfImportedRouting(t *testing.T) {
 	a, id, serve := importedApp(t)
@@ -208,14 +208,14 @@ func TestExtraPortsOfImportedRouting(t *testing.T) {
 		t.Errorf("the port did not open again with its group:\n%s", cfg)
 	}
 
-	// fish's routing has no group of that name.
+	// fishline's routing has no group of that name.
 	if err := a.setImportedRouting(""); err != nil {
 		t.Fatal(err)
 	}
 	if cfg := coreConfig(t, a); strings.Contains(cfg, listener) || open() {
-		t.Errorf("the port is open with Fish's routing:\n%s", cfg)
+		t.Errorf("the port is open with FishLine's routing:\n%s", cfg)
 	}
-	kept("Fish's routing")
+	kept("FishLine's routing")
 	if err := set(`[]`); err != nil {
 		t.Fatal(err)
 	}

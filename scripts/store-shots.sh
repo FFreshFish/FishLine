@@ -9,12 +9,12 @@
 #   scripts/store-shots.sh [language…]     zh zh-Hant en ja
 #
 # DEVICES="iphone ipad" and SCENES="1-home …" pick some of them, and NO_BUILD=1
-# takes build/ios-simulator/fish.app as it is.
+# takes build/ios-simulator/fishline.app as it is.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 CHROME="${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
 OUT="$ROOT/build/store/screenshots"
-ID=com.fish.app
+ID=com.fishline.app
 SCENES="${SCENES:-1-home 2-groups 3-activity 4-providers 5-dark}"
 TMP="$(mktemp -d)"; SIM=""
 trap '[ -z "$SIM" ] || xcrun simctl delete "$SIM"; rm -rf "$TMP"' EXIT
@@ -44,10 +44,10 @@ speak() {
 for device in ${DEVICES:-iphone ipad}; do # one simulator at a time
   model="iPhone 17" size=1206x2622
   [ "$device" = iphone ] || model="iPad Pro 13-inch (M5)" size=2064x2752
-  SIM="$(xcrun simctl create "Fish store pictures" "$model" 2>/dev/null)"
+  SIM="$(xcrun simctl create "FishLine store pictures" "$model" 2>/dev/null)"
   xcrun simctl boot "$SIM"
   xcrun simctl bootstatus "$SIM" >/dev/null
-  xcrun simctl install "$SIM" build/ios-simulator/fish.app
+  xcrun simctl install "$SIM" build/ios-simulator/fishline.app
   for lang in "$@"; do
     [ "$device" = iphone ] || speak "$lang"
     xcrun simctl status_bar "$SIM" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
@@ -56,7 +56,7 @@ for device in ${DEVICES:-iphone ipad}; do # one simulator at a time
       look=light; [ "$scene" != 5-dark ] || look=dark
       xcrun simctl ui "$SIM" appearance "$look"
       for try in 1 2 3; do # SpringBoard may still be starting
-        SIMCTL_CHILD_FISH_DEMO_LANG="$lang" SIMCTL_CHILD_FISH_DEMO_SCENE="$scene" SIMCTL_CHILD_FISH_DEMO_SKINS="$ROOT/skins" \
+        SIMCTL_CHILD_FISHLINE_DEMO_LANG="$lang" SIMCTL_CHILD_FISHLINE_DEMO_SCENE="$scene" SIMCTL_CHILD_FISHLINE_DEMO_SKINS="$ROOT/skins" \
           xcrun simctl launch --terminate-running-process "$SIM" "$ID" >/dev/null 2>&1 && break
         [ "$try" -lt 3 ] || { echo "$lang $device $scene: the demo doesn't open" >&2; exit 1; }
         sleep 4

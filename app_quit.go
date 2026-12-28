@@ -68,7 +68,7 @@ func runQuitSteps(ctx context.Context, steps []quitStep) (unfinished []string) {
 	return nil
 }
 
-// beforeQuit takes fish off the screen at once and cleans up behind it,
+// beforeQuit takes fishline off the screen at once and cleans up behind it,
 // with the main thread's loop still turning so that the app is not seen
 // to hang. On the main thread.
 func (a *App) beforeQuit(e *mygo.QuitEvent) {
@@ -131,7 +131,7 @@ func (a *App) isQuitting() bool {
 	return a.quitting
 }
 
-// shutdown puts back what fish changed on the system and ends the core,
+// shutdown puts back what fishline changed on the system and ends the core,
 // in at most quitLimit; a restart for an update leaves all of it for the
 // new version instead (handOver). It runs once, however often it is
 // called. What it could not finish is left for the next launch: the copy
@@ -176,7 +176,7 @@ func (a *App) quitGateway(context.Context) {
 	}
 }
 
-// quitSystemProxy puts back what the system proxy had before fish took
+// quitSystemProxy puts back what the system proxy had before fishline took
 // it over: it must never point at a proxy that is gone.
 func (a *App) quitSystemProxy(ctx context.Context) {
 	a.proxyMu.Lock()

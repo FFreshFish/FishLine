@@ -14,8 +14,8 @@ import (
 
 	"github.com/egoist/mygo"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/devtools"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/devtools"
 )
 
 type toolsState struct {
@@ -92,7 +92,7 @@ func (a *App) refreshSources() {
 }
 
 // probeSources measures every way of reaching each source, unless that is
-// already happening. The official address is asked through fish only
+// already happening. The official address is asked through fishline only
 // while the core is running: otherwise nothing is known about it.
 func (a *App) probeSources() {
 	if !devtools.SourcesSupported() {
@@ -203,7 +203,7 @@ func (a *App) commitTool(c devtools.Change) error {
 	return err
 }
 
-// testTool runs a tool's check: whether what it sends reaches fish.
+// testTool runs a tool's check: whether what it sends reaches fishline.
 func (a *App) testTool(id string) devtools.Check {
 	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
 	defer cancel()
@@ -216,7 +216,7 @@ func (a *App) redetectTools() {
 	a.refreshTools()
 }
 
-// undoAllTools removes everything fish wrote.
+// undoAllTools removes everything fishline wrote.
 func (a *App) undoAllTools() error {
 	defer a.begin("tools")()
 	o := a.toolOptions()
@@ -232,11 +232,11 @@ func (a *App) undoAllTools() error {
 	return err
 }
 
-// runDevtoolsCLI is `fish devtools off`: the way out when fish will not
+// runDevtoolsCLI is `fishline devtools off`: the way out when fishline will not
 // open, or is being uninstalled.
 func runDevtoolsCLI(args []string) error {
 	if len(args) != 1 || args[0] != "off" {
-		return fmt.Errorf("usage: fish devtools off")
+		return fmt.Errorf("usage: fishline devtools off")
 	}
 	data, err := mygo.App.Path(mygo.PathUserData)
 	if err != nil {
@@ -251,7 +251,7 @@ func runDevtoolsCLI(args []string) error {
 		log.Println(err)
 	}
 	if len(changed) == 0 && err == nil {
-		fmt.Println("Fish had not written anything.")
+		fmt.Println("FishLine had not written anything.")
 	}
 	for _, id := range changed {
 		fmt.Println("removed:", id)

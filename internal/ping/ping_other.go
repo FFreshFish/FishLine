@@ -8,7 +8,7 @@ import (
 	"time"
 )
 
-// ICMP is not available on systems fish has no ping command for.
+// ICMP is not available on systems fishline has no ping command for.
 func ICMP(context.Context, string, string, time.Duration) (int, error) {
 	return 0, errors.New("ping: not supported")
 }

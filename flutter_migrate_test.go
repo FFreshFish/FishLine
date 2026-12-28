@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // flutterPhone lays out a package folder as the Flutter app left it.
@@ -13,7 +13,7 @@ func flutterPhone(t *testing.T) (app, old, data string) {
 	t.Helper()
 	app = t.TempDir()
 	old = filepath.Join(app, "files", "core")
-	data = filepath.Join(app, "files", "fish")
+	data = filepath.Join(app, "files", "fishline")
 	write := func(rel, text string) {
 		p := filepath.Join(app, rel)
 		if err := os.MkdirAll(filepath.Dir(p), 0o700); err != nil {
@@ -34,7 +34,7 @@ func flutterPhone(t *testing.T) (app, old, data string) {
 	write("files/core/config.yaml", "the bridge's own")
 	write("files/core/webdav.json", `{"url":"https://dav.example"}`)
 	write("files/core/tailscale/tailscaled.state", "node")
-	write("shared_prefs/fish.xml", `<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+	write("shared_prefs/fishline.xml", `<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 <map>
     <string name="skin">xmas</string>
     <string name="accent">#DDFB4C</string>
@@ -131,7 +131,7 @@ func TestMoveFlutterDataKeepsOwn(t *testing.T) {
 
 func TestMoveFlutterDataNothing(t *testing.T) {
 	app := t.TempDir()
-	data := filepath.Join(app, "files", "fish")
+	data := filepath.Join(app, "files", "fishline")
 	if moved, err := moveFlutterData(filepath.Join(app, "files", "core"), data, app); moved || err != nil {
 		t.Fatalf("moved %v, %v", moved, err)
 	}
@@ -212,7 +212,7 @@ func TestFlutterPrefsSkinColor(t *testing.T) {
 
 func TestMoveFlutterSkins(t *testing.T) {
 	root := t.TempDir()
-	old, dir := filepath.Join(root, "skins"), filepath.Join(root, "fish", "skins")
+	old, dir := filepath.Join(root, "skins"), filepath.Join(root, "fishline", "skins")
 	for _, f := range []string{"old/neon/skin.json", "old/both/skin.json", "new/both/skin.json"} {
 		at := filepath.Join(map[string]string{"old": old, "new": dir}[filepath.Dir(filepath.Dir(f))], filepath.Base(filepath.Dir(f)), "skin.json")
 		if err := os.MkdirAll(filepath.Dir(at), 0o700); err != nil {

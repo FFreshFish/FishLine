@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/fish/fish/internal/i18n"
+	"github.com/FishLine/FishLine/internal/i18n"
 )
 
 func asRoot(t *testing.T, goos string, uid int) {
@@ -72,11 +72,11 @@ func TestDeviceReady(t *testing.T) {
 		t.Errorf("no device: %v", err)
 	}
 	write(dev, "")
-	write(status, "Name:\tfish\nCapEff:\t00000000a80425fb\n") // Docker's default set: no NET_ADMIN
+	write(status, "Name:\tfishline\nCapEff:\t00000000a80425fb\n") // Docker's default set: no NET_ADMIN
 	if err := deviceReady(dev, status); err == nil || !strings.Contains(err.Error(), "--cap-add NET_ADMIN") {
 		t.Errorf("no NET_ADMIN: %v", err)
 	}
-	write(status, "Name:\tfish\nCapEff:\t00000000a80435fb\n") // with it
+	write(status, "Name:\tfishline\nCapEff:\t00000000a80435fb\n") // with it
 	if err := deviceReady(dev, status); err != nil {
 		t.Errorf("device and NET_ADMIN: %v", err)
 	}

@@ -15,7 +15,7 @@ import (
 
 	"github.com/miekg/dns"
 
-	"github.com/fish/fish/internal/core"
+	"github.com/FishLine/FishLine/internal/core"
 )
 
 // zone answers for the IPv4 addresses of its names, and says any other
@@ -104,7 +104,7 @@ func within(t *testing.T) context.Context {
 	return ctx
 }
 
-// A server of each kind fish can ask is asked, and its answer taken.
+// A server of each kind fishline can ask is asked, and its answer taken.
 func TestLookupAsksEachKindOfServer(t *testing.T) {
 	const host = "node.example"
 	ts, _ := doh(t, zone{"node.example.": "192.0.2.5"})
@@ -178,7 +178,7 @@ func TestServersFor(t *testing.T) {
 }
 
 // What only the core can follow is left to the caller's own way: no
-// servers for the nodes' names at all, a kind of server fish can't ask, a
+// servers for the nodes' names at all, a kind of server fishline can't ask, a
 // pattern that is a list of the core's. A server that is not the name's to
 // ask does not count.
 func TestLookupLeavesTheCoreWhatOnlyItCanAsk(t *testing.T) {

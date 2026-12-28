@@ -22,10 +22,10 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/configmerge"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/pack"
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/configmerge"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/pack"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 // packAskState is where a pack being asked about stands.
@@ -661,7 +661,7 @@ func (u *UI) packConfirm(p *pal, f *pack.Fetched, s packSum, back *packBack) {
 	}
 	trust := i18n.T("只在你认得这个来源时导入：它的规则会决定哪些流量走哪里，以后来源更新，规则也跟着更新。", "Import it only if you know this source: its rules decide where traffic goes, and they change when the source does.")
 	if s.Gallery {
-		from = i18n.T("来自 Fish 服务包库，已核对签名。", "From the Fish gallery, its signature checked.")
+		from = i18n.T("来自 FishLine 服务包库，已核对签名。", "From the FishLine gallery, its signature checked.")
 		trust = i18n.T("它的规则会决定哪些流量走哪里，服务包库更新时规则也跟着更新。", "Its rules decide where traffic goes, and they change when the gallery's version does.")
 	}
 	sep := i18n.T("", " ") // between sentences: none in Chinese and Japanese
@@ -759,9 +759,9 @@ func (u *UI) packConfirm(p *pal, f *pack.Fetched, s packSum, back *packBack) {
 				exit()
 			}
 			if u.importedNow() {
-				note := i18n.T("现在用着导入配置自带的路由，服务包会装上，但暂停，改回 Fish 路由后生效。", "Your imported config's own routing is in use: the pack is installed but paused until you go back to Fish's routing.")
+				note := i18n.T("现在用着导入配置自带的路由，服务包会装上，但暂停，改回 FishLine 路由后生效。", "Your imported config's own routing is in use: the pack is installed but paused until you go back to FishLine's routing.")
 				if grouped {
-					note = i18n.T("现在用着导入配置自带的路由，分组包会装上，但暂停，改回 Fish 路由后生效。", "Your imported config's own routing is in use: the group pack is installed but paused until you go back to Fish's routing.")
+					note = i18n.T("现在用着导入配置自带的路由，分组包会装上，但暂停，改回 FishLine 路由后生效。", "Your imported config's own routing is in use: the group pack is installed but paused until you go back to FishLine's routing.")
 				}
 				packNote(p, note, true)
 			}
@@ -1033,7 +1033,7 @@ func (u *UI) packPolicy(p *pal, s packSum, q *pack.Policy, regions []string, exi
 			})
 		})
 		for _, w := range s.Ignored {
-			packNote(p, fmt.Sprintf(i18n.T("%s：这个版本的 Fish 还不支持，已忽略", "%s: this version of Fish doesn't support it yet; ignored"), w), false)
+			packNote(p, fmt.Sprintf(i18n.T("%s：这个版本的 FishLine 还不支持，已忽略", "%s: this version of FishLine doesn't support it yet; ignored"), w), false)
 		}
 	})
 }
@@ -1198,7 +1198,7 @@ func (u *UI) packGalleryList(p *pal) {
 }
 
 // packGalleryRows are the rows of one kind that words find: the packs not
-// imported yet, then what is here already, Fish's own groups first.
+// imported yet, then what is here already, FishLine's own groups first.
 func (u *UI) packGalleryRows(p *pal, idx *pack.Index, kind pack.Kind, words []string) []func() {
 	var rows, here []func()
 	if kind == pack.KindGroup {
@@ -1247,7 +1247,7 @@ func packGalleryHead(p *pal, title string) {
 	ui.Text(title).Style(style.FontSize(textMeta), style.FontWeight(600), style.TextColor(p.mute), style.Margin(space1, 0, 0, 0))
 }
 
-// packShippedRow is route group sh of Fish's own in the gallery, with 导入
+// packShippedRow is route group sh of FishLine's own in the gallery, with 导入
 // when the one here differs from it. Of its services it names a few, those
 // that words, the search, finds first.
 func (u *UI) packShippedRow(p *pal, sh routes.Stock, words []string) {
@@ -1271,7 +1271,7 @@ func (u *UI) packShippedRow(p *pal, sh routes.Stock, words []string) {
 		ui.Column().Style(style.Gap(2), style.Grow(1), style.Basis(0), style.MinWidth(0)).Children(func() {
 			ui.Text(st.Name).Style(style.FontSize(textBody), style.FontWeight(600), style.TextColor(p.ink))
 			ui.Text(strings.Join(names[:min(4, len(names))], i18n.T("、", ", "))+map[bool]string{true: i18n.T(" 等", " and more")}[len(names) > 4]).Style(style.FontSize(textMeta), style.LineHeight(leadText), style.TextColor(p.ink2))
-			ui.Text(fmt.Sprintf(i18n.T("Fish 自带 · %d 个服务", "Comes with Fish · %d services"), len(names))).Style(style.FontSize(textMeta), style.TextColor(p.mute))
+			ui.Text(fmt.Sprintf(i18n.T("FishLine 自带 · %d 个服务", "Comes with FishLine · %d services"), len(names))).Style(style.FontSize(textMeta), style.TextColor(p.mute))
 		})
 		if st.same() {
 			ui.Text(i18n.T("已有", "Here already")).Style(style.FontSize(textMeta), style.TextColor(p.mute), style.NoShrink(true))
@@ -1306,7 +1306,7 @@ func (u *UI) packGalleryRow(p *pal, e pack.Entry) {
 		case installed:
 			ui.Text(i18n.T("已导入", "Imported")).Style(style.FontSize(textMeta), style.TextColor(p.mute), style.NoShrink(true))
 		case tooNew != nil:
-			ui.Text(fmt.Sprintf(i18n.T("需要 Fish %s", "Needs Fish %s"), e.MinApp)).Style(style.FontSize(textMeta), style.TextColor(p.mute), style.NoShrink(true))
+			ui.Text(fmt.Sprintf(i18n.T("需要 FishLine %s", "Needs FishLine %s"), e.MinApp)).Style(style.FontSize(textMeta), style.TextColor(p.mute), style.NoShrink(true))
 		default:
 			button(p, i18n.T("导入", "Import"), ctlPlain, ctlS).Key("pack-gallery-add-" + e.ID).
 				Label(fmt.Sprintf(i18n.T("导入「%s」", "Import “%s”"), e.Name(lang))).OnClick(func() { u.askPackGallery(e) })

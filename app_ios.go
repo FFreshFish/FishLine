@@ -20,11 +20,11 @@ import (
 	"time"
 
 	"github.com/egoist/mygo"
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/iosvpn"
-	"github.com/fish/fish/internal/mihomo"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/iosvpn"
+	"github.com/FishLine/FishLine/internal/mihomo"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // On iOS the core runs in the VPN's tunnel, the app's Network Extension

@@ -117,9 +117,9 @@ function heroViews(): Views {
     const tunText = tunB ? (tk.tun.status === "install" ? "正在安装服务，请在系统弹窗中确认…" : "正在接管…") : tk.tun.status === "install" ? "所有应用 · 首次需安装服务" : "所有应用，包括不认系统代理的";
     return {
       normal: `<div class="pad hero-pad off-hero">
-        <div class="kicker">FISH</div>
+        <div class="kicker">FISHLINE</div>
         <h1 class="headline" data-m="exit-default">未接管</h1>
-        <div class="deck">所有应用都直接连接互联网，流量不经过 Fish。</div>
+        <div class="deck">所有应用都直接连接互联网，流量不经过 FishLine。</div>
         <div class="choose">
           <button class="choice ${sysB ? "busy" : ""}" data-choose="sys"><b class="${sysB ? "shimmer" : ""}">系统代理</b><span>${sysB ? "正在接管…" : "浏览器和大多数应用 · 推荐"}</span></button>
           <button class="choice ${tunB ? "busy" : ""}" data-choose="tun"><b class="${tunB ? "shimmer" : ""}">TUN</b><span>${tunText}</span></button>
@@ -134,7 +134,7 @@ function heroViews(): Views {
       normal: `<div class="pad hero-pad">
         <div class="kicker" data-m="k-hero">当前出口</div>
         <h1 class="headline" data-m="exit-default">还没有节点</h1>
-        <div class="deck">添加一个 Provider：订阅链接、节点链接或配置文件。Fish 会从里面为每类流量挑最好的出口，其余直连。</div>
+        <div class="deck">添加一个 Provider：订阅链接、节点链接或配置文件。FishLine 会从里面为每类流量挑最好的出口，其余直连。</div>
         <div class="hero-actions"><button class="pill" data-page="providers">添加 Provider</button><button class="pill ghost" data-addfile>${busy("add") ? '<span class="shimmer">正在添加…</span>' : "选择文件…"}</button></div>
       </div>`,
       compact: (v) => cmp(v, "hero", "当前出口", "还没有节点", { key: "exit-default", sub: "添加 Provider 后开始", list: `<span>订阅链接、节点链接或配置文件</span>` }),
@@ -215,7 +215,7 @@ function modeViews(): Views {
       ${MODES.map(([id, l, d]) => `
         <div class="dsec"><h4>${l}<small>${m === id ? "当前" : ""}</small></h4><div class="muted" style="font-size:12.5px">${d}</div>
           <button class="btn" data-mode="${id}">${pend && target === id ? '<span class="shimmer">切换中…</span>' : m === id ? "✓ 使用中" : "切换"}</button></div>`).join("")}
-      <div class="dsec"><h4>规则<small>${rc} 条 · Fish 默认模板</small></h4>
+      <div class="dsec"><h4>规则<small>${rc} 条 · FishLine 默认模板</small></h4>
         <div class="kv">${routes().map((r) => `<span>${sw(r)} ${esc(r.name)}</span><span>${r.rules} 条 · ${esc(r.summary)}</span>`).join("")}</div>
         <button class="btn" disabled title="规则编辑在设置里，还没做">编辑规则…</button></div></div></div>`,
   };
@@ -268,7 +268,7 @@ function takeoverViews(): Views {
       <div class="dsec"><h4><span data-m="tk-sys">系统代理</span><small>浏览器和大多数应用</small></h4>
         <div class="kv"><span>状态</span><span>${entryStatus("sys")}</span>
           <span>地址</span><span class="num">HTTP / HTTPS / SOCKS → 127.0.0.1:${tk.port || "—"}</span>
-          <span>自检</span><span>定时确认系统代理仍指向 Fish</span>
+          <span>自检</span><span>定时确认系统代理仍指向 FishLine</span>
           <span>不走代理</span><span>${tk.bypass.length ? esc(tk.bypass.join(", ")) : "—"}</span></div>
         <button class="toggle ${tk.system.wanted ? "on" : ""} ${busy("entry:sys") ? "busy" : ""}" data-entry-toggle="sys" title="${tk.system.wanted ? "关闭" : "打开"}系统代理"></button></div>
       <div class="dsec"><h4><span data-m="tk-tun">TUN</span><small>所有应用，包括不认系统代理的</small></h4>
@@ -415,7 +415,7 @@ let freshEvent = "";
 const evKey = (e: { time: string; text: string }) => e.time + e.text;
 function eventsNow() { return S.ev.paused && S.ev.frozen ? S.ev.frozen : S.tick.events; }
 function tickerHTML(n: number): string {
-  if (!takeoverOn()) return `<div class="tk"><span></span><span class="muted">没有经过 Fish 的流量</span></div>`;
+  if (!takeoverOn()) return `<div class="tk"><span></span><span class="muted">没有经过 FishLine 的流量</span></div>`;
   const evs = eventsNow().slice(0, n);
   if (!evs.length) return `<div class="tk"><span></span><span class="muted">还没有新的连接</span></div>`;
   return evs.map((e, i) => {
@@ -425,7 +425,7 @@ function tickerHTML(n: number): string {
 }
 function appRows(n: number): string {
   const apps = S.tick.apps.slice(0, n), max = Math.max(1, ...S.tick.apps.map((a) => a.down));
-  if (!takeoverOn() || !apps.length) return `<div class="app"><span class="an muted">${takeoverOn() ? "现在没有应用在用网络" : "没有经过 Fish 的流量"}</span></div>`;
+  if (!takeoverOn() || !apps.length) return `<div class="app"><span class="an muted">${takeoverOn() ? "现在没有应用在用网络" : "没有经过 FishLine 的流量"}</span></div>`;
   return apps.map((a) => {
     const r = route(a.route), on = !r || active(r);
     return `<div class="app" style="opacity:${on ? 1 : 0.35}"><span class="an"><span data-m="app-${esc(a.app)}">${esc(a.app)}</span><small>${esc(a.host)}</small></span><span class="bar"><i style="width:${(a.down / max) * 100}%;background:${routeColor(a.route)}"></i></span><span class="av num">${fmt(a.down, "/s")}</span></div>`;

@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://fish.dev/packs/schema.json
+# yaml-language-server: $schema=https://fishline.dev/packs/schema.json
 format: 1
 id: bank-jp
 version: 1.0.0
@@ -9,7 +9,7 @@ notes:
   en: Banks in Japan, on one fixed node there
   ja: 日本の銀行。日本のノード 1 つに固定するのがおすすめです
   zh-Hant: 日本的銀行，建議固定用一個日本節點
-author: Fish
+author: FishLine
 tags: [finance]
 group:
   names: {zh: 日本的银行, en: Japanese banks, ja: 日本の銀行, zh-Hant: 日本的銀行}

@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/fish/fish/internal/devnet"
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/devnet"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 // The wait for IPv6 addresses is longer only where a policy hides the IPv4

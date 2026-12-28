@@ -1,11 +1,11 @@
-// Package cli is fish's command line: `fish status`, `fish mode global`,
-// `fish logs -f` and the rest. It parses the arguments, asks the running
-// fish (the app, or `fish daemon`) over its command socket, and prints
+// Package cli is fishline's command line: `fishline status`, `fishline mode global`,
+// `fishline logs -f` and the rest. It parses the arguments, asks the running
+// fishline (the app, or `fishline daemon`) over its command socket, and prints
 // the answer for people or, with --json, for programs. It holds no logic
 // of the product: every command is a call of a tool the app serves
 // (app_cli.go, app_mcp.go in the main package).
 //
-// Exit codes: 0 done, 1 it failed (fish isn't running, the app refused),
+// Exit codes: 0 done, 1 it failed (fishline isn't running, the app refused),
 // 2 the command line was wrong.
 package cli
 
@@ -20,7 +20,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/fish/fish/internal/i18n"
+	"github.com/FishLine/FishLine/internal/i18n"
 )
 
 // Exit codes.
@@ -37,16 +37,16 @@ type Env struct {
 	// TTY: Stdout is a terminal, so colors and progress may be shown.
 	TTY    bool
 	Getenv func(string) string
-	// Socket is the running fish's command socket. OlderSocket, when not
-	// "", is where a fish older than this command served it: tried when
-	// nothing answers on Socket, so that the commands reach a fish that
+	// Socket is the running fishline's command socket. OlderSocket, when not
+	// "", is where a fishline older than this command served it: tried when
+	// nothing answers on Socket, so that the commands reach a fishline that
 	// an update has not restarted yet.
 	Socket, OlderSocket string
 	Version             string
 	// Local are the commands that run in this process, by name: the main
 	// package's daemon, mcp and devtools.
 	Local map[string]func(args []string) error
-	// SubmitSkin is `fish skin submit` (skin.go): it calls confirm before
+	// SubmitSkin is `fishline skin submit` (skin.go): it calls confirm before
 	// anything is published, and publishes nothing when that fails.
 	SubmitSkin func(ctx context.Context, args []string, confirm func(SkinSubmission) error) error
 	// Password asks for a password at the terminal, unechoed; nil is the
@@ -234,11 +234,11 @@ func Run(env Env) int {
 		writeHelp(c.out, c.path)
 		return ExitOK
 	case errors.As(err, &ue):
-		fmt.Fprintln(c.errw, c.paint(red, "fish: ")+ue.msg)
+		fmt.Fprintln(c.errw, c.paint(red, "fishline: ")+ue.msg)
 		fmt.Fprintf(c.errw, i18n.T("用 `%s --help` 查看用法。", "See `%s --help` for usage.")+"\n", pathName(ue.path))
 		return ExitUsage
 	}
-	fmt.Fprintln(c.errw, c.paint(red, "fish: ")+err.Error())
+	fmt.Fprintln(c.errw, c.paint(red, "fishline: ")+err.Error())
 	return ExitFail
 }
 
@@ -453,7 +453,7 @@ func writeHelp(w io.Writer, path []*Command) {
 	var rows [][]string
 	flags := append(slices.Clone(cmd.Flags), globalFlags...)
 	if len(path) == 1 {
-		flags = append(flags, Flag{Name: "data-dir", Kind: "string", Help: words{"使用另一个数据目录（也可用环境变量 FISH_DATA_DIR）", "Use another data folder (or the environment's FISH_DATA_DIR)"}})
+		flags = append(flags, Flag{Name: "data-dir", Kind: "string", Help: words{"使用另一个数据目录（也可用环境变量 FISHLINE_DATA_DIR）", "Use another data folder (or the environment's FISHLINE_DATA_DIR)"}})
 	}
 	for _, f := range flags {
 		name := "--" + f.Name
@@ -482,7 +482,7 @@ func writeHelp(w io.Writer, path []*Command) {
 	}
 	if len(path) == 1 {
 		fmt.Fprintln(w)
-		fmt.Fprintln(w, i18n.T("不带命令时打开应用。用 `Fish <命令> --help` 查看某个命令。", "Without a command the app opens. See `Fish <command> --help` for a command."))
+		fmt.Fprintln(w, i18n.T("不带命令时打开应用。用 `FishLine <命令> --help` 查看某个命令。", "Without a command the app opens. See `FishLine <command> --help` for a command."))
 	}
 }
 

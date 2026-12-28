@@ -1,6 +1,6 @@
-// Package nearby is how one Fish hands its configuration to another on the
+// Package nearby is how one FishLine hands its configuration to another on the
 // same network: each serves a small HTTP endpoint, finds the others by
-// DNS-SD (the _fish._tcp service), and sends an offer that waits until the
+// DNS-SD (the _fishline._tcp service), and sends an offer that waits until the
 // person at the other end takes it (merging or overwriting) or turns it down.
 //
 // Nothing is taken without that answer. The network is trusted as far as
@@ -21,13 +21,13 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/fish/fish/internal/brand"
+	"github.com/FishLine/FishLine/internal/brand"
 )
 
-// Service is the DNS-SD service type every Fish advertises.
+// Service is the DNS-SD service type every FishLine advertises.
 const Service = brand.BonjourService
 
-// DefaultPort is where a Fish listens unless it is taken; the port in use is
+// DefaultPort is where a FishLine listens unless it is taken; the port in use is
 // advertised, and carried by the QR link.
 const DefaultPort = 7901
 
@@ -47,7 +47,7 @@ const (
 	KindTV      = "tv"
 )
 
-// Device is a Fish as the others see it.
+// Device is a FishLine as the others see it.
 type Device struct {
 	// ID is the install's own, random and kept: two devices may share a name.
 	ID      string `json:"id"`
@@ -80,25 +80,25 @@ const (
 )
 
 // LinkPrefix starts the link a receiver's QR code holds. It is https, not
-// fish://, so any scanner opens it: the phone's camera, WeChat. With Fish
+// fishline://, so any scanner opens it: the phone's camera, WeChat. With FishLine
 // installed the system opens the app (Universal Links, Android App Links);
-// otherwise fish.dev/s says how to get it. The address is after the #,
+// otherwise fishline.dev/s says how to get it. The address is after the #,
 // which browsers never send to the server.
 const LinkPrefix = brand.LinkPrefix
 
-// Link is the QR link of a Fish reached at addr.
+// Link is the QR link of a FishLine reached at addr.
 func Link(addr string) string { return LinkPrefix + addr }
 
 // ParseLink is the address a QR link names, if s is one: the https link, or
-// the same address after fish://send#.
+// the same address after fishline://send#.
 func ParseLink(s string) (string, bool) {
 	s = strings.TrimSpace(s)
 	var rest string
 	switch {
 	case strings.HasPrefix(s, LinkPrefix):
 		rest = strings.TrimPrefix(s, LinkPrefix)
-	case strings.HasPrefix(s, "fish://send#"):
-		rest = strings.TrimPrefix(s, "fish://send#")
+	case strings.HasPrefix(s, "fishline://send#"):
+		rest = strings.TrimPrefix(s, "fishline://send#")
 	default:
 		return "", false
 	}

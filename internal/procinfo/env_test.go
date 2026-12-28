@@ -12,7 +12,7 @@ import (
 // TestEnviron: a process's environment is read, and neither its arguments
 // nor a process that is gone count as one.
 func TestEnviron(t *testing.T) {
-	if os.Getenv("FISH_TEST_ENVIRON") != "" { // the process below
+	if os.Getenv("FISHLINE_TEST_ENVIRON") != "" { // the process below
 		time.Sleep(time.Minute)
 		return
 	}
@@ -24,7 +24,7 @@ func TestEnviron(t *testing.T) {
 		t.Fatal(err)
 	}
 	cmd := exec.Command(exe, "-test.run=^TestEnviron$", "--", "", "GOGC=argument")
-	cmd.Env = []string{"FISH_TEST_ENVIRON=1", "GOMEMLIMIT=64MiB"}
+	cmd.Env = []string{"FISHLINE_TEST_ENVIRON=1", "GOMEMLIMIT=64MiB"}
 	if err := cmd.Start(); err != nil {
 		t.Fatal(err)
 	}

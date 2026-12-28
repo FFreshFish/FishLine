@@ -6,8 +6,8 @@
     {
       "layers" : [
         {
-          "image-name" : "fish.svg",
-          "name" : "fish",
+          "image-name" : "fishline.svg",
+          "name" : "fishline",
           "position" : {
             "scale" : 1.0,
             "translation-in-points" : [

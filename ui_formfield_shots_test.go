@@ -8,18 +8,18 @@ import (
 	"time"
 
 	"github.com/egoist/mygo/ui"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // TestFormFieldShots renders the pages that hold the most controls in a few
-// skins, when FISH_FORM_SHOTS names a directory, to compare the buttons,
+// skins, when FISHLINE_FORM_SHOTS names a directory, to compare the buttons,
 // fields and menus before and after a change to them:
 //
-//	FISH_FORM_SHOTS=/tmp/shots go test -run FormFieldShots .
+//	FISHLINE_FORM_SHOTS=/tmp/shots go test -run FormFieldShots .
 func TestFormFieldShots(t *testing.T) {
-	dir := os.Getenv("FISH_FORM_SHOTS")
+	dir := os.Getenv("FISHLINE_FORM_SHOTS")
 	if dir == "" {
-		t.Skip("FISH_FORM_SHOTS not set")
+		t.Skip("FISHLINE_FORM_SHOTS not set")
 	}
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		t.Fatal(err)

@@ -17,7 +17,7 @@ import (
 
 // Where an exchange failed.
 const (
-	FailCert     = "cert"     // the app didn't take Fish's certificate
+	FailCert     = "cert"     // the app didn't take FishLine's certificate
 	FailUpstream = "upstream" // the site could not be reached
 	FailSiteCert = "siteCert" // the site's own certificate is not to be trusted
 	FailClient   = "client"   // the app hung up first

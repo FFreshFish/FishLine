@@ -8,8 +8,8 @@ import (
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 // directRoute is the group of what connects directly, whose color stands
@@ -873,7 +873,7 @@ func (u *UI) flowDeck(p *pal, now *ui.Memo[heroNow]) {
 			case n.switching:
 				shimmer(say(i18n.T("正在切换并测速…", "Switching and testing…"), p.ink2), true, p)
 			case n.bad:
-				say(i18n.T("网页流量没有经过 Fish", "Web traffic isn't going through Fish"), p.ink2)
+				say(i18n.T("网页流量没有经过 FishLine", "Web traffic isn't going through FishLine"), p.ink2)
 			case !n.on:
 				say(i18n.T("没设代理的应用直接连接 · 现在也可以先选好", "Apps without a proxy go direct · you can choose ahead of time"), p.ink2)
 			case n.ok:

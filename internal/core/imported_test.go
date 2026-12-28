@@ -13,8 +13,8 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/fish/fish/internal/devnet"
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/devnet"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 // issue33 is the example of the issue: a group nested in a group.
@@ -117,7 +117,7 @@ func TestImportedTakesOnlyRouting(t *testing.T) {
 		t.Errorf("the source's settings got in: %v", cfg)
 	}
 	ls := cfg["listeners"].([]any)
-	if len(ls) != 1 || ls[0].(map[string]any)["name"] != "fish-probe" {
+	if len(ls) != 1 || ls[0].(map[string]any)["name"] != "fishline-probe" {
 		t.Errorf("listeners = %v", ls)
 	}
 	if ns := cfg["dns"].(map[string]any)["nameserver"]; slices.Contains(stringsOf(ns), "1.2.3.4") {
@@ -194,7 +194,7 @@ func TestImportedRefusesWhatCannotWork(t *testing.T) {
 		"norules":  head + "proxy-groups:\n  - {name: G, type: select, proxies: [A]}\n",
 		"empty":    head + "proxy-groups:\n  - {name: G, type: select}\nrules: [MATCH,G]\n",
 		"filter":   head + "proxy-groups:\n  - {name: G, type: select, proxies: [A], filter: '('}\nrules: [MATCH,G]\n",
-		"reserved": head + "proxy-groups:\n  - {name: FISH-PROBE, type: select, proxies: [A]}\nrules: [MATCH,FISH-PROBE]\n",
+		"reserved": head + "proxy-groups:\n  - {name: FISHLINE-PROBE, type: select, proxies: [A]}\nrules: [MATCH,FISHLINE-PROBE]\n",
 		"filesets": head + "proxy-groups:\n  - {name: G, type: select, proxies: [A]}\nrule-providers:\n  r: {type: file, path: ./r.yaml, behavior: domain}\nrules: ['RULE-SET,r,G', 'MATCH,G']\n",
 		"filenode": head + "proxy-providers:\n  n: {type: file, path: ./n.yaml}\nproxy-groups:\n  - {name: G, type: select, use: [n]}\nrules: [MATCH,G]\n",
 	} {
@@ -252,7 +252,7 @@ rules:
 
 // TestProbeReachesConfigNodes: the probe can go out by the nodes a config
 // lists itself, by the names its groups use, whether its routing is the
-// only one or stands below fish's. It still starts on DIRECT.
+// only one or stands below fishline's. It still starts on DIRECT.
 func TestProbeReachesConfigNodes(t *testing.T) {
 	im := mustParse(t, issue33)
 	for name, in := range map[string]Input{"alone": {Imported: im}, "below": {Below: im}} {
@@ -265,7 +265,7 @@ func TestProbeReachesConfigNodes(t *testing.T) {
 }
 
 // TestImportedIncludeAll: only the source's own nodes and providers, not
-// Fish's providers or the developer networks' outbounds.
+// FishLine's providers or the developer networks' outbounds.
 func TestImportedIncludeAll(t *testing.T) {
 	im := mustParse(t, `
 proxies:

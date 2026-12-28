@@ -9,25 +9,25 @@ import (
 	"time"
 
 	"github.com/egoist/mygo/ui"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/routes"
-	"github.com/fish/fish/internal/settings"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/routes"
+	"github.com/FishLine/FishLine/internal/settings"
 )
 
 // TestSiteShots renders the screenshots the README and the website show, at
-// 2× for Retina screens, in each of the interface's languages, when FISH_SITE_SHOTS names
+// 2× for Retina screens, in each of the interface's languages, when FISHLINE_SITE_SHOTS names
 // a directory:
 //
-//	FISH_SITE_SHOTS=site/shots CGO_ENABLED=0 go test -run SiteShots .
+//	FISHLINE_SITE_SHOTS=site/shots CGO_ENABLED=0 go test -run SiteShots .
 //
-// FISH_SITE_SHOTS_LANG renders one language alone, and
-// FISH_SITE_SHOTS_SKINS=0 leaves the skins out.
+// FISHLINE_SITE_SHOTS_LANG renders one language alone, and
+// FISHLINE_SITE_SHOTS_SKINS=0 leaves the skins out.
 //
 // scripts/site-shots.sh runs it and compresses the PNGs.
 func TestSiteShots(t *testing.T) {
-	dir := os.Getenv("FISH_SITE_SHOTS")
+	dir := os.Getenv("FISHLINE_SITE_SHOTS")
 	if dir == "" {
-		t.Skip("FISH_SITE_SHOTS not set")
+		t.Skip("FISHLINE_SITE_SHOTS not set")
 	}
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		t.Fatal(err)
@@ -55,9 +55,9 @@ func TestSiteShots(t *testing.T) {
 	}
 	defer i18n.Set("zh")
 	defer func(f func() string) { mcpCommand = f }(mcpCommand)
-	mcpCommand = func() string { return "/Applications/fish.app/Contents/MacOS/fish" }
+	mcpCommand = func() string { return "/Applications/fishline.app/Contents/MacOS/fishline" }
 	for _, lang := range i18n.Languages {
-		if only := os.Getenv("FISH_SITE_SHOTS_LANG"); only != "" && only != lang {
+		if only := os.Getenv("FISHLINE_SITE_SHOTS_LANG"); only != "" && only != lang {
 			continue
 		}
 		i18n.Set(lang)
@@ -115,7 +115,7 @@ func TestSiteShots(t *testing.T) {
 			}
 		}
 
-		if os.Getenv("FISH_SITE_SHOTS_SKINS") == "0" {
+		if os.Getenv("FISHLINE_SITE_SHOTS_SKINS") == "0" {
 			continue
 		}
 		for _, k := range allSkins() {

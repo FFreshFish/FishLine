@@ -21,12 +21,12 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
-	"github.com/fish/fish/internal/core"
-	"github.com/fish/fish/internal/geo"
-	"github.com/fish/fish/internal/i18n"
-	"github.com/fish/fish/internal/provider"
-	"github.com/fish/fish/internal/qr"
-	"github.com/fish/fish/internal/routes"
+	"github.com/FishLine/FishLine/internal/core"
+	"github.com/FishLine/FishLine/internal/geo"
+	"github.com/FishLine/FishLine/internal/i18n"
+	"github.com/FishLine/FishLine/internal/provider"
+	"github.com/FishLine/FishLine/internal/qr"
+	"github.com/FishLine/FishLine/internal/routes"
 )
 
 type providersUI struct {
@@ -1415,7 +1415,7 @@ func (u *UI) provActions(p *pal, pv ProviderView, busy bool) ui.Element {
 				return
 			}
 			if !on && pv.Routing.InUse {
-				u.toast(i18n.T("这份配置的路由已停用，现在用的是 Fish 路由。重新启用后恢复", "This config's routing has stopped and Fish's is in use. It comes back when you enable the Provider"))
+				u.toast(i18n.T("这份配置的路由已停用，现在用的是 FishLine 路由。重新启用后恢复", "This config's routing has stopped and FishLine's is in use. It comes back when you enable the Provider"))
 			}
 			if remoteUI() {
 				u.prov.switched = id
@@ -1651,7 +1651,7 @@ func (u *UI) provDeleteDialog(p *pal) {
 				}
 			}
 			if pv.Routing.InUse {
-				hits = append(hits, i18n.T("正在使用它的路由组，删除后改回 Fish 路由", "Its route groups are in use; deleting goes back to Fish's routing"))
+				hits = append(hits, i18n.T("正在使用它的路由组，删除后改回 FishLine 路由", "Its route groups are in use; deleting goes back to FishLine's routing"))
 			}
 			ui.Column().Style(style.Gap(5), style.Padding(10, 12), style.Radius(p.r(radiusBox)), style.Background(p.hair2)).Children(func() {
 				if len(hits) == 0 {
@@ -1671,7 +1671,7 @@ func (u *UI) provDeleteDialog(p *pal) {
 						pr.open.Set("")
 					}
 					if pv.Routing.InUse {
-						u.toast(i18n.T("已改回 Fish 路由", "Back on Fish's routing"))
+						u.toast(i18n.T("已改回 FishLine 路由", "Back on FishLine's routing"))
 					}
 					if u.app != nil {
 						u.do(func() error { return u.app.deleteProvider(id) })

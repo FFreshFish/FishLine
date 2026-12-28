@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://fish.dev/packs/schema.json
+# yaml-language-server: $schema=https://fishline.dev/packs/schema.json
 format: 1
 id: bank-uk
 version: 1.0.0
@@ -9,7 +9,7 @@ notes:
   en: Banks in the UK, on one fixed node there
   ja: イギリスの銀行。イギリスのノード 1 つに固定するのがおすすめです
   zh-Hant: 英國的銀行，建議固定用一個英國節點
-author: Fish
+author: FishLine
 tags: [finance]
 group:
   names: {zh: 英国的银行, en: UK banks, ja: イギリスの銀行, zh-Hant: 英國的銀行}

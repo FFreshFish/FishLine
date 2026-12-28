@@ -1,4 +1,4 @@
-> Note: Fish is a derivative work based on [21stware/bowel](https://github.com/21stware/bowel) (`d25e1800`). The original upstream packaging exception from Willingforce LLC is preserved below for provenance.
+> Note: FishLine is a derivative work based on [21stware/bowel](https://github.com/21stware/bowel) (`d25e1800`). The original upstream packaging exception from Willingforce LLC is preserved below for provenance.
 
 # bowel Packaging Exception
 
