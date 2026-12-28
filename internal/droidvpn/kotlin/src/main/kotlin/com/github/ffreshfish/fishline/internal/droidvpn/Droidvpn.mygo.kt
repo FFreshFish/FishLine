@@ -6,7 +6,7 @@
 
 @file:Suppress("unused", "UNUSED_PARAMETER", "UNUSED_VARIABLE", "RedundantVisibilityModifier", "FunctionName", "ClassName", "LocalVariableName")
 
-package com.github.fishline.fishline.internal.droidvpn
+package com.github.ffreshfish.fishline.internal.droidvpn
 
 import dev.mygo.GoFunc
 import dev.mygo.NativeBuffer

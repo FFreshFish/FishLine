@@ -1,4 +1,4 @@
-package com.github.fishline.fishline.internal.droidnsd
+package com.github.ffreshfish.fishline.internal.droidnsd
 
 import android.content.Context
 import android.net.nsd.NsdManager

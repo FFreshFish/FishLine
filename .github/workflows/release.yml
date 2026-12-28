@@ -324,6 +324,11 @@ jobs:
 
           > **iOS 安装说明**：\`fishline-$VERSION-ios-unsigned.ipa\` 为未签名完整包（内含 \`PacketTunnel.appex\` VPN 扩展与桌面/控制中心小组件）。**巨魔商店 (TrollStore)** 可直接安装使用；普通 iOS 设备需使用带 \`Network Extension (Packet Tunnel)\` + \`App Groups\` 权限的付费 Apple 开发者证书重签（免费 Apple ID 7 天签名不支持 VPN 扩展权限）。
 
+          ### Contributors / 贡献者
+          - **FFreshFish** (Maintainer)
+          - **Antigravity** (AI Systems Engineer)
+          - **Codex** (AI Engineering Contributor)
+
           ### Checksums
           See [\`SHA256SUMS\`]($base/SHA256SUMS).
           EOF

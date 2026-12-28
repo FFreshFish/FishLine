@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.github.fishline.fishline.internal.droidtv"
+    namespace = "com.github.ffreshfish.fishline.internal.droidtv"
 }
 
 dependencies {

@@ -28,7 +28,7 @@ func TestManifestQueriesCaptivePortal(t *testing.T) {
 	if err := xml.Unmarshal(b, &m); err != nil {
 		t.Fatal(err)
 	}
-	src, err := os.ReadFile("kotlin/src/main/kotlin/com/github/fishline/fishline/internal/droidvpn/Droidvpn.kt")
+	src, err := os.ReadFile("kotlin/src/main/kotlin/com/github/ffreshfish/fishline/internal/droidvpn/Droidvpn.kt")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -67,7 +67,7 @@ func TestManifestTileActionRunsWithVPN(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, activity := range m.Activities {
-		if activity.Name == "com.github.fishline.fishline.internal.droidvpn.TileAction" {
+		if activity.Name == "com.github.ffreshfish.fishline.internal.droidvpn.TileAction" {
 			if activity.Process != ":vpn" || activity.Exported != "false" {
 				t.Errorf("TileAction must be private and run with the VPN process, got process=%q exported=%q", activity.Process, activity.Exported)
 			}

@@ -1,6 +1,6 @@
 package com.fishline.app
 
-import com.github.fishline.fishline.internal.droidvpn.VpnTile
+import com.github.ffreshfish.fishline.internal.droidvpn.VpnTile
 
 /**
  * The Quick Settings tile under the Flutter app's class name. Quick Settings

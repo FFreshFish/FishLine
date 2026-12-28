@@ -1,4 +1,4 @@
-package com.github.fishline.fishline.internal.droidvpn
+package com.github.ffreshfish.fishline.internal.droidvpn
 
 import android.app.Activity
 import android.app.ActivityManager
@@ -374,12 +374,12 @@ class TunService : VpnService() {
         /** Told when the VPN goes up or down: the tile. */
         @Volatile var onChange: (() -> Unit)? = null
 
-        const val ACTION_START = "com.github.fishline.fishline.vpn.START"
-        const val ACTION_STOP = "com.github.fishline.fishline.vpn.STOP"
-        const val ACTION_MODE = "com.github.fishline.fishline.vpn.MODE"
+        const val ACTION_START = "com.github.ffreshfish.fishline.vpn.START"
+        const val ACTION_STOP = "com.github.ffreshfish.fishline.vpn.STOP"
+        const val ACTION_MODE = "com.github.ffreshfish.fishline.vpn.MODE"
         /** The main process's: run the core its extras name (RunRequest). */
-        const val ACTION_RUN = "com.github.fishline.fishline.vpn.RUN"
-        const val ACTION_SHUT = "com.github.fishline.fishline.vpn.SHUT"
+        const val ACTION_RUN = "com.github.ffreshfish.fishline.vpn.RUN"
+        const val ACTION_SHUT = "com.github.ffreshfish.fishline.vpn.SHUT"
         const val EXTRA_MODE = "mode"
         private const val CHANNEL = "vpn"
         private const val NOTIFICATION_ID = 1

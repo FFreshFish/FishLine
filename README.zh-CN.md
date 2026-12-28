@@ -153,6 +153,14 @@ go test ./internal/brand/... ./internal/agecrypt/... ./internal/model/... \
 
 ---
 
+## 贡献者（Contributors）
+
+- **[FFreshFish](https://github.com/FFreshFish)** — 项目发起人与维护者
+- **Antigravity** — 架构分层优化、Age 加密配置保护、12 项工具箱、卡片节点视图、右键单节点导出与自动化发布流
+- **Codex** — 联合开发与代码迭代贡献者
+
+---
+
 ## 项目来源与开源协议
 
 - **上游基础**：本项目基于 [21stware/bowel](https://github.com/21stware/bowel)（`d25e1800d72c7246ef4447d8705f613aef939e99`）修改重构，自此作为 **FishLine** 独立维护与迭代。

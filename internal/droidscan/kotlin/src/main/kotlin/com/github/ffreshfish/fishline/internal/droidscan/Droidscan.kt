@@ -1,4 +1,4 @@
-package com.github.fishline.fishline.internal.droidscan
+package com.github.ffreshfish.fishline.internal.droidscan
 
 import android.Manifest
 import android.animation.ValueAnimator

@@ -1,4 +1,4 @@
-package com.github.fishline.fishline.internal.droidvpn
+package com.github.ffreshfish.fishline.internal.droidvpn
 
 import android.app.Activity
 import android.app.PendingIntent

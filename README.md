@@ -153,6 +153,14 @@ go test ./internal/brand/... ./internal/agecrypt/... ./internal/model/... \
 
 ---
 
+## Contributors
+
+- **[FFreshFish](https://github.com/FFreshFish)** — Project Creator & Maintainer
+- **Antigravity** — Architecture refactoring, Age config encryption, 12-module toolbox, card-style node UI, single-node export & release automation
+- **Codex** — Engineering co-author & code iteration contributor
+
+---
+
 ## Attribution & License
 
 - **Upstream Base**: Modified from [21stware/bowel](https://github.com/21stware/bowel) (`d25e1800d72c7246ef4447d8705f613aef939e99`).

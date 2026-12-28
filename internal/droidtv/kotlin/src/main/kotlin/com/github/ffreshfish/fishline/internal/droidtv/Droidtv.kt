@@ -1,4 +1,4 @@
-package com.github.fishline.fishline.internal.droidtv
+package com.github.ffreshfish.fishline.internal.droidtv
 
 import android.app.UiModeManager
 import android.content.ComponentName
