@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/binary"
+	"io"
 	"net"
 	"net/http"
 	"net/http/httptest"
@@ -77,6 +78,11 @@ func TestSTUNPacketParse(t *testing.T) {
 func TestLocalPingAndSpeedTestLoopback(t *testing.T) {
 	payload := bytes.Repeat([]byte("A"), 256*1024)
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Method == http.MethodPost {
+			_, _ = io.Copy(io.Discard, r.Body)
+			w.WriteHeader(http.StatusOK)
+			return
+		}
 		w.WriteHeader(http.StatusOK)
 		_, _ = w.Write(payload)
 	}))
@@ -90,11 +96,42 @@ func TestLocalPingAndSpeedTestLoopback(t *testing.T) {
 	if err != nil || spdRes.Bytes != int64(len(payload)) {
 		t.Fatalf("RunSpeedTest failed: %+v %v", spdRes, err)
 	}
+
+	// Verify Bettbox 3-phase full speed test (latency + download + upload + progress callbacks).
+	var phases []string
+	fullRes, err := RunSpeedTestFull(context.Background(), SpeedServer{
+		ID:          "loopback",
+		Name:        "Loopback",
+		Country:     "CN",
+		DownloadURL: srv.URL,
+		UploadURL:   srv.URL,
+		PingURL:     srv.URL,
+	}, "", int64(len(payload)), func(p SpeedTestProgress) {
+		phases = append(phases, p.Phase)
+	})
+	if err != nil || fullRes.Bytes != int64(len(payload)) || fullRes.UploadBytes == 0 || fullRes.LatencyMs < 0 {
+		t.Fatalf("RunSpeedTestFull failed: %+v %v", fullRes, err)
+	}
+	if len(phases) < 3 {
+		t.Fatalf("expected live progress phases, got %v", phases)
+	}
+}
+
+func TestSpeedGaugeFraction(t *testing.T) {
+	if got := SpeedGaugeFraction(0); got != 0 {
+		t.Fatalf("SpeedGaugeFraction(0) = %v, want 0", got)
+	}
+	if got := SpeedGaugeFraction(100); got != 0.5 {
+		t.Fatalf("SpeedGaugeFraction(100) = %v, want 0.5 (midpoint of 9 Bettbox marks)", got)
+	}
+	if got := SpeedGaugeFraction(1500); got != 1 {
+		t.Fatalf("SpeedGaugeFraction(1500) = %v, want 1", got)
+	}
 }
 
 func TestParsersAndFormatters(t *testing.T) {
 	hops := ParseTraceroute("  1    <1 ms     1 ms     1 ms  192.168.1.1\n  2     *        *        *     Request timed out.\n  3    12 ms    11 ms    13 ms  1.1.1.1\n")
-	if len(hops) != 3 || hops[0].Addr != "192.168.1.1" || hops[1].Addr != "*" || hops[2].Addr != "1.1.1.1" {
+	if len(hops) != 3 || hops[0].Addr != "192.168.1.1" || hops[1].Addr != "*" || !hops[1].Timeout || hops[2].Addr != "1.1.1.1" || hops[2].AvgRTTMs < 11 {
 		t.Fatalf("unexpected hops: %+v", hops)
 	}
 	matches := LookupRules("openai", []RuleMatch{
@@ -104,11 +141,14 @@ func TestParsersAndFormatters(t *testing.T) {
 	if len(matches) != 1 || matches[0].Route != "AI 服务" {
 		t.Fatalf("unexpected rule matches: %+v", matches)
 	}
-	stats := FormatTrafficStats(
-		model.Snapshot{Routes: []model.RouteView{{ID: "ai", Name: "AI 服务"}}},
-		model.Tick{Down: 2048, Up: 1024, Active: 3, TodayDown: 10 << 20},
-		model.Spent{ByRoute: map[string]int64{"ai": 5 << 20}},
-	)
+	snap := model.Snapshot{Routes: []model.RouteView{{ID: "ai", Name: "AI 服务"}}}
+	tick := model.Tick{Down: 2048, Up: 1024, Active: 3, TodayDown: 10 << 20, TodayUp: 2 << 20}
+	spent := model.Spent{ByRoute: map[string]int64{"ai": 5 << 20}}
+	ts := BuildTrafficSnapshot(snap, tick, spent)
+	if ts.ActiveConns != 3 || ts.TodayUp != 2<<20 || len(ts.ByRoute) != 1 || ts.ByRoute[0].Share != 1 {
+		t.Fatalf("unexpected TrafficSnapshot: %+v", ts)
+	}
+	stats := FormatTrafficStats(snap, tick, spent)
 	if !strings.Contains(stats, "AI 服务") || !strings.Contains(stats, "Active Conns: 3") {
 		t.Fatalf("unexpected traffic stats:\n%s", stats)
 	}

@@ -274,29 +274,23 @@ func (u *UI) phoneTab() string {
 // phoneTabsPage is "/": the tab chosen, and the bar of tabs.
 func (u *UI) phoneTabsPage(p *pal) {
 	ui.Column().Style(style.Width(style.Fill), style.Height(style.Fill), style.Background(p.paper)).Children(func() {
-		// A tab is a place, not a story: they switch at once. Keep visited
-		// phone tabs alive lazily (matching desktop mainPages) so switching
-		// between tabs does not destroy and rebuild the whole page tree.
-		ui.Box().Style(style.Grow(1), style.Basis(0), style.MinHeight(0)).Children(func() {
-			tab := func(pg string, body func()) {
-				seen := ui.NewSignal(ui.Untrack(func() bool { return u.phoneTab() == pg }))
-				ui.Watch(func() bool { return u.phoneTab() == pg }, func(on, _ bool) {
-					if on && !seen.Peek() {
-						seen.Set(true)
-					}
-				})
-				ui.Show(seen.Get, func() {
-					ui.Column().Key("tab-"+pg).
-						Hidden(func() bool { return u.phoneTab() != pg }).
-						Style(style.Position(style.Absolute), style.Width(style.Fill), style.Height(style.Fill), style.Padding(func() style.Edges { return style.Edges{Bottom: phoneTabsFoot(p, pg)} })).
-						Children(body)
-				})
+		// Keep visited phone tabs alive lazily and glide smoothly between tabs
+		// with directional Home-card slide + opacity cross-fade.
+		activeIdx := func() int {
+			if i := slices.IndexFunc(phoneTabs, func(d phoneTabDef) bool { return d.id == u.phoneTab() }); i >= 0 {
+				return i
 			}
-			tab("home", func() { u.homePhone(p) })
-			tab("activity", func() { u.activityPage(p) })
-			tab("providers", func() { u.providersPage(p) })
-			tab("toolbox", func() { u.phoneToolboxTab(p) })
-			tab("settings", func() {
+			return 0
+		}
+		ui.Box().Style(style.Grow(1), style.Basis(0), style.MinHeight(0), style.Overflow(style.Clip)).Children(func() {
+			footOf := func(pg string) style.Attr {
+				return style.Padding(func() style.Edges { return style.Edges{Bottom: phoneTabsFoot(p, pg)} })
+			}
+			u.animatedTabPane("tab-home", 0, activeIdx, footOf("home"), func() { u.homePhone(p) })
+			u.animatedTabPane("tab-activity", 1, activeIdx, footOf("activity"), func() { u.activityPage(p) })
+			u.animatedTabPane("tab-providers", 2, activeIdx, footOf("providers"), func() { u.providersPage(p) })
+			u.animatedTabPane("tab-toolbox", 3, activeIdx, footOf("toolbox"), func() { u.phoneToolboxTab(p) })
+			u.animatedTabPane("tab-settings", 4, activeIdx, footOf("settings"), func() {
 				if phoneSettingsTab != nil {
 					phoneSettingsTab(u, p)
 				} else {

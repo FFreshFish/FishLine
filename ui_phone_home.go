@@ -265,8 +265,23 @@ func (u *UI) homePhone(p *pal) {
 	u.home.board = nil
 	room := ui.Column().Key("home-room").Style(style.Grow(1), style.Basis(0), style.MinHeight(0), style.Align(style.Stretch))
 	roomSize := room.Size()
+	const phoneIPBarH = float32(46)
+	// On standard and flagship phones (room height >= 600), dock Bettbox's
+	// real-time "网络检测" IP card right above the Home board; on ultra-short
+	// screens (< 600), place it directly beneath the board inside the scroll
+	// column so 路由组 and 接管 always stay on the first screen.
+	ipAbove := func() bool {
+		h := roomSize.Get().Height
+		if h <= 0 {
+			h = ui.Current().Size().Get().Height - phoneTabBarH
+		}
+		return h >= 600
+	}
 	size := ui.NewMemo(func() ui.Size {
 		w, h := phoneBoardSize(roomSize)
+		if ipAbove() && h > 540+phoneIPBarH {
+			h -= phoneIPBarH
+		}
 		return ui.Size{Width: w, Height: h}
 	})
 	groups := ui.NewMemo(u.phoneBoardGroups)
@@ -283,37 +298,41 @@ func (u *UI) homePhone(p *pal) {
 	// up there doesn't scroll with it.
 	safe := ui.Current().SafeArea()
 	mapRises := func() bool {
-		return glassTabs() && safe.Get().Top > 0 && u.home.x.Get() == "" && size.Get().Height <= roomSize.Get().Height+.5
+		return glassTabs() && !ipAbove() && safe.Get().Top > 0 && u.home.x.Get() == "" && size.Get().Height <= roomSize.Get().Height+.5
 	}
 	board := func() {
-		board := ui.Box().Key("phone-board").Style(style.NoShrink(true), style.Background(func() style.Color {
-			if twisted() {
-				return p.paper
-			}
-			return p.hair2
-		}), style.BorderColor(p.hair2), style.When(func() bool { return !glassTabs() || !mapRises() }, style.BorderWidth(1, 0, 0, 0)),
-			style.Width(func() float32 { return size.Get().Width }), style.Height(func() float32 { return size.Get().Height }))
-		board.Children(func() {
-			for _, id := range phoneCellIDs { // the cells are fixed
-				u.phoneCell(p, id, at)
-			}
-			ui.Show(twisted, func() {
-				for _, id := range phoneCellIDs {
-					box := func() ui.Rect { return at(id, u.home.x.Get()) }
-					twistedLines("line-"+id, box, func() boardEdges {
-						b, s := ui.Untrack(box), ui.Untrack(size.Get)
-						if b.W <= 0 || b.H <= 0 { // gone under the open cell: no line
-							return boardEdges{true, true, true, true}
-						}
-						return edgesOf(b, s.Width, s.Height)
-					}, p.hair2.Over(p.paper))
+		ui.Column().Style(style.Width(func() float32 { return size.Get().Width })).Children(func() {
+			ui.Show(ipAbove, func() { u.phoneHomeIPDetectCard(p) })
+			board := ui.Box().Key("phone-board").Style(style.NoShrink(true), style.Background(func() style.Color {
+				if twisted() {
+					return p.paper
+				}
+				return p.hair2
+			}), style.BorderColor(p.hair2), style.When(func() bool { return !glassTabs() || !mapRises() }, style.BorderWidth(1, 0, 0, 0)),
+				style.Width(func() float32 { return size.Get().Width }), style.Height(func() float32 { return size.Get().Height }))
+			board.Children(func() {
+				for _, id := range phoneCellIDs { // the cells are fixed
+					u.phoneCell(p, id, at)
+				}
+				ui.Show(twisted, func() {
+					for _, id := range phoneCellIDs {
+						box := func() ui.Rect { return at(id, u.home.x.Get()) }
+						twistedLines("line-"+id, box, func() boardEdges {
+							b, s := ui.Untrack(box), ui.Untrack(size.Get)
+							if b.W <= 0 || b.H <= 0 { // gone under the open cell: no line
+								return boardEdges{true, true, true, true}
+							}
+							return edgesOf(b, s.Width, s.Height)
+						}, p.hair2.Over(p.paper))
+					}
+				})
+				if glassTabs() {
+					// On the board, above its top, where the scroll goes on
+					// too: pulled down, the map comes whole.
+					u.mapHeadView(func() ui.Rect { return at("map", "") }, func() float32 { return safe.Get().Top }, mapRises)
 				}
 			})
-			if glassTabs() {
-				// On the board, above its top, where the scroll goes on
-				// too: pulled down, the map comes whole.
-				u.mapHeadView(func() ui.Rect { return at("map", "") }, func() float32 { return safe.Get().Top }, mapRises)
-			}
+			ui.Show(func() bool { return !ipAbove() }, func() { u.phoneHomeIPDetectCard(p) })
 		})
 	}
 	room.Children(func() {

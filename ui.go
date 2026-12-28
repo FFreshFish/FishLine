@@ -101,8 +101,9 @@ type UI struct {
 	panel  panelUI
 	gw      gatewayUI
 	near    nearbyUI
-	toolbox toolboxUI   // Bettbox-aligned 12-module toolbox (ui_toolbox.go)
-	phone   phoneUI     // the window at a phone's width (ui_phone_shell.go)
+	toolbox  toolboxUI  // Bettbox-aligned 12-module toolbox (ui_toolbox.go)
+	ipDetect ipDetectUI // Home real-time IP / Network Detection card (ui_ip_detect.go)
+	phone    phoneUI    // the window at a phone's width (ui_phone_shell.go)
 	demo   atomic.Bool // the debug driver shows the demo state (debug.go)
 }
 
@@ -131,6 +132,7 @@ func newUI(a *App) *UI {
 		gw:          newGatewayUI(),
 		near:        newNearbyUI(),
 		toolbox:     newToolboxUI(),
+		ipDetect:    newIPDetectUI(),
 		link:        newLinkAsk(),
 		pack:        newPackAsk(),
 		nearLink:    newNearbyLinkAsk(),
@@ -948,33 +950,34 @@ func (u *UI) mainPages(p *pal, rail bool) {
 		} else if topTabs() {
 			u.topBar(p)
 		}
-		// Pages switch at once: a tab is a place, not a story. Keep desktop
-		// tabs alive lazily once visited so switching between them does not
-		// destroy and rebuild the page tree.
-		ui.Box().Style(style.Grow(1)).Children(func() {
-			tab := func(pg string, body func()) {
-				seen := ui.NewSignal(ui.Untrack(func() bool { return u.onPage(pg) }))
-				ui.Watch(func() bool { return u.onPage(pg) }, func(on, _ bool) {
-					if on && !seen.Peek() {
-						seen.Set(true)
-					}
-				})
-				ui.Show(seen.Get, func() {
-					ui.Column().Key(pg).
-						Hidden(func() bool { return !u.onPage(pg) }).
-						Style(style.Position(style.Absolute), style.Width(style.Fill), style.Height(style.Fill), foot).
-						Children(body)
-				})
+		// Keep desktop/tablet tabs lazily alive once visited while gliding
+		// smoothly with Home-card cubic-bezier directional slide + cross-fade.
+		activeIdx := func() int {
+			switch u.page.Get() {
+			case "activity":
+				return 1
+			case "providers":
+				return 2
+			case "routes":
+				return 3
+			case "toolbox":
+				return 4
+			case "settings":
+				return 5
+			default:
+				return 0
 			}
-			tab("home", func() { u.homePage(p) })
-			tab("activity", func() { u.activityPage(p) })
-			tab("providers", func() { u.providersPage(p) })
-			tab("routes", func() { u.routesPage(p) })
-			tab("toolbox", func() { u.toolboxPage(p) })
+		}
+		ui.Box().Style(style.Grow(1), style.Overflow(style.Clip)).Children(func() {
+			u.animatedTabPane("home", 0, activeIdx, foot, func() { u.homePage(p) })
+			u.animatedTabPane("activity", 1, activeIdx, foot, func() { u.activityPage(p) })
+			u.animatedTabPane("providers", 2, activeIdx, foot, func() { u.providersPage(p) })
+			u.animatedTabPane("routes", 3, activeIdx, foot, func() { u.routesPage(p) })
+			u.animatedTabPane("toolbox", 4, activeIdx, foot, func() { u.toolboxPage(p) })
 			// Only Android's, as wide as a tablet: there the settings are a
 			// page of the window (openSettings).
 			ui.Show(func() bool { return u.onPage("settings") }, func() {
-				ui.Column().Key("settings").Style(style.Position(style.Absolute), style.Width(style.Fill), style.Height(style.Fill), foot).Children(func() {
+				ui.Column().Key("settings").Style(style.Position(style.Absolute), style.Width(style.Fill), style.Height(style.Fill), foot, settingsBodyMotion()).Children(func() {
 					u.settingsPage(p)
 				})
 			})

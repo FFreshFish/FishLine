@@ -444,29 +444,36 @@ func (u *UI) searchKey() string { return strings.Join(searchWords(u.set.query.Ge
 func (u *UI) searchingNow() bool { return u.searchKey() != "" }
 
 // settingsBody is the pane's scrolling options: the chosen section's, or
-// the search's results. Either is made anew as the section or the words
-// change.
+// the search's results. Each section switch glides in smoothly like Home's
+// board cards without jumping the scroll area.
 func (u *UI) settingsBody(p *pal, page bool, padX func() float32) {
 	type at struct{ sec, words string }
-	ui.DynamicOn(func() at { return at{u.settingsSection().id, u.searchKey()} }, func(k at) {
-		scroll := k.sec
-		if k.words != "" {
-			scroll = "search"
-		}
-		if page {
-			scroll = "set:" + scroll
-		}
-		ui.ScrollView().Key(scroll).TrackScroll(u.set.scrollOf(scroll)).
-			Style(style.Grow(1), style.PaddingTop(0), style.PaddingBottom(24), style.PaddingLeft(padX), style.PaddingRight(padX)).Children(func() {
-			s := ui.Untrack(u.shownSettings)
+	ui.Box().Style(style.Grow(1), style.Basis(0), style.MinHeight(0), style.Overflow(style.Clip)).Children(func() {
+		ui.DynamicOn(func() at { return at{u.settingsSection().id, u.searchKey()} }, func(k at) {
+			scroll := k.sec
 			if k.words != "" {
-				u.searchResults(p, strings.Fields(k.words))
-				return
+				scroll = "search"
 			}
-			sec := sectionByID(k.sec)
-			optLit = u.set.lighting(sec.id)
-			defer func() { optLit = nil }()
-			ui.Column().Children(func() { sec.body(u, p, s) })
+			if page {
+				scroll = "set:" + scroll
+			}
+			ui.ScrollView().Key(scroll).TrackScroll(u.set.scrollOf(scroll)).
+				Style(
+					style.Position(style.Absolute), style.Left(0), style.Top(0), style.Right(0), style.Bottom(0),
+					style.PaddingTop(0), style.PaddingBottom(24),
+					style.PaddingLeft(padX), style.PaddingRight(padX),
+					settingsBodyMotion(),
+				).Children(func() {
+				s := ui.Untrack(u.shownSettings)
+				if k.words != "" {
+					u.searchResults(p, strings.Fields(k.words))
+					return
+				}
+				sec := sectionByID(k.sec)
+				optLit = u.set.lighting(sec.id)
+				defer func() { optLit = nil }()
+				ui.Column().Children(func() { sec.body(u, p, s) })
+			})
 		})
 	})
 }
@@ -624,11 +631,12 @@ func sideItem(p *pal, id string, icon *ui.SVG, label string, on func() bool) ui.
 	switch fill := p.ink.Alpha(.06); {
 	case !p.console:
 		e.Style(style.Hover(style.Background(p.hover)),
-			style.When(on, style.Background(fill), style.TextColor(p.ink), style.FontWeight(500), style.Hover(style.Background(fill))))
+			style.When(on, style.Background(fill), style.TextColor(p.ink), style.FontWeight(500), style.Hover(style.Background(fill))),
+			colorsFade())
 	case p.brackets():
-		e.Style(style.When(on, style.Background(style.Transparent), style.TextColor(p.accentLine)))
+		e.Style(style.When(on, style.Background(style.Transparent), style.TextColor(p.accentLine)), colorsFade())
 	default:
-		e.Style(style.When(on, style.Background(p.accent), style.TextColor(p.onAccent)))
+		e.Style(style.When(on, style.Background(p.accent), style.TextColor(p.onAccent)), colorsFade())
 	}
 	repaintOn(e, on)
 	e.Draw(func(pt *ui.Painter, r ui.Rect) {

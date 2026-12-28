@@ -235,7 +235,7 @@ func TestPhoneBoardLayout(t *testing.T) {
 		const short = 680 - 32 - 16 - phoneTabBarH
 		b := phoneBoardN(w, short, "", 7)
 		m, r := b["map"], b["routes"]
-		want := map[bool]float32{true: 118, false: 82}[mobile]
+		want := map[bool]float32{true: 130, false: 94}[mobile]
 		if r.H < phoneRoutesH(1, 0) || m.H != want || m.H+1+r.H+1+100+1+b["hero"].H != short {
 			t.Errorf("mobile=%v at 680: the map %v (want %v), 路由组 %v (want at least a line, %v)", mobile, m.H, want, r.H, phoneRoutesH(1, 0))
 		}

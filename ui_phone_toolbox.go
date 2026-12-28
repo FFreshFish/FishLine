@@ -36,7 +36,7 @@ func phoneToolboxMeta(id toolbox.ToolID) (toolbox.ToolMeta, bool) {
 }
 
 // phoneToolVisual holds the per-tool vector icon and semantic tint color
-// modeled on Bettbox's mobile ToolboxView while harmonizing with FishLine's skin.
+// modeled on Bettbox's ToolboxView while harmonizing with FishLine's skins.
 type phoneToolVisual struct {
 	icon  *ui.SVG
 	color s.Color
@@ -104,24 +104,24 @@ func phoneToolAutoRun(id toolbox.ToolID) bool {
 	return id == toolbox.ToolIPLookup || id == toolbox.ToolMediaUnlock || id == toolbox.ToolTrafficStats || id == toolbox.ToolNATTest
 }
 
-// phoneToolboxTab renders FishLine's mobile Bettbox-aligned Toolbox tab:
-// a full-width hero Speed Test card over a responsive 2-column bento tile grid
-// for all 12 diagnostic & crypto tools, styled natively in the active skin.
+// phoneToolboxTab renders FishLine's mobile Bettbox-identical Toolbox tab:
+// a 2-column Bento grid where Speed Test spans full width with a subtle
+// watermark icon, matching Bettbox's mobile layout natively in the active skin.
 func (u *UI) phoneToolboxTab(p *pal) {
 	tb := &u.toolbox
 	ui.Column().Key("phone-toolbox").Style(s.Width(s.Fill), s.Height(s.Fill), s.Background(p.paper)).Children(func() {
-		// Header: page title + compact Proxy/Direct toggle pill
 		ui.Row().Style(s.NoShrink(true), s.Align(s.Center), s.Padding(0, phoneX, 0, 0), s.Gap(space2)).Children(func() {
 			phoneTitle(p, i18n.T("工具箱", "Toolbox")).Style(s.Grow(1))
 			proxyOn := tb.useProxy.Get
 			pb := ui.ButtonBase().Key("ptb-proxy").Role(ui.RoleToggleButton).Checked(proxyOn).
 				Label(i18n.T("经代理执行", "Via proxy")).
 				Style(
-					s.Direction(s.Horizontal), s.Height(34), s.Padding(0, 12), s.Gap(6),
+					s.Direction(s.Horizontal), s.Height(34), s.Padding(0, space3), s.Gap(6),
 					s.Align(s.Center), s.Justify(s.Center), s.Radius(p.r(radiusPill)),
 					s.Background(p.card), s.BorderWidth(1), s.BorderColor(p.hair),
 					s.Pressed(s.Background(p.hair2)),
 					s.When(proxyOn, s.BorderColor(p.accent), s.Background(p.card.Mix(p.accent, .10))),
+					colorsFade(),
 				).OnClick(func() { tb.useProxy.Set(!tb.useProxy.Peek()) })
 			pb.Children(func() {
 				ui.Box().Style(s.Width(7), s.Height(7), s.Radius(radiusPill), s.NoShrink(true), s.Background(func() s.Color {
@@ -145,24 +145,22 @@ func (u *UI) phoneToolboxTab(p *pal) {
 		ui.ScrollView().Key("phone-toolbox-scroll").TrackScroll(at).
 			Style(s.Grow(1), s.Basis(0), s.MinHeight(0), u.underTabs("toolbox", 0, space5)).
 			Children(func() {
-				ui.Column().Style(s.Padding(space2, phoneX, space3, phoneX), s.Gap(10)).Children(func() {
-					// Subtle capability tagline
+				ui.Column().Style(s.Padding(space2, phoneX, space3, phoneX), s.Gap(space2)).Children(func() {
 					ui.Text(i18n.T("12 项网络诊断、分流追踪、流媒体解锁与 Age 加密工具 · 直通本地内核", "12 built-in network diagnostics, routing, unlock & Age crypto tools · local core")).
 						Style(s.FontSize(phoneTextMeta), s.TextColor(p.mute), s.LineHeight(leadText))
 
-					// Bettbox-style Hero Wide Card (Speed Test)
-					hero := toolbox.Catalog[0]
-					u.phoneToolboxHeroCard(p, hero)
-
-					// Bettbox-style 2-Column Adaptive Bento Grid for the remaining 11 tools
-					ui.Box().Key("ptb-grid").Style(
-						s.Columns(s.Repeat(2, s.Fr(1))),
-						s.Gap(10),
-						s.Align(s.Stretch),
-					).Children(func() {
-						for _, tool := range toolbox.Catalog[1:] {
-							u.phoneToolboxTile(p, tool)
-						}
+					// Bettbox-identical 2-Column Mobile Bento Grid (Speed Test wide spans 2 cols)
+					ui.Dynamic(func() {
+						sizes := tb.tileSizes.Get()
+						ui.Box().Key("ptb-grid").Style(
+							s.Columns(s.Repeat(2, s.Fr(1))),
+							s.Gap(space2),
+							s.Align(s.Stretch),
+						).Children(func() {
+							for _, tool := range toolbox.Catalog {
+								u.bettboxBentoCard(p, tool, sizes[tool.ID], false, true)
+							}
+						})
 					})
 				})
 			})
@@ -172,83 +170,11 @@ func (u *UI) phoneToolboxTab(p *pal) {
 	})
 }
 
-func (u *UI) phoneToolboxHeroCard(p *pal, meta toolbox.ToolMeta) {
-	vis := phoneToolVisualOf(meta.ID, p.accent)
-	badgeBg := p.card.Mix(vis.color, .15)
-	if p.dark {
-		badgeBg = p.card.Mix(vis.color, .22)
-	}
-	rad := p.r(radiusPanel)
-	b := ui.ButtonBase().Key("ptb-card-"+string(meta.ID)).Label(i18n.T(meta.Zh, meta.En)).
-		Style(
-			s.Direction(s.Horizontal), s.Width(s.Fill), s.MinHeight(82),
-			s.Padding(14, 16), s.Gap(14), s.Align(s.Center),
-			s.Radius(rad), s.Background(p.card),
-			s.BorderWidth(1), s.BorderColor(p.hair),
-			s.Pressed(s.Background(p.hair2)),
-		).OnClick(func() { u.openToolbox(meta.ID, phoneToolAutoRun(meta.ID)) })
-	b.Children(func() {
-		ui.Box().Style(
-			s.Width(42), s.Height(42), s.NoShrink(true),
-			s.Radius(p.r(12)), s.Background(badgeBg),
-			s.Align(s.Center), s.Justify(s.Center),
-		).Children(func() {
-			ui.Icon(vis.icon).Style(s.Width(22), s.Height(22), s.TextColor(vis.color))
-		})
-		ui.Column().Style(s.Grow(1), s.Basis(0), s.MinWidth(0), s.Gap(3)).Children(func() {
-			ui.Row().Style(s.Gap(6), s.Align(s.Center)).Children(func() {
-				p.word(i18n.T(meta.Zh, meta.En)).Style(s.FontSize(phoneTextHead), s.FontWeight(600), s.TextColor(p.ink), s.SingleLine(true), s.Ellipsis("…"))
-				ui.Box().Style(s.Padding(1, 6), s.Radius(p.r(radiusTag)), s.Background(badgeBg), s.NoShrink(true)).Children(func() {
-					ui.Text(meta.Tag).Style(s.Font(actMono), s.FontSize(10), s.FontWeight(600), s.TextColor(vis.color), s.NoWrap(true))
-				})
-			})
-			ui.Text(i18n.T(meta.DescZh, meta.DescEn)).Style(s.FontSize(phoneTextMeta), s.TextColor(p.mute), s.MaxLines(2), s.Ellipsis("…"), s.LineHeight(1.35))
-		})
-		phoneChevron(p.faint, false)
-	})
-}
-
-func (u *UI) phoneToolboxTile(p *pal, meta toolbox.ToolMeta) {
-	vis := phoneToolVisualOf(meta.ID, p.accent)
-	badgeBg := p.card.Mix(vis.color, .14)
-	if p.dark {
-		badgeBg = p.card.Mix(vis.color, .22)
-	}
-	rad := p.r(radiusPanel)
-	b := ui.ButtonBase().Key("ptb-card-"+string(meta.ID)).Label(i18n.T(meta.Zh, meta.En)).
-		Style(
-			s.Direction(s.Vertical), s.MinHeight(104), s.MinWidth(0),
-			s.Padding(12, 12), s.Gap(8), s.Justify(s.SpaceBetween), s.Align(s.Stretch),
-			s.Radius(rad), s.Background(p.card),
-			s.BorderWidth(1), s.BorderColor(p.hair),
-			s.Pressed(s.Background(p.hair2)),
-		).OnClick(func() { u.openToolbox(meta.ID, phoneToolAutoRun(meta.ID)) })
-	b.Children(func() {
-		ui.Row().Style(s.Gap(6), s.Align(s.Center), s.MinWidth(0)).Children(func() {
-			ui.Box().Style(
-				s.Width(30), s.Height(30), s.NoShrink(true),
-				s.Radius(p.r(9)), s.Background(badgeBg),
-				s.Align(s.Center), s.Justify(s.Center),
-			).Children(func() {
-				ui.Icon(vis.icon).Style(s.Width(17), s.Height(17), s.TextColor(vis.color))
-			})
-			p.word(i18n.T(meta.Zh, meta.En)).Style(
-				s.FontSize(13.5), s.FontWeight(600), s.TextColor(p.ink),
-				s.SingleLine(true), s.Ellipsis("…"), s.Grow(1), s.Basis(0), s.MinWidth(0),
-			)
-		})
-		ui.Text(i18n.T(meta.DescZh, meta.DescEn)).Style(
-			s.FontSize(phoneTextLabel), s.TextColor(p.mute),
-			s.MaxLines(2), s.Ellipsis("…"), s.LineHeight(1.35),
-		)
-	})
-}
-
-// phoneToolboxDetail is the pushed full-screen mobile workbench for one tool.
+// phoneToolboxDetail is the pushed full-screen mobile page for one tool,
+// rendering the exact same rich Bettbox visual gauges, pill bars, and cards.
 func (u *UI) phoneToolboxDetail(p *pal, meta toolbox.ToolMeta) {
 	c := ui.Current()
 	tb := &u.toolbox
-	vis := phoneToolVisualOf(meta.ID, p.accent)
 	top := float32(space2)
 	if u.phone.stacked {
 		top = space3
@@ -256,159 +182,52 @@ func (u *UI) phoneToolboxDetail(p *pal, meta toolbox.ToolMeta) {
 	ui.ScrollView().Key("phone-tb-detail:"+string(meta.ID)).
 		Style(s.Grow(1), s.Basis(0), s.MinHeight(0), s.Padding(top, phoneX, space5, phoneX)).
 		Children(func() {
-			ui.Column().Style(s.Gap(12), s.MinWidth(0)).Children(func() {
-				// Tool summary & Proxy/Direct switch row
-				ui.Row().Style(
-					s.Padding(12, 14), s.Gap(10), s.Align(s.Center),
-					s.Radius(p.r(radiusPanel)), s.Background(p.card),
-					s.BorderWidth(1), s.BorderColor(p.hair),
-				).Children(func() {
-					ui.Box().Style(
-						s.Width(36), s.Height(36), s.NoShrink(true),
-						s.Radius(p.r(10)), s.Background(p.card.Mix(vis.color, .16)),
-						s.Align(s.Center), s.Justify(s.Center),
-					).Children(func() {
-						ui.Icon(vis.icon).Style(s.Width(19), s.Height(19), s.TextColor(vis.color))
-					})
-					ui.Column().Style(s.Grow(1), s.Basis(0), s.MinWidth(0), s.Gap(2)).Children(func() {
-						ui.Text(i18n.T(meta.DescZh, meta.DescEn)).Style(s.FontSize(phoneTextMeta), s.TextColor(p.ink2), s.LineHeight(1.35))
-					})
-				})
-
-				// Route channel switch (Proxy vs Direct)
-				proxyOn := tb.useProxy.Get
-				u.phoneSwitch(p, "ptb-detail-proxy", i18n.T("经本地 Mihomo 代理通道执行", "Route probe through local Mihomo proxy"), func() string {
-					if proxyOn() {
-						return i18n.T("当前：代理通道", "Current: Proxy")
-					}
-					return i18n.T("当前：本机直连", "Current: Direct")
-				}, proxyOn, func() bool { return false }, tb.useProxy.Set)
-
-				// Stacked mobile inputs
-				u.phoneToolboxInputs(p, meta.ID)
-
-				// Primary Run & Copy action buttons
-				ui.Row().Style(s.Gap(10), s.Width(s.Fill)).Children(func() {
-					phoneBtn(p, i18n.T("运行检测", "Run"), true).Key("tb-run").
-						Disabled(tb.busy.Get).
-						Style(s.Grow(1), s.Basis(0)).
-						OnClick(u.execToolbox)
-					phoneBtn(p, i18n.T("复制结果", "Copy"), false).Key("tb-copy").
-						OnClick(func() {
-							out := strings.TrimSpace(tb.output.Peek())
-							if out == "" {
-								return
+			ui.Column().Style(s.Gap(space3), s.MinWidth(0)).Children(func() {
+				// Top compact route toggle + copy bar
+				ui.Row().Style(s.Gap(space2), s.Align(s.Center), s.Width(s.Fill)).Children(func() {
+					proxyOn := tb.useProxy.Get
+					ui.ButtonBase().Key("ptb-detail-proxy").Role(ui.RoleToggleButton).Checked(proxyOn).
+						Label(i18n.T("经代理执行", "Via proxy")).
+						Style(
+							s.Direction(s.Horizontal), s.Height(34), s.Padding(0, space3), s.Gap(6),
+							s.Align(s.Center), s.Radius(p.r(radiusPill)), s.Background(p.card),
+							s.BorderWidth(1), s.BorderColor(p.hair),
+							s.When(proxyOn, s.BorderColor(p.accent), s.Background(p.card.Mix(p.accent, .12))),
+							colorsFade(),
+						).OnClick(func() { tb.useProxy.Set(!tb.useProxy.Peek()) }).Children(func() {
+						ui.Box().Style(s.Width(7), s.Height(7), s.Radius(radiusPill), s.Background(func() s.Color {
+							if proxyOn() {
+								return p.accent
 							}
-							u.copyClipboard(c, out, i18n.T("已复制工具箱输出结果", "Copied toolbox output"))
-						})
-				})
-
-				// Age quick-save key action
-				ui.Show(func() bool { return meta.ID == toolbox.ToolAgeTool && tb.lastSec.Get() != "" }, func() {
-					ui.Row().Style(s.Gap(8), s.Wrap(true)).Children(func() {
-						phoneBtnSmall(p, i18n.T("保存私钥到设置", "Save secret key")).Key("tb-age-save").OnClick(func() {
-							sec := tb.lastSec.Peek()
-							if u.app == nil || sec == "" {
-								return
+							return p.mute
+						}))
+						ui.Text(func() string {
+							if proxyOn() {
+								return i18n.T("当前：代理通道", "Current: Proxy")
 							}
-							u.do(func() error {
-								if err := u.app.saveAgeSecretKey(sec); err != nil {
-									return err
-								}
-								u.toast(i18n.T("已保存 Age 私钥，后续导入加密订阅将自动解密", "Saved Age secret key; encrypted subscriptions will decrypt automatically"))
-								return nil
-							})
-						})
-						phoneBtnSmall(p, i18n.T("复制公钥", "Copy public key")).Key("tb-age-pub").OnClick(func() {
-							u.copyClipboard(c, tb.lastPub.Peek(), i18n.T("已复制 Age 公钥", "Copied Age public key"))
-						})
+							return i18n.T("当前：本机直连", "Current: Direct")
+						}).Style(s.FontSize(phoneTextMeta), s.FontWeight(600), s.TextColor(p.ink), s.NoWrap(true))
+					})
+					ui.Spacer()
+					ui.ButtonBase().Key("tb-copy").Label(i18n.T("复制结果", "Copy")).
+						Style(
+							s.Direction(s.Horizontal), s.Height(34), s.Padding(0, space3), s.Gap(space1),
+							s.Align(s.Center), s.Radius(p.r(radiusPill)), s.Background(p.card),
+							s.BorderWidth(1), s.BorderColor(p.hair), s.Pressed(s.Background(p.hair2)),
+						).OnClick(func() {
+						out := strings.TrimSpace(tb.output.Peek())
+						if out == "" {
+							return
+						}
+						u.copyClipboard(c, out, i18n.T("已复制工具箱输出结果", "Copied toolbox output"))
+					}).Children(func() {
+						ui.Icon(tbCopyIcon).Style(s.Width(14), s.Height(14), s.TextColor(p.ink2))
+						ui.Text(i18n.T("复制", "Copy")).Style(s.FontSize(phoneTextMeta), s.FontWeight(500), s.TextColor(p.ink2))
 					})
 				})
 
-				// Error banner
-				ui.Show(func() bool { return tb.errMsg.Get() != "" }, func() {
-					ui.Box().Style(s.Padding(10, 12), s.Radius(p.r(radiusBox)), s.Background(p.signal.Alpha(.12)), s.BorderWidth(1), s.BorderColor(p.signal.Alpha(.35))).Children(func() {
-						ui.Text(tb.errMsg.Get).Style(s.FontSize(phoneTextMeta), s.TextColor(p.signal), s.LineHeight(1.4))
-					})
-				})
-
-				// Output result card
-				ui.Column().Style(
-					s.Padding(12, 14), s.MinHeight(160), s.Width(s.Fill),
-					s.Radius(p.r(radiusPanel)), s.Background(p.card),
-					s.BorderWidth(1), s.BorderColor(p.hair),
-				).Children(func() {
-					ui.Text(func() string {
-						if tb.busy.Get() {
-							return i18n.T("正在执行，结果将实时返回，不阻塞主界面…", "Running asynchronously without blocking UI…")
-						}
-						if out := tb.output.Get(); out != "" {
-							return out
-						}
-						return i18n.T("点击「运行检测」开始诊断。", "Tap Run to start diagnostics.")
-					}).Style(s.Font(actMono), s.FontSize(phoneTextMeta), s.LineHeight(1.48), s.TextColor(p.ink))
-				})
+				// Full Bettbox visual page adapted to mobile width
+				u.renderToolView(c, p, meta.ID, true)
 			})
 		})
-}
-
-func (u *UI) phoneToolboxInputs(p *pal, id toolbox.ToolID) {
-	tb := &u.toolbox
-	field := func(key, label, placeholder string, sig *ui.Signal[string]) {
-		ui.Column().Style(s.Gap(5), s.Width(s.Fill), s.MinWidth(0)).Children(func() {
-			ui.Text(label).Style(s.FontSize(phoneTextMeta), s.FontWeight(500), s.TextColor(p.mute))
-			ctlField(ui.TextInput(sig).Placeholder(placeholder).Key(key).Label(label), p, ctlL).Style(s.Width(s.Fill), s.Height(phoneTap))
-		})
-	}
-	switch id {
-	case toolbox.ToolSpeedTest:
-		field("tb-speed-url", i18n.T("测速下载地址", "Download test URL"), toolbox.DefaultSpeedTestURL, tb.target)
-	case toolbox.ToolRouteTrace:
-		field("tb-trace-target", i18n.T("目标域名或 IP", "Target domain or IP"), "api.openai.com / 1.1.1.1", tb.target)
-	case toolbox.ToolMRSLookup:
-		field("tb-mrs-q", i18n.T("关键词 / 域名 / CIDR", "Keyword / domain / CIDR"), "openai / google / 192.168", tb.target)
-	case toolbox.ToolDNSQuery:
-		ui.Column().Style(s.Gap(10), s.Width(s.Fill)).Children(func() {
-			field("tb-dns-dom", i18n.T("域名", "Domain"), "www.gstatic.com", tb.target)
-			field("tb-dns-srv", i18n.T("DNS 服务器 (UDP / DoH)", "DNS server (UDP / DoH)"), "223.5.5.5:53 / https://dns.alidns.com/dns-query", tb.secondary)
-			qtypes := []string{"A", "AAAA", "CNAME", "TXT", "MX", "NS", "HTTPS"}
-			phoneSeg(p, qtypes[:4], qtypes[:4], tb.option.Get, func() bool { return false }, tb.option.Set)
-		})
-	case toolbox.ToolNATTest:
-		field("tb-stun-srv", i18n.T("STUN 服务器", "STUN server"), toolbox.DefaultSTUNServers[0], tb.target)
-	case toolbox.ToolLocalPing:
-		field("tb-ping-target", i18n.T("HTTP URL 或 主机:端口", "HTTP URL or host:port"), "https://www.gstatic.com/generate_204", tb.target)
-	case toolbox.ToolTraceroute:
-		field("tb-tr-target", i18n.T("目标主机或 IP", "Target host or IP"), "1.1.1.1", tb.target)
-	case toolbox.ToolIPerf:
-		ui.Column().Style(s.Gap(10), s.Width(s.Fill)).Children(func() {
-			field("tb-iperf-host", i18n.T("iPerf3 服务器", "iPerf3 server"), "iperf.he.net", tb.target)
-			field("tb-iperf-port", i18n.T("端口", "Port"), "5201", tb.secondary)
-			u.phoneSwitch(p, "tb-iperf-rev", i18n.T("反向下载测试 (-R)", "Reverse download (-R)"), func() string {
-				return i18n.T("开启测试下行带宽，关闭测试上行带宽", "On tests download; off tests upload")
-			}, tb.reverse.Get, func() bool { return false }, tb.reverse.Set)
-		})
-	case toolbox.ToolAgeTool:
-		ui.Column().Style(s.Gap(10), s.Width(s.Fill)).Children(func() {
-			phoneSeg(p,
-				[]string{"keygen", "encrypt", "decrypt"},
-				[]string{i18n.T("生成密钥", "Keygen"), i18n.T("加密", "Encrypt"), i18n.T("解密", "Decrypt")},
-				tb.option.Get,
-				func() bool { return false },
-				tb.option.Set,
-			)
-			ui.Show(func() bool { return tb.option.Get() != "keygen" }, func() {
-				ui.Column().Style(s.Gap(10), s.Width(s.Fill)).Children(func() {
-					field("tb-age-keys", i18n.T("公钥 / 私钥 / 口令（解密留空自动用已存私钥）", "Public key, secret key, or passphrase"), "age1... / AGE-SECRET-KEY-1...", tb.secondary)
-					ui.Column().Style(s.Gap(5), s.Width(s.Fill)).Children(func() {
-						ui.Text(i18n.T("待处理配置内容", "Config payload")).Style(s.FontSize(phoneTextMeta), s.FontWeight(500), s.TextColor(p.mute))
-						ui.TextAreaBase(tb.payload).
-							Placeholder(i18n.T("粘贴 YAML 明文或 AGE 密文", "Paste YAML plaintext or AGE ciphertext")).
-							Key("tb-age-payload").
-							Style(s.Width(s.Fill), s.Height(120), s.Padding(10, 12), s.Radius(p.r(radiusBox)), s.Background(p.card), s.BorderWidth(1), s.BorderColor(p.hair), s.Font(actMono), s.FontSize(phoneTextMeta), s.TextColor(p.ink))
-					})
-				})
-			})
-		})
-	}
 }

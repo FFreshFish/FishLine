@@ -42,7 +42,7 @@ type ToolMeta struct {
 
 // Catalog lists all 12 Bettbox-aligned toolbox modules in display order.
 var Catalog = []ToolMeta{
-	{ToolSpeedTest, "网络测速", "Speed Test", "测量当前代理或直连下载吞吐与首包延迟", "Measure download throughput and TTFB", "NET"},
+	{ToolSpeedTest, "网速测试", "Speed Test", "实时测试下行 / 上行吞吐、延迟与抖动", "Measure download/upload throughput, latency & jitter", "NET"},
 	{ToolRouteTrace, "路由命中诊断", "Route Trace", "检测域名或 IP 命中的规则与出口策略组", "Inspect matching rule and target route group", "ROUTE"},
 	{ToolIPLookup, "IP 与风险检测", "IP Lookup", "查询出口 IP、归属地、ASN 与机房风险评级", "Check exit IP, geo, ASN, and risk score", "IP"},
 	{ToolMRSLookup, "规则 / MRS 查询", "Rule Lookup", "检索已加载规则集与模板中的域名/IP条目", "Search user rules, rule sets, and templates", "RULE"},

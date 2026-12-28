@@ -253,3 +253,222 @@ func TestFishLineBundled27SkinsNoGallery(t *testing.T) {
 	}
 	noUntracked(t, tt)
 }
+
+func dumpShotIfSet(tt *ui.Tester, name string) {
+	dir := os.Getenv("FISHLINE_DUMP_SHOTS")
+	if dir == "" {
+		return
+	}
+	_ = os.MkdirAll(dir, 0o755)
+	if f, err := os.Create(filepath.Join(dir, name)); err == nil {
+		_ = png.Encode(f, tt.Image())
+		_ = f.Close()
+	}
+}
+
+func TestFishLineHomeLiveIPDetectCard(t *testing.T) {
+	defer i18n.Set("zh")
+	i18n.Set("zh")
+
+	sampleIP := toolbox.IPLookupResult{
+		IP:         "120.85.171.117",
+		Country:    "CN",
+		Region:     "Guangdong",
+		City:       "Guangzhou",
+		ASN:        "AS4134",
+		Org:        "China Telecom",
+		RiskLevel:  "Low (Residential / ISP)",
+		RiskReason: "ISP or enterprise network",
+		RTTMs:      38,
+	}
+
+	// 1. Desktop Home Network Detection card
+	u := fixtureUI()
+	u.ipDetect.applyResult(sampleIP)
+	tt := ui.NewTester(u.view, 1180, 760)
+	defer tt.Close()
+	phoneSettle(tt)
+
+	if !tt.HasText("网络检测") || !tt.HasText("120.85.171.117") {
+		t.Fatalf("desktop Home missing live IP detection card: %q", tt.Texts())
+	}
+	dumpShotIfSet(tt, "desktop_home_ip.png")
+
+	// Privacy mask toggles cleanly to dots
+	u.ipDetect.masked.Set(true)
+	tt.Advance(100 * time.Millisecond)
+	if !tt.HasText("•••.•••.•••.•••") {
+		t.Errorf("privacy mask did not hide IP on desktop Home")
+	}
+	u.ipDetect.masked.Set(false)
+	tt.Advance(100 * time.Millisecond)
+	noUntracked(t, tt)
+
+	// 2. Mobile Home Network Detection bar (standard 390x844 phone)
+	mu := fixtureUI()
+	mu.ipDetect.applyResult(sampleIP)
+	mtt := ui.NewTester(mu.view, 390, 844)
+	defer mtt.Close()
+	mtt.SetInsets(32, 0, 24, 0)
+	phoneSettle(mtt)
+
+	if !mtt.HasText("网络检测") || !mtt.HasText("120.85.171.117") {
+		t.Fatalf("mobile Home missing live IP detection bar: %q", mtt.Texts())
+	}
+	dumpShotIfSet(mtt, "mobile_home_ip.png")
+	noUntracked(t, mtt)
+}
+
+func TestFishLineBettboxToolboxPagesAndCharts(t *testing.T) {
+	defer i18n.Set("zh")
+	i18n.Set("zh")
+
+	u := fixtureUI()
+	tt := ui.NewTester(u.view, 1180, 760)
+	defer tt.Close()
+	u.page.Set("toolbox")
+	u.toolbox.openTool.Set("")
+	phoneSettle(tt)
+
+	// 1. Bettbox Bento Grid landing shows all 12 tools + layout editor
+	for _, tool := range toolbox.Catalog {
+		if !tt.HasText(tool.Zh) {
+			t.Errorf("desktop Bento Grid missing %q", tool.Zh)
+		}
+	}
+	if !tt.HasText("编辑布局") {
+		t.Errorf("desktop Bento Grid missing 编辑布局 button")
+	}
+	dumpShotIfSet(tt, "desktop_toolbox_bento.png")
+
+	// 2. Speed Test page (Screenshot 2): semicircular gauge + 3-phase bar + 2x2 tiles + info card
+	u.openToolbox(toolbox.ToolSpeedTest, false)
+	phoneSettle(tt)
+	for _, want := range []string{"网速测试", "开始测速", "下载", "上传", "延迟", "抖动", "出站节点", "路由规则", "测速服务器"} {
+		if !tt.HasText(want) {
+			t.Errorf("Speed Test page missing %q, texts: %q", want, tt.Texts())
+		}
+	}
+	dumpShotIfSet(tt, "desktop_speedtest_ready.png")
+
+	// Populate live speed metrics to verify active gauge arc rendering
+	u.toolbox.speedPhase.Set("done")
+	u.toolbox.speedLiveMbps.Set(248.6)
+	u.toolbox.speedDownMbps.Set(248.6)
+	u.toolbox.speedUpMbps.Set(92.4)
+	u.toolbox.speedLatencyMs.Set(24.5)
+	u.toolbox.speedJitterMs.Set(2.1)
+	phoneSettle(tt)
+	dumpShotIfSet(tt, "desktop_speedtest_live.png")
+
+	// 3. Traceroute page (Screenshot 3): pill input + 3-segment mode + empty card + ICMP note
+	u.openToolbox(toolbox.ToolTraceroute, false)
+	phoneSettle(tt)
+	for _, want := range []string{"路由追踪", "快速", "标准", "持续", "追踪结果", "输入目标后开始追踪"} {
+		if !tt.HasText(want) {
+			t.Errorf("Traceroute page missing %q, texts: %q", want, tt.Texts())
+		}
+	}
+	dumpShotIfSet(tt, "desktop_traceroute.png")
+
+	// 4. Traffic Stats page: Bettbox Donut Ring Chart + KPI tiles
+	u.tick.Update(func(tk *Tick) {
+		tk.Down = 3_800_000
+		tk.Up = 620_000
+		tk.TodayDown = 1_450_000_000
+		tk.TodayUp = 380_000_000
+		tk.Active = 24
+	})
+	u.openToolbox(toolbox.ToolTrafficStats, false)
+	phoneSettle(tt)
+	for _, want := range []string{"流量统计", "上传", "下载", "实时下载", "实时上传", "活跃连接"} {
+		if !tt.HasText(want) {
+			t.Errorf("Traffic Stats page missing %q, texts: %q", want, tt.Texts())
+		}
+	}
+	dumpShotIfSet(tt, "desktop_traffic_donut.png")
+
+	// 5. Mobile Speed Test & Traceroute pages
+	mu := fixtureUI()
+	mtt := ui.NewTester(mu.view, 390, 844)
+	defer mtt.Close()
+	mtt.SetInsets(32, 0, 24, 0)
+	phoneSettle(mtt)
+	mu.openToolbox(toolbox.ToolSpeedTest, false)
+	phoneSettle(mtt)
+	if !mtt.HasText("开始测速") || !mtt.HasText("出站节点") {
+		t.Errorf("mobile Speed Test missing expected widgets: %q", mtt.Texts())
+	}
+	dumpShotIfSet(mtt, "mobile_speedtest.png")
+
+	mu.phoneBack()
+	phoneSettle(mtt)
+	mu.openToolbox(toolbox.ToolTraceroute, false)
+	phoneSettle(mtt)
+	if !mtt.HasText("追踪结果") || !mtt.HasText("标准") {
+		t.Errorf("mobile Traceroute missing expected widgets: %q", mtt.Texts())
+	}
+	dumpShotIfSet(mtt, "mobile_traceroute.png")
+
+	noUntracked(t, tt)
+	noUntracked(t, mtt)
+}
+
+func TestFishLineSilkyTabAndSettingsTransitions(t *testing.T) {
+	defer i18n.Set("zh")
+	i18n.Set("zh")
+
+	// Desktop tab glide across all 5 pages
+	u := fixtureUI()
+	tt := ui.NewTester(u.view, 1180, 760)
+	defer tt.Close()
+	phoneSettle(tt)
+
+	for _, pg := range []string{"activity", "providers", "routes", "toolbox", "home"} {
+		u.page.Set(pg)
+		// Step mid-animation frames to ensure zero panics or untracked reads during glide
+		for range 8 {
+			tt.Frame()
+			tt.Advance(24 * time.Millisecond)
+		}
+		phoneSettle(tt)
+		if u.page.Peek() != pg {
+			t.Fatalf("desktop page = %q, want %q", u.page.Peek(), pg)
+		}
+	}
+	noUntracked(t, tt)
+
+	// Desktop settings section glide across General -> Look -> TUN -> About
+	su := fixtureUI()
+	stt := ui.NewTester(su.settingsView, 780, 680)
+	defer stt.Close()
+	phoneSettle(stt)
+	for _, sec := range []string{"look", "tun", "dns", "about", "general"} {
+		su.set.section.Set(sec)
+		for range 8 {
+			stt.Frame()
+			stt.Advance(24 * time.Millisecond)
+		}
+		phoneSettle(stt)
+	}
+	noUntracked(t, stt)
+
+	// Mobile bottom tab directional glide across all 5 tabs
+	mu := fixtureUI()
+	mtt := ui.NewTester(mu.view, 390, 844)
+	defer mtt.Close()
+	mtt.SetInsets(32, 0, 24, 0)
+	phoneSettle(mtt)
+	for _, pg := range []string{"activity", "providers", "toolbox", "settings", "home"} {
+		mu.page.Set(pg)
+		for range 8 {
+			mtt.Frame()
+			mtt.Advance(24 * time.Millisecond)
+		}
+		phoneSettle(mtt)
+		if mu.page.Peek() != pg {
+			t.Fatalf("mobile page = %q, want %q", mu.page.Peek(), pg)
+		}
+	}
+	noUntracked(t, mtt)
+}

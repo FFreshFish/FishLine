@@ -307,7 +307,11 @@ jobs:
           cat > release-notes.md <<EOF
           ## FishLine $TAG
 
-          Native GPU-rendered Mihomo (Clash Meta) client with Age encrypted config protection, cross-platform 12-module Bettbox-style toolbox (Desktop + Mobile tab), 27 bundled local themes (all 26 original bowel skins + original **Fish Ocean / 深海游鱼** theme, no remote gallery needed), adaptive full-bleed Android bottom bar, card-style node display, right-click single-node clipboard export, and zero telemetry.
+          Native GPU-rendered Mihomo (Clash Meta) client with:
+          - **Home Real-Time Network / IP Detection Card** (country flag, live exit IP, privacy mask, risk alert, auto-refresh on proxy/node change on Desktop & Mobile)
+          - **1:1 Bettbox Bento Toolbox & 12 Dedicated Visual Tool Pages** (240° GPU semicircular Speed Test gauge with latency/jitter/download/upload & history, 3-mode Traceroute, Traffic Stats Donut Ring chart, Media Unlock cards, Ping RTT sparkline, customizable Bento grid)
+          - **Unified Silky Home-Card Transitions** across all Desktop/Mobile tabs, title bar pill, Settings sections, segmented controls, and Toolbox views
+          - **27 Bundled Local Skins** (26 original bowel skins + **Fish Ocean / 深海游鱼**), adaptive edge-to-edge Android bottom bar, Age encrypted configs, card-style node export, and zero telemetry.
 
           ### Direct Downloads / 直链下载
 

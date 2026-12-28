@@ -69,12 +69,15 @@ Latest stable release assets are built automatically via GitHub Actions with bun
   - Clean single-node Mihomo YAML snippet
   - Node name, single-node delay test, or direct jump to IP / Media Unlock diagnostics in the Toolbox.
 
-### 5. Complete Cross-Platform 12-Module Toolbox & 27 Bundled Local Skins (with Original "Fish Ocean" Theme)
-All 12 Bettbox-style toolbox utilities are available from the desktop **Home page Toolbox dock**, dedicated **Toolbox** tab (`Cmd/Ctrl+5`), and the **mobile bottom-bar Toolbox tab** (2-column bento grid + full-screen mobile tool workbenches). All 26 original `21stware/bowel` skins plus the bespoke **Fish Ocean (`fish-ocean`)** sunlit/bioluminescent marine theme (27 skins total) are bundled directly into **My Skins** across desktop and mobile with zero gallery network fetches, alongside adaptive full-bleed Android edge-to-edge bottom bar support:
+### 5. Real-Time Home IP Detection, Full Bettbox-Style 12-Module Toolbox, Silky Transitions & 27 Bundled Skins
+- **Home real-time Network / IP Detection card (`ui_ip_detect.go`)**: Live country flag, public exit IP, privacy mask toggle, datacenter risk alert, manual refresh, and click-to-inspect detail on both Desktop and Mobile Home (auto-refreshes when takeover, mode, or exit node changes).
+- **1:1 Bettbox Bento Toolbox & 12 dedicated visual pages (`ui_toolbox.go`, `ui_toolbox_views.go`, `ui_toolbox_charts.go`)**: Customizable Bento grid (`Small / Wide / Tall`) opening dedicated full-page visual tools across Desktop (`Cmd/Ctrl+5`) and Mobile — featuring a GPU-painted **240° semicircular Speed Test gauge** (latency/jitter/download/upload + outbound/rule/server info card + history), **3-mode Traceroute** (`Fast / Standard / Continuous`), **Traffic Stats Donut Ring chart**, **Media Unlock status cards**, **Ping RTT sparkline**, and structured cards for all 12 tools.
+- **Unified silky Home-card transitions (`ui_motion.go`)**: Matched-geometry sliding active tab pill in the desktop title bar, directional GPU cross-fade + micro-scale across all Desktop/Mobile tabs, Settings sections, segmented controls, and Toolbox views (respects `SkinStill`).
+- **27 bundled local skins (including original "Fish Ocean")**: All 26 original `21stware/bowel` skins plus **Fish Ocean (`fish-ocean`)** bundled directly in **My Skins** with zero gallery fetches, alongside adaptive full-bleed Android edge-to-edge bottom navigation.
 
 | Tag | Module | Capability |
 | --- | --- | --- |
-| `NET` | **Speed Test** | Measure download throughput & TTFB via proxy or direct |
+| `NET` | **Speed Test** | 240° GPU speed gauge with latency, jitter, download & upload phases + server presets |
 | `ROUTE` | **Route Trace** | Inspect which user rule, template, or rule-set matches a domain/IP |
 | `IP` | **IP & Risk Lookup** | Check exit IP, country/city, ASN/Org, and datacenter risk score |
 | `RULE` | **Rule / MRS Lookup** | Search active user rules, route templates, and cached rule sets |

@@ -37,12 +37,25 @@ type toolboxRequest struct {
 	Reverse   bool   // iPerf3 reverse mode (-R)
 }
 
-// toolboxResponse carries formatted diagnostic output plus optional structured
-// keys returned by Age key generation.
+// toolboxResponse carries both formatted diagnostic output and typed structured
+// payloads so every Bettbox-aligned toolbox page renders native visual cards,
+// gauges, donut charts, and badges alongside copyable reports.
 type toolboxResponse struct {
 	Output    string
 	PublicKey string
 	SecretKey string
+
+	Speed   *toolbox.SpeedTestResult
+	Route   *toolbox.RouteTraceResult
+	IP      *toolbox.IPLookupResult
+	Rules   []toolbox.RuleMatch
+	DNS     *toolbox.DNSResult
+	NAT     *toolbox.STUNResult
+	Ping    *toolbox.PingResult
+	Trace   *toolbox.TracerouteResult
+	IPerf   *toolbox.IPerfResult
+	Unlock  []toolbox.UnlockItem
+	Traffic *toolbox.TrafficSnapshot
 }
 
 // exportNode extracts a single proxy node from its provider store and returns
@@ -121,9 +134,64 @@ func (a *App) lastTickSnapshot() Tick {
 	return a.lastTick
 }
 
+// trafficStatsSnapshot returns structured live traffic data for the Traffic Stats view.
+func (a *App) trafficStatsSnapshot() toolbox.TrafficSnapshot {
+	return toolbox.BuildTrafficSnapshot(a.snapshot(), a.lastTickSnapshot(), a.spent(24*time.Hour, 10))
+}
+
 // trafficStatsReport builds the formatted Traffic Stats toolbox report.
 func (a *App) trafficStatsReport() string {
 	return toolbox.FormatTrafficStats(a.snapshot(), a.lastTickSnapshot(), a.spent(24*time.Hour, 10))
+}
+
+// detectLiveIP probes the current exit IP (via proxy when useProxy is true and
+// the core is running, else direct) for Home's real-time Network Detection card.
+func (a *App) detectLiveIP(ctx context.Context, useProxy bool) (toolbox.IPLookupResult, error) {
+	proxyURL := ""
+	if useProxy {
+		proxyURL = a.toolboxProxyURL()
+	}
+	return toolbox.RunIPLookup(ctx, proxyURL)
+}
+
+// speedTestContext describes the current outbound node and routing state shown
+// on the right-hand info card of Bettbox's Speed Test page.
+func (a *App) speedTestContext(useProxy bool) (outboundName, routeDesc string) {
+	snap := a.snapshot()
+	proxyURL := ""
+	if useProxy {
+		proxyURL = a.toolboxProxyURL()
+	}
+	if proxyURL == "" || snap.Mode == "direct" {
+		if !snap.Takeover.On {
+			return i18n.T("直连", "Direct"), i18n.T("未启动 · 直连测速", "Inactive · Direct test")
+		}
+		return i18n.T("直连", "Direct"), i18n.T("直连模式 · 本机测速", "Direct mode · Local test")
+	}
+	out := i18n.T("代理出口", "Proxy exit")
+	if rv := snap.Route(routes.Default); rv.ID != "" {
+		if rv.Direct {
+			out = i18n.T("直连", "Direct")
+		} else if rv.Node != "" {
+			out = display(rv.Node)
+		}
+	}
+	modeWord := i18n.T("规则模式", "Rule mode")
+	if snap.Mode == "global" {
+		modeWord = i18n.T("全局模式", "Global mode")
+	}
+	return out, modeWord + " · " + i18n.T("经代理测速", "Via proxy")
+}
+
+// runSpeedTestLive executes the 3-phase Bettbox speed test with live gauge progress.
+func (a *App) runSpeedTestLive(ctx context.Context, srv toolbox.SpeedServer, useProxy bool, onProgress func(toolbox.SpeedTestProgress)) (toolbox.SpeedTestResult, error) {
+	proxyURL := ""
+	if useProxy {
+		proxyURL = a.toolboxProxyURL()
+	}
+	res, err := toolbox.RunSpeedTestFull(ctx, srv, proxyURL, 10<<20, onProgress)
+	res.OutboundName, res.RouteDesc = a.speedTestContext(useProxy)
+	return res, err
 }
 
 // collectRuleCorpus gathers searchable rule entries from active user rules,
@@ -376,26 +444,35 @@ func (a *App) runToolbox(ctx context.Context, req toolboxRequest) (toolboxRespon
 
 	switch req.Tool {
 	case toolbox.ToolSpeedTest:
-		target := strings.TrimSpace(req.Target)
-		if target == "" {
-			target = a.settings.Get().DownloadURL
+		srv := toolbox.SpeedServerByID(req.Option)
+		if target := strings.TrimSpace(req.Target); target != "" {
+			srv.DownloadURL = target
+			if req.Option == "custom" {
+				srv.ID = "custom"
+				srv.Name = i18n.T("自定义测速节点", "Custom server")
+				srv.Country = ""
+				srv.UploadURL = ""
+				srv.PingURL = target
+			}
+		} else if dl := a.settings.Get().DownloadURL; dl != "" && srv.DownloadURL == "" {
+			srv.DownloadURL = dl
 		}
-		res, err := toolbox.RunSpeedTest(ctx, target, proxyURL, 10<<20)
+		res, err := a.runSpeedTestLive(ctx, srv, req.UseProxy, nil)
 		if err != nil {
 			return toolboxResponse{}, err
 		}
-		return toolboxResponse{Output: res.Format()}, nil
+		return toolboxResponse{Output: res.Format(), Speed: &res}, nil
 
 	case toolbox.ToolRouteTrace:
 		res := a.traceRoute(req.Target)
-		return toolboxResponse{Output: res.Format()}, nil
+		return toolboxResponse{Output: res.Format(), Route: &res}, nil
 
 	case toolbox.ToolIPLookup:
 		res, err := toolbox.RunIPLookup(ctx, proxyURL)
 		if err != nil {
 			return toolboxResponse{}, err
 		}
-		return toolboxResponse{Output: res.Format()}, nil
+		return toolboxResponse{Output: res.Format(), IP: &res}, nil
 
 	case toolbox.ToolMRSLookup:
 		q := strings.TrimSpace(req.Target)
@@ -403,7 +480,7 @@ func (a *App) runToolbox(ctx context.Context, req toolboxRequest) (toolboxRespon
 			return toolboxResponse{}, errors.New(i18n.T("请输入域名、IP 或规则关键词", "Enter a domain, IP, or rule keyword"))
 		}
 		hits := toolbox.LookupRules(q, a.collectRuleCorpus(), 80)
-		return toolboxResponse{Output: toolbox.FormatRuleMatches(q, hits)}, nil
+		return toolboxResponse{Output: toolbox.FormatRuleMatches(q, hits), Rules: hits}, nil
 
 	case toolbox.ToolDNSQuery:
 		domain := strings.TrimSpace(req.Target)
@@ -419,36 +496,44 @@ func (a *App) runToolbox(ctx context.Context, req toolboxRequest) (toolboxRespon
 		if err != nil {
 			return toolboxResponse{}, err
 		}
-		return toolboxResponse{Output: res.Format()}, nil
+		return toolboxResponse{Output: res.Format(), DNS: &res}, nil
 
 	case toolbox.ToolNATTest:
 		res, err := toolbox.RunNATTest(ctx, req.Target)
 		if err != nil && !res.Reachable {
-			return toolboxResponse{Output: res.Format()}, err
+			return toolboxResponse{Output: res.Format(), NAT: &res}, err
 		}
-		return toolboxResponse{Output: res.Format()}, nil
+		return toolboxResponse{Output: res.Format(), NAT: &res}, nil
 
 	case toolbox.ToolLocalPing:
 		target := strings.TrimSpace(req.Target)
 		if target == "" {
 			target = a.settings.Get().TestURL
 		}
-		res, err := toolbox.RunLocalPing(ctx, target, 4, proxyURL)
-		if err != nil {
-			return toolboxResponse{}, err
+		count := 4
+		if n, err := strconv.Atoi(strings.TrimSpace(req.Option)); err == nil && n >= 2 && n <= 20 {
+			count = n
 		}
-		return toolboxResponse{Output: res.Format()}, nil
+		res, err := toolbox.RunLocalPing(ctx, target, count, proxyURL)
+		if err != nil {
+			return toolboxResponse{Output: res.Format(), Ping: &res}, err
+		}
+		return toolboxResponse{Output: res.Format(), Ping: &res}, nil
 
 	case toolbox.ToolTraceroute:
 		target := strings.TrimSpace(req.Target)
 		if target == "" {
 			target = "1.1.1.1"
 		}
-		res, err := toolbox.RunTraceroute(ctx, target, 16)
-		if err != nil && len(res.Hops) == 0 {
-			return toolboxResponse{Output: res.Raw}, err
+		mode := strings.TrimSpace(req.Option)
+		if mode == "" {
+			mode = "standard"
 		}
-		return toolboxResponse{Output: res.Format()}, nil
+		res, err := toolbox.RunTracerouteMode(ctx, target, mode)
+		if err != nil && len(res.Hops) == 0 {
+			return toolboxResponse{Output: res.Raw, Trace: &res}, err
+		}
+		return toolboxResponse{Output: res.Format(), Trace: &res}, nil
 
 	case toolbox.ToolIPerf:
 		port := 5201
@@ -457,9 +542,9 @@ func (a *App) runToolbox(ctx context.Context, req toolboxRequest) (toolboxRespon
 		}
 		res, err := toolbox.RunIPerf(ctx, req.Target, port, 5, req.Reverse)
 		if err != nil {
-			return toolboxResponse{Output: res.Format()}, err
+			return toolboxResponse{Output: res.Format(), IPerf: &res}, err
 		}
-		return toolboxResponse{Output: res.Format()}, nil
+		return toolboxResponse{Output: res.Format(), IPerf: &res}, nil
 
 	case toolbox.ToolAgeTool:
 		mode := strings.ToLower(strings.TrimSpace(req.Option))
@@ -482,10 +567,11 @@ func (a *App) runToolbox(ctx context.Context, req toolboxRequest) (toolboxRespon
 
 	case toolbox.ToolMediaUnlock:
 		items := toolbox.RunMediaUnlock(ctx, proxyURL)
-		return toolboxResponse{Output: toolbox.FormatMediaUnlock(items)}, nil
+		return toolboxResponse{Output: toolbox.FormatMediaUnlock(items), Unlock: items}, nil
 
 	case toolbox.ToolTrafficStats:
-		return toolboxResponse{Output: a.trafficStatsReport()}, nil
+		ts := a.trafficStatsSnapshot()
+		return toolboxResponse{Output: a.trafficStatsReport(), Traffic: &ts}, nil
 
 	default:
 		return toolboxResponse{}, fmt.Errorf("unknown toolbox module %q", req.Tool)

@@ -42,19 +42,25 @@ func (u *UI) titleBar(p *pal) {
 			for _, pg := range pages {
 				id := pg.id
 				on := func() bool { return u.page.Get() == id }
-				b := ui.ButtonBase().Key(id).Style(style.Padding(4, 16), style.Radius(p.r(ctlR)))
-				if !p.brackets() {
-					b.Style(style.When(on, chosenFill(p))) // a segment, as any other
-				}
+				b := ui.ButtonBase().Key(id).Style(style.Padding(4, 16), style.Radius(p.r(ctlR)), style.Pressed(style.Scale(.97)))
 				picked(b, p, on).OnClick(func() { u.page.Set(id) }).Children(func() {
-					ui.Row().Style(style.Gap(6)).Children(func() {
+					if !p.brackets() {
+						ui.Show(on, func() {
+							ui.Box().Key("tab-pill-"+id).Style(
+								style.Position(style.Absolute), style.Left(0), style.Top(0), style.Right(0), style.Bottom(0),
+								style.Radius(p.r(ctlR)), chosenFill(p),
+								ui.Animate(&ui.Transition{Animation: tabPillAnim, Match: titleTabPillMatch{}, Colors: true, Radius: true}),
+							).IgnoreInput(true).AccessHidden(true)
+						})
+					}
+					ui.Row().Style(style.Gap(6), style.ZIndex(1)).Children(func() {
 						col := func() style.Color {
 							if on() {
 								return p.ink
 							}
 							return p.ink2
 						}
-						p.word(i18n.T(pg.zh, pg.en)).Style(style.FontSize(textBody), style.FontWeight(600), style.TextColor(col))
+						p.word(i18n.T(pg.zh, pg.en)).Style(style.FontSize(textBody), style.FontWeight(600), style.TextColor(col), colorsFade())
 						if id == "providers" {
 							ui.Show(u.providerWarn, func() {
 								ui.Box().Style(style.Width(5), style.Height(5), style.Radius(p.r(radiusPill)), style.Background(p.warn))

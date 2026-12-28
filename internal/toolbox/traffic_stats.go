@@ -8,26 +8,54 @@ import (
 	"github.com/FFreshFish/FishLine/internal/model"
 )
 
-// FormatTrafficStats turns live Tick, Snapshot, and Spent data into a compact
-// Traffic Stats summary for the Toolbox page and CLI.
-func FormatTrafficStats(snap model.Snapshot, tick model.Tick, spent model.Spent) string {
-	var b strings.Builder
-	fmt.Fprintf(&b, "Live Rate:   ↓ %s/s   ↑ %s/s   Active Conns: %d\n",
-		humanBytes(tick.Down), humanBytes(tick.Up), tick.Active)
-	fmt.Fprintf(&b, "Today:       ↓ %s   ↑ %s\n",
-		humanBytes(tick.TodayDown), humanBytes(tick.TodayUp))
-	fmt.Fprintf(&b, "This Month:  ↓ %s   Blocked: %d   Failed (10m): %d\n",
-		humanBytes(tick.MonthDown), tick.Blocked, tick.Failed)
+// TrafficRouteItem holds one route group's volume for Traffic Stats cards.
+type TrafficRouteItem struct {
+	ID    string  `json:"id"`
+	Name  string  `json:"name"`
+	Bytes int64   `json:"bytes"`
+	Share float64 `json:"share"`
+}
 
-	type kv struct {
-		name  string
-		bytes int64
+// TrafficHostItem holds one top host's traffic details.
+type TrafficHostItem struct {
+	Host  string `json:"host"`
+	App   string `json:"app"`
+	Bytes int64  `json:"bytes"`
+}
+
+// TrafficSnapshot is the structured payload powering Bettbox's Traffic Stats
+// donut ring chart, KPI tiles, route breakdown, and top host ranking.
+type TrafficSnapshot struct {
+	DownRate    int64              `json:"downRate"`
+	UpRate      int64              `json:"upRate"`
+	TodayDown   int64              `json:"todayDown"`
+	TodayUp     int64              `json:"todayUp"`
+	MonthDown   int64              `json:"monthDown"`
+	ActiveConns int                `json:"activeConns"`
+	Blocked     int                `json:"blocked"`
+	Failed      int                `json:"failed"`
+	ByRoute     []TrafficRouteItem `json:"byRoute"`
+	TopHosts    []TrafficHostItem  `json:"topHosts"`
+}
+
+// BuildTrafficSnapshot aggregates live Tick, Snapshot, and Spent data into a
+// structured snapshot for both visual charts and text reports.
+func BuildTrafficSnapshot(snap model.Snapshot, tick model.Tick, spent model.Spent) TrafficSnapshot {
+	out := TrafficSnapshot{
+		DownRate:    tick.Down,
+		UpRate:      tick.Up,
+		TodayDown:   tick.TodayDown,
+		TodayUp:     tick.TodayUp,
+		MonthDown:   tick.MonthDown,
+		ActiveConns: tick.Active,
+		Blocked:     tick.Blocked,
+		Failed:      tick.Failed,
 	}
 	routeNames := map[string]string{}
 	for _, r := range snap.Routes {
 		routeNames[r.ID] = r.Name
 	}
-	var byRoute []kv
+	var totalRoute int64
 	for id, n := range spent.ByRoute {
 		if n <= 0 {
 			continue
@@ -36,26 +64,51 @@ func FormatTrafficStats(snap model.Snapshot, tick model.Tick, spent model.Spent)
 		if name == "" {
 			name = id
 		}
-		byRoute = append(byRoute, kv{name, n})
+		totalRoute += n
+		out.ByRoute = append(out.ByRoute, TrafficRouteItem{ID: id, Name: name, Bytes: n})
 	}
-	sort.Slice(byRoute, func(i, j int) bool { return byRoute[i].bytes > byRoute[j].bytes })
-	if len(byRoute) > 0 {
-		b.WriteString("\nBy Route (recent window):\n")
-		for _, item := range byRoute {
-			fmt.Fprintf(&b, "  %-20s %s\n", item.name, humanBytes(item.bytes))
+	sort.Slice(out.ByRoute, func(i, j int) bool { return out.ByRoute[i].Bytes > out.ByRoute[j].Bytes })
+	if totalRoute > 0 {
+		for i := range out.ByRoute {
+			out.ByRoute[i].Share = float64(out.ByRoute[i].Bytes) / float64(totalRoute)
 		}
 	}
-	if len(spent.Hosts) > 0 {
+	limit := min(10, len(spent.Hosts))
+	for _, h := range spent.Hosts[:limit] {
+		out.TopHosts = append(out.TopHosts, TrafficHostItem{Host: h.Host, App: h.App, Bytes: h.Bytes})
+	}
+	return out
+}
+
+// FormatTrafficStats turns live Tick, Snapshot, and Spent data into a compact
+// Traffic Stats summary for the Toolbox page and CLI.
+func FormatTrafficStats(snap model.Snapshot, tick model.Tick, spent model.Spent) string {
+	ts := BuildTrafficSnapshot(snap, tick, spent)
+	var b strings.Builder
+	fmt.Fprintf(&b, "Live Rate:   ↓ %s/s   ↑ %s/s   Active Conns: %d\n",
+		HumanBytes(ts.DownRate), HumanBytes(ts.UpRate), ts.ActiveConns)
+	fmt.Fprintf(&b, "Today:       ↓ %s   ↑ %s\n",
+		HumanBytes(ts.TodayDown), HumanBytes(ts.TodayUp))
+	fmt.Fprintf(&b, "This Month:  ↓ %s   Blocked: %d   Failed (10m): %d\n",
+		HumanBytes(ts.MonthDown), ts.Blocked, ts.Failed)
+
+	if len(ts.ByRoute) > 0 {
+		b.WriteString("\nBy Route (recent window):\n")
+		for _, item := range ts.ByRoute {
+			fmt.Fprintf(&b, "  %-20s %s\n", item.Name, HumanBytes(item.Bytes))
+		}
+	}
+	if len(ts.TopHosts) > 0 {
 		b.WriteString("\nTop Hosts:\n")
-		limit := min(10, len(spent.Hosts))
-		for _, h := range spent.Hosts[:limit] {
-			fmt.Fprintf(&b, "  %-32s %-14s %s\n", h.Host, h.App, humanBytes(h.Bytes))
+		for _, h := range ts.TopHosts {
+			fmt.Fprintf(&b, "  %-32s %-14s %s\n", h.Host, h.App, HumanBytes(h.Bytes))
 		}
 	}
 	return b.String()
 }
 
-func humanBytes(n int64) string {
+// HumanBytes formats byte counts cleanly (B / KB / MB / GB).
+func HumanBytes(n int64) string {
 	const (
 		kb = 1024
 		mb = 1024 * kb
