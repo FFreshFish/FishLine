@@ -8,6 +8,10 @@
     <!-- 后台保活 asks to be left out of battery optimization. -->
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>
     <application>
+        <provider
+            android:name="com.github.ffreshfish.fishline.internal.droidvpn.EdgeToEdgeInitProvider"
+            android:authorities="${applicationId}.fishline.edgetoedge"
+            android:exported="false"/>
         <activity
             android:name="com.github.ffreshfish.fishline.internal.droidvpn.PrepareActivity"
             android:exported="false"

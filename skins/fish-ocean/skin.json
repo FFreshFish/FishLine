@@ -1,0 +1,438 @@
+{
+  "format": 1,
+  "id": "fish-ocean",
+  "version": "1.0.0",
+  "minApp": "0.5.0",
+  "author": "FFreshFish & Antigravity (Gemini)",
+  "license": "MIT",
+  "names": {
+    "zh": "深海游鱼",
+    "en": "Fish Ocean",
+    "ja": "深海と魚",
+    "zh-Hant": "深海游魚"
+  },
+  "notes": {
+    "zh": "浅海晴波与深海荧光，鱼群随洋流巡游，气泡缓缓上浮",
+    "en": "Sunlit reef waters by day, bioluminescent abyss by night, with schools of fish and rising bubbles",
+    "ja": "昼は陽光差し込む浅海、夜は発光する深海。魚群と泡が静かに漂う",
+    "zh-Hant": "淺海晴波與深海螢光，魚群隨洋流巡游，氣泡緩緩上浮"
+  },
+  "tags": ["ocean", "cool", "animated", "fish"],
+  "accent": "#0E86D4",
+  "look": {
+    "font": "sans",
+    "display": "rounded",
+    "round": 1.2
+  },
+  "motion": {
+    "twinkle": 1100
+  },
+  "colors": {
+    "seafoam": { "light": "#0f7ea8", "dark": "#56e6ff" },
+    "reef": { "light": "#167a8a", "dark": "#2ad4c8" },
+    "abyss": { "light": "#cde5f2", "dark": "#0a2036" },
+    "swell": { "light": "#b6d9ec", "dark": "#0f2d49" },
+    "coral": { "light": "#d65d68", "dark": "#ff7e8f" },
+    "biolum": { "light": "#0e86d4", "dark": "#42ecff" }
+  },
+  "light": {
+    "paper": "#edf5fa",
+    "paper2": "#e1eef6",
+    "card": "#f6fbfe",
+    "sheet": "#fbfdff",
+    "ink": "#0a2033",
+    "ink2": "#244763",
+    "mute": "#466882",
+    "faint": "#b0cbd9",
+    "hair": "#0d3859@0.12",
+    "hair2": "#0d3859@0.065",
+    "hover": "#0e86d4@0.055",
+    "signal": "#c93845",
+    "good": "#137a63",
+    "warn": "#9e6508",
+    "route": {
+      "default": "#0c6db3",
+      "ai": "#6649bf",
+      "media": "#be336a",
+      "dev": "#0d7c7a",
+      "direct": "#526f85"
+    },
+    "glow": null
+  },
+  "dark": {
+    "paper": "#06131f",
+    "paper2": "#0a1c2d",
+    "card": "#0d2338",
+    "sheet": "#112b44",
+    "ink": "#e8f6ff",
+    "ink2": "#b4d8ee",
+    "mute": "#749fb9",
+    "faint": "#284863",
+    "hair": "#7cd8ff@0.16",
+    "hair2": "#7cd8ff@0.075",
+    "hover": "#42ecff@0.06",
+    "signal": "#ff6b7a",
+    "good": "#4ce8ba",
+    "warn": "#ffd166",
+    "route": {
+      "default": "#4dd8ff",
+      "ai": "#b38fff",
+      "media": "#ff7eb6",
+      "dev": "#47f0c8",
+      "direct": "#799db5"
+    },
+    "glow": "#42ecff@0.32"
+  },
+  "symbols": {
+    "fish": {
+      "unit": 44,
+      "params": {
+        "body": { "light": "#166d9e", "dark": "#5ae3ff" },
+        "fin": { "light": "#0f527a", "dark": "#38b8e6" }
+      },
+      "items": [
+        {
+          "kind": "path",
+          "d": "M-16 0C-10 -8 4 -8 13 -1C16 -5 20 -7 23 -7C20 -3 20 3 23 7C20 7 16 5 13 1C4 8 -10 8 -16 0Z",
+          "fill": "$param.body"
+        },
+        {
+          "kind": "path",
+          "d": "M-2 -6C2 -11 7 -11 9 -5Z",
+          "fill": "$param.fin"
+        },
+        {
+          "kind": "circle",
+          "at": [-10, -1.2],
+          "r": 1.3,
+          "fill": "$paper"
+        }
+      ]
+    },
+    "jelly": {
+      "unit": 36,
+      "params": {
+        "bell": { "light": "#228eb8", "dark": "#6cf0ff" }
+      },
+      "items": [
+        {
+          "kind": "path",
+          "d": "M-11 0C-11 -11 11 -11 11 0C7 2 -7 2 -11 0Z",
+          "fill": "$param.bell"
+        },
+        {
+          "kind": "path",
+          "d": "M-6 2Q-9 10 -5 18M0 2Q3 11 -1 20M6 2Q9 10 5 17",
+          "stroke": "$param.bell",
+          "width": 1.1,
+          "cap": "round"
+        }
+      ]
+    },
+    "coral": {
+      "unit": 48,
+      "params": {
+        "color": "$coral"
+      },
+      "items": [
+        {
+          "kind": "path",
+          "d": "M0 0Q-2 -14 -9 -24M-4 -11Q-11 -15 -16 -22M0 0Q2 -16 10 -27M4 -12Q11 -17 16 -23M0 0Q0 -15 1 -28",
+          "stroke": "$param.color",
+          "width": 2.4,
+          "cap": "round"
+        }
+      ]
+    }
+  },
+  "surfaces": {
+    "window": {
+      "layers": [
+        {
+          "id": "ocean-caustics",
+          "motion": "static",
+          "items": [
+            {
+              "kind": "image",
+              "id": "caustics-top",
+              "src": "caustics.png",
+              "size": ["100%", "52%"],
+              "fit": "fill",
+              "alpha": { "light": 0.42, "dark": 0.62 }
+            },
+            {
+              "kind": "glow",
+              "id": "surface-sunlight",
+              "at": ["62%", "0%"],
+              "r": "%max 46",
+              "color": { "light": "#5cc8f5@0.18", "dark": "#2ed9ff@0.20" }
+            },
+            {
+              "kind": "glow",
+              "id": "abyss-glow",
+              "at": ["18%", "88%"],
+              "r": "%max 34",
+              "color": "#1db8d8@0.12",
+              "when": { "dark": true }
+            },
+            {
+              "kind": "vignette",
+              "id": "deep-vignette",
+              "color": "#020912@0.36",
+              "from": 0.58,
+              "when": { "dark": true }
+            },
+            {
+              "kind": "ridge",
+              "id": "swell-back",
+              "edge": "bottom",
+              "when": { "tabBar": false },
+              "points": [
+                [0, 18], [0.16, 28], [0.34, 16], [0.52, 26], [0.72, 14], [0.88, 24], [1, 16]
+              ],
+              "fill": { "light": "$swell@0.26", "dark": "$swell@0.35" }
+            },
+            {
+              "kind": "ridge",
+              "id": "swell-front",
+              "edge": "bottom",
+              "when": { "tabBar": false },
+              "points": [
+                [0, 10], [0.22, 18], [0.46, 9], [0.68, 17], [0.86, 11], [1, 14]
+              ],
+              "fill": { "light": "$abyss@0.34", "dark": "$abyss@0.48" }
+            }
+          ]
+        },
+        {
+          "id": "school",
+          "motion": "static",
+          "when": { "minWidth": 700 },
+          "scale": { "by": "width", "ref": 1200, "max": 1 },
+          "items": [
+            {
+              "kind": "along",
+              "id": "fish-current",
+              "curve": {
+                "catenary": {
+                  "through": [["64%", "14%"], ["79%", "11%"], ["93%", "17%"]],
+                  "sag": 14
+                }
+              },
+              "count": 5,
+              "from": 0.1,
+              "to": 0.9,
+              "item": {
+                "kind": "use",
+                "symbol": "fish",
+                "scale": { "rand": [0.38, 0.72] },
+                "rotate": { "rand": [-14, 12] },
+                "alpha": { "light": 0.13, "dark": 0.22 },
+                "params": {
+                  "body": { "pick": ["$seafoam", "$reef", "$biolum"] }
+                }
+              }
+            },
+            {
+              "kind": "use",
+              "id": "deep-jelly-1",
+              "symbol": "jelly",
+              "when": { "dark": true },
+              "at": ["92%", "72%"],
+              "scale": 0.9,
+              "rotate": -10,
+              "alpha": 0.16
+            },
+            {
+              "kind": "use",
+              "id": "deep-jelly-2",
+              "symbol": "jelly",
+              "when": { "dark": true },
+              "at": ["86%", "80%"],
+              "scale": 0.58,
+              "rotate": 8,
+              "alpha": 0.12
+            }
+          ]
+        },
+        {
+          "id": "plankton",
+          "motion": "twinkle",
+          "items": [
+            {
+              "kind": "scatter",
+              "id": "sea-fireflies",
+              "density": 9500,
+              "seed": 42,
+              "region": { "rect": ["0%", "4%", "100%", "58%"] },
+              "item": {
+                "kind": "circle",
+                "r": { "rand": [0.55, 1.5] },
+                "fill": {
+                  "light": { "pick": ["#0e86d4", "#15a3b8", "#35b4e8"] },
+                  "dark": { "pick": ["#6cf0ff", "#4ce8ba", "#b8f4ff"] }
+                },
+                "alpha": {
+                  "light": { "twinkle": [0.08, 0.28] },
+                  "dark": { "twinkle": [0.16, 0.62] }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "bubbles",
+          "motion": "frames",
+          "items": [
+            {
+              "kind": "particles",
+              "id": "rising-bubbles",
+              "density": 11000,
+              "shapes": ["dot"],
+              "size": [1.4, 3.8],
+              "speed": [10, 26],
+              "sway": [6, 18],
+              "fall": "up",
+              "color": { "light": "#0e86d4", "dark": "#76f0ff" },
+              "alpha": { "light": [0.10, 0.28], "dark": [0.16, 0.44] },
+              "fps": 20
+            }
+          ]
+        }
+      ]
+    },
+    "map": {
+      "minSize": [420, 260],
+      "layers": [
+        {
+          "id": "ocean-map-bed",
+          "motion": "static",
+          "items": [
+            {
+              "kind": "ridge",
+              "id": "map-swell-far",
+              "edge": "bottom",
+              "points": [
+                [0, 32], [0.2, 42], [0.42, 26], [0.65, 38], [0.85, 24], [1, 34]
+              ],
+              "fill": { "light": "$swell@0.32", "dark": "$swell@0.42" }
+            },
+            {
+              "kind": "ridge",
+              "id": "map-swell-near",
+              "edge": "bottom",
+              "points": [
+                [0, 18], [0.28, 25], [0.55, 15], [0.78, 22], [1, 16]
+              ],
+              "fill": { "light": "$abyss@0.45", "dark": "$abyss@0.56" }
+            },
+            {
+              "kind": "use",
+              "id": "map-coral-left",
+              "symbol": "coral",
+              "at": ["6%", "100% - 4"],
+              "scale": 0.9,
+              "alpha": { "light": 0.22, "dark": 0.28 }
+            },
+            {
+              "kind": "use",
+              "id": "map-fish-a",
+              "symbol": "fish",
+              "at": ["84%", "24%"],
+              "scale": 0.62,
+              "rotate": -8,
+              "alpha": { "light": 0.20, "dark": 0.30 }
+            },
+            {
+              "kind": "use",
+              "id": "map-fish-b",
+              "symbol": "fish",
+              "at": ["90%", "31%"],
+              "scale": 0.44,
+              "rotate": -5,
+              "alpha": { "light": 0.15, "dark": 0.24 }
+            },
+            {
+              "kind": "text",
+              "id": "map-mark",
+              "at": ["80%", "100% - 14"],
+              "text": { "zh": "深海游鱼 · FishLine", "en": "Fish Ocean · FishLine" },
+              "face": "rounded",
+              "size": 11,
+              "color": "$seafoam@0.55"
+            }
+          ]
+        }
+      ]
+    },
+    "card": {
+      "layers": [
+        {
+          "id": "card-ocean",
+          "motion": "static",
+          "items": [
+            {
+              "kind": "image",
+              "src": "caustics.png",
+              "size": ["100%", "70%"],
+              "fit": "fill",
+              "alpha": { "light": 0.48, "dark": 0.72 }
+            },
+            {
+              "kind": "ridge",
+              "edge": "bottom",
+              "points": [[0, 14], [0.35, 22], [0.7, 12], [1, 18]],
+              "fill": { "light": "$swell@0.55", "dark": "$swell@0.65" }
+            },
+            {
+              "kind": "use",
+              "symbol": "fish",
+              "at": ["76%", "34%"],
+              "scale": 0.55,
+              "rotate": -10,
+              "alpha": { "light": 0.42, "dark": 0.65 }
+            },
+            {
+              "kind": "use",
+              "symbol": "fish",
+              "at": ["86%", "46%"],
+              "scale": 0.36,
+              "rotate": -6,
+              "alpha": { "light": 0.32, "dark": 0.50 }
+            },
+            {
+              "kind": "circle",
+              "at": ["22%", "32%"],
+              "r": 2.2,
+              "fill": "$biolum",
+              "alpha": { "light": 0.35, "dark": 0.55 }
+            },
+            {
+              "kind": "circle",
+              "at": ["26%", "22%"],
+              "r": 1.3,
+              "fill": "$biolum",
+              "alpha": { "light": 0.25, "dark": 0.45 }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "adorn": {
+    "primary-button": [
+      {
+        "kind": "group",
+        "clip": "self",
+        "items": [
+          {
+            "kind": "rect",
+            "at": [0, 0],
+            "size": ["100%", 2.5],
+            "fill": { "light": "#ffffff@0.35", "dark": "#aef6ff@0.45" }
+          }
+        ]
+      }
+    ]
+  }
+}

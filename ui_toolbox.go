@@ -50,7 +50,7 @@ func newToolboxUI() toolboxUI {
 func init() {
 	phonePage("/toolbox", func(u *UI, p *pal, rt *ui.Route) {
 		rt.Title(i18n.T("工具箱", "Toolbox"))
-		u.toolboxPage(p)
+		u.phoneToolboxTab(p)
 	})
 }
 
@@ -95,7 +95,7 @@ func (u *UI) openToolbox(id toolbox.ToolID, autoRun bool) {
 	u.selectToolbox(id)
 	u.toolbox.homeOpen.Set(false)
 	if u.shell == "phone" {
-		u.phonePush("/toolbox")
+		u.phonePush("/toolbox/" + string(id))
 	} else {
 		u.page.Set("toolbox")
 	}

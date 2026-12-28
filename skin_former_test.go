@@ -72,20 +72,20 @@ func (n noNetwork) RoundTrip(r *http.Request) (*http.Response, error) {
 	return nil, io.ErrUnexpectedEOF
 }
 
-// TestOneSkinBuiltIn: a new install has the default skin and no other.
+// TestOneSkinBuiltIn verifies all 27 FishLine skins (all 26 original bowel skins
+// plus Fish Ocean) are embedded as built-in skins matching settings.BuiltinSkins.
 func TestOneSkinBuiltIn(t *testing.T) {
 	freshSkins(t)
-	if ids := settings.SkinIDs(); !slices.Equal(ids, []string{"paper"}) || !slices.Equal(ids, settings.BuiltinSkins) {
-		t.Fatalf("a new install has %v; the settings' built-in ones are %v", ids, settings.BuiltinSkins)
+	if ids := settings.SkinIDs(); !slices.Equal(ids, settings.BuiltinSkins) || len(ids) != 27 || ids[0] != "paper" || !slices.Contains(ids, "fish-ocean") {
+		t.Fatalf("built-in skins mismatch: got %v (len %d), settings.BuiltinSkins=%v", ids, len(ids), settings.BuiltinSkins)
 	}
 }
 
-// TestUpdateKeepsSkin: whoever wears a skin that was built in before the
-// update still wears it after, with their own theme color, without a
-// network; it is a downloaded skin from then on, and deleted it stays so.
+// TestUpdateKeepsSkin verifies former skin migration when legacy formerSkins exist;
+// in FishLine all original bowel skins are directly built-in so none need migration.
 func TestUpdateKeepsSkin(t *testing.T) {
-	if len(formerSkins) != 16 {
-		t.Fatalf("%d skins were built in besides the default, 16 were", len(formerSkins))
+	if len(formerSkins) == 0 {
+		t.Skip("all original bowel skins are now bundled directly as built-in packs")
 	}
 	for _, id := range formerSkins {
 		t.Run(id, func(t *testing.T) {

@@ -356,6 +356,13 @@ func (u *UI) phoneSettingsGroups(p *pal, open func(id string), main bool) {
 		// 路由组 and 提供商 are not settings: the board's 路由组 and the
 		// 提供商 tab have them.
 		u.phoneTakeover(p)
+		// Bettbox-style Tools shortcut right on Settings home too (in addition
+		// to the dedicated bottom Toolbox tab).
+		phoneSec(p, i18n.T("实用工具", "Utilities"))
+		phoneListRow(p, "sec:toolbox", tabToolbox, i18n.T("工具箱", "Toolbox"),
+			i18n.T("测速、路由追踪、IP、DNS、流媒体解锁与 Age 加密", "Speed test, route trace, IP, DNS, unlock & Age crypto"),
+			func() string { return i18n.T("12 项工具", "12 tools") }).
+			OnClick(func() { u.page.Set("toolbox") })
 	}
 	for gi, g := range settingsGroups { // fixed at init
 		if g.zh != "" {

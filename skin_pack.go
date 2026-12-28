@@ -27,16 +27,16 @@ import (
 	"github.com/FFreshFish/FishLine/internal/skinpack"
 )
 
-// Only the default pack is built in. The other folders of skins/ are in the
-// gallery (ui_skin_gallery.go); skin_former.go holds those that were built
-// in once.
+// All 27 FishLine skins (all 26 original bowel skins plus the original Fish Ocean
+// theme) are embedded directly into the desktop and mobile binaries so they appear
+// immediately in 我的皮肤 with zero network fetches.
 //
-//go:embed skins/paper/skin.json
+//go:embed skins/*/skin.json skins/*/*.png
 var skinFS embed.FS
 
 // builtinSkins are the packs the app always has, in the order the settings
 // offer them; the first is the default.
-var builtinSkins = []string{"paper"}
+var builtinSkins = append([]string(nil), settings.BuiltinSkins...)
 
 // skinsMade are the looks made of their packs so far. A pack is read when
 // its skin is first drawn or listed (skinpack.SetBuiltin): the windows draw

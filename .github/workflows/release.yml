@@ -307,7 +307,7 @@ jobs:
           cat > release-notes.md <<EOF
           ## FishLine $TAG
 
-          Native GPU-rendered Mihomo (Clash Meta) client with Age encrypted config protection, 12-module toolbox, card-style node display, right-click single-node clipboard export, and zero telemetry.
+          Native GPU-rendered Mihomo (Clash Meta) client with Age encrypted config protection, cross-platform 12-module Bettbox-style toolbox (Desktop + Mobile tab), 27 bundled local themes (all 26 original bowel skins + original **Fish Ocean / 深海游鱼** theme, no remote gallery needed), adaptive full-bleed Android bottom bar, card-style node display, right-click single-node clipboard export, and zero telemetry.
 
           ### Direct Downloads / 直链下载
 

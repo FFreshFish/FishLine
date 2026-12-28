@@ -33,13 +33,15 @@ func skinLinkID(raw string) (id string, ok bool) {
 	return id, true
 }
 
-// openSkinLink shows 设置 > 外观 with the gallery on skin id, its card the
-// first and in view (or on every skin, for a link with none). On the main
-// thread.
+// openSkinLink shows 设置 > 外观 with 我的皮肤 (applying id directly when bundled).
+// On the main thread.
 func (u *UI) openSkinLink(id string) {
 	g := &skinGal
 	g.shown = ""
-	g.update(func(s *skinGalleryState) { s.focus, s.tab = id, skinTabGallery })
+	g.update(func(s *skinGalleryState) { s.focus, s.tab = id, skinTabMine })
+	if id != "" && skinUsable(id) {
+		u.wearing(id)
+	}
 	u.set.query.Set("")
 	u.set.lit = nil
 	u.set.section.Set("look")

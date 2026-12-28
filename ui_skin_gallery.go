@@ -166,28 +166,13 @@ var pickSkinFolder = func() (string, error) {
 	return paths[0], nil
 }
 
-// skinsSection is 皮肤 on the page of 外观: the two lists, and which of them
-// shows.
+// skinsSection is 我的皮肤 on the page of 外观: all bundled skins live locally
+// with zero online gallery dependency; users can still load custom local folders.
 func (u *UI) skinsSection(p *pal) {
 	st := skinStoreFor(u.app)
-	g := &skinGal
-	optWide(p, i18n.T("皮肤", "Skin"), i18n.T("从皮肤库下载一款，点一下就换上，颜色、字体、质感和主题色一起变", "Download one from the gallery and press it to put it on: colors, type, texture and theme color change together"), func() {
+	optWide(p, i18n.T("我的皮肤", "My skins"), i18n.T("已完整内置全部 27 款主题皮肤（含全新「深海游鱼」与原项目全系列），点一下即刻切换，颜色、字体、质感与主题色一起变", "All 27 built-in themes (including the new Fish Ocean theme and the full classic collection) are bundled locally — tap any skin to switch colors, type, texture and accent instantly"), func() {
 		ui.Column().Key("skins").Style(style.Gap(14), style.Grow(1), style.MinWidth(0)).Children(func() {
-			made := optNow()
-			if st == nil {
-				u.mySkins(p, nil)
-				return
-			}
-			ui.Row().Children(func() { u.skinTabs(p) })
-			ui.DynamicOn(g.tab, func(tab string) {
-				made.in(func() {
-					if tab == skinTabMine {
-						u.mySkins(p, st)
-					} else {
-						u.gallerySkins(p, st)
-					}
-				})
-			})
+			u.mySkins(p, st)
 		})
 	})
 }

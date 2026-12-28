@@ -69,8 +69,8 @@ Latest stable release assets are built automatically via GitHub Actions with bun
   - Clean single-node Mihomo YAML snippet
   - Node name, single-node delay test, or direct jump to IP / Media Unlock diagnostics in the Toolbox.
 
-### 5. Complete 12-Module Toolbox (Native Skins Preserved)
-All 12 Bettbox-style toolbox utilities are available both from the **Home page Toolbox dock** and the dedicated **Toolbox** tab (`Cmd/Ctrl+5`), rendered strictly with FishLine's existing skin system (`skins/` untouched):
+### 5. Complete Cross-Platform 12-Module Toolbox & 27 Bundled Local Skins (with Original "Fish Ocean" Theme)
+All 12 Bettbox-style toolbox utilities are available from the desktop **Home page Toolbox dock**, dedicated **Toolbox** tab (`Cmd/Ctrl+5`), and the **mobile bottom-bar Toolbox tab** (2-column bento grid + full-screen mobile tool workbenches). All 26 original `21stware/bowel` skins plus the bespoke **Fish Ocean (`fish-ocean`)** sunlit/bioluminescent marine theme (27 skins total) are bundled directly into **My Skins** across desktop and mobile with zero gallery network fetches, alongside adaptive full-bleed Android edge-to-edge bottom bar support:
 
 | Tag | Module | Capability |
 | --- | --- | --- |

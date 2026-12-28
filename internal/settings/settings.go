@@ -300,8 +300,37 @@ var Appearances = []string{"system", "light", "dark"}
 
 // BuiltinSkins are the skin packs built into the app (skins/<id>/skin.json),
 // in the order they are offered: the choices of Skin for what has no packs
-// of its own, as the phone's bridge.
-var BuiltinSkins = []string{"paper"}
+// of its own, as the phone's bridge. All 26 original bowel skins + Fish Ocean
+// are bundled locally across desktop and mobile.
+var BuiltinSkins = []string{
+	"paper",
+	"fish-ocean",
+	"aurora",
+	"shanshui",
+	"celadon",
+	"dunhuang",
+	"sakura",
+	"dusk",
+	"obsidian",
+	"warm-clay",
+	"broadsheet",
+	"blueprint",
+	"riso",
+	"neon",
+	"synth",
+	"phosphor",
+	"dotmatrix",
+	"calculator",
+	"christmas",
+	"rubber-hose",
+	"livery",
+	"amap",
+	"mrrobot",
+	"machine",
+	"samaritan",
+	"gundam",
+	"iron-man",
+}
 
 // Skins are the choices of Skin: the built-in packs and those installed.
 // The desktop sets them from its packs (SetSkins).

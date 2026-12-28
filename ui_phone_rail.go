@@ -92,8 +92,13 @@ func (u *UI) navRail(p *pal, under bool) {
 		// window's root keeps the content above (as phoneTabBar).
 		safe := ui.Current().SafeArea()
 		rail.FocusGroup(ui.Horizontal).Style(s.Direction(s.Horizontal), s.Width(s.Fill), s.Background(p.card), s.BorderWidth(1, 0, 0, 0), s.Dynamic(func() s.Attr {
-			bottom := safe.Get().Bottom
-			return s.Of(s.Height(phoneTabBarH+bottom), s.Padding(0, 8, bottom, 8), s.Margin(0, 0, -bottom, 0))
+			in := safe.Get()
+			bottom := in.Bottom
+			return s.Of(
+				s.Height(phoneTabBarH+bottom),
+				s.Padding(0, 4+in.Right, bottom, 4+in.Left),
+				s.Margin(0, -in.Right, -bottom, -in.Left),
+			)
 		}))
 	}
 	// Along the bottom the items share its width.
@@ -103,6 +108,16 @@ func (u *UI) navRail(p *pal, under bool) {
 		}
 	}
 	rail.Children(func() {
+		if under {
+			safe := ui.Current().SafeArea()
+			ui.Box().Key("rail-bleed").Style(s.Position(s.Absolute),
+				s.Left(func() float32 { return -safe.Get().Left }),
+				s.Right(func() float32 { return -safe.Get().Right }),
+				s.Top(s.Percent(100)),
+				s.Height(16),
+				s.Background(p.card),
+			).IgnoreInput(true).AccessHidden(true)
+		}
 		u.railState(p, under, share)
 		if !under {
 			ui.Box().Style(s.Height(6), s.NoShrink(true))

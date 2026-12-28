@@ -167,18 +167,20 @@ var phoneTabs = []phoneTabDef{
 	{"home", "主控", "Control", tabRoute, "point.topleft.down.to.point.bottomright.curvepath"},
 	{"activity", "活动", "Activity", tabActivity, "arrow.up.arrow.down"},
 	{"providers", "提供商", "Provider", tabLayers, "server.rack"},
+	{"toolbox", "工具箱", "Toolbox", tabToolbox, "wrench.and.screwdriver"},
 	{"settings", "设置", "Settings", gear, "gearshape"},
 }
 
 // The tabs' icons, in the line of the settings' (icon, as their sidebar
 // draws them): 主控 a route between two places, 活动 traffic both ways, 提供商 the
-// stack of servers its subscriptions are, 设置 the gear of the title bar;
-// 路由组, on a tablet's rail, one way that splits in two.
+// stack of servers its subscriptions are, 工具箱 the Bettbox-aligned toolbox grid,
+// 设置 the gear of the title bar; 路由组, on a tablet's rail, one way that splits in two.
 var (
 	tabSplit    = icon(`<path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.17-2.87L3 3"/><path d="M15 9l6-6"/>`)
 	tabRoute    = icon(`<circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/>`)
 	tabActivity = icon(`<path d="M7 20V4"/><path d="M3 8l4-4 4 4"/><path d="M17 4v16"/><path d="M13 16l4 4 4-4"/>`)
 	tabLayers   = icon(`<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/>`)
+	tabToolbox  = icon(`<rect x="3" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8"/>`)
 )
 
 // phoneView is the window at a phone's width: the tabs, and the pages
@@ -293,6 +295,7 @@ func (u *UI) phoneTabsPage(p *pal) {
 			tab("home", func() { u.homePhone(p) })
 			tab("activity", func() { u.activityPage(p) })
 			tab("providers", func() { u.providersPage(p) })
+			tab("toolbox", func() { u.phoneToolboxTab(p) })
 			tab("settings", func() {
 				if phoneSettingsTab != nil {
 					phoneSettingsTab(u, p)
@@ -316,25 +319,37 @@ func phoneTabKnown(id string) bool {
 	return false
 }
 
-// phoneTabBar is the bar of tabs, as the prototype's .tabs: down to the
-// screen's edge, under the system's bar, which the window's root keeps
-// the content above.
+// phoneTabBar is the bar of tabs, as the prototype's .tabs: stretched edge-to-edge
+// all the way to the physical bottom and side borders behind the Android gesture
+// indicator or 3-button navigation bar so every Android screen fills cleanly.
 func (u *UI) phoneTabBar(p *pal) {
 	safe := ui.Current().SafeArea()
-	// Material 3's navigation bar: 80 tall over the system's bar, each
-	// tab an indicator 64×32 with the icon in its middle, 12 from the top,
-	// and the label 4 under it.
 	bar := ui.Row().Key("tabbar").Style(style.Width(style.Fill), style.NoShrink(true), style.Background(p.card), style.BorderColor(p.hair2), style.BorderWidth(1, 0, 0, 0),
 		style.Dynamic(func() style.Attr {
-			bottom := safe.Get().Bottom
-			return style.Of(style.Height(phoneTabBarH+bottom), style.Padding(0, 8, bottom, 8), style.Margin(0, 0, -bottom, 0))
+			in := safe.Get()
+			bottom := in.Bottom
+			return style.Of(
+				style.Height(phoneTabBarH+bottom),
+				style.Padding(0, 4+in.Right, bottom, 4+in.Left),
+				style.Margin(0, -in.Right, -bottom, -in.Left),
+			)
 		})).Role(ui.RoleTabList)
 	bar.Children(func() {
+		// Full-bleed sub-pixel safety skirt beneath the bar so fractional DPI
+		// scaling (e.g. 2.75x / 3.15x / 3.25x Android screens) never leaks a
+		// hairline gap behind the bottom gesture indicator.
+		ui.Box().Key("tabbar-bleed").Style(style.Position(style.Absolute),
+			style.Left(func() float32 { return -safe.Get().Left }),
+			style.Right(func() float32 { return -safe.Get().Right }),
+			style.Top(style.Percent(100)),
+			style.Height(16),
+			style.Background(p.card),
+		).IgnoreInput(true).AccessHidden(true)
 		for _, t := range phoneTabs { // the tabs are fixed
 			id := t.id
 			on := func() bool { return u.phoneTab() == id }
 			label := i18n.T(t.zh, t.en)
-			b := ui.ButtonBase().Key("tab:"+id).Style(style.Direction(style.Vertical), style.Grow(1), style.Basis(0), style.Height(style.Fill), style.Align(style.Center), style.Padding(12, 0, 0, 0), style.Gap(4)).
+			b := ui.ButtonBase().Key("tab:"+id).Style(style.Direction(style.Vertical), style.Grow(1), style.Basis(0), style.MinWidth(0), style.Height(style.Fill), style.Align(style.Center), style.Justify(style.Center), style.Padding(6, 0, 6, 0), style.Gap(3)).
 				Role(ui.RoleTab).Label(label).Checked(on)
 			b.OnClick(func() {
 				switch {
@@ -349,8 +364,18 @@ func (u *UI) phoneTabBar(p *pal) {
 	})
 }
 
+// phoneTabPillW returns the active tab indicator pill width adapted to screen width
+// so 5 tabs keep generous touch spacing on both compact 320dp and large 430dp+ Android phones.
+func phoneTabPillW(winW float32) float32 {
+	if winW <= 0 || winW >= 380 {
+		return 64
+	}
+	perTab := (winW - 8) / float32(max(len(phoneTabs), 1))
+	return max(44, min(64, perTab-10))
+}
+
 // phoneTabFace is a tab's face in b, its button: Material 3's indicator,
-// 64×32 with the icon in its middle, growing out from its middle when the
+// up to 64×32 with the icon in its middle, growing out from its middle when the
 // tab is chosen (on), and the label under it. The bar's and the rail's
 // (ui_phone_rail.go) are this one.
 func (u *UI) phoneTabFace(p *pal, b ui.Element, id string, icon *ui.SVG, label string, on func() bool) {
@@ -360,14 +385,21 @@ func (u *UI) phoneTabFace(p *pal, b ui.Element, id string, icon *ui.SVG, label s
 		}
 		return 0
 	}
+	winSz := ui.Current().Size()
+	pillMax := func() float32 { return phoneTabPillW(winSz.Get().Width) }
 	// The tab chosen: its indicator grows out from its middle; the one
 	// left fades where it is, and is gone once it has, to grow from
 	// nothing the next time. Its ink turns as it does.
 	fade := ui.AnimateTo(func() float32 { return num(on()) }, phoneTabFade)
-	iw := ui.NewAnimated(64*num(ui.Untrack(on)), phoneTabGrow)
+	iw := ui.NewAnimated(ui.Untrack(pillMax)*num(ui.Untrack(on)), phoneTabGrow)
 	ui.Watch(on, func(v, _ bool) {
 		if v {
-			iw.Set(64)
+			iw.Set(ui.Untrack(pillMax))
+		}
+	})
+	ui.Watch(pillMax, func(w, _ float32) {
+		if ui.Untrack(on) {
+			iw.Jump(w)
 		}
 	})
 	ui.Watch(func() bool { return fade.Get() == 0 }, func(gone, _ bool) {
@@ -382,11 +414,11 @@ func (u *UI) phoneTabFace(p *pal, b ui.Element, id string, icon *ui.SVG, label s
 	ind := phoneTabIndicator(p)
 	col := func() style.Color { return p.ink2.Mix(p.ink, lit.Get()) }
 	b.Children(func() {
-		ui.Box().Key("ind").Style(style.Width(64), style.Height(32), style.NoShrink(true), style.Align(style.Center), style.Justify(style.Center)).Children(func() {
+		ui.Box().Key("ind").Style(style.Width(pillMax), style.Height(32), style.NoShrink(true), style.Align(style.Center), style.Justify(style.Center)).Children(func() {
 			// Its fade is in its color: a layer of its own would be put
 			// over the icon on the phone's GPU.
 			ui.Box().Key("pill").Style(style.Position(style.Absolute), style.Top(0), style.Height(32), style.Radius(radiusPill),
-				style.Left(func() float32 { return (64 - iw.Get()) / 2 }), style.Width(iw.Get),
+				style.Left(func() float32 { return (pillMax() - iw.Get()) / 2 }), style.Width(iw.Get),
 				style.Background(func() style.Color {
 					if remoteUI() && b.Focused() {
 						return style.Transparent // the focus's plate stands for it
@@ -404,11 +436,11 @@ func (u *UI) phoneTabFace(p *pal, b ui.Element, id string, icon *ui.SVG, label s
 			})
 			if id == "providers" {
 				ui.Show(u.providerWarn, func() {
-					ui.Box().Style(style.Position(style.Absolute), style.Top(5), style.Right(18), style.Radius(p.r(radiusTag)), style.Background(p.warn), style.Width(7), style.Height(7))
+					ui.Box().Style(style.Position(style.Absolute), style.Top(5), style.Right(12), style.Radius(p.r(radiusTag)), style.Background(p.warn), style.Width(7), style.Height(7))
 				})
 			}
 		})
-		p.word(label).Style(style.FontSize(phoneTextLabel), style.LineHeight(16.0/12), style.FontWeight(500), style.TextColor(col), style.NoWrap(true),
+		p.word(label).Style(style.FontSize(phoneTextLabel), style.LineHeight(16.0/12), style.FontWeight(500), style.TextColor(col), style.NoWrap(true), style.Ellipsis("…"),
 			style.When(on, style.FontWeight(600)))
 	})
 }
@@ -447,8 +479,8 @@ var (
 )
 
 // phoneTabBarH is how tall the bar of tabs stands over the system's bar:
-// Material's 80, and its top rule.
-const phoneTabBarH = 80 + 1
+// compact balanced 68 DIP touch height plus its 1 DIP top hairline.
+const phoneTabBarH = 68 + 1
 
 // phoneTabBarShown says whether the bar of tabs is drawn: not while the
 // keyboard is up, which covers it. Read in a binding, it follows it.
