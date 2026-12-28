@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<!-- The home page, in English. scripts/build-site.py makes it and its
+     Traditional Chinese, Japanese and Korean versions from this file, the
+     parts in _parts/ and scripts/site-i18n.json; that script says which
+     markup here is for it. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><t>Bowel: a mihomo (Clash Meta) client for macOS, Windows, Linux and Android</t></title>
+<meta name="description" t-content="Bowel is a free mihomo (Clash Meta) proxy client for macOS, Windows, Linux and Android: import subscriptions, give each purpose its own node, see every connection, and choose from more than twenty skins.">
+<link rel="canonical" href="https://bowel.dev/">
+<meta property="og:title" t-content="Bowel: a mihomo (Clash Meta) client for macOS, Windows, Linux and Android">
+<meta property="og:description" t-content="Bowel is a free mihomo (Clash Meta) proxy client for macOS, Windows, Linux and Android: import subscriptions, give each purpose its own node, see every connection, and choose from more than twenty skins.">
+<meta property="og:url" content="https://bowel.dev/">
+<!--part:head-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Bowel",
+  "description": "<t>Bowel is a free mihomo (Clash Meta) proxy client for macOS, Windows, Linux and Android: import subscriptions, give each purpose its own node, see every connection, and choose from more than twenty skins.</t>",
+  "url": "https://bowel.dev/",
+  "image": "https://bowel.dev/shots/home-en.webp",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "macOS, Windows, Linux, Android",
+  "downloadUrl": "https://github.com/21stware/bowel/releases/latest",
+  "inLanguage": ["en", "zh-TW", "ja", "ko"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "Willingforce LLC", "url": "https://willingforce.com" },
+  "license": "https://github.com/21stware/bowel/blob/main/LICENSE",
+  "sameAs": ["https://github.com/21stware/bowel"]
+}
+</script>
+</head>
+<body>
+<!--part:nav-->
+
+<main>
+
+<!-- The app comes first, once in light and once in dark (the two trade places with
+     the theme): a short line and the
+     download share one row above it. -->
+<section class="hero stage" id="stage">
+  <div class="hero-top">
+    <div class="hero-say">
+      <h1 class="h1"><t>For developers.</t> <br><t>All the way through.</t></h1>
+      <p class="lede"><t>A mihomo (Clash Meta) client for macOS, Windows, Linux and Android.</t></p>
+    </div>
+    <div class="hero-do">
+    <div class="cta">
+      <!--part:dl-->
+    </div>
+    <div class="badges">
+      <a class="pill" href="https://willingforce.com"><img src="/willingforce.png" alt="" width="22" height="22"><span><t>Operated by <b>Willingforce LLC</b></t></span></a>
+      <a class="pill" href="https://github.com/21stware/bowel/releases/latest" data-release hidden><span class="dot"></span><span><t>Latest release</t> <b class="ver"></b></span></a>
+    </div>
+    </div>
+  </div>
+  <div class="hero-app">
+    <figure class="win"><img data-shot="home" src="/shots/home-en.webp" width="1060" height="760" fetchpriority="high" t-alt="Bowel's main window: the exit, a map of the routes, live traffic and the apps using it"></figure>
+    <figure class="win front"><img data-shot="groups" data-flip src="/shots/groups-en-dark.webp" width="1060" height="760" fetchpriority="high" t-alt="Bowel's Routes page: the route groups, and the services in one of them"></figure>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:64px">
+  <div class="wrap">
+    <div class="facts">
+      <a class="fact" href="https://github.com/21stware/bowel"><b><svg class="si" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 .25a.75.75 0 0 1 .67.42l1.88 3.81 4.2.61a.75.75 0 0 1 .42 1.28l-3.04 2.96.72 4.19a.75.75 0 0 1-1.09.79L8 12.33l-3.76 1.98a.75.75 0 0 1-1.09-.79l.72-4.19L.83 6.37a.75.75 0 0 1 .42-1.28l4.2-.61L7.33.67A.75.75 0 0 1 8 .25z"/></svg><span class="star-c">GitHub</span></b><span><t>Stars on GitHub</t></span></a>
+      <a class="fact" href="/download/"><b>4</b><span><t>Platforms: macOS, Windows, Linux, Android</t></span></a>
+      <a class="fact" href="/features/#groups"><b>6</b><span><t>Route groups built in, plus the ones you make</t></span></a>
+      <a class="fact" href="https://willingforce.com"><b><img src="/willingforce.png" alt="" width="34" height="34">LLC</b><span><t>Operated by Willingforce</t></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><t>What it does</t></p>
+      <h2 class="h2"><t>Everything mihomo can do, laid out where you can see it.</t></h2>
+    </div>
+    <div class="bento">
+      <a class="tile s12 wide" href="/features/#groups">
+        <span class="go" aria-hidden="true">→</span>
+        <div class="txt">
+          <h3><t>Route groups, arranged by you</t></h3>
+          <p><t>Make a group for work, for a game or for a single app. Put sites, apps and whole services in it, give it a node of its own, and drag groups into the order they are tried.</t></p>
+          <ul class="points">
+            <li><t>Send an app, a domain, an IP range or a whole list to any group</t></li>
+            <li><t>Move a service such as Claude or GitHub from one group to another</t></li>
+            <li><t>Import rule sets from a link, updated daily</t></li>
+            <li><t>Type an address to see which group and rule take it</t></li>
+          </ul>
+        </div>
+        <div class="pic"><img data-shot="groups" src="/shots/groups-en.webp" width="1060" height="760" loading="lazy" t-alt="Bowel's Routes page: the route groups, and the services in one of them"></div>
+      </a>
+      <a class="tile s7" href="/features/#routes">
+        <span class="go" aria-hidden="true">→</span>
+        <h3><t>A node for each purpose</t></h3>
+        <p><t>AI services, streaming, development and the rest are separate routes, each with its own node, chosen by hand or by speed.</t></p>
+        <div class="chips">
+          <span class="chip"><i style="--c:#2f5bea"></i><t>Other traffic</t></span>
+          <span class="chip"><i style="--c:#7a4de0"></i><t>AI services</t></span>
+          <span class="chip"><i style="--c:#e0457b"></i><t>Streaming</t></span>
+          <span class="chip"><i style="--c:#0e9db1"></i><t>Development</t></span>
+        </div>
+        <div class="pic"><img data-shot="routes" src="/shots/routes-en.webp" width="1060" height="760" loading="lazy" t-alt="A route's candidate nodes in Bowel"></div>
+      </a>
+      <a class="tile s5" href="/features/#exits">
+        <span class="go" aria-hidden="true">→</span>
+        <h3><t>Where each node really exits</t></h3>
+        <p><t>Bowel asks Cloudflare through each node, and puts the answer on a map.</t></p>
+        <div class="pic"><img data-shot="map" src="/shots/map-en.webp" width="1060" height="760" loading="lazy" t-alt="Bowel's map of exit locations"></div>
+      </a>
+      <a class="tile s5" href="/features/#connections">
+        <span class="go" aria-hidden="true">→</span>
+        <h3><t>Every connection, by app</t></h3>
+        <p><t>See which app opened what, through which node, and send a site to another route on the spot.</t></p>
+        <div class="pic"><img data-shot="activity" src="/shots/activity-en.webp" width="1060" height="760" loading="lazy" t-alt="Bowel's connection log"></div>
+      </a>
+      <a class="tile s7" href="/features/#providers">
+        <span class="go" aria-hidden="true">→</span>
+        <h3><t>Bring the nodes you have</t></h3>
+        <p><t>Subscription links, node links, QR codes and complete Clash or mihomo configs, which can keep their own groups and rules.</t></p>
+        <div class="pic"><img data-shot="providers" src="/shots/providers-en.webp" width="1060" height="760" loading="lazy" t-alt="Bowel's Providers page: subscriptions and usage"></div>
+      </a>
+      <a class="tile s6 ink small" href="/features/#agents">
+        <span class="go" aria-hidden="true">→</span>
+        <h3><t>An MCP server for agents</t></h3>
+        <p><t>Claude Code and other agents read the state and troubleshoot connections, and ask you before they change anything.</t></p>
+        <div class="code"><pre><code><span class="p">$</span> claude mcp add --scope user bowel -- /Applications/bowel.app/Contents/MacOS/bowel mcp</code></pre></div>
+      </a>
+      <a class="tile s6 small" href="/features/#more">
+        <span class="go" aria-hidden="true">→</span>
+        <h3><t>Built for developers' machines</t></h3>
+        <p><t>Docker, the terminal and Git set up in one click. npm, pip, Go and Cargo mirrors measured and switched. Your LAN, Tailscale and company VPN stay direct.</t></p>
+        <div class="chips">
+          <span class="chip">Docker</span><span class="chip">Git</span><span class="chip">npm</span><span class="chip">pip</span><span class="chip">Go</span><span class="chip">Cargo</span><span class="chip">Tailscale</span><span class="chip"><t>Command line</t></span><span class="chip">TUI</span>
+        </div>
+      </a>
+    </div>
+    <p class="more-link"><a class="arrow" href="/features/"><t>See all features</t></a></p>
+  </div>
+</section>
+
+<section class="sec wall">
+  <div class="wrap wall-head">
+    <h2><t>One app, more than twenty skins.</t></h2>
+    <a class="arrow" href="/skins/"><t>Open the skin gallery</t></a>
+  </div>
+  <div class="wall-rows" t-aria-label="Skins">
+    <div class="wall-row">
+      <a class="wall-card" href="/skins/#paper" style="--a:#DDFB4C"><figure style="margin:0"><img src="/shots/thumb/skin-paper-en.webp" width="800" height="574" loading="lazy" alt=""><figcaption><i></i><t>Paper</t></figcaption></figure></a>
+      <a class="wall-card" href="/skins/#broadsheet" style="--a:#B3261E"><figure style="margin:0"><img src="/shots/thumb/skin-broadsheet-en.webp" width="800" height="574" loading="lazy" alt=""><figcaption><i></i><t>Broadsheet</t></figcaption></figure></a>
+      <a class="wall-card" href="/skins/#phosphor" style="--a:#46F08A"><figure style="margin:0"><img src="/shots/thumb/skin-phosphor-en.webp" width="800" height="574" loading="lazy" alt=""><figcaption><i></i><t>Phosphor</t></figcaption></figure></a>
+      <a class="wall-card" href="/skins/#neon" style="--a:#FF3FA4"><figure style="margin:0"><img src="/shots/thumb/skin-neon-en.webp" width="800" height="574" loading="lazy" alt=""><figcaption><i></i><t>Neon</t></figcaption></figure></a>
+      <a class="wall-card" href="/skins/#blueprint" style="--a:#FFD166"><figure style="margin:0"><img src="/shots/thumb/skin-blueprint-en.webp" width="800" height="574" loading="lazy" alt=""><figcaption><i></i><t>Blueprint</t></figcaption></figure></a>
+      <a class="wall-card" href="/skins/#sakura" style="--a:#E45A8A"><figure style="margin:0"><img src="/shots/thumb/skin-sakura-en.webp" width="800" height="574" loading="lazy" alt=""><figcaption><i></i><t>Sakura</t></figcaption></figure></a>
+      <a class="wall-card" href="/skins/#shanshui" style="--a:#C8372D"><figure style="margin:0"><img src="/shots/thumb/skin-shanshui-en.webp" width="800" height="574" loading="lazy" alt=""><figcaption><i></i><t>Shanshui</t></figcaption></figure></a>
+      <a class="wall-card" href="/skins/#celadon" style="--a:#3E9C82"><figure style="margin:0"><img src="/shots/thumb/skin-celadon-en.webp" width="800" height="574" loading="lazy" alt=""><figcaption><i></i><t>Celadon</t></figcaption></figure></a>
+      <a class="wall-card" href="/skins/#dunhuang" style="--a:#1E8573"><figure style="margin:0"><img src="/shots/thumb/skin-dunhuang-en.webp" width="800" height="574" loading="lazy" alt=""><figcaption><i></i><t>Dunhuang</t></figcaption></figure></a>
+      <a class="wall-card" href="/skins/#dusk" style="--a:#FF9E7A"><figure style="margin:0"><img src="/shots/thumb/skin-dusk-en.webp" width="800" height="574" loading="lazy" alt=""><figcaption><i></i><t>Dusk</t></figcaption></figure></a>
+      <a class="wall-card" href="/skins/#aurora" style="--a:#5FF0B0"><figure style="margin:0"><img src="/shots/thumb/skin-aurora-en.webp" width="800" height="574" loading="lazy" alt=""><figcaption><i></i><t>Aurora</t></figcaption></figure></a>
+      <a class="wall-card" href="/skins/#obsidian" style="--a:#FF7A1A"><figure style="margin:0"><img src="/shots/thumb/skin-obsidian-en.webp" width="800" height="574" loading="lazy" alt=""><figcaption><i></i><t>Obsidian</t></figcaption></figure></a>
+      <a class="wall-card" href="/skins/#riso" style="--a:#FF48A0"><figure style="margin:0"><img src="/shots/thumb/skin-riso-en.webp" width="800" height="574" loading="lazy" alt=""><figcaption><i></i><t>Riso</t></figcaption></figure></a>
+      <a class="wall-card" href="/skins/#mrrobot" style="--a:#E0242B"><figure style="margin:0"><img src="/shots/thumb/skin-mrrobot-en.webp" width="800" height="574" loading="lazy" alt=""><figcaption><i></i><t>Mr. Robot</t></figcaption></figure></a>
+      <a class="wall-card" href="/skins/#machine" style="--a:#F2E02A"><figure style="margin:0"><img src="/shots/thumb/skin-machine-en.webp" width="800" height="574" loading="lazy" alt=""><figcaption><i></i>The Machine</figcaption></figure></a>
+      <a class="wall-card" href="/skins/#samaritan" style="--a:#E3202B"><figure style="margin:0"><img src="/shots/thumb/skin-samaritan-en.webp" width="800" height="574" loading="lazy" alt=""><figcaption><i></i>Samaritan</figcaption></figure></a>
+      <a class="wall-card" href="/skins/#christmas" style="--a:#C8302A"><figure style="margin:0"><img src="/shots/thumb/skin-christmas-en.webp" width="800" height="574" loading="lazy" alt=""><figcaption><i></i><t>Christmas</t></figcaption></figure></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head center center">
+      <p class="eyebrow"><t>Platforms</t></p>
+      <h2 class="h2"><t>One app on every computer, and on your phone.</t></h2>
+      <p class="lede"><t>The same cards, routes and skins on macOS, Windows, Linux and Android, drawn by the GPU with no WebView.</t></p>
+    </div>
+    <div class="plats">
+      <a class="plat" href="/download/#macos"><span class="os" aria-hidden="true">⌘</span><h3>macOS</h3><p><t>macOS 13 or later. Apple silicon or Intel, signed and notarized.</t></p><span class="arrow"><t>Download</t></span></a>
+      <a class="plat" href="/download/#windows"><span class="os" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg></span><h3>Windows</h3><p><t>x64 or Arm64, installer or PowerShell.</t></p><span class="arrow"><t>Download</t></span></a>
+      <a class="plat" href="/download/#linux"><span class="os" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6l6 6-6 6M13 18h7"/></svg></span><h3>Linux</h3><p><t>Debian, Ubuntu and Fedora packages, a signed repository, and Docker.</t></p><span class="arrow"><t>Download</t></span></a>
+      <a class="plat" href="/download/#android"><span class="os" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 18a9 9 0 0 1 18 0z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M7 9.5 5 6.5M17 9.5l2-3"/><circle cx="8.5" cy="14" r="1.3" fill="var(--paper)"/><circle cx="15.5" cy="14" r="1.3" fill="var(--paper)"/></svg></span><h3>Android</h3><p><t>Android 8.0 or later, on phones, tablets and TVs.</t></p><span class="arrow"><t>Download</t></span></a>
+    </div>
+    <p class="plat-ios"><t>iOS is not released yet.</t></p>
+  </div>
+</section>
+
+<section class="closing" id="download">
+  <img src="/icon.png" width="104" height="104" alt="">
+  <h2 class="h2"><t>Get started with Bowel</t></h2>
+  <p class="lede"><t>Free to download. Add a provider, turn on takeover, and you're set.</t></p>
+  <div class="cta">
+    <!--part:dl-->
+    <a class="btn line lg" href="https://github.com/21stware/bowel"><svg class="si" viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M8 .25a.75.75 0 0 1 .67.42l1.88 3.81 4.2.61a.75.75 0 0 1 .42 1.28l-3.04 2.96.72 4.19a.75.75 0 0 1-1.09.79L8 12.33l-3.76 1.98a.75.75 0 0 1-1.09-.79l.72-4.19L.83 6.37a.75.75 0 0 1 .42-1.28l4.2-.61L7.33.67A.75.75 0 0 1 8 .25z"/></svg><t>Star on GitHub</t><b class="n star-n" hidden></b></a>
+  </div>
+  <p class="cta-note"><t>If you like Bowel, a star on GitHub helps more people find it.</t></p>
+</section>
+
+</main>
+
+<!--part:foot-->
+<script src="/site.js"></script>
+</body>
+</html>
