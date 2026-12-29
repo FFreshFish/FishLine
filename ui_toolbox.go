@@ -68,6 +68,7 @@ type toolboxUI struct {
 	trafficRes   *ui.Signal[*toolbox.TrafficSnapshot]
 	mrsFilter    *ui.Signal[string]
 	unlockFilter *ui.Signal[string]
+	ipSource     *ui.Signal[string] // "scamalytics" | "ip-api" | "geojs" | "ipip"
 
 	cancelMu     sync.Mutex
 	cancelFn     context.CancelFunc
@@ -133,6 +134,7 @@ func newToolboxUI() toolboxUI {
 		trafficRes:       ui.NewSignal[*toolbox.TrafficSnapshot](nil),
 		mrsFilter:        ui.NewSignal("all"),
 		unlockFilter:     ui.NewSignal("all"),
+		ipSource:         ui.NewSignal("scamalytics"),
 	}
 }
 
@@ -197,6 +199,17 @@ func (u *UI) selectToolbox(id toolbox.ToolID) {
 		if strings.TrimSpace(tb.target.Peek()) == "" || strings.HasPrefix(tb.target.Peek(), "http") {
 			tb.target.Set("api.openai.com")
 		}
+	case toolbox.ToolIPLookup:
+		// Leave empty to probe the current exit IP, or let user enter any custom IP.
+		if strings.HasPrefix(strings.TrimSpace(tb.target.Peek()), "http") || strings.TrimSpace(tb.target.Peek()) == "openai" || strings.TrimSpace(tb.target.Peek()) == "www.gstatic.com" {
+			tb.target.Set("")
+		}
+		src := tb.ipSource.Peek()
+		if src == "" {
+			src = "scamalytics"
+			tb.ipSource.Set(src)
+		}
+		tb.option.Set(src)
 	case toolbox.ToolMRSLookup:
 		if strings.TrimSpace(tb.target.Peek()) == "" || strings.HasPrefix(tb.target.Peek(), "http") {
 			tb.target.Set("openai")
@@ -402,7 +415,7 @@ func (u *UI) execDirectIPCompare() {
 	tb.busy.Set(true)
 	tb.errMsg.Set("")
 	go func() {
-		res, err := u.app.detectLiveIP(context.Background(), false)
+		res, err := toolbox.RunIPLookupWithSource(context.Background(), "", "", tb.ipSource.Peek())
 		if u.win == nil {
 			return
 		}

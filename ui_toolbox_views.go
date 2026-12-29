@@ -748,7 +748,91 @@ func (u *UI) viewRouteTrace(c *ui.Context, p *pal, compact bool) {
 	})
 }
 
-// ---- 4. IP & Risk Lookup ----
+// ---- 4. IP & Risk Lookup (Bettbox Scamalytics-Aligned IP Details) ----
+
+var (
+	ipCheckCircleIcon = icon(`<circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.8-5.1"/>`)
+	ipHollowDotIcon   = icon(`<circle cx="12" cy="12" r="7.5"/>`)
+	ipAlertCircleIcon = icon(`<circle cx="12" cy="12" r="9"/><path d="M12 8v4.5"/><path d="M12 16h.01"/>`)
+)
+
+func ipRiskCheckLabel(name string) string {
+	switch name {
+	case "Anonymizing VPN":
+		return i18n.T("匿名 VPN", "Anonymizing VPN")
+	case "Tor Exit Node":
+		return i18n.T("Tor 出口节点", "Tor Exit Node")
+	case "Server":
+		return i18n.T("服务器", "Server")
+	case "Public Proxy":
+		return i18n.T("公共代理", "Public Proxy")
+	case "Web Proxy":
+		return i18n.T("Web 代理", "Web Proxy")
+	case "Search Engine Robot":
+		return i18n.T("搜索引擎爬虫", "Search Engine Robot")
+	case "Datacenter":
+		return i18n.T("数据中心 IP", "Datacenter IP")
+	case "Proxy / VPN":
+		return i18n.T("代理 / VPN", "Proxy / VPN")
+	default:
+		return name
+	}
+}
+
+func ipRiskBadgeStyle(p *pal, res *toolbox.IPLookupResult) (label string, col s.Color) {
+	if res.ScoreKnown {
+		switch {
+		case res.FraudScore >= 75:
+			return i18n.T("极高风险", "Very High Risk"), p.signal
+		case res.FraudScore >= 50:
+			return i18n.T("高风险", "High Risk"), p.signal
+		case res.FraudScore >= 25:
+			return i18n.T("中风险", "Medium Risk"), p.warn
+		default:
+			return i18n.T("低风险", "Low Risk"), p.good
+		}
+	}
+	low := strings.ToLower(res.RiskLevel)
+	switch {
+	case strings.Contains(low, "very high"):
+		return i18n.T("极高风险", "Very High Risk"), p.signal
+	case strings.Contains(low, "high"):
+		return i18n.T("高风险", "High Risk"), p.signal
+	case strings.Contains(low, "medium"), strings.Contains(low, "datacenter"):
+		return i18n.T("中风险 · 机房 ASN", "Medium · Datacenter"), p.warn
+	case strings.Contains(low, "low"):
+		return i18n.T("低风险 · 住宅/ISP", "Low Risk · ISP"), p.good
+	default:
+		return i18n.T("风险未知", "Unknown Risk"), p.mute
+	}
+}
+
+func ipCheckPill(p *pal, label string, hit *bool, hitCol s.Color) {
+	flagged := hit != nil && *hit
+	bg := p.hair2.Alpha(.72)
+	border := p.hair2
+	fg := p.ink
+	ico := ipHollowDotIcon
+	icoCol := p.ink2
+	if flagged {
+		bg = p.card.Mix(hitCol, .16)
+		if p.dark {
+			bg = p.card.Mix(hitCol, .25)
+		}
+		border = hitCol.Alpha(.38)
+		fg = hitCol
+		ico = ipAlertCircleIcon
+		icoCol = hitCol
+	}
+	ui.Row().Style(
+		s.Padding(space1, space3), s.Gap(6), s.Align(s.Center), s.NoShrink(true),
+		s.Radius(p.r(radiusPill)), s.Background(bg),
+		s.BorderWidth(1), s.BorderColor(border),
+	).Children(func() {
+		ui.Icon(ico).Style(s.Width(13), s.Height(13), s.TextColor(icoCol), s.NoShrink(true))
+		ui.Text(label).Style(s.FontSize(textMeta), s.FontWeight(500), s.TextColor(fg), s.NoWrap(true))
+	})
+}
 
 func (u *UI) viewIPLookup(c *ui.Context, p *pal, compact bool) {
 	tb := &u.toolbox
@@ -756,9 +840,31 @@ func (u *UI) viewIPLookup(c *ui.Context, p *pal, compact bool) {
 
 	ui.Column().Style(s.Width(s.Fill), s.Align(s.Center)).Children(func() {
 		ui.Column().Style(s.Width(s.Fill), s.MaxWidth(820), s.Gap(space3)).Children(func() {
-			// Action Bar
+			// Custom IP query bar (blank = current exit IP)
+			pillSearchBar(p, "tb-ip-q", ipGlobeIcon,
+				i18n.T("输入任意 IP 查询（留空自动检测当前出口 IP）", "Enter any IP (leave blank for current exit IP)"),
+				tb.target, i18n.T("查询检测", "Inspect"), tb.busy.Get, u.execToolbox)
+
+			// Bettbox data-source selector
+			pillSegment(p, "ip-src",
+				[]string{"scamalytics", "ip-api", "geojs", "ipip"},
+				[]string{"Scamalytics", "ip-api.com", "GeoJS", i18n.T("IPIP 国内", "IPIP CN")},
+				tb.ipSource.Get,
+				func(src string) {
+					tb.ipSource.Set(src)
+					tb.option.Set(src)
+					if u.app != nil && !tb.busy.Peek() {
+						u.execToolbox()
+					}
+				},
+			)
+
+			// Quick action bar
 			ui.Row().Style(s.Gap(space2), s.Wrap(true), s.Align(s.Center)).Children(func() {
-				button(p, i18n.T("立即检测出口 IP", "Detect Exit IP"), ctlPrimary, ctlM).Key("ip-run").Disabled(tb.busy.Get).OnClick(u.execToolbox)
+				button(p, i18n.T("立即检测出口 IP", "Detect Exit IP"), ctlPrimary, ctlM).Key("ip-run").Disabled(tb.busy.Get).OnClick(func() {
+					tb.target.Set("")
+					u.execToolbox()
+				})
 				btn(p, i18n.T("隐藏 / 显示 IP", "Toggle IP mask")).Key("ip-mask").OnClick(func() {
 					u.ipDetect.masked.Set(!u.ipDetect.masked.Peek())
 				})
@@ -768,9 +874,9 @@ func (u *UI) viewIPLookup(c *ui.Context, p *pal, compact bool) {
 			ui.Dynamic(func() {
 				res := tb.ipRes.Get()
 				if res == nil {
-					sub := i18n.T("点击「立即检测出口 IP」查看当前公网 IP、归属地、ASN 与机房风险评级", "Click Detect Exit IP to inspect public IP, geolocation, ASN, and datacenter risk")
+					sub := i18n.T("点击「立即检测出口 IP」查看当前公网 IP、风控评分、黑名单标记、代理类型与归属运营商", "Click Detect Exit IP to inspect public IP, fraud score, blacklists, proxy types, and ISP details")
 					if tb.busy.Get() {
-						sub = i18n.T("正在探测出口 IP 与归属信息…", "Probing exit IP and geolocation…")
+						sub = i18n.T("正在通过所选数据源探测 IP 风险与归属详情…", "Querying IP risk intelligence and geolocation from the selected source…")
 					}
 					emptyStateCard(p, ipGlobeIcon, vis.color, i18n.T("IP 与风险检测", "IP & Risk Lookup"), sub)
 					return
@@ -780,60 +886,210 @@ func (u *UI) viewIPLookup(c *ui.Context, p *pal, compact bool) {
 				if masked {
 					ipText = "•••.•••.•••.•••"
 				}
-				riskCol := p.good
-				riskLabel := i18n.T("低风险 · 住宅/ISP", "Low Risk · ISP")
-				low := strings.ToLower(res.RiskLevel)
-				if strings.Contains(low, "medium") || strings.Contains(low, "datacenter") {
-					riskCol = p.warn
-					riskLabel = i18n.T("中风险 · 机房 ASN", "Medium · Datacenter")
-				} else if strings.Contains(low, "unknown") {
-					riskCol = p.mute
-					riskLabel = i18n.T("风险未知", "Unknown Risk")
-				}
+				riskLabel, riskCol := ipRiskBadgeStyle(p, res)
 
-				ui.Column().Style(
-					s.Width(s.Fill), s.Padding(space5, space5), s.Gap(space4),
+				// Top Hero Summary & Fraud Score Bar Card
+				ui.Column().Key("ip-hero-card").Style(
+					s.Width(s.Fill), s.Padding(space3, space4), s.Gap(space2),
 					s.Radius(p.r(radiusLarge)), s.Background(p.card),
 					s.BorderWidth(1), s.BorderColor(p.hair),
 				).Children(func() {
-					// Hero IP row
 					ui.Row().Style(s.Gap(space3), s.Align(s.Center), s.Wrap(true)).Children(func() {
-						flagBadgeCC(p, res.Country, 40)
-						ui.Column().Style(s.Gap(2), s.Grow(1), s.Basis(0), s.MinWidth(180)).Children(func() {
-							ui.Text(ipText).Style(s.Font(actMono), s.FontSize(textPage), s.FontWeight(700), s.FontFeatures("tnum"), s.TextColor(p.ink))
-							ui.Text(strings.TrimSpace(strings.Join([]string{res.Country, res.Region, res.City}, " · "))).
-								Style(s.FontSize(textMeta), s.TextColor(p.mute))
+						flagBadgeCC(p, res.Country, 36)
+						ui.Column().Style(s.Gap(2), s.Grow(1), s.Basis(0), s.MinWidth(160)).Children(func() {
+							ui.Text(ipText).Style(s.Font(actMono), s.FontSize(textTitle), s.FontWeight(700), s.FontFeatures("tnum"), s.TextColor(p.ink))
+							if res.RiskReason != "" {
+								ui.Text(res.RiskReason).Style(s.FontSize(textMeta), s.TextColor(p.mute), s.SingleLine(true), s.Ellipsis("…"))
+							}
 						})
 						statusChip(p, riskLabel, riskCol)
 						if res.RTTMs > 0 {
 							statusChip(p, fmt.Sprintf("%d ms", res.RTTMs), vis.color)
 						}
 					})
-					// 2x2 Detail cards
-					ui.Row().Style(s.Gap(space2), s.Wrap(true)).Children(func() {
-						loc := strings.TrimSpace(strings.Join([]string{res.Country, res.Region, res.City}, " · "))
-						if loc == "" {
-							loc = "—"
-						}
-						colo := res.Colo
-						if colo == "" {
-							colo = "—"
-						}
-						metricSubCard(p, ipGlobeIcon, vis.color, i18n.T("归属地", "Location"), func() string { return loc }, "")
-						metricSubCard(p, tbServerIcon, s.Hex("#2F80ED"), i18n.T("接入边缘 (CF Colo)", "Edge Colo"), func() string { return colo }, "")
+					if res.ScoreKnown {
+						ui.Column().Style(s.Width(s.Fill), s.Gap(space1)).Children(func() {
+							ui.Row().Style(s.Width(s.Fill), s.Align(s.Center), s.Gap(space2)).Children(func() {
+								ui.Text(i18n.T("风控评分", "Fraud Score")).Style(s.FontSize(textMeta), s.TextColor(p.mute))
+								ui.Text(fmt.Sprintf("%d / 100", res.FraudScore)).Style(s.Font(actMono), s.FontSize(textRow), s.FontWeight(700), s.FontFeatures("tnum"), s.TextColor(riskCol))
+								ui.Spacer()
+								ui.Text(i18n.T("0 为极净，100 为极高风险", "0 = clean, 100 = highest risk")).Style(s.FontSize(textLabel), s.TextColor(p.mute))
+							})
+							ipRiskScoreBar(p, res.FraudScore)
+						})
+					}
+				})
+
+				// Card 1: Bettbox "机房或代理 / 黑名单标记 / 代理类型" Card
+				ui.Column().Key("ip-risk-card").Style(
+					s.Width(s.Fill), s.Padding(space3, space4), s.Gap(space3),
+					s.Radius(p.r(radiusLarge)), s.Background(p.card),
+					s.BorderWidth(1), s.BorderColor(p.hair),
+				).Children(func() {
+					// 1) 机房或代理
+					ui.Column().Style(s.Width(s.Fill), s.Gap(space2)).Children(func() {
+						ui.Text(i18n.T("机房或代理", "Hosting or Proxy")).Style(s.FontSize(textMeta), s.FontWeight(500), s.TextColor(p.mute))
+						ui.Row().Style(s.Wrap(true), s.Gap(space2), s.Align(s.Center)).Children(func() {
+							var flaggedHosting []string
+							for _, dc := range res.Datacenter {
+								if dc.Hit != nil && *dc.Hit {
+									flaggedHosting = append(flaggedHosting, ipRiskCheckLabel(dc.Name))
+								}
+							}
+							for _, pt := range res.ProxyTypes {
+								if pt.Hit != nil && *pt.Hit {
+									lbl := ipRiskCheckLabel(pt.Name)
+									dup := false
+									for _, cur := range flaggedHosting {
+										if cur == lbl {
+											dup = true
+											break
+										}
+									}
+									if !dup {
+										flaggedHosting = append(flaggedHosting, lbl)
+									}
+								}
+							}
+							switch {
+							case res.NativeIP && len(flaggedHosting) == 0:
+								goodBg := p.card.Mix(p.good, .16)
+								if p.dark {
+									goodBg = p.card.Mix(p.good, .25)
+								}
+								ui.Row().Key("ip-native-badge").Style(
+									s.Padding(space1, space3), s.Gap(6), s.Align(s.Center), s.NoShrink(true),
+									s.Radius(p.r(radiusBox)), s.Background(goodBg),
+									s.BorderWidth(1), s.BorderColor(p.good.Alpha(.30)),
+								).Children(func() {
+									ui.Icon(ipCheckCircleIcon).Style(s.Width(15), s.Height(15), s.TextColor(p.good), s.NoShrink(true))
+									ui.Text(i18n.T("优质原生 IP", "Clean Native IP")).Style(s.FontSize(textBody), s.FontWeight(600), s.TextColor(p.good), s.NoWrap(true))
+								})
+							case len(flaggedHosting) > 0:
+								hit := true
+								for _, lbl := range flaggedHosting {
+									ipCheckPill(p, lbl, &hit, p.warn)
+								}
+							default:
+								ui.Text(i18n.T("当前数据源未返回机房/代理标记，可切换 Scamalytics 查看完整风控", "This source does not report hosting/proxy flags; switch to Scamalytics for full intelligence")).
+									Style(s.FontSize(textMeta), s.TextColor(p.mute), s.LineHeight(leadText))
+							}
+						})
 					})
-					ui.Row().Style(s.Gap(space2), s.Wrap(true)).Children(func() {
-						asn := res.ASN
-						if asn == "" {
-							asn = "—"
-						}
-						org := res.Org
-						if org == "" {
-							org = "—"
-						}
-						metricSubCard(p, tbBranchIcon, s.Hex("#7B61FF"), "ASN", func() string { return asn }, "")
-						metricSubCard(p, tbInfoIcon, riskCol, i18n.T("运营商 / 组织", "Organization"), func() string { return org }, "")
+
+					// 2) 黑名单标记 (5 canonical pills: Firehol, IP2ProxyLite, IPsum, Spamhaus, X4Bnet Spambot)
+					if len(res.Blacklists) > 0 {
+						ui.Column().Style(s.Width(s.Fill), s.Gap(space2)).Children(func() {
+							ui.Text(i18n.T("黑名单标记", "Blacklist Flags")).Style(s.FontSize(textMeta), s.FontWeight(500), s.TextColor(p.mute))
+							ui.Row().Style(s.Wrap(true), s.Gap(space2)).Children(func() {
+								for _, bl := range res.Blacklists {
+									ipCheckPill(p, bl.Name, bl.Hit, p.signal)
+								}
+							})
+						})
+					}
+
+					// 3) 代理类型 (6 canonical pills: 匿名 VPN, Tor 出口节点, 服务器, 公共代理, Web 代理, 搜索引擎爬虫)
+					if len(res.ProxyTypes) > 0 {
+						ui.Column().Style(s.Width(s.Fill), s.Gap(space2)).Children(func() {
+							ui.Text(i18n.T("代理类型", "Proxy Types")).Style(s.FontSize(textMeta), s.FontWeight(500), s.TextColor(p.mute))
+							ui.Row().Style(s.Wrap(true), s.Gap(space2)).Children(func() {
+								for _, pt := range res.ProxyTypes {
+									ipCheckPill(p, ipRiskCheckLabel(pt.Name), pt.Hit, p.warn)
+								}
+							})
+						})
+					}
+				})
+
+				// Card 2: Bettbox Geographic & ISP Detail Card
+				countryText := strings.TrimSpace(res.CountryName)
+				if countryText == "" {
+					countryText = strings.TrimSpace(res.Country)
+				}
+				if countryText == "" {
+					countryText = "—"
+				}
+				var locParts []string
+				if r := strings.TrimSpace(res.Region); r != "" {
+					locParts = append(locParts, r)
+				}
+				if ci := strings.TrimSpace(res.City); ci != "" && !strings.EqualFold(ci, strings.TrimSpace(res.Region)) {
+					locParts = append(locParts, ci)
+				}
+				provinceCity := strings.Join(locParts, " · ")
+				if provinceCity == "" {
+					provinceCity = "—"
+				}
+				asnText := strings.TrimSpace(res.ASN)
+				if asnText == "" {
+					asnText = "—"
+				}
+				ispText := strings.TrimSpace(res.Org)
+				if ispText == "" {
+					ispText = "—"
+				}
+
+				ui.Column().Key("ip-geo-card").Style(
+					s.Width(s.Fill), s.Padding(space3, space4), s.Gap(space2),
+					s.Radius(p.r(radiusLarge)), s.Background(p.card),
+					s.BorderWidth(1), s.BorderColor(p.hair),
+				).Children(func() {
+					// Row 1: 国家 / 地区 | 省份 / 城市
+					ui.Row().Style(s.Width(s.Fill), s.Gap(space4), s.Wrap(true), s.Align(s.Start)).Children(func() {
+						ui.Column().Style(s.Grow(1), s.Basis(0), s.MinWidth(140), s.Gap(space1)).Children(func() {
+							ui.Text(i18n.T("国家 / 地区", "Country / Region")).Style(s.FontSize(textMeta), s.TextColor(p.mute))
+							ui.Row().Style(s.Gap(space2), s.Align(s.Center)).Children(func() {
+								flagBadgeCC(p, res.Country, 20)
+								ui.Text(countryText).Style(s.FontSize(textRow), s.FontWeight(600), s.TextColor(p.ink), s.LineHeight(leadText))
+							})
+						})
+						ui.Column().Style(s.Grow(1), s.Basis(0), s.MinWidth(140), s.Gap(space1)).Children(func() {
+							ui.Text(i18n.T("省份 / 城市", "State / City")).Style(s.FontSize(textMeta), s.TextColor(p.mute))
+							ui.Text(provinceCity).Style(s.FontSize(textRow), s.FontWeight(600), s.TextColor(p.ink), s.LineHeight(leadText))
+						})
 					})
+
+					// Row 2: 归属 / ASN
+					ui.Column().Style(s.Width(s.Fill), s.Gap(space1)).Children(func() {
+						ui.Text(i18n.T("归属 / ASN", "ASN")).Style(s.FontSize(textMeta), s.TextColor(p.mute))
+						ui.Text(asnText).Style(s.Font(actMono), s.FontSize(textRow), s.FontWeight(600), s.FontFeatures("tnum"), s.TextColor(p.ink))
+					})
+
+					// Row 3: 运营商
+					ui.Column().Style(s.Width(s.Fill), s.Gap(space1)).Children(func() {
+						ui.Text(i18n.T("运营商", "ISP / Carrier")).Style(s.FontSize(textMeta), s.TextColor(p.mute))
+						ui.Text(ispText).Style(s.FontSize(textRow), s.FontWeight(600), s.TextColor(p.ink), s.LineHeight(leadText))
+					})
+
+					// Optional Row 4: Cloudflare Edge Colo / Hostname when present
+					if res.Colo != "" || res.Hostname != "" {
+						ui.Box().Style(s.Width(s.Fill), s.Height(1), s.Background(p.hair2))
+						ui.Row().Style(s.Width(s.Fill), s.Gap(space4), s.Wrap(true)).Children(func() {
+							if res.Colo != "" {
+								ui.Column().Style(s.Grow(1), s.Basis(0), s.MinWidth(140), s.Gap(2)).Children(func() {
+									ui.Text(i18n.T("接入边缘 (CF Colo)", "Edge Colo")).Style(s.FontSize(textLabel), s.TextColor(p.mute))
+									ui.Text(res.Colo).Style(s.Font(actMono), s.FontSize(textBody), s.FontWeight(600), s.TextColor(p.ink2))
+								})
+							}
+							if res.Hostname != "" {
+								ui.Column().Style(s.Grow(1), s.Basis(0), s.MinWidth(140), s.Gap(2)).Children(func() {
+									ui.Text(i18n.T("反向解析主机名", "Hostname")).Style(s.FontSize(textLabel), s.TextColor(p.mute))
+									ui.Text(res.Hostname).Style(s.Font(actMono), s.FontSize(textBody), s.TextColor(p.ink2), s.SingleLine(true), s.Ellipsis("…"))
+								})
+							}
+						})
+					}
+				})
+
+				// Footer: right-aligned Data Source provenance ("数据来源 Scamalytics" etc.)
+				srcName := strings.TrimSpace(res.Source)
+				if srcName == "" {
+					srcName = "Multi-Source"
+				}
+				ui.Row().Key("ip-source-footer").Style(s.Width(s.Fill), s.Justify(s.End), s.Padding(0, space1)).Children(func() {
+					ui.Text(i18n.T("数据来源", "Data Source") + " " + srcName).
+						Style(s.FontSize(textMeta), s.TextColor(p.mute))
 				})
 			})
 
@@ -847,6 +1103,10 @@ func (u *UI) viewIPLookup(c *ui.Context, p *pal, compact bool) {
 				if u.ipDetect.masked.Get() {
 					ipText = "•••.•••.•••.•••"
 				}
+				country := dir.CountryName
+				if country == "" {
+					country = dir.Country
+				}
 				ui.Row().Style(
 					s.Width(s.Fill), s.Padding(space3, space4), s.Gap(space3), s.Align(s.Center), s.Wrap(true),
 					s.Radius(p.r(radiusLarge)), s.Background(p.sheet), s.BorderWidth(1), s.BorderColor(p.hair),
@@ -856,7 +1116,11 @@ func (u *UI) viewIPLookup(c *ui.Context, p *pal, compact bool) {
 						ui.Text(i18n.T("本机直连对照 IP", "Direct Local Comparison IP")).Style(s.FontSize(textLabel), s.TextColor(p.mute))
 						ui.Text(ipText).Style(s.Font(actMono), s.FontSize(textRow), s.FontWeight(600), s.TextColor(p.ink))
 					})
-					ui.Text(strings.TrimSpace(strings.Join([]string{dir.Country, dir.City, dir.Org}, " · "))).Style(s.FontSize(textMeta), s.TextColor(p.ink2))
+					meta := strings.TrimSpace(strings.Join([]string{country, dir.City, dir.Org}, " · "))
+					if dir.Source != "" {
+						meta += " · " + dir.Source
+					}
+					ui.Text(meta).Style(s.FontSize(textMeta), s.TextColor(p.ink2))
 				})
 			})
 		})

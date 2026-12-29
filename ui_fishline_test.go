@@ -606,3 +606,115 @@ func TestFishLineSkinMenusAndExpandables(t *testing.T) {
 
 	noUntracked(t, tt)
 }
+
+func TestFishLineBettboxIPDetailsAndDisclaimer(t *testing.T) {
+	defer i18n.Set("zh")
+	i18n.Set("zh")
+
+	no := false
+	sample := toolbox.IPLookupResult{
+		IP:          "120.85.171.117",
+		Country:     "CN",
+		CountryName: "China",
+		Region:      "Guangdong",
+		City:        "Guangzhou",
+		ASN:         "AS17622",
+		Org:         "China Unicom",
+		Source:      "Scamalytics",
+		FraudScore:  0,
+		ScoreKnown:  true,
+		RiskLevel:   "Low",
+		RiskReason:  "Fraud Score 0/100 (low)",
+		NativeIP:    true,
+		Datacenter:  []toolbox.IPRiskCheck{{Group: "datacenter", Name: "Datacenter", Hit: &no}},
+		Blacklists: []toolbox.IPRiskCheck{
+			{Group: "blacklist", Name: "Firehol", Hit: &no},
+			{Group: "blacklist", Name: "IP2ProxyLite", Hit: &no},
+			{Group: "blacklist", Name: "IPsum", Hit: &no},
+			{Group: "blacklist", Name: "Spamhaus", Hit: &no},
+			{Group: "blacklist", Name: "X4Bnet Spambot", Hit: &no},
+		},
+		ProxyTypes: []toolbox.IPRiskCheck{
+			{Group: "proxy", Name: "Anonymizing VPN", Hit: &no},
+			{Group: "proxy", Name: "Tor Exit Node", Hit: &no},
+			{Group: "proxy", Name: "Server", Hit: &no},
+			{Group: "proxy", Name: "Public Proxy", Hit: &no},
+			{Group: "proxy", Name: "Web Proxy", Hit: &no},
+			{Group: "proxy", Name: "Search Engine Robot", Hit: &no},
+		},
+		RTTMs: 36,
+	}
+
+	// 1. Desktop Bettbox IP Details (Scamalytics)
+	u := fixtureUI()
+	u.toolbox.ipRes.Set(&sample)
+	u.ipDetect.applyResult(sample)
+	u.openToolbox(toolbox.ToolIPLookup, false)
+
+	tt := ui.NewTester(u.view, 1120, 820)
+	defer tt.Close()
+	phoneSettle(tt)
+
+	for _, want := range []string{
+		"120.85.171.117", "风控评分", "0 / 100",
+		"机房或代理", "优质原生 IP",
+		"黑名单标记", "Firehol", "IP2ProxyLite", "IPsum", "Spamhaus", "X4Bnet Spambot",
+		"代理类型", "匿名 VPN", "Tor 出口节点", "服务器", "公共代理", "Web 代理", "搜索引擎爬虫",
+		"国家 / 地区", "China", "省份 / 城市", "Guangdong · Guangzhou",
+		"归属 / ASN", "AS17622", "运营商", "China Unicom",
+		"数据来源 Scamalytics",
+	} {
+		if !tt.HasText(want) {
+			t.Fatalf("desktop IP detail missing %q; texts=%q", want, tt.Texts())
+		}
+	}
+	dumpShotIfSet(tt, "desktop_ip_detail_scamalytics.png")
+	noUntracked(t, tt)
+
+	// 2. Desktop Settings: 免责声明 directly below 关于 with exact verbatim text
+	su := fixtureUI()
+	su.set.section.Set("disclaimer")
+	stt := ui.NewTester(su.settingsView, 820, 680)
+	defer stt.Close()
+	phoneSettle(stt)
+
+	for _, want := range []string{"关于", "免责声明", "开源免费软件免责声明", brand.DisclaimerZH, "不同意并退出"} {
+		if !stt.HasText(want) {
+			t.Fatalf("settings disclaimer view missing %q; texts=%q", want, stt.Texts())
+		}
+	}
+	dumpShotIfSet(stt, "desktop_settings_disclaimer.png")
+	noUntracked(t, stt)
+
+	// 3. Changelog: 0.1.5 down to 0.1.0 only, zero legacy 0.5.x bowel entries
+	cu := fixtureUI()
+	entries := parseChangelog(changelogText)
+	if len(entries) < 6 {
+		t.Fatalf("expected 6 FishLine changelog versions (0.1.5..0.1.0), got %d", len(entries))
+	}
+	for _, wantVer := range []string{"0.1.5", "0.1.4", "0.1.3", "0.1.2", "0.1.1", "0.1.0"} {
+		found := false
+		for _, e := range entries {
+			if e.Version == wantVer {
+				found = true
+				break
+			}
+		}
+		if !found {
+			t.Fatalf("CHANGELOG.md missing FishLine version %s", wantVer)
+		}
+	}
+	for _, e := range entries {
+		if strings.HasPrefix(e.Version, "0.5.") {
+			t.Fatalf("CHANGELOG.md still contains legacy bowel version %s", e.Version)
+		}
+	}
+	ctt := ui.NewTester(cu.changelogView, 560, 720)
+	defer ctt.Close()
+	phoneSettle(ctt)
+	if !ctt.HasText("0.1.5") || ctt.HasText("0.5.3") {
+		t.Fatalf("changelog window texts mismatch: %q", ctt.Texts())
+	}
+	dumpShotIfSet(ctt, "desktop_changelog_015.png")
+	noUntracked(t, ctt)
+}

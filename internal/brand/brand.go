@@ -19,7 +19,7 @@ const (
 	RepoURL     = "https://github.com/FFreshFish/FishLine"
 	ReleasesURL = "https://github.com/FFreshFish/FishLine/releases"
 	IssuesURL   = "https://github.com/FFreshFish/FishLine/issues"
-	Version     = "0.1.0"
+	Version     = "0.1.5"
 
 	// Platform and bundle identifiers.
 	AppID                = "dev.fishline.app"
@@ -76,6 +76,8 @@ const (
 	AttributionEN    = "Modified from https://github.com/21stware/bowel with toolbox & proxy UX inspired by https://github.com/appshubcc/Bettbox"
 	PrivacyPledgeZH  = "全平台最小权限 · 无广告 · 零后台数据收集 · Age 配置加密保护"
 	PrivacyPledgeEN  = "Minimal permissions · No ads · Zero background telemetry · Age encrypted config protection"
+	DisclaimerZH     = "本软件为开源免费软件，仅供学习交流等非商业性质的个人测试使用，代理和代理服务商的行为均与本软件无关，同意声明代表您已完全知晓并确认了这一点，如不同意，请选择退出！"
+	DisclaimerEN     = "This software is free and open-source, intended strictly for learning, communication, and non-commercial personal testing only. The behavior of proxies and proxy service providers is unrelated to this software. Agreeing to this notice means you fully understand and confirm this; if you do not agree, please exit!"
 	DefaultTestURL   = "https://www.gstatic.com/generate_204"
 )
 

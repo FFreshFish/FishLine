@@ -301,3 +301,70 @@ func pingBarChart(p *pal, samples []time.Duration, avg time.Duration) ui.Element
 			}
 		})
 }
+
+// ipRiskScoreBar draws Bettbox's smooth green → amber → red fraud score bar
+// (0..100) with a circular indicator dot pinned at score%.
+func ipRiskScoreBar(p *pal, score int) ui.Element {
+	clamped := score
+	if clamped < 0 {
+		clamped = 0
+	}
+	if clamped > 100 {
+		clamped = 100
+	}
+	frac := float32(clamped) / 100.0
+
+	cLow := s.Hex("#2E9E5B")
+	cMid := s.Hex("#C57F0A")
+	cHigh := s.Hex("#DC3838")
+	sampleCol := func(t float32) s.Color {
+		if t <= 0.5 {
+			return cLow.Mix(cMid, t*2)
+		}
+		return cMid.Mix(cHigh, (t-0.5)*2)
+	}
+
+	return ui.Box().Key("ip-risk-bar").Style(s.Width(s.Fill), s.Height(18), s.NoShrink(true)).Draw(func(pt *ui.Painter, r ui.Rect) {
+		const barH = float32(8)
+		const padX = float32(7)
+		barW := r.W - 2*padX
+		if barW <= 12 {
+			return
+		}
+		barX := r.X + padX
+		barY := r.Y + (r.H-barH)/2
+		barR := barH / 2
+
+		// Smooth 3-stop horizontal gradient using rounded endcaps + tight slices.
+		pt.Fill(ui.Rect{X: barX, Y: barY, W: barH, H: barH}, cLow, barR)
+		pt.Fill(ui.Rect{X: barX + barW - barH, Y: barY, W: barH, H: barH}, cHigh, barR)
+		innerX := barX + barR
+		innerW := barW - barH
+		const segs = 48
+		if innerW > 0 {
+			sliceW := innerW / segs
+			for i := 0; i < segs; i++ {
+				t := (float32(i) + 0.5) / segs
+				x := innerX + float32(i)*sliceW
+				w := sliceW + 0.75
+				if x+w > innerX+innerW {
+					w = innerX + innerW - x
+				}
+				if w > 0 {
+					pt.Fill(ui.Rect{X: x, Y: barY, W: w, H: barH}, sampleCol(t), 0)
+				}
+			}
+		}
+
+		// Circular indicator thumb at score%
+		thumbCol := sampleCol(frac)
+		const thumbD = float32(14)
+		cx := barX + barR + frac*(barW-barH)
+		cy := r.Y + r.H/2
+		tr := ui.Rect{X: cx - thumbD/2, Y: cy - thumbD/2, W: thumbD, H: thumbD}
+		pt.Fill(tr, p.card, thumbD/2)
+		pt.Border(tr, thumbCol, 2.5, thumbD/2)
+		const dotD = float32(5)
+		pt.Fill(ui.Rect{X: cx - dotD/2, Y: cy - dotD/2, W: dotD, H: dotD}, thumbCol, dotD/2)
+	})
+}

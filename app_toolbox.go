@@ -159,14 +159,28 @@ func (a *App) trafficStatsReport() string {
 	return toolbox.FormatTrafficStats(a.snapshot(), a.lastTickSnapshot(), a.spent(24*time.Hour, 10))
 }
 
-// detectLiveIP probes the current exit IP (via proxy when useProxy is true and
-// the core is running, else direct) for Home's real-time Network Detection card.
+// detectLiveIP probes the current exit IP fast (via proxy when useProxy is true
+// and the core is running, else direct) for Home's real-time Network Detection card.
 func (a *App) detectLiveIP(ctx context.Context, useProxy bool) (toolbox.IPLookupResult, error) {
 	proxyURL := ""
 	if useProxy {
 		proxyURL = a.toolboxProxyURL()
 	}
-	return toolbox.RunIPLookup(ctx, proxyURL)
+	return toolbox.RunIPLookupFast(ctx, proxyURL)
+}
+
+// enrichLiveIPRisk fetches Bettbox's Scamalytics IP risk intelligence for ip so
+// clicking the Home Network Detection card immediately opens full risk details.
+func (a *App) enrichLiveIPRisk(ctx context.Context, ip string, useProxy bool) (toolbox.IPLookupResult, error) {
+	proxyURL := ""
+	if useProxy {
+		proxyURL = a.toolboxProxyURL()
+	}
+	res, err := toolbox.FetchScamalytics(ctx, ip, proxyURL)
+	if err != nil && proxyURL != "" {
+		return toolbox.FetchScamalytics(ctx, ip, "")
+	}
+	return res, err
 }
 
 // speedTestContext describes the current outbound node and routing state shown
@@ -483,7 +497,7 @@ func (a *App) runToolbox(ctx context.Context, req toolboxRequest) (toolboxRespon
 		return toolboxResponse{Output: res.Format(), Route: &res}, nil
 
 	case toolbox.ToolIPLookup:
-		res, err := toolbox.RunIPLookup(ctx, proxyURL)
+		res, err := toolbox.RunIPLookupWithSource(ctx, req.Target, proxyURL, req.Option)
 		if err != nil {
 			return toolboxResponse{}, err
 		}

@@ -528,6 +528,7 @@ func init() {
 		{"nearby", "附近的 FishLine", "Nearby", icon(`<circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/>`), (*UI).nearbySection},
 		{"backup", "备份与恢复", "Backup & restore", icon(`<path d="M7 18a4 4 0 0 1 0-8 5.5 5.5 0 0 1 10.6-1.5A4 4 0 0 1 18 18"/><path d="M12 19v-6"/><path d="m9 15 3-3 3 3"/>`), (*UI).backupSection},
 		{"about", "关于", "About", icon(`<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/>`), (*UI).aboutSection},
+		{"disclaimer", "免责声明", "Disclaimer", icon(`<path d="M12 3 4 6.5v5.2c0 4.6 3.4 8.7 8 9.8 4.6-1.1 8-5.2 8-9.8V6.5L12 3z"/><path d="M12 8.5v4.5"/><path d="M12 16h.01"/>`), (*UI).disclaimerSection},
 	}
 	// The sections in the groups' order (settingsGroups): every one is
 	// listed by a group, so none drops out of the window.
@@ -566,7 +567,7 @@ var settingsGroups = []struct {
 	{"常用", "Common", []string{"phone", "general", "look", "tun", "inbound", "dns"}},
 	{"设备与数据", "Devices & data", []string{"nearby", "devnet", "tailnet", "backup"}}, // tailnet: Android's alone (ui_tailnet.go)
 	{"高级", "Advanced", []string{"process", "core", "sniffer", "geo", "controller", "mcp"}},
-	{"", "", []string{"about"}},
+	{"", "", []string{"about", "disclaimer"}},
 }
 
 // groupSections are the sections of group g there are on this platform.

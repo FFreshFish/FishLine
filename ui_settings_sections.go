@@ -921,3 +921,43 @@ func (u *UI) aboutSection(p *pal, _ settings.Settings) {
 	})
 }
 
+var disclaimerShieldIcon = icon(`<path d="M12 3 4 6.5v5.2c0 4.6 3.4 8.7 8 9.8 4.6-1.1 8-5.2 8-9.8V6.5L12 3z"/><path d="M12 8.5v4.5"/><path d="M12 16h.01"/>`)
+
+func (u *UI) disclaimerSection(p *pal, _ settings.Settings) {
+	sectionNote(p, i18n.T("使用 FishLine 前请仔细阅读并确认以下免责声明", "Please read and confirm this disclaimer before using FishLine"))
+	optGroup(p, i18n.T("免责声明", "Disclaimer"), func() {
+		if !searching() {
+			badgeBg := p.card.Mix(p.warn, .14)
+			if p.dark {
+				badgeBg = p.card.Mix(p.warn, .24)
+			}
+			ui.Column().Key("disclaimer-card").Style(
+				style.Width(style.Fill), style.Padding(space4, space4), style.Gap(space3),
+				style.Radius(p.r(radiusCard)), style.Background(p.sheet),
+				style.BorderWidth(1), style.BorderColor(p.hair),
+			).Children(func() {
+				ui.Row().Style(style.Gap(space2), style.Align(style.Center)).Children(func() {
+					ui.Box().Style(
+						style.Width(30), style.Height(30), style.NoShrink(true),
+						style.Radius(p.r(radiusBox)), style.Background(badgeBg),
+						style.Align(style.Center), style.Justify(style.Center),
+					).Children(func() {
+						ui.Icon(disclaimerShieldIcon).Style(style.Width(16), style.Height(16), style.TextColor(p.warn))
+					})
+					ui.Text(i18n.T("开源免费软件免责声明", "Open-Source Software Disclaimer")).
+						Style(style.FontSize(textRow), style.FontWeight(600), style.TextColor(p.ink))
+				})
+				ui.Text(i18n.T(brand.DisclaimerZH, brand.DisclaimerEN)).
+					Style(style.FontSize(optSc().value), style.TextColor(p.ink), style.LineHeight(leadText))
+			})
+		}
+		optRow(p, i18n.T("声明确认", "Confirmation"),
+			i18n.T("同意声明代表您已完全知晓并确认上述条款；如不同意，请选择退出", "Agreeing confirms you fully understand the notice above; if you do not agree, please exit"),
+			func() {
+				if !onIOS {
+					button(p, i18n.T("不同意并退出", "Disagree & Quit"), ctlDanger, ctlS).Key("disclaimer-quit").OnClick(u.askQuit)
+				}
+			})
+	})
+}
+

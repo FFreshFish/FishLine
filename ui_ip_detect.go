@@ -27,6 +27,10 @@ type ipDetectUI struct {
 	colo       *ui.Signal[string]
 	asn        *ui.Signal[string]
 	org        *ui.Signal[string]
+	source     *ui.Signal[string]
+	fraudScore *ui.Signal[int]
+	scoreKnown *ui.Signal[bool]
+	nativeIP   *ui.Signal[bool]
 	riskLevel  *ui.Signal[string]
 	riskReason *ui.Signal[string]
 	rttMs      *ui.Signal[int64]
@@ -50,6 +54,10 @@ func newIPDetectUI() ipDetectUI {
 		colo:       ui.NewSignal(""),
 		asn:        ui.NewSignal(""),
 		org:        ui.NewSignal(""),
+		source:     ui.NewSignal(""),
+		fraudScore: ui.NewSignal(0),
+		scoreKnown: ui.NewSignal(false),
+		nativeIP:   ui.NewSignal(false),
 		riskLevel:  ui.NewSignal(""),
 		riskReason: ui.NewSignal(""),
 		rttMs:      ui.NewSignal[int64](0),
@@ -70,6 +78,10 @@ func (d *ipDetectUI) applyResult(res toolbox.IPLookupResult) {
 	d.colo.Set(res.Colo)
 	d.asn.Set(res.ASN)
 	d.org.Set(res.Org)
+	d.source.Set(res.Source)
+	d.fraudScore.Set(res.FraudScore)
+	d.scoreKnown.Set(res.ScoreKnown)
+	d.nativeIP.Set(res.NativeIP)
 	d.riskLevel.Set(res.RiskLevel)
 	d.riskReason.Set(res.RiskReason)
 	d.rttMs.Set(res.RTTMs)
@@ -77,11 +89,15 @@ func (d *ipDetectUI) applyResult(res toolbox.IPLookupResult) {
 }
 
 func (d *ipDetectUI) isRisky() bool {
+	if d.scoreKnown.Get() {
+		return d.fraudScore.Get() >= 30 || !d.nativeIP.Get()
+	}
 	lvl := strings.ToLower(d.riskLevel.Get())
 	return strings.Contains(lvl, "medium") || strings.Contains(lvl, "high") || strings.Contains(lvl, "datacenter")
 }
 
-// refreshLiveIP queries the live exit IP off the UI thread and updates both the
+// refreshLiveIP queries the live exit IP off the UI thread (fast geo phase
+// followed by background Scamalytics risk enrichment) and updates both the
 // Home Network Detection card and the Toolbox IP Lookup result cache.
 func (u *UI) refreshLiveIP() {
 	d := &u.ipDetect
@@ -112,6 +128,49 @@ func (u *UI) refreshLiveIP() {
 			d.applyResult(res)
 			r := res
 			u.toolbox.ipRes.Set(&r)
+		})
+		if err != nil || res.IP == "" || d.gen.Load() != gen {
+			return
+		}
+		// Phase 2: enrich silently with Bettbox's Scamalytics risk intelligence
+		// so tapping the Home IP card immediately opens full blacklist & proxy data.
+		enrichCtx, enrichCancel := context.WithTimeout(context.Background(), 10*time.Second)
+		defer enrichCancel()
+		sc, scErr := u.app.enrichLiveIPRisk(enrichCtx, res.IP, useProxy)
+		if scErr != nil || sc.IP == "" || u.win == nil || d.gen.Load() != gen {
+			return
+		}
+		if sc.RTTMs == 0 {
+			sc.RTTMs = res.RTTMs
+		}
+		if sc.Colo == "" {
+			sc.Colo = res.Colo
+		}
+		if sc.Country == "" {
+			sc.Country = res.Country
+		}
+		if sc.CountryName == "" {
+			sc.CountryName = res.CountryName
+		}
+		if sc.Region == "" {
+			sc.Region = res.Region
+		}
+		if sc.City == "" {
+			sc.City = res.City
+		}
+		if sc.ASN == "" {
+			sc.ASN = res.ASN
+		}
+		if sc.Org == "" {
+			sc.Org = res.Org
+		}
+		u.win.Update(func() {
+			if d.gen.Load() != gen {
+				return
+			}
+			d.applyResult(sc)
+			sr := sc
+			u.toolbox.ipRes.Set(&sr)
 		})
 	}()
 }

@@ -162,16 +162,27 @@ go test ./internal/brand/... ./internal/agecrypt/... ./internal/model/... \
 
 ---
 
-## 贡献者（Contributors）
+## 致谢（Acknowledgements）
 
-- **[FFreshFish](https://github.com/FFreshFish)** — 项目发起人与维护者
-- **Antigravity** — 架构分层优化、Age 加密配置保护、12 项工具箱、卡片节点视图、右键单节点导出与自动化发布流
-- **Codex** — 联合开发与代码迭代贡献者
+- **[Bowel](https://github.com/21stware/bowel)**：向原作者的开创性探索与贡献致敬
+- **[Bettbox](https://github.com/appshubcc/Bettbox)**：项目起源于优秀的开源项目 Bettbox，向原作者的开创性探索与贡献致敬
+- **[Mihomo](https://github.com/MetaCubeX/mihomo)**：强大灵活的核心驱动
+- **[Contributors](https://github.com/FFreshFish/FishLine/graphs/contributors)**：感谢所有为 FishLine 贡献代码、反馈问题与参与社区建设的伙伴们
+  - **[FFreshFish](https://github.com/FFreshFish)** — 项目发起人与维护者
+  - **Antigravity** — 架构分层优化、Age 加密配置保护、12 项工具箱、卡片节点视图、右键单节点导出、皮肤动效菜单、TUN 共存优先级与自动化发布流
+  - **Codex** — 联合开发与代码迭代贡献者
+- 同时感谢以下开源项目的启发与参考：[FlClash](https://github.com/chen08209/FlClash)、[Zashboard](https://github.com/Zephyruso/zashboard)、[CMFA](https://github.com/MetaCubeX/ClashMetaForAndroid)、[Sparkle](https://github.com/xishang0128/sparkle)、[SFA](https://github.com/SagerNet/sing-box-for-android)、[HUSI](https://github.com/xchacha20-poly1305/husi)、[V2rayN](https://github.com/2dust/v2rayN)、[Bett-rules](https://github.com/appshubcc/bett-rules)
 
 ---
 
-## 项目来源与开源协议
+## 免责声明（Disclaimer）
 
-- **上游基础**：本项目基于 [21stware/bowel](https://github.com/21stware/bowel)（`d25e1800d72c7246ef4447d8705f613aef939e99`）修改重构，自此作为 **FishLine** 独立维护与迭代。
-- **功能参考**：工具箱 12 项栏目、Age 配置加密保护、真连接测速预设、卡片样式节点显示与右键单节点导出设计参考自 [appshubcc/Bettbox](https://github.com/appshubcc/Bettbox)。
-- **开源许可**：遵循原项目 [PolyForm Noncommercial 1.0.0](LICENSE) 许可证（`Copyright (c) 2026 Willingforce LLC`）；`process/` 模块保持双许可（`GPL-3.0-only OR PolyForm-Noncommercial-1.0.0`），`mihomo` 内核与移动端桥接组件遵循 `GPL-3.0-only`。
+> 本软件为开源免费软件，仅供网络技术学习交流、路由调试与个人非商业测试研究使用，请严格遵守您所在国家或地区的法律法规，**严禁将本软件用于任何非法用途**。
+>
+> 本软件本身不提供任何代理节点、订阅或网络接入服务；任何代理节点、订阅配置及第三方代理服务商的行为与内容均与本软件及开发者无关。使用或继续运行本软件即代表您已完全知晓、理解并自愿承担全部使用风险；如您不同意本声明，请立即停止使用并退出本软件。
+
+---
+
+## 开源协议（License）
+
+- 本项目基于 [21stware/bowel](https://github.com/21stware/bowel)（`d25e1800d72c7246ef4447d8705f613aef939e99`）修改重构，遵循原项目 [PolyForm Noncommercial 1.0.0](LICENSE) 许可证（`Copyright (c) 2026 Willingforce LLC`）；`process/` 模块保持双许可（`GPL-3.0-only OR PolyForm-Noncommercial-1.0.0`），`mihomo` 内核与移动端桥接组件遵循 `GPL-3.0-only`。

@@ -162,16 +162,27 @@ go test ./internal/brand/... ./internal/agecrypt/... ./internal/model/... \
 
 ---
 
-## Contributors
+## Acknowledgements
 
-- **[FFreshFish](https://github.com/FFreshFish)** — Project Creator & Maintainer
-- **Antigravity** — Architecture refactoring, Age config encryption, 12-module toolbox, card-style node UI, single-node export & release automation
-- **Codex** — Engineering co-author & code iteration contributor
+- **[Bowel](https://github.com/21stware/bowel)**: Tribute to the original author's pioneering exploration and foundational open-source architecture
+- **[Bettbox](https://github.com/appshubcc/Bettbox)**: Inspired by the outstanding Bettbox open-source project — tribute to its author's innovation and contributions
+- **[Mihomo](https://github.com/MetaCubeX/mihomo)**: Powerful and flexible proxy core engine
+- **[Contributors](https://github.com/FFreshFish/FishLine/graphs/contributors)**: Thanks to everyone contributing code, issue reports, and community feedback to FishLine
+  - **[FFreshFish](https://github.com/FFreshFish)** — Project Creator & Maintainer
+  - **Antigravity** — Architecture refactoring, Age config encryption, 12-module toolbox, card-style node UI, single-node export, skin-synced animated menus, TUN coexistence priority & release automation
+  - **Codex** — Engineering co-author & code iteration contributor
+- Special thanks for inspiration and reference to: [FlClash](https://github.com/chen08209/FlClash), [Zashboard](https://github.com/Zephyruso/zashboard), [CMFA](https://github.com/MetaCubeX/ClashMetaForAndroid), [Sparkle](https://github.com/xishang0128/sparkle), [SFA](https://github.com/SagerNet/sing-box-for-android), [HUSI](https://github.com/xchacha20-poly1305/husi), [V2rayN](https://github.com/2dust/v2rayN), and [Bett-rules](https://github.com/appshubcc/bett-rules).
 
 ---
 
-## Attribution & License
+## Disclaimer
 
-- **Upstream Base**: Modified from [21stware/bowel](https://github.com/21stware/bowel) (`d25e1800d72c7246ef4447d8705f613aef939e99`).
-- **Feature Reference**: Toolbox workflow, Age config protection, true-connection URL defaults, card node layout, and single-node clipboard export are inspired by [appshubcc/Bettbox](https://github.com/appshubcc/Bettbox).
-- **License**: Retains the original upstream [PolyForm Noncommercial 1.0.0](LICENSE) license (`Copyright (c) 2026 Willingforce LLC`). The `process/` module is dual-licensed (`GPL-3.0-only OR PolyForm-Noncommercial-1.0.0`); `mihomo` and mobile bridge components remain `GPL-3.0-only`.
+> This software is free and open-source, provided strictly for **educational learning, networking research, and non-commercial personal testing only**. Please comply with all applicable local laws and regulations, and **never use this software for any illegal purpose**.
+>
+> FishLine does not provide any proxy nodes, subscriptions, or network relay services. The behavior and content of any proxy or proxy service provider are entirely unrelated to this software and its developers. Using or continuing to run this software indicates that you fully understand and accept this disclaimer; if you do not agree, please stop using and exit the software immediately.
+
+---
+
+## License
+
+- Modified from [21stware/bowel](https://github.com/21stware/bowel) (`d25e1800d72c7246ef4447d8705f613aef939e99`). Retains the original upstream [PolyForm Noncommercial 1.0.0](LICENSE) license (`Copyright (c) 2026 Willingforce LLC`). The `process/` module is dual-licensed (`GPL-3.0-only OR PolyForm-Noncommercial-1.0.0`); `mihomo` and mobile bridge components remain `GPL-3.0-only`.
