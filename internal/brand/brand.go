@@ -19,7 +19,7 @@ const (
 	RepoURL     = "https://github.com/FFreshFish/FishLine"
 	ReleasesURL = "https://github.com/FFreshFish/FishLine/releases"
 	IssuesURL   = "https://github.com/FFreshFish/FishLine/issues"
-	Version     = "0.1.5"
+	Version     = "0.1.6"
 
 	// Platform and bundle identifiers.
 	AppID                = "dev.fishline.app"

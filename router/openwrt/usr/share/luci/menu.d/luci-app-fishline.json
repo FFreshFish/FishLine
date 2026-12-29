@@ -1,0 +1,13 @@
+{
+	"admin/services/fishline": {
+		"title": "FishLine",
+		"order": 28,
+		"action": {
+			"type": "view",
+			"path": "fishline/main"
+		},
+		"depends": {
+			"acl": [ "luci-app-fishline" ]
+		}
+	}
+}

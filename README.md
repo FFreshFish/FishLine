@@ -11,6 +11,8 @@
 <p align="center">
   <a href="README.md"><b>English</b></a> ·
   <a href="README.zh-CN.md">简体中文</a> ·
+  <a href="#openwrt--istoreos-side-router-plugin-luci-app-fishline">Router Plugin</a> ·
+  <a href="router/README.md">Router Guide</a> ·
   <a href="docs/architecture.md">Architecture</a> ·
   <a href="CHANGELOG.md">Changelog</a> ·
   <a href="https://github.com/FFreshFish/FishLine">GitHub</a>
@@ -20,6 +22,7 @@
   <sub>
     Modified from <a href="https://github.com/21stware/bowel">21stware/bowel</a> (upstream commit <code>d25e1800</code>) ·
     Toolbox, Age crypto &amp; node UX inspired by <a href="https://github.com/appshubcc/Bettbox">appshubcc/Bettbox</a> ·
+    Router broadband guardrails &amp; smart scheduling inspired by <a href="https://github.com/kiddin9/openwrt-kwall">kiddin9/openwrt-kwall</a> ·
     Original license: PolyForm Noncommercial 1.0.0 (<a href="LICENSE">LICENSE</a>, Copyright (c) 2026 Willingforce LLC)
   </sub>
 </p>
@@ -42,10 +45,14 @@ Latest stable release assets are built automatically via GitHub Actions with bun
 | **Android (ARM64 Phones)** | `fishline-android-arm64.apk` | [Direct APK](https://github.com/FFreshFish/FishLine/releases/latest/download/fishline-android-arm64.apk) |
 | **Android (ARMv7 / TV Box)** | `fishline-android-armv7.apk` | [Direct APK](https://github.com/FFreshFish/FishLine/releases/latest/download/fishline-android-armv7.apk) |
 | **iOS (Unsigned IPA)** | `fishline-ios-unsigned.ipa` | [Direct IPA](https://github.com/FFreshFish/FishLine/releases/latest/download/fishline-ios-unsigned.ipa) |
+| **OpenWrt / iStoreOS (x86_64 Router)** | `luci-app-fishline-x86_64.ipk` | [Direct IPK](https://github.com/FFreshFish/FishLine/releases/latest/download/luci-app-fishline-x86_64.ipk) |
+| **OpenWrt / iStoreOS (ARM64 / aarch64)** | `luci-app-fishline-aarch64_generic.ipk` | [Direct IPK](https://github.com/FFreshFish/FishLine/releases/latest/download/luci-app-fishline-aarch64_generic.ipk) |
 
 > **Android In-Place Upgrade Note**: Starting from `v0.1.3`, all Android APKs are signed with FishLine's permanent release keystore (SHA-256: `49:1B:A8:B6:17:2B:97:FD:8D:D0:69:06:82:86:04:17:04:65:C1:30:20:35:23:B9:DF:7D:E3:C6:72:BB:7B:DB`) and monotonic `versionCode`, enabling seamless in-place upgrades across all future versions with zero package conflicts. (If upgrading from earlier `v0.1.0`–`v0.1.2` ephemeral-key builds, back up settings and do a one-time reinstall to `v0.1.3`.)
 >
-> **iOS Note**: `fishline-ios-unsigned.ipa` includes the full `PacketTunnel.appex` VPN Network Extension and Widgets. Install directly via **TrollStore**, or re-sign with a paid Apple Developer certificate carrying the `Network Extension (Packet Tunnel)` and `App Groups` entitlements (free 7-day Apple ID signing cannot grant VPN Network Extension entitlements). See [All Releases](https://github.com/FFreshFish/FishLine/releases).
+> **iOS Note**: `fishline-ios-unsigned.ipa` includes the full `PacketTunnel.appex` VPN Network Extension and Widgets. Install directly via **TrollStore**, or re-sign with a paid Apple Developer certificate carrying the `Network Extension (Packet Tunnel)` and `App Groups` entitlements (free 7-day Apple ID signing cannot grant VPN Network Extension entitlements).
+>
+> **OpenWrt / iStoreOS Note**: Install via `opkg install --force-reinstall luci-app-fishline-*.ipk` and open **Services → FishLine** in LuCI or `http://<router-ip>:9098`. Runs alongside existing OpenClash / Mihomo setups with zero downtime. See [All Releases](https://github.com/FFreshFish/FishLine/releases).
 
 ## Highlights
 
@@ -103,15 +110,62 @@ Latest stable release assets are built automatically via GitHub Actions with bun
 
 ---
 
+## OpenWrt / iStoreOS Side-Router Plugin (`luci-app-fishline`)
+
+Brings FishLine's **multi-provider aggregation pool**, **per-service route groups with multi-select region & airport filters**, **12-module Bettbox toolbox**, and **[KWall](https://github.com/kiddin9/openwrt-kwall) domestic broadband silent guardrails & smart scheduling** directly onto OpenWrt / iStoreOS soft routers. Powered by a statically compiled single-binary Go daemon (`fishline-routerd`, `GOMEMLIMIT=48MiB`, ~`19 MB` RSS in live x86_64 testing) with native LuCI integration (**Services → FishLine**) and zero-downtime OpenClash / Mihomo coexistence. See [router/README.md](router/README.md) for deployment details.
+
+### 1. Multi-Provider Aggregation Pool (Zero Single-Config Switching)
+- **All subscriptions live at once**: Auto-discovers every subscription under `/etc/openclash/config` and `/etc/fishline/profiles` (block/flow YAML, pure JSON, inline `proxy-providers`, URI/Base64, and Age-encrypted files). Toggle any provider **ON / OFF** and sort provider priority (`↑`/`↓`) to pull its nodes directly into route groups without manually switching monolithic configs.
+- **Deterministic naming & fault isolation**: Tags cross-provider nodes with `[provider]` suffixes to avoid name collisions, filters out expiry/banner pseudo-nodes, isolates broken subscriptions per provider without breaking other providers, and reloads Mihomo in ~2s via fast proxy-only preflight validation.
+- **Single-node clipboard export**: Switch between dense list and card views, filter by region/provider, and copy any node as a clean share URI or Mihomo YAML snippet (automatically stripping internal `[provider]` tags).
+
+### 2. FishLine Route Groups & Full-Mode Region / Provider Filtering
+- **Per-service outbound control**: Built-in `AI 服务` (AI), `流媒体` (Streaming), `开发` (Dev), `直连` (Direct), `拦截` (Block), and `其他流量` (Default) plus custom route groups, inline rule editing, and per-group **QUIC (UDP 443) blocking**.
+- **Five outbound strategies**: Supports `Auto Fastest` (`url-test`), `Ordered Failover` (`fallback` across multiple providers), `Fixed Node`, `Follow Default`, and `Direct`.
+- **Multi-select Region & Provider filters everywhere**: Filter by multiple regions (including compact airport codes such as `GGYHK128`) and providers, sort by latency or provider priority, and bulk-append filtered matches into ordered failover queues in one click.
+
+### 3. Domestic Broadband Silent Guardrails (5) & Smart Scheduling (3)
+Integrates battle-tested broadband protection and scheduling patterns inspired by [kiddin9/openwrt-kwall](https://github.com/kiddin9/openwrt-kwall), individually toggleable with live probe telemetry under **Settings → Broadband Guardrails & Smart Scheduling**:
+
+| Category | Module | Mechanism & Verified Behavior |
+| --- | --- | --- |
+| **Guardrail 1** | **Private HTTPDNS Anti-Bypass** | Isolated `nftables` `table inet fishline_guard` rejects 26 domestic private HTTPDNS IPs on TCP 80/443 (TCP RST / ICMP reject) + Mihomo DNS returns `rcode://refused` for 18 HTTPDNS domains, preventing apps from bypassing FakeIP while keeping public DoH (`223.5.5.5`) intact |
+| **Guardrail 2** | **55-Entry Industrial FakeIP Filter** | Injects a curated `fake-ip-filter` whitelist covering payment/banking, STUN/WebRTC, gaming consoles (PSN/Xbox/Nintendo), captive portals, and LAN discovery |
+| **Guardrail 3** | **RTC-Less Cold-Boot Bare-IP NTP Rescue** | Syncs clock directly against bare IPs (`203.107.6.88` / `119.29.29.29`, 3s timeout) before DNS/TLS bootstrap, pairs with UDP 123 + 15 NTP domains `DIRECT` and `/etc/hotplug.d/ntp/30-fishline-resync` |
+| **Guardrail 4** | **Domestic Dual-Stack + Overseas AAAA Strip** | Preserves native IPv6 dual-stack for domestic domains while tagging overseas proxy DNS resolvers with `#默认&disable-ipv6=true` to eliminate 20s IPv6 stalls on IPv4-only nodes |
+| **Guardrail 5** | **Dynamic WAN `/24` Privacy ECS** | Detects the router's true public IPv4, rejects RFC1918 & carrier `100.64.0.0/10` CGNAT ranges, and injects truncated `#ecs=x.x.x.0/24&ecs-override=true` exclusively on domestic DoH resolvers |
+| **Scheduler 1** | **AI Sticky Anti-Risk Pool** | Probes the `AI` route group via `https://chat.openai.com/cdn-cgi/trace` with high stickiness (`tolerance: 30000`) and automatically excludes high-risk regions (`HK/MO/CN/RU/BY/IR/KP`) |
+| **Scheduler 2** | **Hysteria2 Multi-Port Hopping** | Automatically fills `hop-interval: 30` on Hysteria2 proxies configured with multi-port `ports` ranges to mitigate UDP QoS throttling |
+| **Scheduler 3** | **BT / Tracker Direct Anti-Ban** | Prepends `DST-PORT,6881-6889` and 12 public BitTorrent tracker domain suffixes to `DIRECT` to protect provider accounts from P2P bans |
+
+### 4. On-Router Bettbox Toolbox & Quick Install
+- **12-module toolbox right on the router**: Run true-connection speed tests, **Scamalytics IP fraud score & 5-blacklist inspections**, streaming/AI unlock checks, route trace, DNS/NAT/Ping/Traceroute, and Age crypto tools from any LAN browser or phone (3 skins: Paper / Ocean Light / Ocean Abyss).
+- **Quick Install (OpenWrt / iStoreOS SSH)**:
+
+```sh
+# x86_64 soft routers (N100 / J4125 / VMware / PVE)
+wget -O /tmp/luci-app-fishline.ipk https://github.com/FFreshFish/FishLine/releases/latest/download/luci-app-fishline-x86_64.ipk
+opkg install --force-reinstall /tmp/luci-app-fishline.ipk
+
+# ARM64 routers (NanoPi R2S/R4S/R5S/R6S / MT7981 / MT7986 / Raspberry Pi)
+wget -O /tmp/luci-app-fishline.ipk https://github.com/FFreshFish/FishLine/releases/latest/download/luci-app-fishline-aarch64_generic.ipk
+opkg install --force-reinstall /tmp/luci-app-fishline.ipk
+```
+
+---
+
 ## Architecture Overview
 
 ```text
 FishLine/
+├── cmd/
+│   └── fishline-routerd/ # Single-binary OpenWrt / iStoreOS side-router daemon entrypoint
 ├── internal/
 │   ├── brand/            # Single source of truth for identity, URLs, presets & attribution
 │   │   └── logo/         # Embedded pixel-art FishLine logo & nearest-neighbor tray rendering
 │   ├── agecrypt/         # Age v1 X25519 / passphrase config encryption & decryption
 │   ├── toolbox/          # All 12 network diagnostic, crypto, unlock & stats engines
+│   ├── routerd/          # Side-router backend (multi-provider pool, route compiler, KWall guardrails, Web UI)
 │   ├── model/            # Pure zero-UI view-model structs shared by app & UI
 │   ├── core/             # Mihomo sidecar lifecycle, dual validation & config.lastgood.yaml
 │   ├── provider/         # Subscription fetch w/ backoff retry, Age decrypt & single-node export
@@ -119,6 +173,7 @@ FishLine/
 │   ├── ruleset/          # Remote/local rule-set parser & live matcher
 │   ├── settings/         # Portable vs machine-local settings store
 │   └── droidvpn/         # Android VpnService, Quick Settings tile & Doze PowerGuard.kt
+├── router/               # OpenWrt LuCI menu/ACL, procd init, NTP hotplug & pure-Python IPK packager
 ├── process/              # Standalone stdlib-only HTTP/HTTPS inspection module
 ├── skins/                # Original theme packs (untouched)
 ├── app_*.go              # Split application lifecycle, config, actions, providers, toolbox, MCP
@@ -145,7 +200,11 @@ go build -o build/fishline .           # macOS / Linux
 # 2. Build the standalone process module
 go build -C process ./...
 
-# 3. Verify CLI
+# 3. Cross-compile & package OpenWrt / iStoreOS router plugin (x86_64)
+CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o build/fishline-routerd-amd64 ./cmd/fishline-routerd
+python3 router/build_ipk.py --binary build/fishline-routerd-amd64 --rootfs router/openwrt --out build/luci-app-fishline-x86_64.ipk --version 0.1.6 --arch x86_64
+
+# 4. Verify CLI
 ./build/fishline.exe --help
 ./build/fishline.exe version
 ```
@@ -155,9 +214,9 @@ go build -C process ./...
 ```bash
 go vet ./...
 go test ./internal/brand/... ./internal/agecrypt/... ./internal/model/... \
-        ./internal/toolbox/... ./internal/settings/... ./internal/provider/... \
-        ./internal/routes/... ./internal/i18n ./internal/droidvpn \
-        ./internal/iosvpn ./internal/nowindow
+        ./internal/toolbox/... ./internal/routerd/... ./internal/settings/... \
+        ./internal/provider/... ./internal/routes/... ./internal/i18n \
+        ./internal/droidvpn ./internal/iosvpn ./internal/nowindow
 ```
 
 ---
@@ -166,10 +225,11 @@ go test ./internal/brand/... ./internal/agecrypt/... ./internal/model/... \
 
 - **[Bowel](https://github.com/21stware/bowel)**: Tribute to the original author's pioneering exploration and foundational open-source architecture
 - **[Bettbox](https://github.com/appshubcc/Bettbox)**: Inspired by the outstanding Bettbox open-source project — tribute to its author's innovation and contributions
+- **[KWall](https://github.com/kiddin9/openwrt-kwall)**: Tribute to KWall's practical OpenWrt engineering for domestic broadband silent guardrails (HTTPDNS anti-bypass, FakeIP whitelist, RTC-less NTP rescue, dual-stack AAAA stripping, privacy ECS) and AI sticky / BT anti-ban scheduling
 - **[Mihomo](https://github.com/MetaCubeX/mihomo)**: Powerful and flexible proxy core engine
 - **[Contributors](https://github.com/FFreshFish/FishLine/graphs/contributors)**: Thanks to everyone contributing code, issue reports, and community feedback to FishLine
   - **[FFreshFish](https://github.com/FFreshFish)** — Project Creator & Maintainer
-  - **Antigravity** — Architecture refactoring, Age config encryption, 12-module toolbox, card-style node UI, single-node export, skin-synced animated menus, TUN coexistence priority & release automation
+  - **Antigravity** — Architecture refactoring, Age config encryption, 12-module toolbox, card-style node UI, single-node export, skin-synced animated menus, TUN coexistence priority, OpenWrt side-router plugin & release automation
   - **Codex** — Engineering co-author & code iteration contributor
 - Special thanks for inspiration and reference to: [FlClash](https://github.com/chen08209/FlClash), [Zashboard](https://github.com/Zephyruso/zashboard), [CMFA](https://github.com/MetaCubeX/ClashMetaForAndroid), [Sparkle](https://github.com/xishang0128/sparkle), [SFA](https://github.com/SagerNet/sing-box-for-android), [HUSI](https://github.com/xchacha20-poly1305/husi), [V2rayN](https://github.com/2dust/v2rayN), and [Bett-rules](https://github.com/appshubcc/bett-rules).
 

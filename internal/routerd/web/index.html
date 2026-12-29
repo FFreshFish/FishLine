@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="zh-CN" data-skin="ocean-light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>FishLine · 旁路由控制台</title>
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="ocean-bg" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="brand-cluster" onclick="switchTab('home')">
+        <img src="/logo.png" alt="FishLine" class="brand-logo" />
+        <div class="brand-meta">
+          <div class="brand-title">FishLine <span class="badge-ver" id="hdr-ver">v0.1.6</span></div>
+          <div class="brand-sub" id="hdr-sub">旁路由控制台 · 检测中…</div>
+        </div>
+      </div>
+
+      <nav class="nav-pills" id="desktop-nav" role="tablist" aria-label="主导航">
+        <button class="nav-pill active" data-tab="home" onclick="switchTab('home')">总控</button>
+        <button class="nav-pill" data-tab="routes" onclick="switchTab('routes')">路由组</button>
+        <button class="nav-pill" data-tab="nodes" onclick="switchTab('nodes')">节点</button>
+        <button class="nav-pill" data-tab="profiles" onclick="switchTab('profiles')">提供商</button>
+        <button class="nav-pill" data-tab="toolbox" onclick="switchTab('toolbox')">工具箱</button>
+        <button class="nav-pill" data-tab="settings" onclick="switchTab('settings')">设置</button>
+      </nav>
+
+      <div class="topbar-right">
+        <div class="status-pill" id="core-pill" title="Mihomo 内核状态">
+          <span class="dot" id="core-dot"></span>
+          <span id="core-state-text">连接中</span>
+        </div>
+        <button class="icon-btn" id="skin-cycle-btn" title="切换皮肤：纸墨 / 深海浅海 / 深海深渊" onclick="cycleSkin()">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A4.6 4.6 0 0 0 21 9.8C21 6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15.5" cy="7.5" r="1"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- TAB 1: DASHBOARD -->
+    <section class="page active" id="page-home">
+      <div class="grid-hero">
+        <!-- Core & Mode Hero Card -->
+        <div class="card hero-card">
+          <div class="hero-top">
+            <div>
+              <div class="kicker">SIDE ROUTER CORE</div>
+              <h1 class="hero-title" id="home-core-ver">Mihomo Core</h1>
+              <div class="muted small" id="home-profile-line">当前配置：加载中…</div>
+            </div>
+            <div class="chip chip-accent" id="home-coexist-chip">附着 OpenClash 共存</div>
+          </div>
+
+          <div class="seg-control" id="mode-seg" role="group" aria-label="路由模式">
+            <button class="seg-btn active" data-mode="rule" onclick="setRoutingMode('rule')">规则模式</button>
+            <button class="seg-btn" data-mode="global" onclick="setRoutingMode('global')">全局代理</button>
+            <button class="seg-btn" data-mode="direct" onclick="setRoutingMode('direct')">直连模式</button>
+          </div>
+
+          <div class="traffic-strip">
+            <div class="traffic-nums">
+              <div class="metric-mini">
+                <span class="muted">实时下行</span>
+                <strong class="mono accent" id="home-down-rate">0 B/s</strong>
+              </div>
+              <div class="metric-mini">
+                <span class="muted">实时上行</span>
+                <strong class="mono" id="home-up-rate">0 B/s</strong>
+              </div>
+              <div class="metric-mini">
+                <span class="muted">活跃连接</span>
+                <strong class="mono" id="home-conns">0</strong>
+              </div>
+              <div class="metric-mini">
+                <span class="muted">内核内存</span>
+                <strong class="mono" id="home-core-mem">—</strong>
+              </div>
+            </div>
+            <canvas id="traffic-canvas" class="spark-canvas" width="520" height="72"></canvas>
+          </div>
+        </div>
+
+        <!-- Bettbox Home Live Network / IP Detection Card -->
+        <div class="card ip-home-card">
+          <div class="row-between">
+            <div class="row-gap">
+              <span class="flag-badge" id="home-ip-flag">🌐</span>
+              <div>
+                <div class="card-title">网络检测</div>
+                <div class="muted small" id="home-ip-meta">旁路由实时出口检测</div>
+              </div>
+            </div>
+            <div class="row-gap-sm">
+              <button class="icon-btn" title="隐藏 / 显示 IP" onclick="toggleIPMask()">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+              <button class="icon-btn" title="立即重新检测" onclick="refreshHomeIP(true)">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="ip-big mono" id="home-ip-val" onclick="openTool('ip_lookup')">点击检测出口 IP</div>
+          <div class="row-between wrap-row">
+            <span class="chip chip-muted" id="home-ip-risk">待检测</span>
+            <button class="btn-link" onclick="openTool('ip_lookup')">查看 Scamalytics 风险详情 →</button>
+          </div>
+          <div class="ip-subgrid">
+            <div class="kv-mini"><span class="muted">归属 / ASN</span><strong class="mono" id="home-ip-asn">—</strong></div>
+            <div class="kv-mini"><span class="muted">运营商</span><strong id="home-ip-isp">—</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Router Hardware & LAN Topology Card -->
+      <div class="grid-2 mt-16">
+        <div class="card">
+          <div class="row-between mb-12">
+            <div class="card-title">旁路由节点健康与共存状态</div>
+            <span class="chip chip-good" id="sys-os-chip">iStoreOS</span>
+          </div>
+          <div class="sys-grid" id="sys-grid">
+            <div class="sys-item"><span class="muted">LAN 地址</span><strong class="mono" id="sys-lan">—</strong></div>
+            <div class="sys-item"><span class="muted">上级网关</span><strong class="mono" id="sys-gw">—</strong></div>
+            <div class="sys-item"><span class="muted">虚拟网卡</span><strong class="mono" id="sys-tun">—</strong></div>
+            <div class="sys-item"><span class="muted">系统内存</span><strong class="mono" id="sys-mem">—</strong></div>
+            <div class="sys-item"><span class="muted">FishLine 占用</span><strong class="mono good" id="sys-rss">—</strong></div>
+            <div class="sys-item"><span class="muted">系统负载</span><strong class="mono" id="sys-load">—</strong></div>
+          </div>
+          <div class="row-gap wrap-row mt-12" id="coexist-badges"></div>
+          <button class="guard-strip mt-12" id="home-guardrail-strip" onclick="openGuardrailsPanel()">
+            <span>🛡 国内宽带静默护栏 · 检测中…</span>
+            <span class="muted small">管理 →</span>
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="row-between mb-12">
+            <div>
+              <div class="card-title">路由组出口分流</div>
+              <div class="muted small" id="home-routes-hint">按服务独立分配出口节点与策略</div>
+            </div>
+            <button class="btn-link" onclick="switchTab('routes')">配置路由组与出口 →</button>
+          </div>
+          <div class="quick-groups" id="quick-groups">
+            <div class="muted small">正在读取路由组…</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Toolbox Dock -->
+      <div class="card mt-16">
+        <div class="row-between mb-12">
+          <div>
+            <div class="card-title">Bettbox 工具箱快捷入口</div>
+            <div class="muted small">12 项零遥测网络诊断直接运行于旁路由本机，覆盖全屋局域网出口</div>
+          </div>
+          <button class="btn btn-sm" onclick="switchTab('toolbox')">打开完整工具箱</button>
+        </div>
+        <div class="quick-tools" id="home-quick-tools"></div>
+      </div>
+    </section>
+
+    <!-- TAB 1.5: FISHLINE ROUTE GROUPS & PER-SERVICE EXITS -->
+    <section class="page" id="page-routes">
+      <div class="page-head">
+        <div>
+          <div class="row-gap-sm wrap-row">
+            <h2 class="page-title">路由组与出口分流</h2>
+            <span class="chip chip-muted" id="rt-live-badge">未启用托管分流</span>
+          </div>
+          <p class="muted small">与 FishLine 桌面端同源逻辑：所有已启用机场的节点自动汇聚于此，可按机场与地区自动优选最快延迟、跨机场顺序备选或固定节点，并按服务独立分流</p>
+        </div>
+        <div class="row-gap-sm wrap-row">
+          <button class="btn" onclick="switchTab('profiles')">管理聚合机场</button>
+          <button class="btn" onclick="promptAddRouteGroup()">+ 新建路由组</button>
+          <button class="btn" id="btn-routes-restore" onclick="restoreBaseRules()">恢复原订阅规则</button>
+          <button class="btn btn-primary" id="btn-routes-apply" onclick="applyFishLineRoutes()">热应用全部路由组</button>
+        </div>
+      </div>
+
+      <div class="routes-split">
+        <aside class="card routes-sidebar">
+          <div class="row-between mb-8">
+            <span class="kicker">规则匹配优先级（从上到下）</span>
+            <span class="muted small" id="rt-base-name"></span>
+          </div>
+          <div class="route-list" id="route-group-list">
+            <div class="muted small">正在加载路由组…</div>
+          </div>
+        </aside>
+
+        <div class="card routes-detail" id="route-detail-panel">
+          <div class="empty-card">请在左侧选择一个路由组配置其出口分组与服务规则</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: NODES & POLICY GROUPS -->
+    <section class="page" id="page-nodes">
+      <div class="page-head">
+        <div>
+          <h2 class="page-title">节点与策略组</h2>
+          <p class="muted small">支持卡片/列表切换、真连接测速（gstatic 204）与右键/一键导出单节点分享链接或干净 YAML</p>
+        </div>
+        <div class="row-gap-sm wrap-row">
+          <button class="btn btn-primary" id="btn-test-group" onclick="testActiveGroupDelay()">批量测真连接</button>
+          <button class="btn" id="btn-node-layout" onclick="toggleNodeLayout()">切换列表视图</button>
+          <button class="btn" onclick="loadProxies(true)">刷新</button>
+        </div>
+      </div>
+
+      <div class="group-tabs" id="group-tabs"></div>
+
+      <div class="toolbar-row mt-12">
+        <input class="input search-input" id="node-search" type="search" placeholder="筛选节点名称、协议、机场或地区（如 HK / JP / VLESS）…" oninput="renderNodes()" />
+        <div class="muted small mono" id="node-count-info"></div>
+      </div>
+      <div class="mt-8" id="node-filter-bars"></div>
+
+      <div class="nodes-grid mt-12" id="nodes-container">
+        <div class="empty-card">正在读取 Mihomo 节点…</div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PROVIDERS MULTI-AIRPORT AGGREGATION -->
+    <section class="page" id="page-profiles">
+      <div class="page-head">
+        <div>
+          <div class="row-gap-sm wrap-row">
+            <h2 class="page-title">提供商聚合池</h2>
+            <span class="chip chip-good" id="providers-pool-badge">加载中…</span>
+          </div>
+          <p class="muted small">像 FishLine 桌面端一样：无需切换配置文件，直接拨动开关即可同时聚合多个机场节点（支持排序优先级与自动优选最快延迟），随时加入任意路由组</p>
+        </div>
+        <div class="row-gap-sm wrap-row">
+          <button class="btn" id="btn-refresh-all-prov" onclick="refreshAllProviders()">全部更新订阅</button>
+          <button class="btn" onclick="loadProviders()">刷新列表</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="row-between mb-12">
+            <div>
+              <div class="card-title">机场 / 订阅列表</div>
+              <div class="muted small">开启开关即实时并入 Mihomo 聚合池，↑/↓ 调整跨机场优先排序</div>
+            </div>
+            <span class="chip chip-muted" id="profiles-count">0 个</span>
+          </div>
+          <div class="profile-list" id="profile-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title mb-8">添加订阅 / 机场（添加即自动聚合生效）</div>
+          <div class="muted small mb-12">支持 Clash YAML / JSON、节点分享链接（VLESS/SS/Hysteria2 等）以及 Age 加密订阅，添加后自动并入当前节点池与全部路由组</div>
+          <div class="form-stack">
+            <label class="field">
+              <span>提供商名称</span>
+              <input class="input" id="imp-name" placeholder="例如 kitty / 瓦工专线 / 自建节点" />
+            </label>
+            <label class="field">
+              <span>订阅链接（留空则读取下方粘贴内容）</span>
+              <input class="input mono" id="imp-url" placeholder="https://example.com/sub.yaml 或 .age 加密订阅" />
+            </label>
+            <label class="field">
+              <span>或直接粘贴 Clash YAML / 节点分享链接 / Age 密文</span>
+              <textarea class="input mono" id="imp-content" rows="5" placeholder="proxies:\n  - name: ... 或 vless://... 或 -----BEGIN AGE ENCRYPTED FILE-----"></textarea>
+            </label>
+            <label class="field">
+              <span>Age 私钥/口令（仅加密订阅需要，已保存则留空）</span>
+              <input class="input mono" id="imp-age-key" placeholder="AGE-SECRET-KEY-1..." />
+            </label>
+            <div class="row-between wrap-row">
+              <label class="check-row"><input type="checkbox" id="imp-proxy" checked /> 经旁路由代理拉取订阅</label>
+              <button class="btn btn-primary" id="btn-import" onclick="addProvider()">添加并立即聚合生效</button>
+            </div>
+            <div class="status-box hidden" id="imp-result"></div>
+          </div>
+
+          <hr class="divider" />
+          <div class="row-between mb-8">
+            <div class="card-title">本机已保存 Age 私钥</div>
+            <span class="muted small" id="age-key-count">0 把</span>
+          </div>
+          <div class="row-gap-sm">
+            <input class="input mono grow" id="new-age-key" placeholder="粘贴 AGE-SECRET-KEY-1... 保存至 /etc/fishline/age.keys (0600)" />
+            <button class="btn" onclick="saveRouterAgeKey()">保存私钥</button>
+          </div>
+          <div class="muted small mono mt-8" id="age-key-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: BETTBOX 12-MODULE TOOLBOX -->
+    <section class="page" id="page-toolbox">
+      <div id="tb-grid-view">
+        <div class="page-head">
+          <div>
+            <h2 class="page-title">Bettbox 工具箱</h2>
+            <p class="muted small">全量 12 项网络测速、Scamalytics IP 风控、流媒体解锁、路由/DNS/NAT/Ping/Traceroute/iPerf3/Age 工具</p>
+          </div>
+          <label class="check-row pill-check">
+            <input type="checkbox" id="tb-use-proxy" checked />
+            <span>默认经旁路由代理执行</span>
+          </label>
+        </div>
+        <div class="bento-grid" id="bento-grid"></div>
+      </div>
+
+      <div id="tb-detail-view" class="hidden">
+        <div class="detail-bar">
+          <button class="btn" onclick="closeTool()">← 返回工具箱</button>
+          <h2 class="detail-title" id="tb-detail-title">工具详情</h2>
+          <label class="check-row pill-check">
+            <input type="checkbox" id="tb-detail-proxy" checked onchange="syncToolboxProxy(this.checked)" />
+            <span>经代理通道</span>
+          </label>
+        </div>
+        <div id="tb-detail-body" class="mt-12"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: SETTINGS, GUARDRAILS, ABOUT & DISCLAIMER -->
+    <section class="page" id="page-settings">
+      <div class="page-head">
+        <div>
+          <h2 class="page-title">设置、宽带护栏与关于</h2>
+          <p class="muted small">国内宽带静默护栏与智能调度（KWall 引擎）、外观皮肤、守护配置与免责声明</p>
+        </div>
+      </div>
+
+      <!-- KWall Domestic Broadband Silent Guardrails & Smart Scheduling -->
+      <div class="card mb-16" id="guardrail-card">
+        <div class="row-between wrap-row mb-12">
+          <div>
+            <div class="row-gap-sm wrap-row">
+              <div class="card-title">🛡 国内宽带静默护栏与智能调度</div>
+              <span class="chip chip-good" id="gr-active-chip">加载中…</span>
+            </div>
+            <div class="muted small mt-4">移植自 openwrt-kwall 并深度适配 Mihomo Meta 与独立 nftables 表（`inet fishline_guard`），默认静默全开、零冲突隔离</div>
+          </div>
+          <div class="row-gap-sm wrap-row">
+            <button class="btn btn-sm" id="btn-gr-ecs" onclick="refreshGuardrailECS()">重新探测公网 /24 ECS</button>
+            <button class="btn btn-sm" id="btn-gr-ntp" onclick="triggerGuardrailNTP()">裸 IP 极速校时</button>
+            <button class="btn btn-sm" onclick="loadGuardrails()">刷新状态</button>
+          </div>
+        </div>
+
+        <div class="guard-telemetry" id="gr-telemetry"></div>
+        <div class="guard-grid mt-12" id="gr-toggles"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title mb-12">外观皮肤（同步 FishLine 视觉语言）</div>
+          <div class="skin-cards" id="skin-cards">
+            <button class="skin-card" data-skin="paper" onclick="applySkin('paper', true)">
+              <div class="skin-swatch sw-paper"></div>
+              <div><strong>纸墨</strong><div class="muted small">温润纸感 · 经典植物绿</div></div>
+            </button>
+            <button class="skin-card" data-skin="ocean-light" onclick="applySkin('ocean-light', true)">
+              <div class="skin-swatch sw-ocean-light"></div>
+              <div><strong>深海游鱼 · 浅海</strong><div class="muted small">晴波海蓝 · 透亮卡片</div></div>
+            </button>
+            <button class="skin-card" data-skin="ocean-dark" onclick="applySkin('ocean-dark', true)">
+              <div class="skin-swatch sw-ocean-dark"></div>
+              <div><strong>深海游鱼 · 深渊</strong><div class="muted small">深海夜幕 · 荧光青点缀</div></div>
+            </button>
+          </div>
+
+          <hr class="divider" />
+          <div class="card-title mb-12">旁路由运行参数</div>
+          <div class="form-stack">
+            <label class="field">
+              <span>运行模式</span>
+              <select class="input" id="cfg-mode">
+                <option value="coexist">附着现有 Mihomo / OpenClash 共存（推荐 · 零断网）</option>
+                <option value="standalone">独立内核托管模式（自管 Mihomo API）</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Mihomo 外部控制地址</span>
+              <input class="input mono" id="cfg-api" placeholder="http://127.0.0.1:9090" />
+            </label>
+            <div class="row-gap wrap-row">
+              <label class="field grow">
+                <span>控制器密钥 (Secret)</span>
+                <input class="input mono" id="cfg-secret" type="password" placeholder="留空不修改当前密钥" />
+              </label>
+              <label class="field" style="width:140px">
+                <span>代理混合端口</span>
+                <input class="input mono" id="cfg-port" type="number" placeholder="7893" />
+              </label>
+            </div>
+            <label class="field">
+              <span>真连接测速地址（Bettbox 预设）</span>
+              <input class="input mono" id="cfg-testurl" list="preset-test-urls" />
+              <datalist id="preset-test-urls">
+                <option value="https://www.gstatic.com/generate_204"></option>
+                <option value="https://captive.apple.com"></option>
+                <option value="https://www.google.com/generate_204"></option>
+                <option value="https://cp.cloudflare.com/generate_204"></option>
+                <option value="https://www.apple.com/library/test/success.html"></option>
+              </datalist>
+            </label>
+            <div class="row-between">
+              <span class="muted small">配置同步持久化至 `/etc/fishline/config.json` 与 OpenWrt UCI</span>
+              <button class="btn btn-primary" onclick="saveRouterConfig()">保存配置</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-stack">
+          <!-- About Card -->
+          <div class="card">
+            <div class="row-gap mb-12">
+              <img src="/logo.png" alt="FishLine" class="about-logo" />
+              <div>
+                <div class="card-title">FishLine Router Plugin</div>
+                <div class="muted small" id="about-ver-line">v0.1.6 · OpenWrt / iStoreOS 旁路由插件</div>
+              </div>
+            </div>
+            <div class="kv-list">
+              <div class="kv-row"><span class="muted">开源仓库</span><a class="mono" href="https://github.com/FFreshFish/FishLine" target="_blank" rel="noreferrer">github.com/FFreshFish/FishLine</a></div>
+              <div class="kv-row"><span class="muted">隐私承诺</span><span>最小权限 · 无广告 · 零后台数据收集 · Age 加密保护</span></div>
+              <div class="kv-row"><span class="muted">致谢项目</span><span>
+                <a href="https://github.com/21stware/bowel" target="_blank" rel="noreferrer">Bowel</a> ·
+                <a href="https://github.com/appshubcc/Bettbox" target="_blank" rel="noreferrer">Bettbox</a> ·
+                <a href="https://github.com/kiddin9/openwrt-kwall" target="_blank" rel="noreferrer">KWall</a> ·
+                <a href="https://github.com/MetaCubeX/mihomo" target="_blank" rel="noreferrer">Mihomo</a>
+              </span></div>
+              <div class="kv-row"><span class="muted">守护架构</span><span>单进程 Go (`GOMEMLIMIT=48MiB`) + 原生 LuCI 集成</span></div>
+            </div>
+          </div>
+
+          <!-- Disclaimer Section directly under About -->
+          <div class="card disclaimer-card">
+            <div class="row-gap mb-8">
+              <span class="warn-badge">!</span>
+              <div class="card-title">免责声明</div>
+            </div>
+            <p class="disclaimer-text" id="disclaimer-text">本软件为开源免费软件，仅供学习交流等非商业性质的个人测试使用，代理和代理服务商的行为均与本软件无关，同意声明代表您已完全知晓并确认了这一点，如不同意，请选择退出！</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Adaptive Edge-to-Edge Mobile Bottom Nav -->
+  <nav class="bottom-nav" id="mobile-nav" role="tablist" aria-label="移动端导航">
+    <button class="bn-item active" data-tab="home" onclick="switchTab('home')">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>总控</span>
+    </button>
+    <button class="bn-item" data-tab="routes" onclick="switchTab('routes')">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.17-2.87L3 3"/><path d="M15 9l6-6"/></svg>
+      <span>路由组</span>
+    </button>
+    <button class="bn-item" data-tab="nodes" onclick="switchTab('nodes')">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5 11 15.5M15.5 7.5 13 15.5"/></svg>
+      <span>节点</span>
+    </button>
+    <button class="bn-item" data-tab="profiles" onclick="switchTab('profiles')">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><circle cx="6.5" cy="6.5" r="1"/><circle cx="6.5" cy="17.5" r="1"/></svg>
+      <span>提供商</span>
+    </button>
+    <button class="bn-item" data-tab="toolbox" onclick="switchTab('toolbox')">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      <span>工具箱</span>
+    </button>
+    <button class="bn-item" data-tab="settings" onclick="switchTab('settings')">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>设置</span>
+    </button>
+  </nav>
+
+  <!-- Right-Click / Action Context Menu for Single-Node Export -->
+  <div class="ctx-menu hidden" id="node-ctx-menu" role="menu">
+    <button class="ctx-item" id="ctx-select">设为当前节点</button>
+    <button class="ctx-item" id="ctx-delay">测单节点真连接延迟</button>
+    <div class="ctx-sep"></div>
+    <button class="ctx-item" id="ctx-export-uri">导出分享链接到剪贴板</button>
+    <button class="ctx-item" id="ctx-export-yaml">导出干净 Mihomo YAML</button>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-wrap" id="toast-wrap"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

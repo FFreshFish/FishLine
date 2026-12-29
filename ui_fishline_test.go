@@ -686,13 +686,13 @@ func TestFishLineBettboxIPDetailsAndDisclaimer(t *testing.T) {
 	dumpShotIfSet(stt, "desktop_settings_disclaimer.png")
 	noUntracked(t, stt)
 
-	// 3. Changelog: 0.1.5 down to 0.1.0 only, zero legacy 0.5.x bowel entries
+	// 3. Changelog: 0.1.6 down to 0.1.0 only, zero legacy 0.5.x bowel entries
 	cu := fixtureUI()
 	entries := parseChangelog(changelogText)
-	if len(entries) < 6 {
-		t.Fatalf("expected 6 FishLine changelog versions (0.1.5..0.1.0), got %d", len(entries))
+	if len(entries) < 7 {
+		t.Fatalf("expected 7 FishLine changelog versions (0.1.6..0.1.0), got %d", len(entries))
 	}
-	for _, wantVer := range []string{"0.1.5", "0.1.4", "0.1.3", "0.1.2", "0.1.1", "0.1.0"} {
+	for _, wantVer := range []string{"0.1.6", "0.1.5", "0.1.4", "0.1.3", "0.1.2", "0.1.1", "0.1.0"} {
 		found := false
 		for _, e := range entries {
 			if e.Version == wantVer {
@@ -712,7 +712,7 @@ func TestFishLineBettboxIPDetailsAndDisclaimer(t *testing.T) {
 	ctt := ui.NewTester(cu.changelogView, 560, 720)
 	defer ctt.Close()
 	phoneSettle(ctt)
-	if !ctt.HasText("0.1.5") || ctt.HasText("0.5.3") {
+	if !ctt.HasText("0.1.6") || ctt.HasText("0.5.3") {
 		t.Fatalf("changelog window texts mismatch: %q", ctt.Texts())
 	}
 	dumpShotIfSet(ctt, "desktop_changelog_015.png")

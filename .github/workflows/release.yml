@@ -4,6 +4,7 @@
 # manual workflow_dispatch. Requires ZERO external secrets out of the box:
 #   - Windows amd64 / arm64: NSIS installer (.exe) + portable .zip + .tar.gz
 #   - Android arm64 / armv7: signed installable .apk (bundled libmihomo.so + Geo)
+#   - OpenWrt / iStoreOS x86_64 / aarch64_generic: luci-app-fishline (.ipk)
 #   - iOS arm64: unsigned sideloadable .ipa (with PacketTunnel.appex + FishLineWidget.appex)
 #
 # Optional secrets (if configured later, automatically used for Android release signing):
@@ -301,9 +302,75 @@ jobs:
           if-no-files-found: error
           path: dist/fishline-*.ipa
 
+  openwrt:
+    needs: check
+    if: ${{ inputs.ios_only != true }}
+    name: openwrt ipk
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ needs.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      - name: Verify routerd package tests
+        run: |
+          go vet ./cmd/fishline-routerd/... ./internal/routerd/...
+          go test -v ./internal/routerd/...
+
+      - name: Build OpenWrt / iStoreOS IPKs (x86_64 + aarch64_generic)
+        run: |
+          mkdir -p build dist
+
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w" \
+            -o build/fishline-routerd-amd64 ./cmd/fishline-routerd
+          python3 router/build_ipk.py \
+            --binary build/fishline-routerd-amd64 \
+            --rootfs router/openwrt \
+            --out "dist/luci-app-fishline-${VERSION}-x86_64.ipk" \
+            --version "$VERSION" \
+            --arch x86_64
+          cp "dist/luci-app-fishline-${VERSION}-x86_64.ipk" "dist/luci-app-fishline-x86_64.ipk"
+
+          CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -trimpath -ldflags="-s -w" \
+            -o build/fishline-routerd-arm64 ./cmd/fishline-routerd
+          python3 router/build_ipk.py \
+            --binary build/fishline-routerd-arm64 \
+            --rootfs router/openwrt \
+            --out "dist/luci-app-fishline-${VERSION}-aarch64_generic.ipk" \
+            --version "$VERSION" \
+            --arch aarch64_generic
+          cp "dist/luci-app-fishline-${VERSION}-aarch64_generic.ipk" "dist/luci-app-fishline-aarch64_generic.ipk"
+
+          ls -lh dist
+
+      - name: Verify IPK archive layout
+        run: |
+          for ipk in "dist/luci-app-fishline-${VERSION}-x86_64.ipk" "dist/luci-app-fishline-${VERSION}-aarch64_generic.ipk"; do
+            echo "=== Inspecting $ipk ==="
+            outer="$(tar -tzf "$ipk")"
+            echo "$outer"
+            echo "$outer" | grep -q "debian-binary"
+            echo "$outer" | grep -q "control.tar.gz"
+            echo "$outer" | grep -q "data.tar.gz"
+            inner="$(tar -xOzf "$ipk" ./data.tar.gz | tar -tz)"
+            for req in usr/bin/fishline-routerd etc/init.d/fishline etc/hotplug.d/ntp/30-fishline-resync usr/share/luci/menu.d/luci-app-fishline.json; do
+              echo "$inner" | grep -q "$req" || { echo "::error::$ipk missing $req"; exit 1; }
+            done
+          done
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: openwrt
+          if-no-files-found: error
+          path: dist/luci-app-fishline-*.ipk
+
   publish:
-    needs: [check, windows, android]
-    if: ${{ !cancelled() && needs.check.outputs.publish == 'true' && needs.windows.result == 'success' && needs.android.result == 'success' }}
+    needs: [check, windows, android, openwrt]
+    if: ${{ !cancelled() && needs.check.outputs.publish == 'true' && needs.windows.result == 'success' && needs.android.result == 'success' && needs.openwrt.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -335,12 +402,12 @@ jobs:
           cat > release-notes.md <<EOF
           ## FishLine $TAG
 
-          Native GPU-rendered Mihomo (Clash Meta) client with:
-          - **Bettbox-Aligned IP Details & Scamalytics Multi-Source Risk Intelligence** (live Scamalytics fraud score `0..100` gradient gauge, `机房或代理` native/datacenter badge, 5 external blacklist flags `Firehol` / `IP2ProxyLite` / `IPsum` / `Spamhaus` / `X4Bnet Spambot`, 6 proxy-type flags, Country/Province/City/ASN/ISP cards, `数据来源` provenance footer, plus selectable `Scamalytics` / `ip-api.com` / `GeoJS` / `IPIP 国内` sources & custom IP queries)
-          - **Dedicated Disclaimer Section Under About** (`设置 → 关于` 下方新增「免责声明」栏目，完整展示开源免费学习测试声明并提供一键退出确认)
-          - **Clean FishLine Release History (`0.1.0`–`0.1.5`)** (removed legacy `bowel 0.5.x` entries from client «更新内容», backfilled full FishLine `0.1.0`–`0.1.5` release notes, and added full Acknowledgements & Disclaimer in both Chinese & English READMEs)
-          - **Skin-Synced Animated Menus & Multi-Client Proxy/TUN Priority** (GPU skin-themed menus/submenus/expandables + v2rayN/Bettbox coexistence with automatic port/DNS fallback & System Proxy reclaim)
-          - **27 Bundled Local Skins** (26 original bowel skins + **Fish Ocean / 深海游鱼**), Bettbox Bento Toolbox, Age encrypted configs, card-style node export, and zero telemetry.
+          Native GPU-rendered Mihomo (Clash Meta) client **& OpenWrt / iStoreOS Side-Router Plugin (\`luci-app-fishline\`)**:
+          - **NEW: OpenWrt / iStoreOS Side-Router Plugin (\`luci-app-fishline\` + \`fishline-routerd\`)** — lightweight single-binary Go daemon (\`GOMEMLIMIT=48MiB\`, ~\`19 MB\` RSS) + native LuCI menu (\`Services → FishLine\`), safe zero-downtime OpenClash/Mihomo coexistence, and automated \`x86_64\` + \`aarch64_generic\` \`.ipk\` packages.
+          - **Multi-Provider Aggregation Pool** — auto-discovers all subscriptions under \`/etc/openclash/config\` & \`/etc/fishline/profiles\` with live ON/OFF switches, priority sorting, deterministic \`[provider]\` naming, per-provider fault isolation, single-node URI/YAML export, and ~2s proxy-preflight hot reload (no monolithic config switching).
+          - **FishLine Route Groups & Full-Mode Region / Provider Filters** — built-in \`AI 服务\` / \`流媒体\` / \`开发\` / \`直连\` / \`拦截\` / \`其他流量\` + custom groups, QUIC blocking, 5 exit strategies (\`自动选最快\` / \`顺序备选\` / \`固定节点\` / \`跟随默认\` / \`直连\`), multi-select region + provider pills, latency/provider sorting, and 1-click fill into ordered failover queues.
+          - **KWall Domestic Broadband Silent Guardrails (5) & Smart Scheduling (3)** — isolated \`nftables\` \`table inet fishline_guard\` + DNS \`rcode://refused\` blocking 26 private HTTPDNS IPs & 18 domains (preserving public DoH \`223.5.5.5\`), 55-entry FakeIP whitelist, RTC-less bare-IP NTP cold-boot rescue (\`203.107.6.88\` / \`119.29.29.29\` + hotplug), domestic dual-stack + overseas \`disable-ipv6=true\`, dynamic WAN \`/24\` privacy ECS (filtering RFC1918 & CGNAT), AI sticky anti-risk pool (\`chat.openai.com/cdn-cgi/trace\`, \`tolerance: 30000\`), Hysteria2 \`hop-interval: 30\` auto-fill, and BT/Tracker \`DIRECT\` anti-ban rules.
+          - **Desktop & Mobile Suite Included** — Bettbox 12-module toolbox, Scamalytics multi-source IP risk intelligence, 27 bundled local skins (including **Fish Ocean**), Age encrypted configs, skin-synced animated menus, and v2rayN/Bettbox TUN coexistence priority.
 
           ### Direct Downloads / 直链下载
 
@@ -351,9 +418,13 @@ jobs:
           | **Windows (ARM64 安装包)** | \`fishline-setup-$VERSION-arm64.exe\` | [Download EXE]($base/fishline-setup-$VERSION-arm64.exe) |
           | **Android (ARM64 主流手机)** | \`fishline-$VERSION-android-arm64.apk\` | [Download APK]($base/fishline-$VERSION-android-arm64.apk) |
           | **Android (ARMv7 / TV 盒子)** | \`fishline-$VERSION-android-armv7.apk\` | [Download APK]($base/fishline-$VERSION-android-armv7.apk) |
+          | **OpenWrt / iStoreOS (x86_64 软路由)** | \`luci-app-fishline-$VERSION-x86_64.ipk\` | [Download IPK]($base/luci-app-fishline-$VERSION-x86_64.ipk) |
+          | **OpenWrt / iStoreOS (ARM64 / aarch64)** | \`luci-app-fishline-$VERSION-aarch64_generic.ipk\` | [Download IPK]($base/luci-app-fishline-$VERSION-aarch64_generic.ipk) |
           | **iOS (Unsigned IPA · TrollStore / 自签)** | \`fishline-$VERSION-ios-unsigned.ipa\` | [Download IPA]($base/fishline-$VERSION-ios-unsigned.ipa) |
 
-          > **Android 覆盖升级说明**：自 `v0.1.3` 起，Android APK 使用 FishLine 永久正式签名证书构建（SHA-256：`49:1B:A8:B6:17:2B:97:FD:8D:D0:69:06:82:86:04:17:04:65:C1:30:20:35:23:B9:DF:7D:E3:C6:72:BB:7B:DB`）。如你此前安装过旧版临时签名包（`v0.1.0`–`v0.1.2`），首次升级到 `v0.1.3` 请先卸载旧版一次（可先在设置「备份与恢复」中备份配置）；**从 `v0.1.3` 起，后续所有版本均可直接覆盖安装升级，不再出现「软件包冲突」且完整保留订阅与设置。**
+          > **OpenWrt / iStoreOS 安装命令**：\`opkg install --force-reinstall luci-app-fishline-$VERSION-x86_64.ipk\`（或 \`aarch64_generic.ipk\`），安装后访问 LuCI「服务 → FishLine」或 \`http://<旁路由IP>:9098\`，默认安全附着 OpenClash / Mihomo 零中断共存。
+          >
+          > **Android 覆盖升级说明**：自 \`v0.1.3\` 起，Android APK 使用 FishLine 永久正式签名证书构建（SHA-256：\`49:1B:A8:B6:17:2B:97:FD:8D:D0:69:06:82:86:04:17:04:65:C1:30:20:35:23:B9:DF:7D:E3:C6:72:BB:7B:DB\`）。如你此前安装过旧版临时签名包（\`v0.1.0\`–\`v0.1.2\`），首次升级到 \`v0.1.3\` 请先卸载旧版一次（可先在设置「备份与恢复」中备份配置）；**从 \`v0.1.3\` 起，后续所有版本均可直接覆盖安装升级，不再出现「软件包冲突」且完整保留订阅与设置。**
           >
           > **iOS 安装说明**：\`fishline-$VERSION-ios-unsigned.ipa\` 由 macOS Runner 独立编译并在完成后自动附加到本 Release（内含 \`PacketTunnel.appex\` VPN 扩展与桌面/控制中心小组件）。**巨魔商店 (TrollStore)** 可直接安装使用；普通 iOS 设备需使用带 \`Network Extension (Packet Tunnel)\` + \`App Groups\` 权限的付费 Apple 开发者证书重签（免费 Apple ID 7 天签名不支持 VPN 扩展权限）。
 

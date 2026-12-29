@@ -1,0 +1,17 @@
+{
+	"luci-app-fishline": {
+		"description": "Grant UCI and service access for FishLine side-router plugin",
+		"read": {
+			"ubus": {
+				"service": [ "list" ]
+			},
+			"uci": [ "fishline", "openclash" ]
+		},
+		"write": {
+			"ubus": {
+				"rc": [ "init" ]
+			},
+			"uci": [ "fishline" ]
+		}
+	}
+}

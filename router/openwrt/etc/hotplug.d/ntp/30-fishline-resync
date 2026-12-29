@@ -1,0 +1,27 @@
+#!/bin/sh
+
+[ "$ACTION" = "step" ] || exit 0
+
+offset=${offset#-}
+offset=${offset%.*}
+case "$offset" in
+	''|*[!0-9]*) exit 0 ;;
+esac
+
+# Only resync FishLine after large clock steps (>= 120s) to repair TLS/REALITY/DoH drift
+[ "$offset" -lt 120 ] && exit 0
+
+STAMP="/tmp/fishline_ntp_resync.stamp"
+now_ts=$(date +%s 2>/dev/null || echo 0)
+if [ -s "$STAMP" ]; then
+	read -r last_ts < "$STAMP"
+	if [ -n "$last_ts" ] && [ "$now_ts" -gt 0 ] 2>/dev/null && [ $((now_ts - last_ts)) -ge 0 ] && [ $((now_ts - last_ts)) -lt 60 ]; then
+		exit 0
+	fi
+fi
+echo "$now_ts" > "$STAMP"
+
+logger -p notice -t fishline "NTP large clock step (${offset}s): refreshing FishLine routerd"
+( /etc/init.d/fishline restart ) </dev/null >/dev/null 2>&1 &
+
+exit 0
